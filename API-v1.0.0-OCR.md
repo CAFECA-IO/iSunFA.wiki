@@ -1,3 +1,17 @@
+```json
+{
+  "InvoiceType": "二聯式",
+  "InvoiceNumber": "20620301",
+  "Recipient": "Isuncloud Limited",
+  "Date": "民國111/12/29",
+  "ItemDescription": "技術開發軟件與服務",
+  "Amount": "469920",
+  "Issuer": "台灣陽光雲公司",
+  "TaxID": "52414797"
+}
+
+```
+
 
 ```json
 {
