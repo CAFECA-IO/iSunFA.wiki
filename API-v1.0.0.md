@@ -7,12 +7,32 @@
 5. GET `/voucher/process_statue/[resultId]`
 6. GET `/voucher/result/[resultId]`
 
+## URL src/pages/api/v1/app/subject ==> 原 configuration 改成 subject, 與 setting 共用
+1. Get `/all?code=&subject=`
+2. Get `?type=&liquid=`
+3. Post 
+4. PUT `/[:id]`
+5. DELETE `/[:id]`
 
-## URL v1/dashboard/
-1. GET /profit
-2. GET /projects/status
-3. GET /projects/value
+## URL src/pages/api/v1/app/dashboard
+1. GET `/profit`
+2. GET `/projects/status`
+3. GET `/projects/value`
 
+## URL src/pages/api/v1/app/employees
+1. Get `?id=`
+2. Get `/departments`
+3. Post 
+4. Delete `?id=`
+5. Put `?id=`
+
+## URL src/pages/api/v1/app/salary
+1. Get `?id=`
+2. Put `?id=`
+
+## URL src/pages/api/v1/app/report
+1. Post `/financial`
+2. Post `/analysis`
 
 ## URL v1 Contract Management
 1. GET `/contracts`
@@ -58,31 +78,30 @@
 
 
 ## URL v1/setting
-
-1. GET /subject?type=?liquid=
-2. POST /subject
-3. PUT /subject
-4. DELETE /subject
-5. GET /tradePartner
-6. GET /tradePartnerCode 
-7. POST /tradePartner
-8. PUT /tradePartner
-9. DELETE /tradePartner
-10. GET /admin?id=
-11. POST /admin
-12. PUT /admin
-13. DELETE /admin
-14. GET /payment
-15. POST /payment
-16. DELETE /payment
-17. GET /subscribe
-18. POST /subscribe
-19. PUT /subscribe
-20. GET /collaborator
-21. POST /collaborator
-22. PUT /collaborator
+1. GET /tradePartner
+2. GET /tradePartnerCode 
+3. POST /tradePartner
+4. PUT /tradePartner
+5. DELETE /tradePartner
+6. GET /admin?id=
+7. POST /admin
+8. PUT /admin
+9. DELETE /admin
+10. GET /payment
+11. POST /payment
+12. DELETE /payment
+13. GET /subscribe
+14. POST /subscribe
+15. PUT /subscribe
+16. GET /collaborator
+17. POST /collaborator
+18. PUT /collaborator
 
 
 ## Audit Report
 1. GET /audit_reports?region=?page=?limit=?begin=?end=?search=
 # Format
+
+
+
+
