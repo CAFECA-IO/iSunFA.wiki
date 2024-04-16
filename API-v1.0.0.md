@@ -7,30 +7,30 @@
 5. GET `/voucher/[resultId]/process_statue`
 6. GET `/voucher/[resultId]/result`
 
-## URL src/pages/api/v1/app/subject ==> 原 configuration 改成 subject, 與 setting 共用
+## URL src/pages/api/v1/subject ==> 原 configuration 改成 subject, 與 setting 共用
 1. Get `/all?code=&subject=`
 2. Get `?type=&liquid=`
 3. Post 
 4. PUT `/[:id]`
 5. DELETE `/[:id]`
 
-## URL src/pages/api/v1/app/dashboard
+## URL src/pages/api/v1/dashboard
 1. GET `/profit`
 2. GET `/projects/status`
 3. GET `/projects/value`
 
-## URL src/pages/api/v1/app/employees
+## URL src/pages/api/v1/employees
 1. Get `?id=`
 2. Get `/departments`
 3. Post 
 4. Delete `?id=`
 5. Put `?id=`
 
-## URL src/pages/api/v1/app/salary
+## URL src/pages/api/v1/salary
 1. Get `?id=`
 2. Put `?id=`
 
-## URL src/pages/api/v1/app/report
+## URL src/pages/api/v1/report
 1. Post `/financial`
 2. Post `/analysis`
 
@@ -109,8 +109,8 @@
 1. POST /authority
 2. POST /entity
 
-## Audit Report
-1. GET /audit_reports?region=?page=?limit=?begin=?end=?search=
+## URL src/pages/api/v1/audit_reports
+1. GET `?region=?page=?limit=?begin=?end=?search=`
 # Format
 
 
