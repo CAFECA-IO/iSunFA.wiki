@@ -3,7 +3,7 @@
 1. POST `/ocr/upload`
 2. GET `/ocr/process_statue/[resultId]`
 3. GET `/ocr/result/[resultId]`
-4. POST `/voucher/create
+4. POST `/voucher/create`
 5. GET `/voucher/process_statue/[resultId]`
 6. GET `/voucher/result/[resultId]`
 
