@@ -110,7 +110,7 @@
 2. POST /entity
 
 ## URL src/pages/api/v1/audit_reports
-1. GET `?region=?page=?limit=?begin=?end=?search=`
+1. GET `?region=&page=&limit=&begin=&end=&search=`
 # Format
 
 
