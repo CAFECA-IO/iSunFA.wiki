@@ -6,7 +6,7 @@
   "Date": "民國111/12/29",
   "ItemDescription": "技術開發軟件與服務",
   "Amount": "469920",
-  "Issuer": "台灣陽光雲公司",
+  "InvoiceIssuer": "台灣陽光雲公司",
   "TaxID": "52414797"
 }
 
