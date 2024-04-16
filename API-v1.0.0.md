@@ -22,8 +22,8 @@
 2. POST /subject
 3. PUT /subject
 4. DELETE /subject
-5. GET /tradePartner?type=?liquid=
-6. GET /tradePartnerCode (should sync with gibbs)
+5. GET /tradePartner
+6. GET /tradePartnerCode 
 7. POST /tradePartner
 8. PUT /tradePartner
 9. DELETE /tradePartner
@@ -37,7 +37,9 @@
 17. GET /subscribe
 18. POST /subscribe
 19. PUT /subscribe
-20. 
+20. GET /collaborator
+21. POST /collaborator
+22. PUT /collaborator
 
 ## Audit Report
 1. GET /audit_reports?region=?page=?limit=?begin=?end=?search=
