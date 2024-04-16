@@ -2,7 +2,7 @@
 ## URL v1/accounting/
 1. POST `/ocr/upload`
 2. GET `/ocr/[resultId]/process_statue`
-3. GET `/ocr/[resultId]/result/`
+3. GET `/ocr/[resultId]/result`
 4. POST `/voucher/create`
 5. GET `/voucher/[resultId]/process_statue`
 6. GET `/voucher/[resultId]/result`
