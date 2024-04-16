@@ -1,11 +1,14 @@
 # API List
 ## URL v1/accounting/
-1. Post /ocr
-2. Get /reasons (subject most common or event ) (not sure)
-3. Get /clients
-4. Get /descriptions (nearest 10)
-5. Post whole accounting record
-6. Get whole accounting record
+1. POST `/ocr/upload`
+2. GET `/ocr/process_statue/[resultId]`
+3. GET `/ocr/result/[resultId]`
+4. POST `/voucher/create
+5. GET `/voucher/process_statue/[resultId]`
+6. GET `/voucher/result/[resultId]`
+
+***
+
 
 ~~payment~~
 ~~1. get /payment~~
