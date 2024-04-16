@@ -1,11 +1,11 @@
 # API List
 ## URL v1/accounting/
 1. POST `/ocr/upload`
-2. GET `/ocr/process_statue/[resultId]`
-3. GET `/ocr/result/[resultId]`
+2. GET `/ocr/[resultId]/process_statue`
+3. GET `/ocr/[resultId]/result/`
 4. POST `/voucher/create`
-5. GET `/voucher/process_statue/[resultId]`
-6. GET `/voucher/result/[resultId]`
+5. GET `/voucher/[resultId]/process_statue`
+6. GET `/voucher/[resultId]/result`
 
 ## URL src/pages/api/v1/app/subject ==> 原 configuration 改成 subject, 與 setting 共用
 1. Get `/all?code=&subject=`
