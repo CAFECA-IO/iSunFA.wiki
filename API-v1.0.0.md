@@ -78,25 +78,36 @@
 
 
 ## URL v1/setting
-1. GET /tradePartner
-2. GET /tradePartnerCode 
-3. POST /tradePartner
-4. PUT /tradePartner
-5. DELETE /tradePartner
-6. GET /admin?id=
-7. POST /admin
-8. PUT /admin
-9. DELETE /admin
-10. GET /payment
-11. POST /payment
-12. DELETE /payment
-13. GET /subscribe
-14. POST /subscribe
-15. PUT /subscribe
-16. GET /collaborator
-17. POST /collaborator
-18. PUT /collaborator
 
+1. GET /tradePartner
+2. GET /tradePartner/:id
+3. GET /tradePartnerCode 
+4. POST /tradePartner
+5. PUT /tradePartner/:id
+6. DELETE /tradePartner/:id
+7. GET /admin/
+8. GET /admin/:id
+9. POST /admin
+10. PUT /admin/:id
+11. DELETE /admin/:id
+12. GET /payment
+13. GET /payment/:id
+14. POST /payment
+15. DELETE /payment/:id
+16. GET /subscribe
+17. GET /subscribe/:id
+18. POST /subscribe
+19. PUT /subscribe/:id
+20. GET /collaborator
+21. GET /collaborator/:id
+22. POST /collaborator
+23. PUT /collaborator/:id
+24. DELETE /collaborator/:id
+
+## URL v1/kyc
+
+1. POST /authority
+2. POST /entity
 
 ## Audit Report
 1. GET /audit_reports?region=?page=?limit=?begin=?end=?search=
