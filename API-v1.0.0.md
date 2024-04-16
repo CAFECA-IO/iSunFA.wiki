@@ -16,6 +16,29 @@
 2. GET /projects/status
 3. GET /projects/value
 
+## URL v1/setting
+
+1. GET /subject?type=?liquid=
+2. POST /subject
+3. PUT /subject
+4. DELETE /subject
+5. GET /tradePartner?type=?liquid=
+6. GET /tradePartnerCode (should sync with gibbs)
+7. POST /tradePartner
+8. PUT /tradePartner
+9. DELETE /tradePartner
+10. GET /admin?id=
+11. POST /admin
+12. PUT /admin
+13. DELETE /admin
+14. GET /payment
+15. POST /payment
+16. DELETE /payment
+17. GET /subscribe
+18. POST /subscribe
+19. PUT /subscribe
+20. 
+
 ## Audit Report
 1. GET /audit_reports?region=?page=?limit=?begin=?end=?search=
 # Format
