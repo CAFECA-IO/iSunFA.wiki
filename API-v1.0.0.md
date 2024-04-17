@@ -179,7 +179,7 @@ POST /login
 ### body
 | name         | type   | description       | required | default |
 | ------------ | ------ | ----------------- | -------- | ------- |
-| name         | string | user name         | true     | -       |
+| name         | string | user's name         | true     | -       |
 | credentialId | string | generate by fido2 | true     | -       |
 
 ### Request Example
@@ -202,7 +202,15 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | string  | response data                |
+| payload | user  | response data                |
+
+#### user
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| name | string  | user's name             |
+| credentialId    | string  | generate by fido2        |
+
 
 ### Response Example
 - 成功的回傳
@@ -256,7 +264,14 @@ GET /tradePartners?favorite=false
 | success | boolean  | true or false                |
 | code    | string   | response code                |
 | message | string   | description of response data |
-| payload | object[] | response data                |
+| payload | tradePartner[] | response data                |
+
+#### tradePartner
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| name | string  | trade partner's name             |
+| code    | string  | trade partners's code       |
 
 ### Response Example
 - 成功的回傳
@@ -312,7 +327,14 @@ GET /tradePartners/1234
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | object  | response data                |
+| payload | tradePartner  | response data                |
+
+#### tradePartner
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| name | string  | trade partner's name             |
+| code    | string  | trade partners's code       |
 
 ### Response Example
 - 成功的回傳
@@ -373,7 +395,14 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | object  | response data                |
+| payload | tradePartner  | response data                |
+
+#### tradePartner
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| name | string  | trade partner's name             |
+| code    | string  | trade partners's code       |
 
 ### Response Example
 - 成功的回傳
@@ -433,7 +462,14 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | object  | response data                |
+| payload | tradePartner  | response data                |
+
+#### tradePartner
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| name | string  | trade partner's name             |
+| code    | string  | trade partners's code       |
 
 ### Response Example
 - 成功的回傳
@@ -482,7 +518,14 @@ DELETE /tradePartners/3333
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | object  | response data                |
+| payload | tradePartner  | response data                |
+
+#### tradePartner
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| name | string  | trade partner's name             |
+| code    | string  | trade partners's code       |
 
 ### Response Example
 - 成功的回傳
@@ -504,6 +547,392 @@ DELETE /tradePartners/3333
     "success": false,
     "code":  "422",
     "message": "invalid input parammeter",
+    "payload": null
+}
+```
+
+# listAdmin
+- description: list all admin
+## Request
+### Request url
+```typescript
+GET /admin
+```
+### Request Example
+
+```typescript
+GET /admin
+```
+## Response
+
+### Response Parameters
+
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | admin[]| response data                |
+
+#### admin
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | admin's id            |
+| name | string  | admin's name            |
+| email    | string  | admin's code        |
+| startDate | string  | admin's start date        |
+| auditing | string  | auditing permission        |
+| accounting | string  | accounting permission        |
+| internalControl | string  | internal control permission        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "list all admins",
+    "payload": [
+        {
+          "id":"1",
+          "name": "bob",
+          "email":"bob@mermer.cc",
+          "startDate":"2021-01-01",
+          "auditing":"viewer",
+          "accounting":"editor",
+          "internalControl":"editor",  
+        },
+        {
+          "id":"2",
+          "name": "alice",
+          "email":"alice@mermer.cc",
+          "startDate":"2021-01-01",
+          "auditing":"viewer",
+          "accounting":"editor",
+          "internalControl":"editor",  
+        }
+    ],
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "500",
+    "message": "internal server error",
+    "payload": null
+}
+```
+
+# getAdminById
+
+- description: get admin by id
+
+## Request
+### Request url
+```typescript
+GET /admin/:id
+```
+
+### Request Example
+
+```typescript
+GET /admin/1
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | admin  | response data                |
+
+#### admin
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | admin's id            |
+| name | string  | admin's name            |
+| email    | string  | admin's code        |
+| startDate | string  | admin's start date        |
+| auditing | string  | auditing permission        |
+| accounting | string  | accounting permission        |
+| internalControl | string  | internal control permission        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "get admin by id",
+    "payload": {
+          "id":"1",
+          "name": "bob",
+          "email":"bob@mermer.cc",
+          "startDate":"2021-01-01",
+          "auditing":"editor",
+          "accounting":"editor",
+          "internalControl":"editor", 
+           },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# createAdmin
+
+- description: create admin in ISF
+
+## Request
+### Request url
+```typescript
+POST /admin/
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| name | string | admmin's name | true | - |
+| email | string | admin's email | true | - |
+
+
+### Request Example
+
+```typescript
+POST /admin/
+
+const body = {
+        name: 'bob',
+        email: 'bob@mermer.cc',
+        }
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | admin  | response data                |
+
+#### admin
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | admin's id            |
+| name | string  | admin's name            |
+| email    | string  | admin's code        |
+| startDate | string  | admin's start date        |
+| auditing | string  | auditing permission        |
+| accounting | string  | accounting permission        |
+| internalControl | string  | internal control permission        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "create admin successfully",
+    "payload": {
+          "id":"1",
+          "name": "bob",
+          "email":"bob@mermer.cc",
+          "startDate":"2021-01-01",
+          "auditing":"editor",
+          "accounting":"editor",
+          "internalControl":"editor", 
+           },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# updateAdminById
+
+- description: update admin by id
+
+## Request
+### Request url
+```typescript
+PUT /admin/:id
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| name | string | admmin's name | true | - |
+| email | string | admin's email | true | - |
+| startDate | string | admin's start date | true | - |
+| auditing | string | auditing permission | true | - |
+| accounting | string | accounting permission | true | - |
+| internalControl | string | internal control permission | true | - |
+
+### Request Example
+
+```typescript
+PUT /admin/1
+
+const body = {
+        id:"1",
+        name: "bob",
+        email:"bob@mermer.cc",
+        startDate:"2021-01-01",
+        auditing:"viewer",
+        accounting:"editor",
+        internalControl:"editor", 
+}
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | admin  | response data                |
+
+#### admin
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | admin's id            |
+| name | string  | admin's name            |
+| email    | string  | admin's code        |
+| startDate | string  | admin's start date        |
+| auditing | string  | auditing permission        |
+| accounting | string  | accounting permission        |
+| internalControl | string  | internal control permission        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "update admin {name} sucessfully",
+    "payload": {
+          "id":"1",
+          "name": "bob",
+          "email":"bob@mermer.cc",
+          "startDate":"2021-01-01",
+          "auditing":"viewer",
+          "accounting":"editor",
+          "internalControl":"editor", 
+           },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# deleteAdminById
+
+- description: delete admin by id
+
+## Request
+### Request url
+
+```typescript
+DELETE /admin/:id
+```
+
+### Request Example
+
+```typescript
+DELETE /admin/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | admin  | response data                |
+
+#### admin
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | admin's id            |
+| name | string  | admin's name            |
+| email    | string  | admin's code        |
+| startDate | string  | admin's start date        |
+| auditing | string  | auditing permission        |
+| accounting | string  | accounting permission        |
+| internalControl | string  | internal control permission        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "delete admin {name} sucessfully",
+    "payload": {
+          "id":"1",
+          "name": "bob",
+          "email":"bob@mermer.cc",
+          "startDate":"2021-01-01",
+          "auditing":"viewer",
+          "accounting":"editor",
+          "internalControl":"editor", 
+           },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
     "payload": null
 }
 ```
