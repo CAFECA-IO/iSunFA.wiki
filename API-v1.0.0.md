@@ -229,21 +229,22 @@ const body = {
 }
 ```
 
-# API Example
-- description: some description
+# listTradePartners
+- description: list all trade partners
 ## Request
 ### Request url
 ```typescript
-GET /example
+GET /tradePartners
 ```
 ### Parameters
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| favorite | boolean | favorite trade partners | false | false |
 
 ### Request Example
 
 ```typescript
-GET /example
+GET /tradePartners?favorite=false
 ```
 ## Response
 
@@ -255,7 +256,7 @@ GET /example
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | string    | response data |
+| payload  | object[]  | response data |
 
 ### Response Example
 - 成功的回傳
@@ -263,9 +264,16 @@ GET /example
 {
     "powerby": "ISunFa api 1.0.0",
     "success": true,
-    "code":  "00000000",
-    "message": "example",
-    "payload": "example",
+    "code":  "200",
+    "message": "list all trade partners",
+    "payload": [
+       {
+          "name": "cafeca","code":"1234" 
+       },
+       {
+          "name": "isunfa","code":"3333" 
+       }
+     ],
 }
 ```
 - 失敗的回傳
@@ -273,8 +281,59 @@ GET /example
 {
     "powerby": "ISunFa api 1.0.0",
     "success": false,
-    "code":  "09000000",
-    "message": "fail request",
+    "code":  "500",
+    "message": "internal server error",
+    "payload": null
+}
+```
+
+# getTradePartnerByCode
+
+- description: get trade partner by code
+
+## Request
+### Request url
+```typescript
+GET /tradePartners/:code
+```
+
+### Request Example
+
+```typescript
+GET /tradePartners/1234
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | ISunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | object    | response data |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "get trade partners by code",
+    "payload": {
+          "name": "cafeca","code":"1234" 
+           },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "500",
+    "message": "internal server error",
     "payload": null
 }
 ```
