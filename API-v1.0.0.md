@@ -2,8 +2,6 @@
 ## BaseUrl = /api/v1
 ## URL /login
 1. POST
-2. GET /:id
-
 
 ## URL v1/accounting/
 1. POST `/ocr/upload`
@@ -172,20 +170,27 @@ GET /example
 ```
 
 # Login
-- description: some description
+- description: for user to login into ISF system
 ## Request
 ### Request url
 ```typescript
-GET /example
+POST /login
 ```
-### Parameters
+### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
+| name | string | user name | true | - |
+| credentialId | string | generate by fido2 | true | - |
 
 ### Request Example
 
 ```typescript
-GET /example
+POST /login
+
+const body = {
+        name: 'John Doe',
+        credentialId: 'smaJ6Wwf0q_meZiHrFolfg',
+}
 ```
 ## Response
 
@@ -205,19 +210,22 @@ GET /example
 {
     "powerby": "ISunFa api 1.0.0",
     "success": true,
-    "code":  "00000000",
-    "message": "example",
-    "payload": "example",
+    "code": "200",
+    "payload": {
+        "name": "John second Doe",
+        "credentialId": "smaJ6Wwf0q_meZiHrFolfg"
+    },
+    "message": "Login sucessfully"
 }
 ```
 - 失敗的回傳
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
-    "success": false,
-    "code":  "09000000",
-    "message": "fail request",
-    "payload": null
+    "success": true,
+    "code": "405",
+    "payload": {},
+    "message": "Error: Method Not Allowed"
 }
 ```
 
