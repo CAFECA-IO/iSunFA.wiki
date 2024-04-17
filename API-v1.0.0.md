@@ -127,8 +127,8 @@
 GET /example
 ```
 ### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
+| name | type | description | required | default |
+| ---- | ---- | ----------- | -------- | ------- |
 
 ### Request Example
 
@@ -139,13 +139,13 @@ GET /example
 
 ### Response Parameters
 
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | ISunFa api 1.0.0 |
-| success  | boolean   | true or false |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | string    | response data |
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | string  | response data                |
 
 ### Response Example
 - 成功的回傳
@@ -177,10 +177,10 @@ GET /example
 POST /login
 ```
 ### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| name | string | user name | true | - |
-| credentialId | string | generate by fido2 | true | - |
+| name         | type   | description       | required | default |
+| ------------ | ------ | ----------------- | -------- | ------- |
+| name         | string | user name         | true     | -       |
+| credentialId | string | generate by fido2 | true     | -       |
 
 ### Request Example
 
@@ -196,13 +196,13 @@ const body = {
 
 ### Response Parameters
 
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | ISunFa api 1.0.0 |
-| success  | boolean   | true or false |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | string    | response data |
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | string  | response data                |
 
 ### Response Example
 - 成功的回傳
@@ -237,9 +237,9 @@ const body = {
 GET /tradePartners
 ```
 ### Parameters
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| favorite | boolean | favorite trade partners | false | false |
+| name     | type    | description             | required | default |
+| -------- | ------- | ----------------------- | -------- | ------- |
+| favorite | boolean | favorite trade partners | false    | false   |
 
 ### Request Example
 
@@ -250,13 +250,13 @@ GET /tradePartners?favorite=false
 
 ### Response Parameters
 
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | ISunFa api 1.0.0 |
-| success  | boolean   | true or false |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | object[]  | response data |
+| name    | type     | description                  |
+| ------- | -------- | ---------------------------- |
+| powerby | string   | ISunFa api 1.0.0             |
+| success | boolean  | true or false                |
+| code    | string   | response code                |
+| message | string   | description of response data |
+| payload | object[] | response data                |
 
 ### Response Example
 - 成功的回傳
@@ -306,13 +306,13 @@ GET /tradePartners/1234
 
 ### Response Parameters
 
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | ISunFa api 1.0.0 |
-| success  | boolean   | true or false |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | object    | response data |
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | object  | response data                |
 
 ### Response Example
 - 成功的回傳
@@ -332,8 +332,178 @@ GET /tradePartners/1234
 {
     "powerby": "ISunFa api 1.0.0",
     "success": false,
-    "code":  "500",
-    "message": "internal server error",
+    "code":  "422",
+    "message": "invalid input parammeter",
+    "payload": null
+}
+```
+
+# createTradePartner
+
+- description: create trade partner
+
+## Request
+### Request url
+```typescript
+POST /tradePartners/
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| name | string | trade partner's name | true | - |
+| code | string | trade partner's code | true | - |
+
+### Request Example
+
+```typescript
+POST /tradePartners
+
+const body = {
+        name: 'cafeca',
+        code: '1234',
+}
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | object  | response data                |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "create trade partners successfully",
+    "payload": {
+          "name": "cafeca","code":"1234" 
+           },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parammeter",
+    "payload": null
+}
+```
+
+# updateTradePartner
+- description: update trade partner
+## Request
+### Request url
+```typescript
+PUT /tradePartners/:code
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| name | string | trade partner's name | true | - |
+| code | string | trade partner's code | true | - |
+
+### Request Example
+
+```typescript
+PUT /tradePartners/1234
+
+const body = {
+        name: 'cafeca',
+        code: '5678',
+}
+```
+## Response
+
+### Response Parameters
+
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | object  | response data                |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "update trade partners successfully",
+    "payload": {
+          "name": "cafeca","code":"5678" 
+           },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parammeter",
+    "payload": null
+}
+```
+
+# deleteTradePartner
+- description: delete trade partner
+## Request
+### Request url
+```typescript
+DELETE /tradePartners/:code
+```
+### Request Example
+
+```typescript
+DELETE /tradePartners/3333
+```
+## Response
+
+### Response Parameters
+
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | object  | response data                |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "delete trade partners successfully",
+    "payload": {
+          "name": "isunfa","code":"3333" 
+           },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parammeter",
     "payload": null
 }
 ```
