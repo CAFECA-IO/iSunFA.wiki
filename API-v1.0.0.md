@@ -121,7 +121,7 @@
 
 ## BaseUrl = /api/v1
 
-# API Name
+# API Example
 - description: some description
 ## Request
 ### Request url
@@ -153,7 +153,7 @@ GET /example
 - 成功的回傳
 ```json
 {
-    "powerby": "TideBit-DeFi api 1.0.0",
+    "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "00000000",
     "message": "example",
@@ -163,7 +163,7 @@ GET /example
 - 失敗的回傳
 ```json
 {
-    "powerby": "TideBit-DeFi api 1.0.0",
+    "powerby": "ISunFa api 1.0.0",
     "success": false,
     "code":  "09000000",
     "message": "fail request",
@@ -171,4 +171,102 @@ GET /example
 }
 ```
 
+# Login
+- description: some description
+## Request
+### Request url
+```typescript
+GET /example
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
 
+### Request Example
+
+```typescript
+GET /example
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | ISunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | string    | response data |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "example",
+    "payload": "example",
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "fail request",
+    "payload": null
+}
+```
+
+# API Example
+- description: some description
+## Request
+### Request url
+```typescript
+GET /example
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Request Example
+
+```typescript
+GET /example
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | ISunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | string    | response data |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "example",
+    "payload": "example",
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "fail request",
+    "payload": null
+}
+```
