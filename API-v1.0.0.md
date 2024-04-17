@@ -936,3 +936,395 @@ DELETE /admin/1
     "payload": null
 }
 ```
+
+# listPayment
+- description: list all payment
+## Request
+### Request url
+```typescript
+GET /payment
+```
+### Request Example
+
+```typescript
+GET /payment
+```
+## Response
+
+### Response Parameters
+
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | payment[]| response data                |
+
+#### payment
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | payment's id           |
+| type | string  | payment's type           |
+| no | string  | payment's number            |
+| expireYear    | string  | expire year        |
+| expireMonth | string  | expire month        |
+| cvc | string  | payment's cvc       |
+| name | string  | payment name        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "list all payments",
+    "payload": [
+        {
+          "id":"1",
+          "type": "VISA",
+          "no": "1234-1234-1234-1234",
+          "expireYear": "29",
+          "expireMonth":"01",
+          "cvc":"330",
+          "name":"Taiwan Bank",
+        },
+        {
+          "id":"2",
+          "type": "VISA",
+          "no": "5678-5678-5678-5678",
+          "expireYear": "29",
+          "expireMonth":"01",
+          "cvc":"355",
+          "name":"Taishin International Bank",
+        },
+    ],
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "500",
+    "message": "internal server error",
+    "payload": null
+}
+```
+
+# getPaymentById
+
+- description: get payment by id
+
+## Request
+### Request url
+```typescript
+GET /payment/:id
+```
+
+### Request Example
+
+```typescript
+GET /payment/1
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | payment  | response data                |
+
+#### payment
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | payment's id           |
+| type | string  | payment's type           |
+| no | string  | payment's number            |
+| expireYear    | string  | expire year        |
+| expireMonth | string  | expire month        |
+| cvc | string  | payment's cvc       |
+| name | string  | payment name        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "get payment by id",
+    "payload": {
+          "id":"1",
+          "type": "VISA",
+          "no": "1234-1234-1234-1234",
+          "expireYear": "29",
+          "expireMonth":"01",
+          "cvc":"330",
+          "name":"Taiwan Bank",
+        },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# createPayment
+
+- description: create payment in ISF
+
+## Request
+### Request url
+```typescript
+POST /payment
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| type | string | payment's type | true | - |
+| no | string | payment's number | true | - |
+| expireYear | string | expire year | true | - |
+| expireMonth | string | expire month | true | - |
+| cvc | string | payment's cvc | true | - |
+| name | string | payment name | true | - |
+
+### Request Example
+
+```typescript
+POST /payment
+
+const body = {
+        type: 'VISA',
+        no: '1234-1234-1234-1234',
+        expireYear: '29',
+        expireMonth: '01',
+        cvc: '330',
+        name: 'Taiwan Bank',
+        }
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | payment  | response data                |
+
+#### payment
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | payment's id           |
+| type | string  | payment's type           |
+| no | string  | payment's number            |
+| expireYear    | string  | expire year        |
+| expireMonth | string  | expire month        |
+| cvc | string  | payment's cvc       |
+| name | string  | payment name        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "create payment successfully",
+    "payload": {
+          "id":"1",
+          "type": "VISA",
+          "no": "1234-1234-1234-1234",
+          "expireYear": "29",
+          "expireMonth":"01",
+          "cvc":"330",
+          "name":"Taiwan Bank",
+        },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# updatePaymentById
+
+- description: update payment by id
+
+## Request
+### Request url
+```typescript
+PUT /payment/:id
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| type | string | payment's type | true | - |
+| no | string | payment's number | true | - |
+| expireYear | string | expire year | true | - |
+| expireMonth | string | expire month | true | - |
+| cvc | string | payment's cvc | true | - |
+| name | string | payment name | true | - |
+
+### Request Example
+
+```typescript
+POST /payment
+
+const body = {
+        type: 'VISA',
+        no: '1234-1234-1234-5678',
+        expireYear: '29',
+        expireMonth: '01',
+        cvc: '330',
+        name: 'Taiwan Bank',
+        }
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | payment  | response data                |
+
+#### payment
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | payment's id           |
+| type | string  | payment's type           |
+| no | string  | payment's number            |
+| expireYear    | string  | expire year        |
+| expireMonth | string  | expire month        |
+| cvc | string  | payment's cvc       |
+| name | string  | payment name        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "update payment {id} sucessfully",
+    "payload": {
+          "id":"1",
+          "type": "VISA",
+          "no": "1234-1234-1234-5678",
+          "expireYear": "29",
+          "expireMonth":"01",
+          "cvc":"330",
+          "name":"Taiwan Bank",
+        },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# deletePaymentById
+
+- description: delete payment by id
+
+## Request
+### Request url
+
+```typescript
+DELETE /payment/:id
+```
+
+### Request Example
+
+```typescript
+DELETE /payment/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | payment  | response data                |
+
+#### payment
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | payment's id           |
+| type | string  | payment's type           |
+| no | string  | payment's number            |
+| expireYear    | string  | expire year        |
+| expireMonth | string  | expire month        |
+| cvc | string  | payment's cvc       |
+| name | string  | payment name        |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "delete payment {id} sucessfully",
+    "payload": {
+          "id":"1",
+          "type": "VISA",
+          "no": "1234-1234-1234-5678",
+          "expireYear": "29",
+          "expireMonth":"01",
+          "cvc":"330",
+          "name":"Taiwan Bank",
+        },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
