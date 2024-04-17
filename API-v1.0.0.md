@@ -1328,3 +1328,518 @@ DELETE /payment/1
     "payload": null
 }
 ```
+
+# GET `/audit_reports`
+- description: This API provides the functionality to query financial reports information of various companies.
+## Request
+### Request url
+```typescript
+GET `/api/v1/audit_reports`
+```
+### Query
+| name   | type   | description                                         | required | default |
+| ------ | ------ | --------------------------------------------------- | -------- | ------- |
+| region | string | only return results for a specific region           | no       | -       |
+| page   | int    | specify the page number of results to return        | no       | 1       |
+| limit  | int    | the maximum number of results to return per page    | no       | 10      |
+| begin  | string | only return results after this date                 | no       | -       |
+| end    | string | only return results before this date                | no       | -       |
+| search | string | only return results that include a specific keyword | no       | -       |
+
+### Request Example
+- example 1
+```typescript
+GET `/api/v1/audit_reports`
+```
+- example 2
+```typescript
+GET `api/v1/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&search=TSMC`
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | response data[] \| null    | array of response data |
+
+### Response data
+| name                | type   | description                    |
+| ------------------- | ------ | ------------------------------ |
+| code                | string | stock code                     |
+| regional            | string | region of the company                       |
+| company             | string | company name                   |
+| informationYear     | string | financial report year          |
+| detailedInformation | string | detailed financial report name |
+| creditRating        | string | credit rating                  |
+| dateOfUpload        | string | date of upload                 |
+| link                | string | URL link                       |
+
+### Response Example
+- example 1
+    - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+            {
+                "code": "2330",
+                "regional": "TW",
+                "company": "SM",
+                "informationYear": "2024 Q1",
+                "detailedInformation": "IFRSs Consolidated Financial Report",
+                "creditRating": "AAA",
+                "dateOfUpload": "2024-04-08",
+                "link": "http://www.google.com.br"
+            },
+            {
+                "code": "2234",
+                "regional": "TW",
+                "company": "iSunFa",
+                "informationYear": "2024 Q2",
+                "detailedInformation": "IFRSs Consolidated Financial Report",
+                "creditRating": "AA",
+                "dateOfUpload": "2024-04-08",
+                "link": "http://www.google.com.br"
+            }
+        ]
+    }
+    ```
+    - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+- example 2
+    - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+            {
+                "code": "2330",
+                "regional": "TW",
+                "company": "TSMC",
+                "informationYear": "2024 Q1",
+                "detailedInformation": "IFRSs Consolidated Financial Report",
+                "creditRating": "AAA",
+                "dateOfUpload": "2024-04-08",
+                "link": "http://www.google.com.br"
+            },
+            {
+                "code": "2330",
+                "regional": "TW",
+                "company": "TSMC",
+                "informationYear": "2024 Q2",
+                "detailedInformation": "IFRSs Consolidated Financial Report",
+                "creditRating": "AAA",
+                "dateOfUpload": "2024-07-08",
+                "link": "http://www.google.com.br"
+            }
+        ]
+    }
+    ```
+    - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# GET `/dashboard/projects/status`
+- description: This API provides the functionality to get the status of various projects.
+## Request
+### Request url
+```typescript
+GET `/api/v1/dashboard/projects/status`
+```
+
+### Request Example
+```typescript
+GET `/api/v1/dashboard/projects/status`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | response data[] \| null    | array of response data |
+
+### Response data
+| name   | type   | description            |
+| ------ | ------ | ---------------------- |
+| status | string | stauts of the projects |
+| names  | string[] | names of the projects  |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+            {
+                "status": "Designing",
+                "names": ["Project 1", "Project 2", "Project 3"]
+            },
+            {
+                "status": "Beta Testing",
+                "names": ["Project 4", "Project 5"]
+            },
+            {
+                "status": "Developing",
+                "names": ["Project 6", "Project 7", "Project 8"]
+            },
+            {
+                "status": "Sold",
+                "names": ["Project 9"]
+            },
+            {
+                "status": "Selling",
+                "names": ["Project 10", "Project 11"]
+            },
+            {
+                "status": "Archived",
+                "names": ["Project 12", "Project 13", "Project 14"]
+            }
+        ]
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# GET `/dashboard/projects/value`
+- Description: This API provides the functionality to retrieve financial details of various projects.
+## Request
+### Request URL
+```typescript
+GET `/api/v1/dashboard/projects/value`
+```
+
+### Request Example
+```typescript
+GET `/api/v1/dashboard/projects/value`
+```
+
+## Response
+
+### Response Parameters
+
+| Name     | Type      | Description               |
+| -------- | --------- | ------------------------- |
+| powerby | string    | iSunFa api 1.0.0          |
+| success  | boolean   | true or false             |
+| code     | string    | response code             |
+| message  | string    | description of response data |
+| payload  | response data[] \| null | array of response data  |
+
+### Response Data
+| Name    | Type   | Description              |
+| ------- | ------ | ------------------------ |
+| name    | string | name of the project      |
+| income  | number | income of the project    |
+| expenses| number | expenses of the project  |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "request successful",
+    "payload": [
+        {
+            "name": "Project 1",
+            "income": 70000,
+            "expenses": 50000
+        },
+        {
+            "name": "Project 2",
+            "income": 200000,
+            "expenses": 130000
+        },
+        {
+            "name": "Project 3",
+            "income": 350000,
+            "expenses": 15000
+        },
+        {
+            "name": "Project 4",
+            "income": 40000,
+            "expenses": 25000
+        },
+        {
+            "name": "Project 5",
+            "income": 5000000,
+            "expenses": 1000000
+        }
+    ]
+}   
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFa api 1.0.0",
+    "success": false,
+    "code":  "400",
+    "message": "bad request",
+    "payload": null
+}
+```
+
+# GET `/dashboard/profit`
+- description: This API provides the functionality to query total income and expenses within the designed period.
+## Request
+### Request url
+```typescript
+GET `/api/v1/dashboard/profit`
+```
+### Query
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| period | string | the period displayed | no       | day     |
+
+
+### Request Example
+- example
+```typescript
+GET `/api/v1/dashboard/profit`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | response data[] \| null    | array of response data |
+
+### Response data
+| name     | type   | description                  |
+| -------- | ------ | ---------------------------- |
+| period   | string | displayed period             |
+| income   | number | the income within the period   |
+| expenses | number | the expenses within the period |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+            {
+                "period": "2024-03-01",
+                "income": 70000,
+                "expenses": 50000
+            },
+            {
+                "period": "2024-03-02",
+                "income": 200000,
+                "expenses": 130000
+            },
+            {
+                "period": "2024-03-03",
+                "income": 30000,
+                "expenses": 20000
+            },
+            {
+                "period": "2024-03-04",
+                "income": 10000,
+                "expenses": 5000
+            },
+            {
+                "period": "2024-03-05",
+                "income": 5000,
+                "expenses": 3000
+            },
+            {
+                "period": "2024-03-06",
+                "income": 10000,
+                "expenses": 8000
+            },
+            {
+                "period": "2024-03-07",
+                "income": 20000,
+                "expenses": 15000
+            },
+            {
+                "period": "2024-03-08",
+                "income": 30000,
+                "expenses": 20000
+            },
+            {
+                "period": "2024-03-09",
+                "income": 40000,
+                "expenses": 30000
+            },
+            {
+                "period": "2024-03-10",
+                "income": 50000,
+                "expenses": 40000
+            },
+            {
+                "period": "2024-03-11",
+                "income": 60000,
+                "expenses": 50000
+            },
+            {
+                "period": "2024-03-12",
+                "income": 70000,
+                "expenses": 60000
+            },
+            {
+                "period": "2024-03-13",
+                "income": 80000,
+                "expenses": 70000
+            },
+            {
+                "period": "2024-03-14",
+                "income": 90000,
+                "expenses": 80000
+            },
+            {
+                "period": "2024-03-15",
+                "income": 100000,
+                "expenses": 90000
+            },
+            {
+                "period": "2024-03-16",
+                "income": 110000,
+                "expenses": 100000
+            },
+            {
+                "period": "2024-03-17",
+                "income": 120000,
+                "expenses": 110000
+            },
+            {
+                "period": "2024-03-18",
+                "income": 130000,
+                "expenses": 120000
+            },
+            {
+                "period": "2024-03-19",
+                "income": 140000,
+                "expenses": 130000
+            },
+            {
+                "period": "2024-03-20",
+                "income": 150000,
+                "expenses": 140000
+            },
+            {
+                "period": "2024-03-21",
+                "income": 160000,
+                "expenses": 150000
+            },
+            {
+                "period": "2024-03-22",
+                "income": 170000,
+                "expenses": 160000
+            },
+            {
+                "period": "2024-03-23",
+                "income": 180000,
+                "expenses": 170000
+            },
+            {
+                "period": "2024-03-24",
+                "income": 190000,
+                "expenses": 180000
+            },
+            {
+                "period": "2024-03-25",
+                "income": 200000,
+                "expenses": 190000
+            },
+            {
+                "period": "2024-03-26",
+                "income": 210000,
+                "expenses": 200000
+            },
+            {
+                "period": "2024-03-27",
+                "income": 220000,
+                "expenses": 210000
+            },
+            {
+                "period": "2024-03-28",
+                "income": 230000,
+                "expenses": 220000
+            },
+            {
+                "period": "2024-03-29",
+                "income": 240000,
+                "expenses": 230000
+            },
+            {
+                "period": "2024-03-30",
+                "income": 250000,
+                "expenses": 240000
+            },
+            {
+                "period": "2024-03-31",
+                "income": 260000,
+                "expenses": 250000
+            }
+        ]
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
