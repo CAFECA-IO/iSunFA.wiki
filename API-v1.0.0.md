@@ -83,8 +83,8 @@
 
 ## URL v1/setting
 
-1. GET /tradePartner
-2. GET /tradePartner/:id
+1. GET /tradePartners
+2. GET /tradePartners/:id
 3. GET /tradePartnerCode 
 4. POST /tradePartner
 5. PUT /tradePartner/:id
