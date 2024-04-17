@@ -1,4 +1,10 @@
 # API List
+## BaseUrl = /api/v1
+## URL /login
+1. POST
+2. GET /:id
+
+
 ## URL v1/accounting/
 1. POST `/ocr/upload`
 2. GET `/ocr/[resultId]/process_statue`
@@ -113,6 +119,56 @@
 1. GET `?region=&page=&limit=&begin=&end=&search=`
 # Format
 
+## BaseUrl = /api/v1
 
+# API Name
+- description: some description
+## Request
+### Request url
+```typescript
+GET /example
+```
+### Parameters
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+
+### Request Example
+
+```typescript
+GET /example
+```
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | ISunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | string    | response data |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": true,
+    "code":  "00000000",
+    "message": "example",
+    "payload": "example",
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "TideBit-DeFi api 1.0.0",
+    "success": false,
+    "code":  "09000000",
+    "message": "fail request",
+    "payload": null
+}
+```
 
 
