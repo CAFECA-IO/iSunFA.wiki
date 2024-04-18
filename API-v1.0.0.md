@@ -1634,6 +1634,178 @@ DELETE /subscription/1
 }
 ```
 
+# authorityKYC
+
+- description: KYC for authority
+
+## Request
+### Request url
+```typescript
+POST /kyc/authority
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| formData | FormData | FormData of kyc info | true | - |
+
+### formData
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| country | string | id issued country | true | - |
+| idType | string | id type | true | - |
+| idImage | file | id image | true | - |
+| occupation | string | occupation | true | - |
+| certificateFrontImage | file | certificate front image | true | - |
+| certificateBackImage | file | certificate back image | true | - |
+| selfieImage | file | selfie with id image | true | - |
+| facialIdentifyFile | file | facial identify file | true | - |
+
+
+
+### Request Example
+
+```typescript
+POST /kyc/authority
+
+const formData = new FormData();
+formData.append('country', 'Taiwan');
+formData.append('idType', 'passport');
+formData.append('idImage', file);
+formData.append('occupation', 'engineer');
+formData.append('certificateFrontImage', file);
+formData.append('certificateBackImage', file);
+formData.append('selfieImage', file);
+formData.append('facialIdentifyFile', file);
+
+const body = formData
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | string  | response data                |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "create Authority KYC",
+    "payload": "Authority KYC is under review",
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "500",
+    "message": "internal server error",
+    "payload": null
+}
+```
+
+# EntityKYC
+
+- description: KYC for entity
+
+## Request
+### Request url
+```typescript
+POST /kyc/entity
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| formData | FormData | FormData of kyc info | true | - |
+
+### formData
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| entityName | string | entity's name | true | - |
+| address | string | entity's address | true | - |
+| representativeName | string | representative's name | true | - |
+| country | string | country | true | - |
+| legalForm | string | legal form | true | - |
+| registrationNumber | string | registration number | true | - |
+| registrationDate | string | registration date | true | - |
+| registrationIndustry | string | registration industry | true | - |
+| contactPerson | string | contact person name | true | - |
+| contactPhone | string | contact phone | true | - |
+| contactEmail | string | contact email | true | - |
+| website | string | website | false | - |
+| registrationCertificate | file | registration certificate | true | - |
+| taxCertificate | file | tax certificate | true | - |
+| representativeIdType | string | representative id type | true | - |
+| representativeId | file | representative id  | true | - |
+
+### Request Example
+
+```typescript
+POST /kyc/entity
+
+const formData = new FormData();
+formData.append('entityName', 'mermer');
+formData.append('address', '106-Taipei-xinyi road');
+formData.append('representativeName', 'bob');
+formData.append('country', 'Taiwan');
+formData.append('legalForm', 'limited');
+formData.append('registrationNumber', '123456');
+formData.append('registrationDate', '2021-01-01');
+formData.append('registrationIndustry', 'IT');
+formData.append('contactPerson', 'bob');
+formData.append('contactPhone', '0912345678');
+formData.append('contactEmail', 'bob@mermer.cc');
+formData.append('website', 'www.mermer.cc');
+formData.append('registrationCertificate', file);
+formData.append('taxCertificate', file);
+formData.append('representativeIdType', 'passport');
+formData.append('representativeId', file);
+
+const body = formData
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | string  | response data                |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "create entity KYC",
+    "payload": "Entity KYC is under review",
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "500",
+    "message": "internal server error",
+    "payload": null
+}
+```
+
 # GET `/audit_reports`
 - description: This API provides the functionality to query financial reports information of various companies.
 ## Request
