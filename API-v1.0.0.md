@@ -1,19 +1,29 @@
-### BaseUrl: `/api/v1`
-
+## API code
 API code example : `A011001 `
 
 The initial letter 'A' indicates that the API is located in a folder whose name begins with 'A'. Following this, the first two digits '01' specify the API's position in a sequence of folders, suggesting that it is the first folder starting with 'A'. The third digit '1' denotes the API's position within a subsequence of folders inside the initial folder starting with 'A', indicating it is in the first subfolder. Lastly, the final three digits '001' represent the API's sequence number within the subfolder, meaning it is the first API listed there. 
+
+# API list
+### BaseUrl: `/api/v1`
+
+- [A010001](#listAdmin) - `GET /admin`
+- [A010002](#getAdminById) - `GET /admin/:id`
+- [A010003](#createAdmin) - `POST /admin`
+- [A010004](#updateAdminById) - `PUT /admin/:id`
+- [A010005](#deleteAdminById) - `DELETE /admin/:id`
+
+- [A020001](#audit_reports) - `GET /audit_reports`
 
 ## URL /login
 1. POST
 
 ## /accounting
-1. POST `/accounting/ocr/upload`
-2. GET `/accounting/ocr/[resultId]/process_statue`
-3. GET `/accounting/ocr/[resultId]/result`
-4. POST `/accounting/voucher/create`
-5. GET `/accounting/voucher/[resultId]/process_statue`
-6. GET `/accounting/voucher/[resultId]/result`
+1. POST `/ocr/upload`
+2. GET `/ocr/[resultId]/process_statue`
+3. GET `/ocr/[resultId]/result`
+4. POST `/voucher/create`
+5. GET `/voucher/[resultId]/process_statue`
+6. GET `/voucher/[resultId]/result`
 
 ## URL /api/v1/subject ==> 原 configuration 改成 subject, 與 setting 共用
 1. Get `/all?code=&subject=`
@@ -93,11 +103,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 4. POST /tradePartner
 5. PUT /tradePartner/:id
 6. DELETE /tradePartner/:id
-7. GET /admin/
-8. GET /admin/:id
-9. POST /admin
-10. PUT /admin/:id
-11. DELETE /admin/:id
 12. GET /payment
 13. GET /payment/:id
 14. POST /payment
@@ -112,8 +117,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 1. POST /authority
 2. POST /entity
 
-## URL /api/v1/audit_reports
-1. GET `?region=&page=&limit=&begin=&end=&search=`
 # Format
 
 ## BaseUrl = /api/v1
@@ -1810,12 +1813,12 @@ const body = formData
 }
 ```
 
-# GET `/audit_reports`
+# audit_reports
 - description: This API provides the functionality to query financial reports information of various companies.
 ## Request
 ### Request url
 ```typescript
-GET `/api/v1/audit_reports`
+GET /audit_reports
 ```
 ### Query
 | name   | type   | description                                         | required | default |
