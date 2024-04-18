@@ -11,11 +11,24 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010003](#createAdmin) - `POST /admin`
 - [A010004](#updateAdminById) - `PUT /admin/:id`
 - [A010005](#deleteAdminById) - `DELETE /admin/:id`
-
 - [A020001](#audit_reports) - `GET /audit_reports`
-
-## URL /login
-1. POST
+- [C010001](#listClient) - `GET /client`
+- [C010002](#getClientById) - `GET /client/:id`
+- [C010003](#createClient) - `POST /client`
+- [C010004](#updateClientById) - `PUT /client/:id`
+- [C010005](#deleteClientById) - `DELETE /client/:id`
+- [K011001](#authorityKYC) - `POST /kyc/authority`
+- [K012001](#entityKYC) - `POST /kyc/entity`
+- [L010001](#login) - `POST /login`
+- [P010001](#listPayment) - `GET /payment`
+- [P010002](#getPaymentByid) - `GET /payment`
+- [P010003](#createPayment) - `POST /payment`
+- [P010004](#deletePaymentByid) - `DELETE /payment`
+- [S010001](#listSubscription) - `GET /subscription`
+- [S010002](#createSubscription) - `POST /subscription`
+- [S010003](#updateSubscriptionById) - `PUT /subscription/:id`
+- [S010004](#deleteSubscriptionById) - `DELETE /subscription/:id`
+- [S011001](#getSubscriptionReceiptById) - `GET /subscription/:id/receipt`
 
 ## /accounting
 1. POST `/ocr/upload`
@@ -94,29 +107,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 1. GET `/certificate/:id`
 2. GET `/invoice/:id`
 
-
-## URL v1/setting
-
-1. GET /tradePartners
-2. GET /tradePartners/:id
-3. GET /tradePartnerCode 
-4. POST /tradePartner
-5. PUT /tradePartner/:id
-6. DELETE /tradePartner/:id
-12. GET /payment
-13. GET /payment/:id
-14. POST /payment
-15. DELETE /payment/:id
-16. GET /subscribe
-17. POST /subscribe
-19. PUT /subscribe/:id
-20. DELETE /subscribe/:id
-
-## URL v1/kyc
-
-1. POST /authority
-2. POST /entity
-
 # Format
 
 ## BaseUrl = /api/v1
@@ -171,7 +161,7 @@ GET /example
 }
 ```
 
-# Login
+# login
 - description: for user to login into ISF system
 ## Request
 ### Request url
@@ -239,22 +229,22 @@ const body = {
 }
 ```
 
-# listTradePartners
-- description: list all trade partners
+# listClient
+- description: list all clients
 ## Request
 ### Request url
 ```typescript
-GET /tradePartners
+GET /client
 ```
 ### Parameters
 | name     | type    | description             | required | default |
 | -------- | ------- | ----------------------- | -------- | ------- |
-| favorite | boolean | favorite trade partners | false    | false   |
+| favorite | boolean | favorite client  | false    | false   |
 
 ### Request Example
 
 ```typescript
-GET /tradePartners?favorite=false
+GET /client?favorite=false
 ```
 ## Response
 
@@ -266,14 +256,14 @@ GET /tradePartners?favorite=false
 | success | boolean  | true or false                |
 | code    | string   | response code                |
 | message | string   | description of response data |
-| payload | tradePartner[] | response data                |
+| payload | client[] | response data                |
 
-#### tradePartner
+#### client
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| name | string  | trade partner's name             |
-| code    | string  | trade partners's code       |
+| name | string  | client's name             |
+| code    | string  | client's code       |
 
 ### Response Example
 - 成功的回傳
@@ -282,7 +272,7 @@ GET /tradePartners?favorite=false
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "list all trade partners",
+    "message": "list all client ",
     "payload": [
        {
           "name": "cafeca","code":"1234" 
@@ -304,20 +294,20 @@ GET /tradePartners?favorite=false
 }
 ```
 
-# getTradePartnerByCode
+# getClientById
 
-- description: get trade partner by code
+- description: get client by code
 
 ## Request
 ### Request url
 ```typescript
-GET /tradePartners/:code
+GET /client/:id
 ```
 
 ### Request Example
 
 ```typescript
-GET /tradePartners/1234
+GET /client/1
 ```
 ## Response
 
@@ -329,14 +319,14 @@ GET /tradePartners/1234
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | tradePartner  | response data                |
+| payload | client  | response data                |
 
-#### tradePartner
+#### client
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| name | string  | trade partner's name             |
-| code    | string  | trade partners's code       |
+| name | string  | client's name             |
+| code    | string  | client's code       |
 
 ### Response Example
 - 成功的回傳
@@ -345,7 +335,7 @@ GET /tradePartners/1234
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "get trade partners by code",
+    "message": "get clients by id",
     "payload": {
           "name": "cafeca","code":"1234" 
            },
@@ -362,25 +352,25 @@ GET /tradePartners/1234
 }
 ```
 
-# createTradePartner
+# createClient
 
-- description: create trade partner
+- description: create client
 
 ## Request
 ### Request url
 ```typescript
-POST /tradePartners/
+POST /client/
 ```
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| name | string | trade partner's name | true | - |
-| code | string | trade partner's code | true | - |
+| name | string | client's name | true | - |
+| code | string | client's code | true | - |
 
 ### Request Example
 
 ```typescript
-POST /tradePartners
+POST /client
 
 const body = {
         name: 'cafeca',
@@ -397,14 +387,14 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | tradePartner  | response data                |
+| payload | client  | response data                |
 
-#### tradePartner
+#### client
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| name | string  | trade partner's name             |
-| code    | string  | trade partners's code       |
+| name | string  | client's name             |
+| code    | string  | client's code       |
 
 ### Response Example
 - 成功的回傳
@@ -413,7 +403,7 @@ const body = {
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "create trade partners successfully",
+    "message": "create client successfully",
     "payload": {
           "name": "cafeca","code":"1234" 
            },
@@ -425,28 +415,28 @@ const body = {
     "powerby": "ISunFa api 1.0.0",
     "success": false,
     "code":  "422",
-    "message": "invalid input parammeter",
+    "message": "invalid input parameter",
     "payload": null
 }
 ```
 
-# updateTradePartner
-- description: update trade partner
+# updateClientById
+- description: update client by id
 ## Request
 ### Request url
 ```typescript
-PUT /tradePartners/:code
+PUT /client/:id
 ```
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| name | string | trade partner's name | true | - |
-| code | string | trade partner's code | true | - |
+| name | string | client's name | true | - |
+| code | string | client's code | true | - |
 
 ### Request Example
 
 ```typescript
-PUT /tradePartners/1234
+PUT /client/1234
 
 const body = {
         name: 'cafeca',
@@ -464,14 +454,14 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | tradePartner  | response data                |
+| payload | client  | response data                |
 
-#### tradePartner
+#### client
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| name | string  | trade partner's name             |
-| code    | string  | trade partners's code       |
+| name | string  | client's name             |
+| code    | string  | client's code       |
 
 ### Response Example
 - 成功的回傳
@@ -480,7 +470,7 @@ const body = {
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "update trade partners successfully",
+    "message": "update client successfully",
     "payload": {
           "name": "cafeca","code":"5678" 
            },
@@ -492,22 +482,22 @@ const body = {
     "powerby": "ISunFa api 1.0.0",
     "success": false,
     "code":  "422",
-    "message": "invalid input parammeter",
+    "message": "invalid input parameter",
     "payload": null
 }
 ```
 
-# deleteTradePartner
-- description: delete trade partner
+# deleteClientById
+- description: delete client by id
 ## Request
 ### Request url
 ```typescript
-DELETE /tradePartners/:code
+DELETE /client/:id
 ```
 ### Request Example
 
 ```typescript
-DELETE /tradePartners/3333
+DELETE /client/3333
 ```
 ## Response
 
@@ -520,14 +510,14 @@ DELETE /tradePartners/3333
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | tradePartner  | response data                |
+| payload | client  | response data                |
 
-#### tradePartner
+#### client
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| name | string  | trade partner's name             |
-| code    | string  | trade partners's code       |
+| name | string  | client's name             |
+| code    | string  | client's code       |
 
 ### Response Example
 - 成功的回傳
@@ -536,7 +526,7 @@ DELETE /tradePartners/3333
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "delete trade partners successfully",
+    "message": "delete client successfully",
     "payload": {
           "name": "isunfa","code":"3333" 
            },
@@ -548,7 +538,7 @@ DELETE /tradePartners/3333
     "powerby": "ISunFa api 1.0.0",
     "success": false,
     "code":  "422",
-    "message": "invalid input parammeter",
+    "message": "invalid input parameter",
     "payload": null
 }
 ```
@@ -1173,93 +1163,6 @@ const body = {
 }
 ```
 
-# updatePaymentById
-
-- description: update payment by id
-
-## Request
-### Request url
-```typescript
-PUT /payment/:id
-```
-### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| type | string | payment's type | true | - |
-| no | string | payment's number | true | - |
-| expireYear | string | expire year | true | - |
-| expireMonth | string | expire month | true | - |
-| cvc | string | payment's cvc | true | - |
-| name | string | payment name | true | - |
-
-### Request Example
-
-```typescript
-POST /payment
-
-const body = {
-        type: 'VISA',
-        no: '1234-1234-1234-5678',
-        expireYear: '29',
-        expireMonth: '01',
-        cvc: '330',
-        name: 'Taiwan Bank',
-        }
-```
-## Response
-
-### Response Parameters
-
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | ISunFa api 1.0.0             |
-| success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | payment  | response data                |
-
-#### payment
-
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| id | string  | payment's id           |
-| type | string  | payment's type           |
-| no | string  | payment's number            |
-| expireYear    | string  | expire year        |
-| expireMonth | string  | expire month        |
-| cvc | string  | payment's cvc       |
-| name | string  | payment name        |
-
-### Response Example
-- 成功的回傳
-```json
-{
-    "powerby": "ISunFa api 1.0.0",
-    "success": true,
-    "code":  "200",
-    "message": "update payment {id} sucessfully",
-    "payload": {
-          "id":"1",
-          "type": "VISA",
-          "no": "1234-1234-1234-5678",
-          "expireYear": "29",
-          "expireMonth":"01",
-          "cvc":"330",
-          "name":"Taiwan Bank",
-        },
-}
-```
-- 失敗的回傳
-```json
-{
-    "powerby": "ISunFa api 1.0.0",
-    "success": false,
-    "code":  "422",
-    "message": "invalid input parameter",
-    "payload": null
-}
-```
-
 # deletePaymentById
 
 - description: delete payment by id
@@ -1595,7 +1498,7 @@ DELETE /subscription/1
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | payment  | response data                |
+| payload | subscription  | response data                |
 
 #### subscription
 
@@ -1637,6 +1540,66 @@ DELETE /subscription/1
     "success": false,
     "code":  "422",
     "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# getSubscriptionReceiptById
+
+- description: get subscription receipt by id
+
+## Request
+### Request url
+
+```typescript
+GET /subscription/:id/receipt
+```
+
+### Request Example
+
+```typescript
+GET /subscription/1/receipt
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | receipt  | response data                |
+
+#### receipt
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| receipt | file  | subscription's receipt         |
+
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "return subscription's receipt",
+    "payload": {
+          "receipt":file,
+        },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "500",
+    "message": "intenal server error",
     "payload": null
 }
 ```
@@ -1720,7 +1683,7 @@ const body = formData
 }
 ```
 
-# EntityKYC
+# entityKYC
 
 - description: KYC for entity
 
