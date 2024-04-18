@@ -99,14 +99,9 @@
 14. POST /payment
 15. DELETE /payment/:id
 16. GET /subscribe
-17. GET /subscribe/:id
-18. POST /subscribe
+17. POST /subscribe
 19. PUT /subscribe/:id
-20. GET /collaborator
-21. GET /collaborator/:id
-22. POST /collaborator
-23. PUT /collaborator/:id
-24. DELETE /collaborator/:id
+20. DELETE /subscribe/:id
 
 ## URL v1/kyc
 
@@ -1315,6 +1310,316 @@ DELETE /payment/1
           "expireMonth":"01",
           "cvc":"330",
           "name":"Taiwan Bank",
+        },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# listSubscription
+- description: list subscription
+## Request
+### Request url
+```typescript
+GET /subscription
+```
+### Request Example
+
+```typescript
+GET /subscribe
+```
+## Response
+
+### Response Parameters
+
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | subscription[]| response data                |
+
+#### subscription
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | subscription's id           |
+| entity | string  | entity's name           |
+| plan | string  | subscription's plan           |
+| paymentId | string  | paymentId  for subscription   |
+| price | string  | subscription's price          |
+| autoRenew    | boolean  | autoRenew subscription    |
+| expireDate | string  | subscription's expire date        |
+| status | boolean  | subscription's status      |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "list subscription",
+    "payload": [
+        {
+          "id":"1",
+          "entity": "mermer",
+          "plan": "pro",
+          "paymentId":"1",
+          "price": "USD 10",
+          "autoRenew": true,
+          "expireDate": "2024-01-01",
+          "status": "paid",
+        },
+    ],
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "500",
+    "message": "internal server error",
+    "payload": null
+}
+```
+
+# createSubscription
+
+- description: create subscription in ISF
+
+## Request
+### Request url
+```typescript
+POST /subscription
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| plan | string | subscription's plan | true | - |
+| paymentId | string | payment's id | true | - |
+| autoRenewal | boolean | auto renew subscription | false | true |
+
+### Request Example
+
+```typescript
+POST /payment
+
+const body = {
+        plan: 'pro',
+        paymentId: '1',
+        autoRenewal: true,
+        }
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | subscription  | response data                |
+
+#### subscription
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | subscription's id           |
+| entity | string  | entity's name           |
+| plan | string  | subscription's plan           |
+| paymentId | string  | paymentId  for subscription   |
+| price | string  | subscription's price          |
+| autoRenew    | boolean  | autoRenew subscription    |
+| expireDate | string  | subscription's expire date        |
+| status | boolean  | subscription's status      |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "create subscription",
+    "payload": {
+          "id":"1",
+          "entity": "mermer",
+          "plan": "pro",
+          "paymentId":"1",
+          "price": "USD 10",
+          "autoRenew": true,
+          "expireDate": "2024-01-01",
+          "status": "paid",
+        },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# updateSubscriptionById
+
+- description: update subscription by id
+
+## Request
+### Request url
+```typescript
+PUT /subscription/:id
+```
+### body
+| name      | type    | description | required | default |
+| --------  | ------- | ----------- | -------- | ------- |
+| plan | string | subscription's plan | true | - |
+| paymentId | string | payment's id | true | - |
+| autoRenewal | boolean | auto renew subscription | false | true |
+
+### Request Example
+
+```typescript
+POST /payment
+
+const body = {
+        plan: 'team',
+        paymentId: '1',
+        autoRenewal: true,
+        }
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | subscription  | response data                |
+
+#### subscription
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | subscription's id           |
+| entity | string  | entity's name           |
+| plan | string  | subscription's plan           |
+| paymentId | string  | paymentId  for subscription   |
+| price | string  | subscription's price          |
+| autoRenew    | boolean  | autoRenew subscription    |
+| expireDate | string  | subscription's expire date        |
+| status | boolean  | subscription's status      |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "update subscription",
+    "payload": {
+          "id":"1",
+          "entity": "mermer",
+          "plan": "team",
+          "paymentId":"1",
+          "price": "USD 10",
+          "autoRenew": true,
+          "expireDate": "2024-01-01",
+          "status": "paid",
+        },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
+}
+```
+
+# deleteSubscriptionById
+
+- description: delete subscription by id
+
+## Request
+### Request url
+
+```typescript
+DELETE /subscription/:id
+```
+
+### Request Example
+
+```typescript
+DELETE /subscription/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | payment  | response data                |
+
+#### subscription
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| id | string  | subscription's id           |
+| entity | string  | entity's name           |
+| plan | string  | subscription's plan           |
+| paymentId | string  | paymentId  for subscription   |
+| price | string  | subscription's price          |
+| autoRenew    | boolean  | autoRenew subscription    |
+| expireDate | string  | subscription's expire date        |
+| status | boolean  | subscription's status      |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "delete subscription",
+    "payload": {
+          "id":"1",
+          "entity": "mermer",
+          "plan": "team",
+          "paymentId":"1",
+          "price": "USD 10",
+          "autoRenew": true,
+          "expireDate": "2024-01-01",
+          "status": "paid",
         },
 }
 ```
