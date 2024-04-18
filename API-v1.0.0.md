@@ -1,16 +1,19 @@
-# API List
-## BaseUrl = /api/v1
-API code example = A01001 => A means folder starts with a. second and third number means the number of the folder starts with a. the last three numbers means the API in the folder
+### BaseUrl: `/api/v1`
+
+API code example : `A011001 `
+
+The initial letter 'A' indicates that the API is located in a folder whose name begins with 'A'. Following this, the first two digits '01' specify the API's position in a sequence of folders, suggesting that it is the first folder starting with 'A'. The third digit '1' denotes the API's position within a subsequence of folders inside the initial folder starting with 'A', indicating it is in the first subfolder. Lastly, the final three digits '001' represent the API's sequence number within the subfolder, meaning it is the first API listed there. 
+
 ## URL /login
 1. POST
 
-## URL v1/accounting/
-1. POST `/ocr/upload`
-2. GET `/ocr/[resultId]/process_statue`
-3. GET `/ocr/[resultId]/result`
-4. POST `/voucher/create`
-5. GET `/voucher/[resultId]/process_statue`
-6. GET `/voucher/[resultId]/result`
+## /accounting
+1. POST `/accounting/ocr/upload`
+2. GET `/accounting/ocr/[resultId]/process_statue`
+3. GET `/accounting/ocr/[resultId]/result`
+4. POST `/accounting/voucher/create`
+5. GET `/accounting/voucher/[resultId]/process_statue`
+6. GET `/accounting/voucher/[resultId]/result`
 
 ## URL /api/v1/subject ==> 原 configuration 改成 subject, 與 setting 共用
 1. Get `/all?code=&subject=`
