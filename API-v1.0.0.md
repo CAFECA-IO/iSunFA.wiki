@@ -1,5 +1,6 @@
 # API List
 ## BaseUrl = /api/v1
+API code example = A01001 => A means folder starts with a. second and third number means the number of the folder starts with a. the last three numbers means the API in the folder
 ## URL /login
 1. POST
 
