@@ -20,6 +20,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [K011001](#authorityKYC) - `POST /kyc/authority`
 - [K012001](#entityKYC) - `POST /kyc/entity`
 - [L010001](#login) - `POST /login`
+- [O010001](#OCR Upload Invoice/Picture) - `POST /ocr/upload`
+- [O011001](#OCR Check Current Analyzing Progress Status) - `/ocr/[resultId]/process_statue`
+- [O011002](OCR Get Analyzed Result) - `GET /ocr/[resultId]/result`
 - [P010001](#listPayment) - `GET /payment`
 - [P010002](#getPaymentByid) - `GET /payment`
 - [P010003](#createPayment) - `POST /payment`
@@ -31,9 +34,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S011001](#getSubscriptionReceiptById) - `GET /subscription/:id/receipt`
 
 ## /accounting
-1. POST `/ocr/upload`
-2. GET `/ocr/[resultId]/process_statue`
-3. GET `/ocr/[resultId]/result`
 4. POST `/voucher/create`
 5. GET `/voucher/[resultId]/process_statue`
 6. GET `/voucher/[resultId]/result`
