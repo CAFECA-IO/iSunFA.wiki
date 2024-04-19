@@ -26,7 +26,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [O011001](#ocr-check-current-analyzing-progress-status) - `/ocr/[resultId]/process_statue`
 - [O011002](#ocr-get-analyzed-result) - `GET /ocr/[resultId]/result`
 - [P010001](#listPayment) - `GET /payment`
-- [P010002](#getPaymentByid) - `GET /payment`
+- [P010002](#getPaymentByid) - `GET /payment/:id`
 - [P010003](#createPayment) - `POST /payment`
 - [P010004](#deletePaymentByid) - `DELETE /payment`
 - [S010001](#listSubscription) - `GET /subscription`
@@ -2076,7 +2076,11 @@ const body = formData
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | string  | response data                |
+| payload | status  | response data                |
+
+### status
+| name    | type    | description                  |
+| status | string | status of authority KYC |
 
 ### Response Example
 - 成功的回傳
@@ -2086,7 +2090,9 @@ const body = formData
     "success": true,
     "code":  "200",
     "message": "create Authority KYC",
-    "payload": "Authority KYC is under review",
+    "payload": {
+        "status": "Authority KYC is under review"
+    },
 }
 ```
 - 失敗的回傳
@@ -2169,7 +2175,10 @@ const body = formData
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | string  | response data                |
+
+### status
+| name    | type    | description                  |
+| status | string | status of entity KYC |
 
 ### Response Example
 - 成功的回傳
@@ -2179,7 +2188,9 @@ const body = formData
     "success": true,
     "code":  "200",
     "message": "create entity KYC",
-    "payload": "Entity KYC is under review",
+    "payload": {
+        "status": "Entity KYC is under review"
+    }
 }
 ```
 - 失敗的回傳
