@@ -39,7 +39,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [V012001](#voucher-upload-invoices) - `GET /voucher/upload_invoice`
 - [V013001](#voucher-get-preview-creating-process-state-by-resultid) - `GET /voucher/[resultId]/process_statue`
 - [V013002](#voucher-get-preview-voucher-by-resultid) - `GET /voucher/[resultId]/preview`
-- [V014001](#voucher-generate) - `POST /voucher/generate`
+- [V014001](#voucher-generate) - `POST /voucher`
 
 ## URL /api/v1/subject ==> 原 configuration 改成 subject, 與 setting 共用
 1. Get `/all?code=&subject=`
@@ -3072,7 +3072,7 @@ GET /api/v1/app/voucher/1229001/process_statue
 # Voucher Get Preview Voucher By `[resultId]`
 
 > (This api need to and will be migrate to microservice)
-- Description Get Preview Voucher by providing `[resultId]`, this preview data need to be checked by user then POST to `/voucher/generate` and create real voucher
+- Description Get Preview Voucher by providing `[resultId]`, this preview data need to be checked by user then POST to `/voucher` and create real voucher
 
 ## Request
 ### Request url
@@ -3177,7 +3177,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-POST /voucher/generate
+POST /voucher
 ```
 ### Body
 | name    | type              | description                                  | require | default |
@@ -3206,7 +3206,7 @@ AccountLineItem
 ### Request Example
 
 ```
-GET /api/v1/app/voucher/generate
+GET /api/v1/app/voucher
 ```
 
 Body: JSON
