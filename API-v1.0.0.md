@@ -22,7 +22,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [L010001](#login) - `POST /login`
 - [O010001](#OCR Upload Invoice/Picture) - `POST /ocr/upload`
 - [O011001](#OCR Check Current Analyzing Progress Status) - `/ocr/[resultId]/process_statue`
-- [O011002](OCR Get Analyzed Result) - `GET /ocr/[resultId]/result`
+- [O011002](#OCR Get Analyzed Result) - `GET /ocr/[resultId]/result`
 - [P010001](#listPayment) - `GET /payment`
 - [P010002](#getPaymentByid) - `GET /payment`
 - [P010003](#createPayment) - `POST /payment`
