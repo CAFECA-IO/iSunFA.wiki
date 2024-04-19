@@ -39,11 +39,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [V013002](#voucher-get-preview-voucher-by-resultid) - `GET /voucher/[resultId]/preview`
 - [V014001](#voucher-generate) - `POST /voucher/generate`
 
-## /accounting
-4. POST `/voucher/create`
-5. GET `/voucher/[resultId]/process_statue`
-6. GET `/voucher/[resultId]/result`
-
 ## URL /api/v1/subject ==> 原 configuration 改成 subject, 與 setting 共用
 1. Get `/all?code=&subject=`
 2. Get `?type=&liquid=`
