@@ -32,8 +32,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S010003](#updateSubscriptionById) - `PUT /subscription/:id`
 - [S010004](#deleteSubscriptionById) - `DELETE /subscription/:id`
 - [S011001](#getSubscriptionReceiptById) - `GET /subscription/:id/receipt`
-- [V010001]() - `GET /vouchers`
-- [V011001]() - `GET /voucher/:id`
+- [V010001](#list-all-vouchers) - `GET /vouchers`
+- [V011001](#voucher-get-by-id) - `GET /voucher/:id`
 - [V012001]() - `GET /voucher/upload_invoice`
 - [V013001]() - `GET /voucher/[resultId]/process_statue`
 - [V013002]() - `GET /voucher/[resultId]/preview`
@@ -2713,6 +2713,368 @@ AccountLineItem
 }
 ```
 
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": false,
+  "code":  "400",
+  "message": "Reason why request has failed",
+}
+```
+
+# Voucher Upload invoices
+
+-  Description: Upload Array of invoices data from `GET /ocr/[resultId]/result`, need to be  `AccountInvoiceData` Type, return an array of analyzing `status` with `resultId` .
+
+## Request
+### Request url
+
+```
+GET /voucher/upload_invoice
+```
+
+### Body
+| name     | type                   | description             |
+| -------- | ---------------------- | ----------------------- |
+| invoices | AccountInvoiceData\[\] | result of ocr analyzing |
+
+AccountingInvoiceData
+
+| name              | type                  | description                                                                                             |
+| ----------------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
+| date              | string (yyyy-mm-dd)   | date of invoice occur                                                                                   |
+| eventType         | "income" \| "expense" | invoice causing imcome or expense                                                                       |
+| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                                      |
+| client            | string                | the company that pay money                                                                              |
+| description       | string                | text to describe why invoice is existed                                                                 |
+| price             | string                | amount of money produce by account                                                                      |
+| tax               | "require" \| "free"   | type of tax this invoice used. It will be either "應稅", “免稅”                                             |
+| taxtaxPercentange | string (0~100)        | percentage of tax this invoice will pay. “零稅率” will be provided "0", but `tax`need to provide `require` |
+| fee               | string                | amount of charge this invoice produce                                                                   |
+### Request Example
+```
+GET /api/v1/app/voucher/upload_invoice
+```
+
+Body: JSON type
+```json
+[
+    {
+	  "date": "2024-12-29",
+	  "eventType": "income",
+	  "incomeReason": "勞務收入",
+	  "client": "Isuncloud Limited"
+	  "description": "技術開發軟件與服務, 港幣 120000 * 3.916",
+	  "price": "469920",
+	  "tax": "free",
+	  "taxPercentange": "null",
+	  "fee": "0",
+	}
+]
+```
+## Response
+### Response Parameters
+
+| name    | type                      | description                                      |
+| ------- | ------------------------- | ------------------------------------------------ |
+| powerby | string                    | ISunFa api 1.0.0                                 |
+| success | boolean                   | true \| false                                    |
+| code    | string                    | response code                                    |
+| message | string                    | description of response data                     |
+| payload | AccountProgressStatus\[\] | An array of: "success" \| "inProgress"\| "error" |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "Invoices Data uploaded successfully",
+  "payload": [
+    {
+      "resultId": '1229001',
+      "status": 'success',
+    }
+  ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": false,
+  "code":  "400",
+  "message": "Reason why request has failed",
+}
+```
+# Voucher Get Preview Creating Process State By `[resultId]`
+
+> (This api need to and will be migrate to microservice)
+
+- Description: Get voucher preview creating process state by `[resultId]`
+
+```json
+{
+  "message": "success",
+  "status": "inProgress"
+}
+```
+
+## Request
+### Request url
+
+```
+GET /voucher/[resultId]/process_statue
+```
+
+### Param
+
+| name     | type   | description | require | default   |
+| -------- | ------ | ----------- | ------- | --------- |
+| resultId | string | resultId    | true    | undedined |
+
+### Request Example
+```
+GET /api/v1/app/voucher/1229001/process_statue
+```
+
+## Response
+### Response Parameters
+
+| name    | type                  | description                         |
+| ------- | --------------------- | ----------------------------------- |
+| powerby | string                | ISunFa api 1.0.0                    |
+| success | boolean               | true \| false                       |
+| code    | string                | response code                       |
+| message | string                | description of response data        |
+| payload | AccountProgressStatus | "success" \| "inProgress"\| "error" |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "Voucher preview creating process of id:${resultId} return successfully",
+  "payload": "inProgress"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": false,
+  "code":  "400",
+  "message": "Reason why request has failed",
+}
+```
+
+# Voucher Get Preview Voucher By `[resultId]`
+
+> (This api need to and will be migrate to microservice)
+- Description Get Preview Voucher by providing `[resultId]`, this preview data need to be checked by user then POST to `/voucher/generate` and create real voucher
+
+## Request
+### Request url
+```
+GET /voucher/[resultId]/preview
+```
+
+### Param
+
+| name     | type   | description | require | default   |
+| -------- | ------ | ----------- | ------- | --------- |
+| resultId | string | resultId    | true    | undefined |
+### Request Example
+```
+GET /api/v1/app/ocr/1229001/result
+```
+
+## Response
+### Response Parameters
+
+| name    | type           | description                  |
+| ------- | -------------- | ---------------------------- |
+| powerby | string         | ISunFa api 1.0.0             |
+| success | boolean        | true \| false                |
+| code    | string         | response code                |
+| message | string         | description of response data |
+| payload | AccountVoucher | voucher review               |
+
+AccountVoucher
+
+| name       | type                | description                                                                                                                  |
+| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
+| vouchIndex | string              | index of vouch                                                                                                               |
+| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
+| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+
+AccountLineItem
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
+| account       | string              | account (會計科目) that this lineItem will impact |
+| description   | string              | description of lineItem                       |
+| debit         | boolean             | - true: is Debit<br>- false: is Credit        |
+| amount        | number              | amounts of money a line item has              |
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "OCR analyzing result of id:${resultId} return successfully",
+  "payload": [
+	{
+	  "date": "2024-12-29",
+	  "vouchIndex": "1229001",
+	  "type": "Receiving",
+	  "from_or_to": "Isuncloud Limited",
+	  "description": "技術開發軟件與服務",
+	  "lineItem": [
+		{
+		  "lineItemIndex": "1229001001",
+		  "account": "銀行存款",
+		  "description": "港幣120000 * 3.916",
+		  "debit": true,
+		  "amount": 469920,
+		},
+		{
+		  "lineItemIndex": "1229001002",
+		  "account": "營業收入",
+		  "description": "港幣120000 * 3.916",
+		  "debit": false,
+		  "amount": 469920,
+		}
+	  ]
+	}
+  ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "400",
+  "message": "Reason why api request failed",
+}
+```
+
+
+# Voucher generate
+
+- Description: Generate real voucher by providing `AccountingVoucher`
+
+## Request
+### Request url
+```
+POST /voucher/generate
+```
+### Body
+| name    | type              | description                                  | require | default |
+| ------- | ----------------- | -------------------------------------------- | ------- | ------- |
+| voucher | AccountingVoucher | voucher data that will generate real voucher | true    | -       |
+
+AccountVoucher
+
+| name       | type                | description                                                                                                                  |
+| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
+| vouchIndex | string              | index of vouch                                                                                                               |
+| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
+| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+
+AccountLineItem
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
+| account       | string              | account (會計科目) that this lineItem will impact |
+| description   | string              | description of lineItem                       |
+| debit         | boolean             | - true: is Debit<br>- false: is Credit        |
+| amount        | number              | amounts of money a line item has              |
+### Request Example
+
+```
+GET /api/v1/app/voucher/generate
+```
+
+Body: JSON
+```json
+{
+  "date": "2024-12-29",
+  "vouchIndex": "1229001",
+  "type": "Receiving",
+  "from_or_to": "Isuncloud Limited",
+  "description": "技術開發軟件與服務",
+  "lineItem": [
+  {
+    "lineItemIndex": "1229001001",
+    "account": "銀行存款",
+    "description": "港幣120000 * 3.916",
+    "debit": true,
+    "amount": 469920,
+  },
+  {
+    "lineItemIndex": "1229001002",
+    "account": "營業收入",
+    "description": "港幣120000 * 3.916",
+    "debit": false,
+    "amount": 469920,
+  }
+  ]
+}
+```
+
+## Response
+### Response Parameters
+
+| name    | type                | description                                           |
+| ------- | ------------------- | ----------------------------------------------------- |
+| powerby | string              | ISunFa api 1.0.0                                      |
+| success | boolean             | true \| false                                         |
+| code    | string              | response code                                         |
+| message | string              | description of response data                          |
+| payload | AccountResultStatus | the status that voucher is successfully create or not |
+|         |                     |                                                       |
+
+### Response Example
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "Voucher is successfully generated",
+  "payload": {
+    "resultId": "1229001",
+    "status": "success",
+  }
+}
+```
 - 失敗的回傳
 
 ```json
