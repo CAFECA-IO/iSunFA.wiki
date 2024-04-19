@@ -649,6 +649,7 @@ GET /client?favorite=false
 | ------- | ------- | ---------------------------- |
 | name | string  | client's name             |
 | code    | string  | client's code       |
+| favorite | boolean | favorite client |
 
 ### Response Example
 - 成功的回傳
@@ -660,10 +661,14 @@ GET /client?favorite=false
     "message": "list all client ",
     "payload": [
        {
-          "name": "cafeca","code":"1234" 
+          "name": "cafeca",
+          "code": "1234",
+          "favorite": false, 
        },
        {
-          "name": "isunfa","code":"3333" 
+          "name": "isunfa",
+          "code": "3333",
+          "favorite": false, 
        }
      ],
 }
@@ -722,8 +727,10 @@ GET /client/1
     "code":  "200",
     "message": "get clients by id",
     "payload": {
-          "name": "cafeca","code":"1234" 
-           },
+          "name": "cafeca",
+          "code": "1234",
+          "favorite": false, 
+       },
 }
 ```
 - 失敗的回傳
@@ -751,6 +758,7 @@ POST /client/
 | --------  | ------- | ----------- | -------- | ------- |
 | name | string | client's name | true | - |
 | code | string | client's code | true | - |
+| favorite | boolean | favorite client | false | false |
 
 ### Request Example
 
@@ -758,9 +766,10 @@ POST /client/
 POST /client
 
 const body = {
-        name: 'cafeca',
-        code: '1234',
-}
+          "name": "cafeca",
+          "code": "1234",
+          "favorite": false, 
+       }
 ```
 ## Response
 
@@ -780,6 +789,7 @@ const body = {
 | ------- | ------- | ---------------------------- |
 | name | string  | client's name             |
 | code    | string  | client's code       |
+| favorite | boolean | favorite client |
 
 ### Response Example
 - 成功的回傳
@@ -790,8 +800,10 @@ const body = {
     "code":  "200",
     "message": "create client successfully",
     "payload": {
-          "name": "cafeca","code":"1234" 
-           },
+          "name": "cafeca",
+          "code": "1234",
+          "favorite": false, 
+       },
 }
 ```
 - 失敗的回傳
@@ -817,6 +829,7 @@ PUT /client/:id
 | --------  | ------- | ----------- | -------- | ------- |
 | name | string | client's name | true | - |
 | code | string | client's code | true | - |
+| favorite | boolean | favorite client | false | false |
 
 ### Request Example
 
@@ -847,6 +860,7 @@ const body = {
 | ------- | ------- | ---------------------------- |
 | name | string  | client's name             |
 | code    | string  | client's code       |
+| favorite | boolean | favorite client |
 
 ### Response Example
 - 成功的回傳
@@ -857,8 +871,10 @@ const body = {
     "code":  "200",
     "message": "update client successfully",
     "payload": {
-          "name": "cafeca","code":"5678" 
-           },
+          "name": "cafeca",
+          "code": "5678",
+          "favorite": false, 
+       },
 }
 ```
 - 失敗的回傳
@@ -903,6 +919,7 @@ DELETE /client/3333
 | ------- | ------- | ---------------------------- |
 | name | string  | client's name             |
 | code    | string  | client's code       |
+| favorite | boolean | favorite client |
 
 ### Response Example
 - 成功的回傳
@@ -913,8 +930,10 @@ DELETE /client/3333
     "code":  "200",
     "message": "delete client successfully",
     "payload": {
-          "name": "isunfa","code":"3333" 
-           },
+          "name": "isunfa",
+          "code": "3333",
+          "favorite": false, 
+       },
 }
 ```
 - 失敗的回傳
