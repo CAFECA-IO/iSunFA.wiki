@@ -28,7 +28,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010001](#listPayment) - `GET /payment`
 - [P010002](#getPaymentByid) - `GET /payment/:id`
 - [P010003](#createPayment) - `POST /payment`
-- [P010004](#deletePaymentByid) - `DELETE /payment`
+- [P010004](#deletePaymentByid) - `DELETE /payment/:id`
 - [S010001](#listSubscription) - `GET /subscription`
 - [S010002](#createSubscription) - `POST /subscription`
 - [S010003](#updateSubscriptionById) - `PUT /subscription/:id`
