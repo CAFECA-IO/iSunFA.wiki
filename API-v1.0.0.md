@@ -647,6 +647,7 @@ GET /client?favorite=false
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
+| id | string | client's id |
 | name | string  | client's name             |
 | code    | string  | client's code       |
 | favorite | boolean | favorite client |
@@ -661,11 +662,13 @@ GET /client?favorite=false
     "message": "list all client ",
     "payload": [
        {
+          "id": "1",
           "name": "cafeca",
           "code": "1234",
           "favorite": false, 
        },
        {
+          "id": "2",
           "name": "isunfa",
           "code": "3333",
           "favorite": false, 
@@ -715,6 +718,7 @@ GET /client/1
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
+| id | string | client's id |
 | name | string  | client's name             |
 | code    | string  | client's code       |
 
@@ -727,6 +731,7 @@ GET /client/1
     "code":  "200",
     "message": "get clients by id",
     "payload": {
+          "id": "1",
           "name": "cafeca",
           "code": "1234",
           "favorite": false, 
@@ -787,6 +792,7 @@ const body = {
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
+| id | string | client's id |
 | name | string  | client's name             |
 | code    | string  | client's code       |
 | favorite | boolean | favorite client |
@@ -800,6 +806,7 @@ const body = {
     "code":  "200",
     "message": "create client successfully",
     "payload": {
+          "id": "1",
           "name": "cafeca",
           "code": "1234",
           "favorite": false, 
@@ -858,6 +865,7 @@ const body = {
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
+| id | string | client's id |
 | name | string  | client's name             |
 | code    | string  | client's code       |
 | favorite | boolean | favorite client |
@@ -871,6 +879,7 @@ const body = {
     "code":  "200",
     "message": "update client successfully",
     "payload": {
+          "id": "1"
           "name": "cafeca",
           "code": "5678",
           "favorite": false, 
@@ -898,7 +907,7 @@ DELETE /client/:id
 ### Request Example
 
 ```typescript
-DELETE /client/3333
+DELETE /client/2
 ```
 ## Response
 
@@ -917,6 +926,7 @@ DELETE /client/3333
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
+| id | string | client's id |
 | name | string  | client's name             |
 | code    | string  | client's code       |
 | favorite | boolean | favorite client |
@@ -930,6 +940,7 @@ DELETE /client/3333
     "code":  "200",
     "message": "delete client successfully",
     "payload": {
+          "id": "2"
           "name": "isunfa",
           "code": "3333",
           "favorite": false, 
