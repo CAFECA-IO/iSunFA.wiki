@@ -231,6 +231,154 @@ const body = {
     "message": "Error: Method Not Allowed"
 }
 ```
+# List All Line Items
+- Description: List all Line Items 
+
+## Request
+### Request url
+```
+GET /line_items
+```
+### Query
+| name | type | description | require | default |
+| ---- | ---- | ----------- | ------- | ------- |
+| page | number | which page of line items you want to get  |  false  |  1  |
+| limit | number | how many line items you want to get in one page | false | 10
+
+### Request Example
+```
+GET /api/v1/app/line_items?page=1&limit=10
+```
+## Response
+### Response Parameters
+
+| name    | type                | description                                                              |
+| ------- | ------------------- | ------------------------------------------------------------------------ |
+| powerby | string              | ISunFa api 1.0.0                                                         |
+| success | boolean             | true \| false                                                            |
+| code    | string              | response code                                                            |
+| message | string              | description of response data                                             |
+| payload | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher |
+|         |                     |                                                                          |
+
+AccountLineItem
+
+| name          | type                | description                                       |
+| ------------- | ------------------- | ------------------------------------------------- |
+| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                                 |
+| account       | string              | account (會計科目) that this lineItem will impact |
+| description   | string              | description of lineItem                           |
+| debit         | boolean             | - true: is Debit<br>- false: is Credit            |
+| amount        | number              | amounts of money a line item has                  |
+
+### Response Example
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "List of line items return successfully",
+  "payload":  [
+    {
+      "lineItemIndex": "1229001001",
+      "account": "銀行存款",
+      "description": "港幣120000 * 3.916",
+      "debit": true,
+      "amount": 469920,
+    },
+    {
+      "lineItemIndex": "1229001002",
+      "account": "營業收入",
+      "description": "港幣120000 * 3.916",
+      "debit": false,
+      "amount": 469920,
+    }
+  ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": false,
+  "code":  "400",
+  "message": "Reason why request has failed",
+}
+```
+
+# Line Items Get By `[lineItemId]`
+- Description: Get line item by providing `[lineItemId]`
+
+## Request
+### Request url
+```
+GET /line_items/[lineItemId]
+```
+### Parameters
+| name      | type   | description | require | default   |
+| --------- | ------ | ----------- | ------- | --------- |
+| lineItemId | string | id of line item  | true    | undefined |
+
+### Request Example
+```
+GET /api/v1/app/line_items/1229001001
+```
+## Response
+### Response Parameters
+
+| name    | type            | description                                                             |
+| ------- | --------------- | ----------------------------------------------------------------------- |
+| powerby | string          | ISunFa api 1.0.0                                                        |
+| success | boolean         | true \| false                                                           |
+| code    | string          | response code                                                           |
+| message | string          | description of response data                                            |
+| payload | AccountLineItem | Line item of voucher, each line item represent each line in irl voucher |
+|         |                 |                                                                         |
+
+AccountLineItem
+
+| name          | type                | description                                       |
+| ------------- | ------------------- | ------------------------------------------------- |
+| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                                 |
+| account       | string              | account (會計科目) that this lineItem will impact |
+| description   | string              | description of lineItem                           |
+| debit         | boolean             | - true: is Debit<br>- false: is Credit            |
+| amount        | number              | amounts of money a line item has                  |
+
+### Response Example
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "List of line items return successfully",
+  "payload": 
+    {
+      "lineItemIndex": "1229001001",
+      "account": "銀行存款",
+      "description": "港幣120000 * 3.916",
+      "debit": true,
+      "amount": 469920,
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": false,
+  "code":  "400",
+  "message": "Reason why request has failed",
+}
+```
 
 # OCR Upload Invoice/Picture
 
