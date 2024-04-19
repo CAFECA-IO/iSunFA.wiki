@@ -48,10 +48,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 4. PUT `/[:id]`
 5. DELETE `/[:id]`
 
-## URL /api/v1/dashboard
-1. GET `/profit`
-2. GET `/projects/status`
-3. GET `/projects/value`
+## URL /api/v1/profit
+1. GET 
+
+## URL /api/v1/projects
+2. GET `/status`
+3. GET `/value`
 
 ## URL /api/v1/employees
 1. Get `?id=`
@@ -2330,17 +2332,17 @@ GET `api/v1/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-
     }
     ```
 
-# GET `/dashboard/projects/status`
+# GET `/projects/status`
 - description: This API provides the functionality to get the status of various projects.
 ## Request
 ### Request url
 ```typescript
-GET `/api/v1/dashboard/projects/status`
+GET `/api/v1/projects/status`
 ```
 
 ### Request Example
 ```typescript
-GET `/api/v1/dashboard/projects/status`
+GET `/api/v1/projects/status`
 ```
 
 ## Response
@@ -2409,17 +2411,17 @@ GET `/api/v1/dashboard/projects/status`
     }
     ```
 
-# GET `/dashboard/projects/value`
+# GET `/projects/value`
 - Description: This API provides the functionality to retrieve financial details of various projects.
 ## Request
 ### Request URL
 ```typescript
-GET `/api/v1/dashboard/projects/value`
+GET `/api/v1/projects/value`
 ```
 
 ### Request Example
 ```typescript
-GET `/api/v1/dashboard/projects/value`
+GET `/api/v1/projects/value`
 ```
 
 ## Response
@@ -2489,12 +2491,12 @@ GET `/api/v1/dashboard/projects/value`
 }
 ```
 
-# GET `/dashboard/profit`
+# GET `/profit`
 - description: This API provides the functionality to query total income and expenses within the designed period.
 ## Request
 ### Request url
 ```typescript
-GET `/api/v1/dashboard/profit`
+GET `/api/v1/profit`
 ```
 ### Query
 | name   | type   | description          | required | default |
@@ -2505,7 +2507,7 @@ GET `/api/v1/dashboard/profit`
 ### Request Example
 - example
 ```typescript
-GET `/api/v1/dashboard/profit`
+GET `/api/v1/profit`
 ```
 
 ## Response
