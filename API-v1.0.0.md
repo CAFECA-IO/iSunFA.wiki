@@ -1601,6 +1601,36 @@ AccountLineItem
 }
 ```
 
+# GET Invoice
+
+## Description
+Retrieve an image of a specific invoice.
+
+## Request
+### URL
+```
+GET /invoice/:id
+```
+
+### Parameters
+
+| name | type   | description                            | required |
+|------|--------|----------------------------------------|----------|
+| id   | string | Unique identifier for the invoice | true     |
+### Request Example
+```
+GET /api/v1/certificate/:id
+```
+
+## Response
+### Headers
+The response will have the Content-Type header set to an image MIME type (like `image/jpeg` or `image/png`) to indicate that an image is being returned.
+
+### Response Body
+The body of the response will be the binary data of the image.
+
+### Response Example
+The response will be the image file itself, not a JSON object.
 
 # OCR Upload Invoice/Picture
 
