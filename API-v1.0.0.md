@@ -28,7 +28,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [L020001](#list-all-line-items) - `GET /line_items`
 - [L020002](#line-items-get-by-lineitemid) - `GET /line_items/[lineItemId]`
 - [O010001](#ocr-upload-invoicepicture) - `POST /ocr/upload`
-- [O011001](#ocr-check-current-analyzing-progress-status) - `/ocr/[resultId]/process_statue`
+- [O011001](#ocr-check-current-analyzing-progress-status) - `GET /ocr/[resultId]/process_statue`
 - [O011002](#ocr-get-analyzed-result) - `GET /ocr/[resultId]/result`
 - [P010001](#listPayment) - `GET /payment`
 - [P010002](#getPaymentByid) - `GET /payment/:id`
