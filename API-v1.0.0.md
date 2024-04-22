@@ -777,6 +777,775 @@ The body of the response will be the binary data of the image.
 ### Response Example
 The response will be the image file itself, not a JSON object.
 
+# List Contracts
+
+- Description: Retrieve a list of contracts associated with a specific project, with pagination support.
+
+## Request
+### Request URL
+
+```
+GET /contracts
+```
+
+### Query Parameters
+
+| name   | type   | description                                                                                                                      | required | default   |
+| ------ | ------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
+| page   | number | Page number of the contracts list                                                                                                | false    | 1         |
+| limit  | number | Number of contracts to return per page                                                                                           | false    | 10        |
+| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "Archived") | false    | undefined |
+| sort   | string | if not provided or provided "desc", will be sort by descent, provide other words will be sort by absent                          | false    | desc      |
+
+### Request Example
+
+```
+GET /api/v1/contracts?page=2&limit=5&status=designing&sort=asc
+```
+
+## Response
+### Response Parameters
+
+| name    | type               | description                                                   |
+| ------- | ------------------ | ------------------------------------------------------------- |
+| powerby | string             | Version of the API powering the request                       |
+| success | boolean            | Indicates if the API call was successful                      |
+| code    | string             | HTTP response code                                            |
+| message | string             | Description of the response                                   |
+| payload | contractGetAllType | Object containing the list of contracts and meta of page info |
+
+
+contractGetAllType
+
+| name      | type         | description               |
+| --------- | ------------ | ------------------------- |
+| contracts | Contract\[\] | Array of contract objects |
+| pageMeta  | PageMeta     | Pagination metadata       |
+
+Contract
+
+| name          | type    | description                                 |
+|---------------|---------|---------------------------------------------|
+| contractName  | string  | Name of the contract                        |
+| projectName   | string  | Name of the associated project              |
+| signatory     | string  | Name of the signatory of the contract       |
+| status        | string  | Current status of the contract (e.g., 'Valid') |
+| payment       | string  | Payment details or progress                 |
+| startDate     | string  | Start date of the contract (yyyy-mm-dd)     |
+| endDate       | string  | End date of the contract (yyyy-mm-dd)       |
+| progress      | string  | Progress percentage of the contract         |
+
+PageMeta
+
+| name          | type    | description                                 |
+|---------------|---------|---------------------------------------------|
+| currentPage   | number  | The current page number                     |
+| totalPages    | number  | The total number of pages available         |
+| totalItems    | number  | The total number of items available         |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Contracts retrieved successfully",
+  "payload": {
+    "contracts": [
+      {
+        "contractName": "Contract Name",
+        "projectName": "BAIFA",
+        "signatory": "Predovic - Beahan",
+        "status": "Valid",
+        "payment": "5,600/10,000",
+        "startDate": "2024-03-27",
+        "endDate": "2025-03-26",
+        "progress": "25%"
+      },
+      // ... additional contracts
+    ]
+    "pageMeta": {
+	  "currentPage": 2,
+      "totalPages": 20,
+      "totalItems": 85
+    }
+  },
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Project not found or you do not have permission to view the contracts",
+}
+```
+
+# GET Contract  Data
+
+## Description
+
+Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
+
+## Request
+
+### Request URL
+
+```
+GET /contracts/document/result/:resultId
+```
+
+### Parameters
+
+|name|type|description|required|
+|---|---|---|---|
+|resultId|string|The unique identifier for the OCR processing result|true|
+
+### Request Example
+
+```bash
+GET "http://api.example.com/contracts/document/result/1234567890abcdef"
+```
+## Response
+
+### Response Parameters
+
+|name|type|description|
+|---|---|---|
+|powerby|string|The version of the API|
+|success|boolean|Whether the data retrieval was successful|
+|code|string|The response code|
+|message|string|A message detailing the result of the request|
+|payload|Contract|The structured data extracted from the document|
+
+Contract
+
+|name|type|description|
+|---|---|---|
+|contractName|string|Name of contract|
+|serviceType|string|Type of service|
+|signatory|string|Who issued this contract|
+|signingDate|string|Signing date of contract YYYY-MM-DD|
+|contractDuration|Duration|Start and end day of contract|
+|deadline|string|Deadline of contract YYYY-MM-DD|
+|warrantyPeriod|Duration|Start and end day of warranty|
+|paymentDetails|string|Detail of payment|
+|totalPrice|PriceData|Price of total price|
+|estimatedCost|PriceData|Estimated cost|
+|tax|number|Percentage of tax|
+|fee|PriceData|Price of total fee|
+|signatory|string|Company name|
+|accountingVoucher|AccountLineItems[]|Details of accounting entries|
+
+Duration
+
+|name|type|description|
+|---|---|---|
+|start|string|Start day of contract YYYY-MM-DD|
+|end|string|End day of contract YYYY-MM-DD|
+
+PriceData
+
+|name|type|description|
+|---|---|---|
+|amount|number|Amount of price|
+|currency|string|The currency of price|
+
+AccountLineItems
+
+| name          | type    | description                                   |
+| ------------- | ------- | --------------------------------------------- |
+| lineItemIndex | string  | index of lineItem                             |
+| account       | string  | account (會計科目) that this lineItem will impact |
+| description   | string  | description of lineItem                       |
+| debit         | boolean | - true: is Debit<br>- false: is Credit        |
+| amount        | number  | amounts of money a line item has              |
+### Response Example
+- Success Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Contract data retrieved successfully.",
+  "payload": {
+    "contractName": "Contract Name",
+    "serviceType": "Subscription-based model",
+    "signatory": "華碩雲端股份有限公司"
+    "signingDate": "2024-03-28",
+    "contractDuration": {
+      "start": "2024-03-28",
+      "end": "2025-03-28"
+    },
+    "deadline": "2025-03-28",
+    "warrantyPeriod": {
+      "start": "2025-03-28",
+      "end": "2026-03-28"
+    },
+    "paymentDetails": "Transfer-004 2888810000824888 - 3 Installment"
+    "totalPrice": {
+      "amout": 1785000,
+      "currency": "TWD"
+    },
+	"estimatedCost": {
+      "amout": 785000,
+      "currency": "TWD"
+    },
+    "tax": 5,
+    "fee": {
+      "amout": 0,
+      "currency": "TWD"
+    },
+    "signatory": "Company Name",
+    "accountingVoucher": [
+      {
+	    "lineItemIndex": "20240328001"
+        "account": "1441 - Machinery",
+        "description": "Contract Total Price",
+        "debit": true
+        "amount": 1785000,
+      },
+      {
+        "lineItemIndex": "20240328001"
+        "account": "1113 - Cash in banks",
+        "description": "Transaction",
+        "debit": false,
+        "amount": 785000
+      }
+    ],
+  }
+}
+```
+
+- Failure Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Contract OCR result data not found for the provided resultId.",
+}
+```
+
+# POST Upload Contract Document/Image
+
+## Description
+Upload a contract document or image for OCR processing. This process will extract necessary information for contract management. The response will include a `resultId` that can be used to check the status of the processing and later retrieve the processed data.
+
+## Request
+### URL
+```
+POST /contracts/document/upload
+```
+
+### Headers
+| name         | type   | description                          | required |
+|--------------|--------|--------------------------------------|----------|
+| Content-Type | string | Must be set to `multipart/form-data` | true     |
+
+### Body
+| name     | type | description                                | required |
+|----------|------|--------------------------------------------|----------|
+| document | file | The contract document or image file        | true     |
+
+### Request Example
+```
+POST /contracts/document/upload
+```
+
+## Response
+### Response Parameters
+| name    | type            | description                                      |
+|---------|-----------------|--------------------------------------------------|
+| powerby | string          | The version of the API                           |
+| success | boolean         | Indicates if the upload was successful           |
+| code    | string          | The HTTP status code                             |
+| message | string          | Descriptive message of the operation             |
+| payload | OCRResultStatus | Contains the `resultId` and the `status`         |
+
+OCRResultStatus
+
+| name     | type   | description                                      |
+|----------|--------|--------------------------------------------------|
+| resultId | string | Unique identifier for the OCR processing task    |
+| status   | string | "success", "error", or "inProgress"              |
+
+### Response Example
+- Success Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Contract document uploaded successfully, OCR processing started.",
+  "payload": {
+    "resultId": "1234567890abcdef",
+    "status": "inProgress"
+  }
+}
+```
+
+- Failure Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "400",
+  "message": "Failed to upload contract document.",
+  "payload": {}
+}
+```
+
+# GET Contract OCR Processing Status
+
+## Description
+Retrieve the current processing status of a contract document's OCR analysis using the provided `resultId`.
+
+## Request
+### URL
+```
+GET /contracts/document/process_status/:resultId
+```
+
+### URL Parameters
+| name     | type   | description                                       | required |
+|----------|--------|---------------------------------------------------|----------|
+| resultId | string | Unique identifier for the OCR processing task     | true     |
+
+### Request Example
+```curl
+GET /contracts/document/process_status/1234567890abcdef
+```
+
+## Response
+### Response Parameters
+
+| name    | type                  | description                         |
+| ------- | --------------------- | ----------------------------------- |
+| powerby | string                | ISunFa api 1.0.0                    |
+| success | boolean               | true \| false                       |
+| code    | string                | response code                       |
+| message | string                | description of response data        |
+| payload | AccountProgressStatus | "success" \| "inProgress"\| "error" |
+|         |                       |                                     |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "Contract preview creating process of id:${resultId} return successfully",
+  "payload": "inProgress"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": false,
+  "code":  "400",
+  "message": "Reason why request has failed",
+}
+```
+
+
+# GET Contract OCR Processed Data
+![[ISunFa API-20240419154334911.png]]
+## Description
+Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
+
+## Request
+### URL
+```
+GET /contracts/document/result/:resultId
+```
+
+### URL Parameters
+| name     | type   | description                                        | required |
+|----------|--------|----------------------------------------------------|----------|
+| resultId | string | The unique identifier for the OCR processing result | true     |
+
+### Request Example
+```bash
+GET "http://api.example.com/contracts/document/result/1234567890abcdef"
+```
+
+## Response
+### Response Parameters
+| name    | type     | description                                     |
+| ------- | -------- | ----------------------------------------------- |
+| powerby | string   | The version of the API                          |
+| success | boolean  | Whether the data retrieval was successful       |
+| code    | string   | The response code                               |
+| message | string   | A message detailing the result of the request   |
+| payload | Contract | The structured data extracted from the document |
+
+Contract
+
+| name             | type      | description                                     |
+| ---------------- | --------- | ----------------------------------------------- |
+| contractName     | string    | Name of contract                                |
+| serviceType      | string    | type of service                                 |
+| signatory<br>    | string    | who issue this contract                         |
+| signingDate      | string    | Signing date of contract YYYY-MM-DD             |
+| contractDuration | Duration  | start day and end day of contract               |
+| deadline         | string    | deadline of contract YYYY-MM-DD                 |
+| warrantyPeriod   | Duration  | start day and end day of warrenty               |
+| paymentDetails   | string    | detail of payment                               |
+| totalPrice       | PriceData | price of total price                            |
+| estimateCost     | PriceData | estimate cost                                   |
+| tax              | number    | % of tax                                        |
+| fee              | PriceData | price of total fee                              |
+| signatory        | string    | company name                                    |
+| message          | string    | A message detailing the result of the request   |
+| payload          | Contract  | The structured data extracted from the document |
+
+Duration
+
+| name  | type   | description                      |
+| ----- | ------ | -------------------------------- |
+| start | string | start day of contract YYYY-MM-DD |
+| end   | string | end day of contract YYYY-MM-DD   |
+|       |        |                                  |
+
+PriceData
+
+| name     | type   | description           |
+| -------- | ------ | --------------------- |
+| amount   | number | amount of price       |
+| currency | string | the currency of price |
+|          |        |                       |
+
+AccountLineItems
+
+| name          | type    | description                                   |
+| ------------- | ------- | --------------------------------------------- |
+| lineItemIndex | string  | index of lineItem                             |
+| account       | string  | account (會計科目) that this lineItem will impact |
+| description   | string  | description of lineItem                       |
+| debit         | boolean | - true: is Debit<br>- false: is Credit        |
+| amount        | number  | amounts of money a line item has              |
+### Response Example
+- Success Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Contract data retrieved successfully.",
+  "payload": {
+    "contractName": "Contract Name",
+    "serviceType": "Subscription-based model",
+    "signatory": "華碩雲端股份有限公司"
+    "signingDate": "2024-03-28",
+    "contractDuration": {
+      "start": "2024-03-28",
+      "end": "2025-03-28"
+    },
+    "deadline": "2025-03-28",
+    "warrantyPeriod": {
+      "start": "2025-03-28",
+      "end": "2026-03-28"
+    },
+    "paymentDetails": "Transfer-004 2888810000824888 - 3 Installment"
+    "totalPrice": {
+      "amout": 1785000,
+      "currency": "TWD"
+    },
+	"estimatedCost": {
+      "amout": 785000,
+      "currency": "TWD"
+    },
+    "tax": 5,
+    "fee": {
+      "amout": 0,
+      "currency": "TWD"
+    },
+    "signatory": "Company Name",
+    "accountingVoucher": [
+      {
+	    "lineItemIndex": "20240328001"
+        "account": "1441 - Machinery",
+        "description": "Contract Total Price",
+        "debit": true
+        "amount": 1785000,
+      },
+      {
+        "lineItemIndex": "20240328001"
+        "account": "1113 - Cash in banks",
+        "description": "Transaction",
+        "debit": false,
+        "amount": 785000
+      }
+    ],
+  }
+}
+```
+
+- Failure Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Contract OCR result data not found for the provided resultId.",
+}
+```
+
+
+# POST Create Contract
+
+## Description
+
+This API endpoint is for creating a new contract in the system using data that may be provided manually or derived from an OCR-processed document.
+
+## Request
+
+### Request URL
+
+```
+POST /contracts
+```
+
+### Headers
+
+| Name          | Type   | Description          | Required |
+|---------------|--------|----------------------|----------|
+| Content-Type  | string | application/json     | true     |
+
+### Body
+
+Use the `Contract` schema provided in the `GET` contract data to structure your `POST` body.
+
+#### Contract Schema
+
+```json
+{
+  "contractName": "string",
+  "serviceType": "string",
+  "signatory": "string",
+  "signingDate": "YYYY-MM-DD",
+  "contractDuration": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD"
+  },
+  "deadline": "YYYY-MM-DD",
+  "warrantyPeriod": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD"
+  },
+  "paymentDetails": "string",
+  "totalPrice": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "estimatedCost": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "tax": "number",
+  "fee": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "accountingVoucher": [
+    {
+      "lineItemIndex": "string",
+      "account": "string",
+      "description": "string",
+      "debit": "boolean",
+      "amount": "number"
+    }
+  ]
+}
+```
+
+### Request Example
+
+```bash
+POST "http://api.example.com/contracts"
+```
+
+### Body Example
+
+```json
+{
+  "contractName": "Contract Name",
+  "serviceType": "Subscription-based model",
+  "signatory": "華碩雲端股份有限公司",
+  "signingDate": "2024-03-28",
+  "contractDuration": {
+    "start": "2024-03-28",
+    "end": "2025-03-28"
+  },
+  // Additional fields as described in the Contract schema
+}
+```
+
+## Response
+
+### Response Parameters
+
+| Name     | Type    | Description                                     |
+|----------|---------|-------------------------------------------------|
+| powerby  | string  | The version of the API                          |
+| success  | boolean | Whether the data retrieval was successful       |
+| code     | string  | The response code                               |
+| message  | string  | A message detailing the result of the request   |
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "Contract created successfully."
+}
+```
+
+- 失敗的回傳
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "Contract created failed"
+}
+```
+# PUT Update Contract
+
+## Description
+
+Update existing contract details in the system using the unique identifier for a contract.
+
+## Request
+
+### Request URL
+
+```
+PUT /contracts/:contractId
+```
+
+### URL Parameters
+
+| Name        | Type   | Description                | Required |
+|-------------|--------|----------------------------|----------|
+| contractId  | string | The unique contract ID     | true     |
+
+### Headers
+
+| Name          | Type   | Description          | Required |
+|---------------|--------|----------------------|----------|
+| Content-Type  | string | application/json     | true     |
+
+### Body
+
+Use the `Contract` schema provided in the `GET` contract data to structure your `POST` body.
+
+#### Contract Schema
+
+```json
+{
+  "contractName": "string",
+  "serviceType": "string",
+  "signatory": "string",
+  "signingDate": "YYYY-MM-DD",
+  "contractDuration": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD"
+  },
+  "deadline": "YYYY-MM-DD",
+  "warrantyPeriod": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD"
+  },
+  "paymentDetails": "string",
+  "totalPrice": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "estimatedCost": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "tax": "number",
+  "fee": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "accountingVoucher": [
+    {
+      "lineItemIndex": "string",
+      "account": "string",
+      "description": "string",
+      "debit": "boolean",
+      "amount": "number"
+    }
+  ]
+}
+```
+
+### Request Example
+
+```bash
+POST "http://api.example.com/contracts"
+```
+
+### Body Example
+
+```json
+{
+  "contractName": "Contract Name",
+  "serviceType": "Subscription-based model",
+  "signatory": "華碩雲端股份有限公司",
+  "signingDate": "2024-03-28",
+  "contractDuration": {
+    "start": "2024-03-28",
+    "end": "2025-03-28"
+  },
+  // Additional fields as described in the Contract schema
+}
+```
+
+## Response
+
+### Response Parameters
+
+Same as the POST create contract endpoint.
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Contract updated successfully."
+}
+```
+
+- 失敗的回傳
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "Contract created failed"
+}
+```
 
 # Get Accounting Event Details
 
