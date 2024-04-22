@@ -2945,6 +2945,225 @@ PageMeta
 }
 ```
 
+# POST Property Management
+
+## Description
+Create a new property asset that will automatically depreciate over time and generate the appropriate accounting vouchers.
+
+## Request
+### URL
+```
+POST /projects/property_management
+```
+
+### Headers
+| name         | type   | description                     | required |
+| ------------ | ------ | ------------------------------- | -------- |
+| Content-Type | string | Must be set to application/json | true     |
+
+### Body
+
+| name                | type   | description                                       | required | default |
+| ------------------- | ------ | ------------------------------------------------- | -------- | ------- |
+| propertyName        | string | The name of the property                          | true     | -       |
+| description         | string | A description of the property                     | true     | -       |
+| purchaseDate        | string | The date the property was purchased, (YYYY-MM-DD) | true     | -       |
+| purchasePrice       | number | The purchase price of the property                | true     | -       |
+| depreciationMethod  | string | The method of depreciation                        | true     | -       |
+| estimatedUsefulLife | number | The estimated useful life in months               | true     | -       |
+### Request Example
+```json
+{
+    "description":"property discription",
+    "purchaseDate": "2024-01-01",
+    "depreciationMethod": "stright",
+    "estimatedUsefulLife": 36
+  }
+```
+## Response
+### Response Parameters
+| name    | type          | description                               |
+| ------- | ------------- | ----------------------------------------- |
+| powerby | string        | The version of the API                    |
+| success | boolean       | Whether the asset creation was successful |
+| code    | string        | The response code                         |
+| message | string        | A message about the asset creation        |
+| payload | PropertyAsset | The details of the created property asset |
+
+PropertyAsset
+
+| name                | type   | description                                      |
+| ------------------- | ------ | ------------------------------------------------ |
+| id                  | string | property id                                      |
+| propertyName        | string | The name of the property                         |
+| description         | string | A description of the property                    |
+| purchaseDate        | string | The date the property was purchased (YYYY-MM-DD) |
+| purchasePrice       | number | The purchase price of the property               |
+| depreciationMethod  | string | The method of depreciation                       |
+| estimatedUsefulLife | number | The estimated useful life in months              |
+
+### Response Example
+- Success Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "Property asset created successfully.",
+  "payload": {
+    "id": "property123",
+    "description":"property discription",
+    "purchaseDate": "2024-01-01",
+    "depreciationMethod": "stright",
+    "estimatedUsefulLife": 36
+  }
+}
+```
+
+- Failure Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "400",
+  "message": "Failed to create property asset. Invalid data provided.",
+}
+```
+
+Here's the API documentation for updating (PUT) and retrieving (GET) a property asset within your property management system:
+
+# GET Property Management
+
+## Description
+Retrieve the details of a specific property asset for review or editing.
+
+## Request
+### URL
+```
+GET /projects/property_management/:id
+```
+
+### URL Parameters
+
+| name | type   | description                              | required |
+|------|--------|------------------------------------------|----------|
+| id   | string | Unique identifier for the property asset | true     |
+
+## Response
+### Response Parameters
+
+| name    | type          | description                              |
+|---------|---------------|------------------------------------------|
+| powerby | string        | The version of the API                   |
+| success | boolean       | Whether the retrieval was successful     |
+| code    | string        | The response code                        |
+| message | string        | A message about the retrieval            |
+| payload | PropertyAsset | The details of the requested property asset |
+
+PropertyAsset (as defined in POST)
+
+## Response Example
+- Success Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Property asset details retrieved successfully.",
+  "payload": {
+    "id": "property123",
+    "description":"property discription",
+    "purchaseDate": "2024-01-01",
+    "depreciationMethod": "stright",
+    "estimatedUsefulLife": 36
+  }
+}
+```
+
+- Failure Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Property asset not found.",
+}
+```
+
+# PUT Property Management
+
+## Description
+Update the details of an existing property asset.
+
+## Request
+### URL
+```
+PUT /projects/property_management/:id
+```
+
+### URL Parameters
+
+| name | type   | description                              | required |
+|------|--------|------------------------------------------|----------|
+| id   | string | Unique identifier for the property asset | true     |
+
+### Body Parameters
+
+| name                | type   | description                                       | required | default |
+|---------------------|--------|---------------------------------------------------|----------|---------|
+| propertyName        | string | The name of the property                          | true     | -       |
+| description         | string | A description of the property                     | true     | -       |
+| purchaseDate        | string | The date the property was purchased (YYYY-MM-DD)  | true     | -       |
+| purchasePrice       | number | The purchase price of the property                | true     | -       |
+| depreciationMethod  | string | The method of depreciation                        | true     | -       |
+| estimatedUsefulLife | number | The estimated useful life in months               | true     | -       |
+
+### Request Example
+```json
+{
+    "propertyName": "Updated Property Name",
+    "description": "Updated property description",
+    "purchaseDate": "2024-01-02",
+    "purchasePrice": 10000,
+    "depreciationMethod": "reducing balance",
+    "estimatedUsefulLife": 48
+}
+```
+
+## Response
+### Response Parameters
+
+Same as the POST response parameters.
+
+### Response Example
+- Success Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Property asset updated successfully.",
+  "payload": {
+    "id": "property123",
+    "description":"property discription",
+    "purchaseDate": "2024-01-01",
+    "depreciationMethod": "stright",
+    "estimatedUsefulLife": 36
+  }
+}
+```
+
+- Failure Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "400",
+  "message": "Failed to update property asset. Invalid data provided.",
+}
+```
+
+
 
 # listSubscription
 - description: list subscription
