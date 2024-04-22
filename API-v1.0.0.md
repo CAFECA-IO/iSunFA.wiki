@@ -1650,6 +1650,582 @@ DELETE /payment/1
     "payload": null
 }
 ```
+# Get Project Cases Count
+
+> This api is for Project main page
+- Description: Retrieve the counts of cases (contracts) associated with the project, categorized by their current status.
+
+## Request
+### Request URL
+
+```
+GET /projects/:id/cases_count
+```
+
+### URL Parameters
+
+| name | type   | description                    | required |
+|------|--------|--------------------------------|----------|
+| id   | string | Unique identifier for the project | true     |
+
+### Request Example
+
+```
+GET /api/v1/projects/baifa/cases_count
+```
+
+## Response
+### Response Parameters
+
+| name    | type        | description                                 |
+| ------- | ----------- | ------------------------------------------- |
+| powerby | string      | Version of the API powering the request     |
+| success | boolean     | Indicates if the API call was successful    |
+| code    | string      | HTTP response code                          |
+| message | string      | Description of the response                 |
+| payload | caseForMain | Object containing counts of cases by status |
+
+caseForMain
+
+| name        | type   | description                                             |
+|-------------|--------|---------------------------------------------------------|
+| totalCount  | number | Total number of cases (contracts)                       |
+| validCount  | number | Number of valid cases                                   |
+| warrantyCount| number| Number of cases under warranty                         |
+| completedCount | number| Number of completed cases                             |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Project cases count retrieved successfully",
+  "payload": {
+    "totalCount": 10,
+    "validCount": 3,
+    "warrantyCount": 2,
+    "completedCount": 5
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Project not found or you do not have permission to view the cases count",
+}
+```
+
+For the `projects/:id/progress` API endpoint, which retrieves the project progress details, here's the suggested documentation:
+
+# Get Project Progress and Milestone
+
+> This api is for Project main page, Progress block and Milestone block
+
+- Description: Retrieve the progress information for a specified project, including completion percentage and status of remaining work.
+
+## Request
+### Request URL
+
+```
+GET /projects/:id/progress
+```
+
+### URL Parameters
+
+| name | type   | description                    | required |
+|------|--------|--------------------------------|----------|
+| id   | string | Unique identifier for the project | true     |
+
+### Request Example
+
+```
+GET /api/v1/projects/baifa/progress
+```
+
+## Response
+### Response Parameters
+
+| name    | type                | description                              |
+| ------- | ------------------- | ---------------------------------------- |
+| powerby | string              | Version of the API powering the request  |
+| success | boolean             | Indicates if the API call was successful |
+| code    | string              | HTTP response code                       |
+| message | string              | Description of the response              |
+| payload | projectAndMilestone | Object containing the progress details   |
+
+projectAndMilestone
+
+| name                | type        | description                                       |
+| ------------------- | ----------- | ------------------------------------------------- |
+| completionPercent   | number      | Percentage of the project that has been completed |
+| milestones          | Milestone[] | Array of milestone objects detailing progress     |
+
+Milestone
+
+| name        | type    | description                             |
+|-------------|---------|-----------------------------------------|
+| name        | string  | Name of the milestone                   |
+| startDate   | string  | Start date of the milestone (yyyy-mm-dd)|
+| endDate     | string  | End date of the milestone (yyyy-mm-dd)  |
+| status      | string  | Current status of the milestone         |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Project progress retrieved successfully",
+  "payload": {
+    "completionPercent": 67,
+    "milestones": [
+      {
+        "name": "Designing",
+        "startDate": "2021-10-01",
+        "endDate": "2021-10-16",
+        "status": "Completed"
+      },
+      // ... additional milestones
+    ]
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Project not found or you do not have permission to view the progress",
+}
+```
+
+For the `projects/:id/sales` API endpoint, which retrieves the sales information for a specific project including the ability to filter by day, month, or year, here's the suggested documentation:
+
+# Get Project Sales Data
+
+> This api is for Project main page, Monthly sales block
+- Description: Retrieve the sales data for a specified project, with optional filters for daily, monthly, or yearly granularity.
+
+## Request
+### Request URL
+
+```
+GET /projects/:id/sales
+```
+
+### URL Parameters
+
+| name | type   | description                    | required |
+|------|--------|--------------------------------|----------|
+| id   | string | Unique identifier for the project | true     |
+
+### Query Parameters
+
+| name  | type   | description                               | required | default |
+|-------|--------|-------------------------------------------|----------|---------|
+| period| string | The granularity of the sales data ('day', 'month', 'year') | false    | 'month' |
+
+### Request Examples
+
+For monthly sales data (default):
+```
+GET /api/v1/projects/batfa/sales
+```
+
+For daily sales data:
+```
+GET /api/v1/projects/batfa/sales?period=day
+```
+
+For yearly sales data:
+```
+GET /api/v1/projects/batfa/sales?period=year
+```
+
+## Response
+### Response Parameters
+
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | Version of the API powering the request  |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | SalesData\[\] | Array of sales data objects              |
+
+SalesData
+
+| name       | type   | description                                                                                              |
+| ---------- | ------ | -------------------------------------------------------------------------------------------------------- |
+| date       | string | Starting Date of Period (ex January will be 2024-1-1)，tall Murky if you want timestamp instead of string |
+| totalSales | number | Total sales amount for the period                                                                        |
+| comparison | number | Percentage change compared to the previous period                                                        |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Project sales data retrieved successfully",
+  "payload": {
+    "salesData": [
+      {
+        "date": "2024-1-1",
+        "totalSales": 5000,
+        "comparison": 10
+      },
+      // ... additional periods
+    ]
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Project not found or you do not have permission to view the sales data",
+}
+```
+
+# Get Project Worker Involvement Rate
+
+> This api is for Project main page, Worker Involvement Rate Block
+
+- Description: Retrieve detailed information about worker involvement rates for a specific project, including the amount of time each worker has contributed.
+
+## Request
+### Request URL
+
+```
+GET /projects/:id/worker_rate
+```
+
+### URL Parameters
+
+| name | type   | description                       | required |
+|------|--------|-----------------------------------|----------|
+| id   | string | Unique identifier for the project | true     |
+
+### Request Example
+
+```
+GET /api/v1/projects/baifa/worker_rate
+```
+
+## Response
+### Response Parameters
+
+| name    | type           | description                              |
+| ------- | -------------- | ---------------------------------------- |
+| powerby | string         | Version of the API powering the request  |
+| success | boolean        | Indicates if the API call was successful |
+| code    | string         | HTTP response code                       |
+| message | string         | Description of the response              |
+| payload | WorkerRate\[\] | Array of worker rate objects             |
+
+WorkerRate
+
+| name            | type   | description                                           |
+| --------------- | ------ | ----------------------------------------------------- |
+| name            | string | Name of the worker                                    |
+| involvementRate | number | The rate of involvement by the worker for the project |
+| hours           | number | The total number of hours contributed by the worker   |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Project worker rates retrieved successfully",
+  "payload": [
+      {
+        "name": "Jodie Wu",
+        "involvementRate": 27.5,
+        "hours": 23
+      },
+      {
+        "name": "Straw Ho",
+        "involvementRate": 11.2,
+        "hours": 20
+      }
+      // ... additional workers
+  ]
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Project not found or you do not have permission to view the worker rates",
+}
+```
+
+
+# Get Project Contracts
+
+- Description: Retrieve a list of contracts associated with a specific project, with pagination support.
+
+## Request
+### Request URL
+
+```
+GET /projects/:id/contracts
+```
+
+### URL Parameters
+
+| name | type   | description                       | required | default |
+| ---- | ------ | --------------------------------- | -------- | ------- |
+| id   | string | Unique identifier for the project | true     | -       |
+
+### Query Parameters
+
+| name   | type   | description                                                                                                                      | required | default   |
+| ------ | ------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
+| page   | number | Page number of the contracts list                                                                                                | false    | 1         |
+| limit  | number | Number of contracts to return per page                                                                                           | false    | 10        |
+| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "Archived") | false    | undefined |
+| sort   | string | if not provided or provided "desc", will be sort by descent, provide other words will be sort by absent                          | false    | desc      |
+
+### Request Example
+
+```
+GET /api/v1/projects/batfa/contracts?page=2&limit=5&status=designing&sort=asc
+```
+
+## Response
+### Response Parameters
+
+| name    | type               | description                                                   |
+| ------- | ------------------ | ------------------------------------------------------------- |
+| powerby | string             | Version of the API powering the request                       |
+| success | boolean            | Indicates if the API call was successful                      |
+| code    | string             | HTTP response code                                            |
+| message | string             | Description of the response                                   |
+| payload | contractGetAllType | Object containing the list of contracts and meta of page info |
+
+
+contractGetAllType
+
+| name      | type         | description               |
+| --------- | ------------ | ------------------------- |
+| contracts | Contract\[\] | Array of contract objects |
+| pageMeta  | PageMeta     | Pagination metadata       |
+
+Contract
+
+| name          | type    | description                                 |
+|---------------|---------|---------------------------------------------|
+| contractName  | string  | Name of the contract                        |
+| projectName   | string  | Name of the associated project              |
+| signatory     | string  | Name of the signatory of the contract       |
+| status        | string  | Current status of the contract (e.g., 'Valid') |
+| payment       | string  | Payment details or progress                 |
+| startDate     | string  | Start date of the contract (yyyy-mm-dd)     |
+| endDate       | string  | End date of the contract (yyyy-mm-dd)       |
+| progress      | string  | Progress percentage of the contract         |
+
+PageMeta
+
+| name          | type    | description                                 |
+|---------------|---------|---------------------------------------------|
+| currentPage   | number  | The current page number                     |
+| totalPages    | number  | The total number of pages available         |
+| totalItems    | number  | The total number of items available         |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Contracts retrieved successfully",
+  "payload": {
+    "contracts": [
+      {
+        "contractName": "Contract Name",
+        "projectName": "BAIFA",
+        "signatory": "Predovic - Beahan",
+        "status": "Valid",
+        "payment": "5,600/10,000",
+        "startDate": "2024-03-27",
+        "endDate": "2025-03-26",
+        "progress": "25%"
+      },
+      // ... additional contracts
+    ]
+    "pageMeta": {
+	  "currentPage": 2,
+      "totalPages": 20,
+      "totalItems": 85
+    }
+  },
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Project not found or you do not have permission to view the contracts",
+}
+```
+
+# Get Project Accounting Events
+
+- Description: Retrieve a paginated list of accounting events associated with a specific project, with various filtering and search capabilities.
+
+## Request
+### Request URL
+
+```
+GET /projects/:id/accounting
+```
+
+### Parameters
+
+| name | type   | description                       | required |
+|------|--------|-----------------------------------|----------|
+| id   | string | Unique identifier for the project | true     |
+
+### Query
+
+| name       | type   | description                                                                   | required | default |
+| ---------- | ------ | ----------------------------------------------------------------------------- | -------- | ------- |
+| page       | number | Page number of the accounting events list                                     | false    | 1       |
+| limit      | number | Number of accounting events to return per page                                | false    | 10      |
+| type       | string | Type of the accounting events to filter by                                    | false    | -       |
+| contract   | string | Filter events by contract name or identifier                                  | false    | -       |
+| start_date | string | For searching period for the events, start_date included. Format:(YYYY-MM-DD) | false    | -       |
+| end_date   | string | For searching period for the events, end_date included. Format:(YYYY-MM-DD)   | false    | -       |
+| search     | string | Search term for the events                                                    | false    | -       |
+
+### Request Example
+
+```
+GET /api/v1/projects/baifa/accounting?page=2&limit=5&type=payment&contract=Contract1&start_date=2024-01-01&end_date2024-12-31&search=apple
+```
+
+## Response
+### Response Parameters
+
+| name    | type               | description                                                           |
+| ------- | ------------------ | --------------------------------------------------------------------- |
+| powerby | string             | Version of the API powering the request                               |
+| success | boolean            | Indicates if the API call was successful                              |
+| code    | string             | HTTP response code                                                    |
+| message | string             | Description of the response                                           |
+| payload | contractGetAllType | Object containing the list of accounting events and meta data of page |
+
+
+Payload
+
+| name             | type              | description                       |
+| ---------------- | ----------------- | --------------------------------- |
+| accountingEvents | AccountingEvent[] | Array of accounting event objects |
+| pageMeta         | PageMeta          | Pagination metadata               |
+
+AccountingEvent
+
+| name          | type    | description                                       |
+|---------------|---------|---------------------------------------------------|
+| date          | string  | Date of the accounting event (yyyy-mm-dd)         |
+| type          | string  | Type of the accounting event                      |
+| particulars   | string  | Details about the accounting event                |
+| fromTo        | string  | The corresponding party or account                |
+| amount        | number  | Amount involved in the event                      |
+| contract      | string  | Associated contract name or identifier            |
+| operation     | string  | Operation performed (e.g., 'transmitting')        |
+
+PageMeta
+
+| name          | type    | description                                 |
+|---------------|---------|---------------------------------------------|
+| currentPage   | number  | The current page number                     |
+| totalPages    | number  | The total number of pages available         |
+| totalItems    | number  | The total number of items available         |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Accounting events retrieved successfully",
+  "payload": {
+    "accountingEvents": [
+      {
+        "date": "2024-02-20",
+        "type": "Payment",
+        "particulars": "Buy an apple",
+        "fromTo": "PX Mart",
+        "amount": 100,
+        "contract": "Contract1",
+        "operation": "transmitting"
+      },
+      // ... additional events
+    ]
+
+    "pageMeta": {
+	  "currentPage": 2,
+	  "totalPages": 17,
+	  "totalItems": 85
+    }
+  },
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Project not found or you do not have permission to view the accounting events",
+}
+```
+
 
 # listSubscription
 - description: list subscription
