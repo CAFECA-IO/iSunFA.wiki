@@ -1491,6 +1491,309 @@ DELETE /admin/1
 }
 ```
 
+# Upload Event Document/Image
+![[ISunFa API-20240419133400995.png]]
+## Description
+Upload a document or image for an event, which will be processed to extract necessary information. The API will return a `resultId` and `status` to track the OCR processing.
+
+## Request
+### URL
+```
+POST /events/document/upload
+```
+
+### Headers
+| name         | type   | description                          | required | default |
+| ------------ | ------ | ------------------------------------ | -------- | ------- |
+| Content-Type | string | Should be set to multipart/form-data | true     | -       |
+
+### Body
+
+| name     | type | description                                | required | default |
+| -------- | ---- | ------------------------------------------ | -------- | ------- |
+| document | file | The document or image file to be processed | true     | -       |
+
+## Response
+### Response Parameters
+| name    | type                | description                                    |
+| ------- | ------------------- | ---------------------------------------------- |
+| powerby | string              | The version of the API                         |
+| success | boolean             | Whether the upload was successful              |
+| code    | string              | The response code                              |
+| message | string              | A message about the result of the upload       |
+| payload | AccountResultStatus | Contains `resultId` and `status` of the upload |
+
+AccountResultStatus
+
+| name     | type                  | description                         |
+| -------- | --------------------- | ----------------------------------- |
+| resultId | string                | resultId for analyzing event        |
+| status   | AccountProgressStatus | "success" \| "error" \| "inProcess" |
+
+### Response Example
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Document uploaded successfully, OCR processing started.",
+  "payload": {
+    "resultId": "1234567890abcdef",
+    "status": "inProgress"
+  }
+}
+```
+
+# Check Events Processing Status
+![[ISunFa API-20240419133409624.png]]
+## Description
+Check the current status of the OCR processing for a given `resultId`.
+
+## Request
+### URL
+```
+GET /events/document/process_status/:resultId
+```
+
+### Parameters
+| name     | type   | description                                       | required | default |
+| -------- | ------ | ------------------------------------------------- | -------- | ------- |
+| resultId | string | The unique identifier for the OCR processing task | true     | -       |
+
+## Response
+### Response Parameters
+| name    | type                  | description                                 |
+| ------- | --------------------- | ------------------------------------------- |
+| powerby | string                | The version of the API                      |
+| success | boolean               | Whether the status retrieval was successful |
+| code    | string                | The response code                           |
+| message | string                | A message about the processing status       |
+| payload | AccountProgressStatus | "success" \| "error" \| "inProcess"         |
+
+### Response Example
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "OCR processing status retrieved successfully.",
+  "payload": "inProgress"
+}
+```
+
+# Retrieve Processed Event Data
+![[ISunFa API-20240419133412309.png]]
+## Description
+Retrieve the data processed from the document/image upload, which can be used to create a new income or expense event.
+
+## Request
+### URL
+```
+GET /events/document/result/:resultId
+```
+
+### Parameters
+| name     | type   | description                                         | required | default |
+| -------- | ------ | --------------------------------------------------- | -------- | ------- |
+| resultId | string | The unique identifier for the OCR processing result | true     | -       |
+
+## Response
+### Response Parameters
+
+| name    | type            | description                                      |
+|---------|-----------------|--------------------------------------------------|
+| powerby | string          | The version of the API                           |
+| success | boolean         | Whether the data retrieval was successful        |
+| code    | string          | The response code                                |
+| message | string          | A message about the result data                  |
+| payload | EventData       | The data processed from the document             |
+
+EventData
+
+| name            | type                | description                                                 |
+|-----------------|---------------------|-------------------------------------------------------------|
+| eventType       | string              | The type of event, e.g., "income" or "expense"              |
+| date            | string (yyyy-mm-dd) | The date the event occurred                                 |
+| reason          | string              | The reason for the event                                    |
+| vendorSupplier  | string              | The vendor or supplier involved                             |
+| description     | string              | Description of the event                                    |
+| totalPrice      | number              | Total price including tax and fees                          |
+| paymentMethod   | string              | Payment method used                                         |
+| paymentPeriod   | string              | Payment period (e.g., "Pay at once")                        |
+| paymentStatus   | string              | Payment status (e.g., "Paid")                               |
+| project         | string              | The associated project name                                 |
+| contract        | string              | Associated contract name or identifier                      |
+| accountVoucher  | AccountVoucher      | Detailed voucher information                                |
+
+AccountVoucher
+
+| name       | type                | description                                                                                                                  |
+|------------|---------------------|------------------------------------------------------------------------------------------------------------------------------|
+| date       | string (yyyy-mm-dd) | The date of the voucher                                                                                                      |
+| vouchIndex | string              | Index of the voucher                                                                                                         |
+| type       | string              | Type of the voucher, e.g., "Receiving" or "Expensing"                                                                        |
+| from_or_to | string              | If type is "Receiving", the client we receive payment from; otherwise, the provider we pay payment to                       |
+| lineItems  | AccountLineItem[]   | Line items of the voucher, each line item represents each line in a real-life voucher                                       |
+
+AccountLineItem
+
+| name          | type                | description                                            |
+|---------------|---------------------|--------------------------------------------------------|
+| lineItemIndex | string (yyyy-mm-dd) | Index of the line item                                 |
+| account       | string              | Account (會計科目) that this line item will impact      |
+| description   | string              | Description of the line item                           |
+| debit         | boolean             | true if Debit, false if Credit                         |
+| amount        | number              | Amount of money a line item has                        |
+
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "OCR result data retrieved successfully.",
+  "payload": {
+    "eventType": "expense",
+    "date": "2024-03-27",
+    "reason": "Equipment",
+    "vendorSupplier": "優質辦公設備有限公司",
+    "description": "Buy a new printer",
+    "totalPrice": 30000,
+    "paymentMethod": "Transfer",
+    "paymentPeriod": "At Once",
+    "paymentStatus": "Paid",
+    "project": "BAIFA",
+    "contract": "Contract123",
+    "accountVoucher": {
+      "date": "2024-03-27",
+      "vouchIndex": "Voucher123",
+      "type": "Expensing",
+      "from_or_to": "Isuncloud Limited",
+      "lineItems": [
+        {
+          "lineItemIndex": "Item123",
+          "account": "1441 - Machinery",
+          "description": "Buy a new printer",
+          "debit": true,
+          "amount": 30000
+        },
+        {
+          "lineItemIndex": "Item124",
+          "account": "1113 - Cash in banks",
+          "description": "Payment for new printer",
+          "debit": false,
+          "amount": 30000
+        }
+      ]
+    }
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "400",
+  "message": "Unable to retrieve OCR result data."
+}
+```
+
+
+
+# Post Income/Expense Event
+
+## Description
+Create a new Income or Expense event based on the user-adjusted data from the OCR-processed document.
+
+## Request
+### URL
+```
+POST /events/add
+```
+
+### Headers
+| name         | type   | description           | required |
+|--------------|--------|-----------------------|----------|
+| Content-Type | string | Must be set to application/json | true     |
+
+### Body
+
+| name           | type           | description                          | required | default |
+| -------------- | -------------- | ------------------------------------ | -------- | ------- |
+| eventType      | string         | Type of event: "income" or "expense" | true     | -       |
+| date           | string         | Date of the event (yyyy-mm-dd)       | true     | -       |
+| reason         | string         | Reason for the event                 | true     | -       |
+| vendorSupplier | string         | Vendor or supplier involved          | true     | -       |
+| description    | string         | Description of the event             | true     | -       |
+| total          | number         | Total price, tax, and fees           | true     | -       |
+| paymentMethod  | string         | Payment method used                  | true     | -       |
+| paymentPeriod  | string         | Payment period                       | true     | -       |
+| paymentStatus  | string         | Payment status                       | true     | -       |
+| project        | string         | Associated project name              | true     | -       |
+| contract       | string         | Associated contract identifier       | false    | -       |
+| accountVoucher | AccountVoucher | Voucher details                      | true     | -       |
+
+AccountVoucher
+
+| name       | type                | description                                                                                                                  |
+| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
+| vouchIndex | string              | index of vouch                                                                                                               |
+| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
+| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+
+AccountLineItem
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
+| account       | string              | account (會計科目) that this lineItem will impact |
+| description   | string              | description of lineItem                       |
+| debit         | boolean             | - true: is Debit<br>- false: is Credit        |
+| amount        | number              | amounts of money a line item has              |
+
+## Response
+### Response Parameters
+| name    | type    | description                                      |
+|---------|---------|--------------------------------------------------|
+| powerby | string  | The version of the API                           |
+| success | boolean | Whether the event creation was successful        |
+| code    | string  | The response code                                |
+| message | string  | A message about the event creation               |
+| payload | string  | success | error                 |
+
+### Response Example
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "Event created successfully.",
+  "payload": "success"
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "400",
+  "message": "Failed to create event. Invalid data provided.",
+}
+```
+
 # listPayment
 - description: list all payment
 ## Request
