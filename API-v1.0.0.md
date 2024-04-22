@@ -42,6 +42,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021005](#get-project-worker-involvement-rate) - `GET /projects/:id/worker_rate`
 - [P021006](#get-project-contracts) - `GET /projects/:id/contracts`
 - [P021007](#get-project-accounting-events) - `GET /projects/:id/accounting`
+- [P023001](#post-property-management) - `POST /projects/property_management`
+- [P023002](#get-property-management) - `GET /projects/property_management/:id`
+- [P023003](#put-property-management) - `GET /projects/property_management/:id`
 - [P010004](#deletePaymentByid) - `DELETE /payment/:id`
 - [S010001](#listSubscription) - `GET /subscription`
 - [S010002](#createSubscription) - `POST /subscription`
