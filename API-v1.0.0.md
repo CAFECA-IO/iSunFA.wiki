@@ -23,6 +23,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E010002](#check-events-processing-status) - `GET /events/document/process_status/:resultId`
 - [E010003](#retrieve-processed-event-data) - `GET /events/document/result/:resultId`
 - [E020001](#post-incomeexpense-event) - `POST /events/add`
+- [I010001](#get-invoice) - `GET /invoice/:id`
 - [K011001](#authorityKYC) - `POST /kyc/authority`
 - [K012001](#entityKYC) - `POST /kyc/entity`
 - [L010001](#login) - `POST /login`
