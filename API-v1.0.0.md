@@ -12,7 +12,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010004](#updateAdminById) - `PUT /admin/:id`
 - [A010005](#deleteAdminById) - `DELETE /admin/:id`
 - [A020001](#audit_reports) - `GET /audit_reports`
-- [A030001]
+- [A030001](#get-accounting-event-details) - `GET /accounting/:id`
 - [C010001](#listClient) - `GET /client`
 - [C010002](#getClientById) - `GET /client/:id`
 - [C010003](#createClient) - `POST /client`
