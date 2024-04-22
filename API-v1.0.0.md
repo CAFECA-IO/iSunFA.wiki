@@ -1656,6 +1656,273 @@ DELETE /payment/1
     "payload": null
 }
 ```
+
+# List ALL Projects
+
+- Description: Retrieve a list of all projects with details about income, expenses, and profit for each.
+
+## Request
+### Request URL
+
+```
+GET /projects
+```
+
+### Query
+
+| name  | type   | description                           | required | default |
+|-------|--------|---------------------------------------|----------|---------|
+| page  | number | Page number of the projects list      | false    | 1       |
+| limit | number | Number of projects to retrieve per page | false    | 10      |
+| search | string | Optional search term to filter projects by name | false | - |
+
+### Request Example
+
+```
+GET /api/v1/projects?page=1&limit=10&search=BaiFa
+```
+
+## Response
+### Response Parameters
+
+| name     | type     | description                                  |
+|----------|----------|----------------------------------------------|
+| powerby  | string   | Version of the API powering the request      |
+| success  | boolean  | Indicates if the API call was successful     |
+| code     | string   | HTTP response code                           |
+| message  | string   | Description of the response                  |
+| payload  | Project[] | An array of project objects                |
+
+Project
+
+| name       | type     | description                                        |
+|------------|----------|----------------------------------------------------|
+| id         | string   | Unique identifier for the project                  |
+| name       | string   | Name of the project                                |
+| income     | number   | Total income related to the project                |
+| expense    | number   | Total expense related to the project               |
+| profit     | number   | Calculated profit for the project (income - expense)|
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa api v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Projects retrieved successfully",
+  "payload": [
+    {
+      "id": "project-1",
+      "name": "BAIFA",
+      "income": 0,
+      "expense": 100,
+      "profit": -100
+    },
+    {
+      "id": "project-2",
+      "name": "Project Name",
+      "income": 0,
+      "expense": 100,
+      "profit": -100
+    }
+    // ... other projects
+  ]
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa api v1.0.0",
+  "success": false,
+  "code": "400",
+  "message": "Error retrieving projects",
+}
+```
+
+# Add New Project
+
+- Description: Create a new project with the specified details including the project name, stage, and team members.
+
+## Request
+### Request URL
+
+```
+POST /projects
+```
+
+### Headers
+
+| name         | type   | description             | required |
+|--------------|--------|-------------------------|----------|
+| Content-Type | string | Must be application/json | true     |
+
+### Body
+
+| name          | type     | description                                        | required |
+| ------------- | -------- | -------------------------------------------------- | -------- |
+| name          | string   | Name of the new project                            | true     |
+| stage         | string   | Current stage of the project (e.g., 'Designing')   | true     |
+| teamMemberIds | string[] | List of team member Id associated with the project | false    |
+
+### Request Example
+
+```json
+POST /api/v1/projects
+Content-Type: application/json
+(If "Straw Ho" is S0001 , "Jodie Wu" is J0001)
+
+{
+  "name": "example",
+  "stage": "Designing",
+  "teamMemberIds": ["S0001", "J0001"]
+}
+```
+
+## Response
+### Response Parameters
+
+| name     | type     | description                                  |
+|----------|----------|----------------------------------------------|
+| powerby  | string   | Version of the API powering the request      |
+| success  | boolean  | Indicates if the API call was successful     |
+| code     | string   | HTTP response code                           |
+| message  | string   | Description of the response                  |
+| payload  | Project  | The newly created project object            |
+
+Project
+
+| name            | type            | description                       |
+| --------------- | --------------- | --------------------------------- |
+| id              | string          | Unique identifier for the project |
+| name            | string          | Name of the project               |
+| stage           | string          | Current stage of the project      |
+| teamMembers<br> | TeamMembers\[\] | List of array of teammembers      |
+
+| name         | type   | description                                  |
+| ------------ | ------ | -------------------------------------------- |
+| teamMemberId | string | team member id associated with the project   |
+| teamMember   | string | team member name associated with the project |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa api v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "New project created successfully",
+  "payload": {
+    "id": "new-project-id",
+    "name": "example",
+    "stage": "Designing",
+    "teamMembers": [
+	  {
+	    "teamMemberId": "S0001"
+	    "teamMember":"Straw Ho"
+	  },
+	  {
+	  	"teamMemberId": "J0001"
+	    "teamMember":"Jodie Wu"
+	  }    
+    ]
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa api v1.0.0",
+  "success": false,
+  "code": "400",
+  "message": "Error creating new project",
+}
+```
+
+
+# Get Project Financial Values
+
+> This api is for Project main page
+
+- Description: Retrieve financial values including project value, total revenue, net profit, and total expenses for a specific project.
+
+## Request
+### Request URL
+
+```
+GET /projects/:id/values
+```
+
+### Parameters
+
+| name | type   | description                    | required |
+|------|--------|--------------------------------|----------|
+| id   | string | Unique identifier for the project | true     |
+
+### Request Example
+
+```
+GET /api/v1/projects/baifa/values
+```
+
+## Response
+### Response Parameters
+
+| name    | type         | description                                |
+| ------- | ------------ | ------------------------------------------ |
+| powerby | string       | Version of the API powering the request    |
+| success | boolean      | Indicates if the API call was successful   |
+| code    | string       | HTTP response code                         |
+| message | string       | Description of the response                |
+| payload | valueForMain | Object containing all the financial values |
+
+valueForMain
+
+| name           | type    | description                                |
+|----------------|---------|--------------------------------------------|
+| projectValue   | number  | The total value of the project             |
+| totalRevenue   | number  | Total revenue generated by the project     |
+| netProfit      | number  | Net profit calculated for the project      |
+| totalExpense   | number  | Total expenses incurred by the project     |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Project financial values retrieved successfully",
+  "payload": {
+    "projectValue": 187000,
+    "totalRevenue": 187000,
+    "netProfit": 131000,
+    "totalExpense": 56000
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Project not found or you do not have permission to view it",
+}
+```
+
 # Get Project Cases Count
 
 > This api is for Project main page
