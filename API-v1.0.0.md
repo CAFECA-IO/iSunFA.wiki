@@ -1496,7 +1496,7 @@ DELETE /admin/1
 ```
 
 # Upload Event Document/Image
-![[ISunFa API-20240419133400995.png]]
+
 ## Description
 Upload a document or image for an event, which will be processed to extract necessary information. The API will return a `resultId` and `status` to track the OCR processing.
 
@@ -1549,7 +1549,7 @@ AccountResultStatus
 ```
 
 # Check Events Processing Status
-![[ISunFa API-20240419133409624.png]]
+
 ## Description
 Check the current status of the OCR processing for a given `resultId`.
 
@@ -1586,7 +1586,7 @@ GET /events/document/process_status/:resultId
 ```
 
 # Retrieve Processed Event Data
-![[ISunFa API-20240419133412309.png]]
+
 ## Description
 Retrieve the data processed from the document/image upload, which can be used to create a new income or expense event.
 
