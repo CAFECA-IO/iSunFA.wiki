@@ -977,6 +977,39 @@ DELETE /client/2
 }
 ```
 
+# GET Certificate
+
+## Description
+Retrieve an image of a specific certificate （會計憑證等).
+
+## Request
+### URL
+```
+GET /certificate/:id
+```
+
+### Parameters
+
+| name | type   | description                           | required |
+| ---- | ------ | ------------------------------------- | -------- |
+| id   | string | Unique identifier for the certificate | true     |
+
+### Request Example
+```
+GET /api/v1/certificate/:id
+```
+
+## Response
+### Headers
+The response will have the Content-Type header set to an image MIME type (like `image/jpeg` or `image/png`) to indicate that an image is being returned.
+
+### Response Body
+The body of the response will be the binary data of the image.
+
+### Response Example
+The response will be the image file itself, not a JSON object.
+
+
 # Get Accounting Event Details
 
 - Description: Retrieve detailed information about a single accounting event by its unique identifier.
