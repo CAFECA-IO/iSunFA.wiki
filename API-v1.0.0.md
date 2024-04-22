@@ -77,10 +77,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ## URL /api/v1/profit
 1. GET 
 
-## URL /api/v1/projects
-2. GET `/status`
-3. GET `/value`
-
 ## URL /api/v1/employees
 1. Get `?id=`
 2. Get `/departments`
@@ -95,48 +91,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ## URL /api/v1/report
 1. Post `/financial`
 2. Post `/analysis`
-
-## URL v1 Contract Management
-1. GET `/contracts`
-2. GET `/contracts?id`
-3. GET `/contracts/images?id`
-4. POST `/contracts/images`
-5. POST `/contracts`
-6. PUT `/contracts?id`
-
-
-## URL v1 Project
-
-### a. projects
-> 在 financial report裡面 下拉選單可以用 `/projects` 呼叫既有project
-1. GET `/projects`
-2. POST `/projects`
-
-### b. main
-4. GET `projects/:id/values` (包含 project value, total Revenue, net profit, net project, total expense)
-5. GET `projects/:id/cases_count`
-6. GET `projects/:id/progress`
-7. GET `projects/:id/milestone`
-8. GET `projects/:id/sales`
-9. GET `projects/:id/worker_rate`
-
-### c. contracts, accounting
-10. GET `projects/:id/contracts`
-11. GET `projects/:id/event/accounting`  (也許可以和get accounting 合併)
-- [x] 12. POST `projects/:id/event/income`
-- [x] 13. POST `projects/:id/event/expence`
-- [x] 14. POST `projects/event/upload`
-
-
-### d. management
-16. POST `projects/property_management` (Propert不是有一個統一管理的地方)
-17. PUT `projects/property_management/:id`
-
-## URL v1 Invoice and Certificate
-> 以下兩個為共用invoice和certificate
-
-1. GET `/certificate/:id`
-2. GET `/invoice/:id`
 
 # Format
 
