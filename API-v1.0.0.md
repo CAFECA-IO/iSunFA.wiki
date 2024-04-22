@@ -894,6 +894,251 @@ PageMeta
 }
 ```
 
+
+# POST Create Contract
+
+## Description
+
+This API endpoint is for creating a new contract in the system using data that may be provided manually or derived from an OCR-processed document.
+
+## Request
+
+### Request URL
+
+```
+POST /contracts
+```
+
+### Headers
+
+| Name          | Type   | Description          | Required |
+|---------------|--------|----------------------|----------|
+| Content-Type  | string | application/json     | true     |
+
+### Body
+
+Use the `Contract` schema provided in the `GET` contract data to structure your `POST` body.
+
+#### Contract Schema
+
+```json
+{
+  "contractName": "string",
+  "serviceType": "string",
+  "signatory": "string",
+  "signingDate": "YYYY-MM-DD",
+  "contractDuration": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD"
+  },
+  "deadline": "YYYY-MM-DD",
+  "warrantyPeriod": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD"
+  },
+  "paymentDetails": "string",
+  "totalPrice": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "estimatedCost": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "tax": "number",
+  "fee": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "accountingVoucher": [
+    {
+      "lineItemIndex": "string",
+      "account": "string",
+      "description": "string",
+      "debit": "boolean",
+      "amount": "number"
+    }
+  ]
+}
+```
+
+### Request Example
+
+```bash
+POST "http://api.example.com/contracts"
+```
+
+### Body Example
+
+```json
+{
+  "contractName": "Contract Name",
+  "serviceType": "Subscription-based model",
+  "signatory": "華碩雲端股份有限公司",
+  "signingDate": "2024-03-28",
+  "contractDuration": {
+    "start": "2024-03-28",
+    "end": "2025-03-28"
+  },
+  // Additional fields as described in the Contract schema
+}
+```
+
+## Response
+
+### Response Parameters
+
+| Name     | Type    | Description                                     |
+|----------|---------|-------------------------------------------------|
+| powerby  | string  | The version of the API                          |
+| success  | boolean | Whether the data retrieval was successful       |
+| code     | string  | The response code                               |
+| message  | string  | A message detailing the result of the request   |
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "Contract created successfully."
+}
+```
+
+- 失敗的回傳
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "Contract created failed"
+}
+```
+# PUT Update Contract
+
+## Description
+
+Update existing contract details in the system using the unique identifier for a contract.
+
+## Request
+
+### Request URL
+
+```
+PUT /contracts/:contractId
+```
+
+### URL Parameters
+
+| Name        | Type   | Description                | Required |
+|-------------|--------|----------------------------|----------|
+| contractId  | string | The unique contract ID     | true     |
+
+### Headers
+
+| Name          | Type   | Description          | Required |
+|---------------|--------|----------------------|----------|
+| Content-Type  | string | application/json     | true     |
+
+### Body
+
+Use the `Contract` schema provided in the `GET` contract data to structure your `POST` body.
+
+#### Contract Schema
+
+```json
+{
+  "contractName": "string",
+  "serviceType": "string",
+  "signatory": "string",
+  "signingDate": "YYYY-MM-DD",
+  "contractDuration": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD"
+  },
+  "deadline": "YYYY-MM-DD",
+  "warrantyPeriod": {
+    "start": "YYYY-MM-DD",
+    "end": "YYYY-MM-DD"
+  },
+  "paymentDetails": "string",
+  "totalPrice": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "estimatedCost": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "tax": "number",
+  "fee": {
+    "amount": "number",
+    "currency": "string"
+  },
+  "accountingVoucher": [
+    {
+      "lineItemIndex": "string",
+      "account": "string",
+      "description": "string",
+      "debit": "boolean",
+      "amount": "number"
+    }
+  ]
+}
+```
+
+### Request Example
+
+```bash
+POST "http://api.example.com/contracts"
+```
+
+### Body Example
+
+```json
+{
+  "contractName": "Contract Name",
+  "serviceType": "Subscription-based model",
+  "signatory": "華碩雲端股份有限公司",
+  "signingDate": "2024-03-28",
+  "contractDuration": {
+    "start": "2024-03-28",
+    "end": "2025-03-28"
+  },
+  // Additional fields as described in the Contract schema
+}
+```
+
+## Response
+
+### Response Parameters
+
+Same as the POST create contract endpoint.
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Contract updated successfully."
+}
+```
+
+- 失敗的回傳
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "201",
+  "message": "Contract created failed"
+}
+```
+
+
+
 # GET Contract  Data
 
 ## Description
@@ -1311,248 +1556,6 @@ AccountLineItems
 }
 ```
 
-
-# POST Create Contract
-
-## Description
-
-This API endpoint is for creating a new contract in the system using data that may be provided manually or derived from an OCR-processed document.
-
-## Request
-
-### Request URL
-
-```
-POST /contracts
-```
-
-### Headers
-
-| Name          | Type   | Description          | Required |
-|---------------|--------|----------------------|----------|
-| Content-Type  | string | application/json     | true     |
-
-### Body
-
-Use the `Contract` schema provided in the `GET` contract data to structure your `POST` body.
-
-#### Contract Schema
-
-```json
-{
-  "contractName": "string",
-  "serviceType": "string",
-  "signatory": "string",
-  "signingDate": "YYYY-MM-DD",
-  "contractDuration": {
-    "start": "YYYY-MM-DD",
-    "end": "YYYY-MM-DD"
-  },
-  "deadline": "YYYY-MM-DD",
-  "warrantyPeriod": {
-    "start": "YYYY-MM-DD",
-    "end": "YYYY-MM-DD"
-  },
-  "paymentDetails": "string",
-  "totalPrice": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "estimatedCost": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "tax": "number",
-  "fee": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "accountingVoucher": [
-    {
-      "lineItemIndex": "string",
-      "account": "string",
-      "description": "string",
-      "debit": "boolean",
-      "amount": "number"
-    }
-  ]
-}
-```
-
-### Request Example
-
-```bash
-POST "http://api.example.com/contracts"
-```
-
-### Body Example
-
-```json
-{
-  "contractName": "Contract Name",
-  "serviceType": "Subscription-based model",
-  "signatory": "華碩雲端股份有限公司",
-  "signingDate": "2024-03-28",
-  "contractDuration": {
-    "start": "2024-03-28",
-    "end": "2025-03-28"
-  },
-  // Additional fields as described in the Contract schema
-}
-```
-
-## Response
-
-### Response Parameters
-
-| Name     | Type    | Description                                     |
-|----------|---------|-------------------------------------------------|
-| powerby  | string  | The version of the API                          |
-| success  | boolean | Whether the data retrieval was successful       |
-| code     | string  | The response code                               |
-| message  | string  | A message detailing the result of the request   |
-
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "201",
-  "message": "Contract created successfully."
-}
-```
-
-- 失敗的回傳
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "201",
-  "message": "Contract created failed"
-}
-```
-# PUT Update Contract
-
-## Description
-
-Update existing contract details in the system using the unique identifier for a contract.
-
-## Request
-
-### Request URL
-
-```
-PUT /contracts/:contractId
-```
-
-### URL Parameters
-
-| Name        | Type   | Description                | Required |
-|-------------|--------|----------------------------|----------|
-| contractId  | string | The unique contract ID     | true     |
-
-### Headers
-
-| Name          | Type   | Description          | Required |
-|---------------|--------|----------------------|----------|
-| Content-Type  | string | application/json     | true     |
-
-### Body
-
-Use the `Contract` schema provided in the `GET` contract data to structure your `POST` body.
-
-#### Contract Schema
-
-```json
-{
-  "contractName": "string",
-  "serviceType": "string",
-  "signatory": "string",
-  "signingDate": "YYYY-MM-DD",
-  "contractDuration": {
-    "start": "YYYY-MM-DD",
-    "end": "YYYY-MM-DD"
-  },
-  "deadline": "YYYY-MM-DD",
-  "warrantyPeriod": {
-    "start": "YYYY-MM-DD",
-    "end": "YYYY-MM-DD"
-  },
-  "paymentDetails": "string",
-  "totalPrice": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "estimatedCost": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "tax": "number",
-  "fee": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "accountingVoucher": [
-    {
-      "lineItemIndex": "string",
-      "account": "string",
-      "description": "string",
-      "debit": "boolean",
-      "amount": "number"
-    }
-  ]
-}
-```
-
-### Request Example
-
-```bash
-POST "http://api.example.com/contracts"
-```
-
-### Body Example
-
-```json
-{
-  "contractName": "Contract Name",
-  "serviceType": "Subscription-based model",
-  "signatory": "華碩雲端股份有限公司",
-  "signingDate": "2024-03-28",
-  "contractDuration": {
-    "start": "2024-03-28",
-    "end": "2025-03-28"
-  },
-  // Additional fields as described in the Contract schema
-}
-```
-
-## Response
-
-### Response Parameters
-
-Same as the POST create contract endpoint.
-
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "200",
-  "message": "Contract updated successfully."
-}
-```
-
-- 失敗的回傳
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "201",
-  "message": "Contract created failed"
-}
-```
 
 # Get Accounting Event Details
 
