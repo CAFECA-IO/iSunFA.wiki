@@ -12,6 +12,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010004](#updateAdminById) - `PUT /admin/:id`
 - [A010005](#deleteAdminById) - `DELETE /admin/:id`
 - [A020001](#audit_reports) - `GET /audit_reports`
+- [A030001]
 - [C010001](#listClient) - `GET /client`
 - [C010002](#getClientById) - `GET /client/:id`
 - [C010003](#createClient) - `POST /client`
@@ -968,6 +969,141 @@ DELETE /client/2
     "payload": null
 }
 ```
+
+# Get Accounting Event Details
+
+- Description: Retrieve detailed information about a single accounting event by its unique identifier.
+
+## Request
+### Request URL
+
+```
+GET /accounting/:id
+```
+
+### URL Parameters
+
+| name | type   | description                              | required |
+|------|--------|------------------------------------------|----------|
+| id   | string | Unique identifier for the accounting event | true     |
+
+### Request Example
+
+```
+GET /api/v1/accounting/20231229001
+```
+
+## Response
+### Response Parameters
+
+| name    | type    | description                                |
+| ------- | ------- | ------------------------------------------ |
+| powerby | string  | Version of the API powering the request    |
+| success | boolean | Indicates if the API call was successful   |
+| code    | string  | HTTP response code                         |
+| message | string  | Description of the response                |
+| payload | AccountingEvent  | Object containing the details of the Accounting event |
+
+AccountingEvent
+
+| name              | type    | description                                         |
+|-------------------|---------|-----------------------------------------------------|
+| tokenContract     | string  | Token contract identifier                           |
+| tokenID           | string  | Token ID for the event                              |
+| type              | string  | Type of the expense (e.g., 'Expense')               |
+| reason            | string  | Reason for the expense                              |
+| vendorSupplier    | string  | Vendor or supplier name                             |
+| description       | string  | Description of the event                            |
+| totalPrice        | number  | Total price including tax and fee                   |
+| paymentMethod     | string  | Payment method used                                 |
+| paymentPeriod     | string  | Payment period                                      |
+| paymentStatus     | string  | Current status of the payment                       |
+| project           | string  | Associated project name                             |
+| contract          | string  | Associated contract identifier (if applicable)      |
+| accountingVoucher | Voucher | Details of the accounting voucher                   |
+
+AccountVoucher
+
+| name       | type                | description                                                                                                                  |
+| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
+| vouchIndex | string              | index of vouch                                                                                                               |
+| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
+| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+
+AccountLineItem
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
+| account       | string              | account (會計科目) that this lineItem will impact |
+| description   | string              | description of lineItem                       |
+| debit         | boolean             | - true: is Debit<br>- false: is Credit        |
+| amount        | number              | amounts of money a line item has              |
+
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Accounting event details retrieved successfully",
+  "payload": {
+    "tokenContract": "0x00000000219b540356cB8839Cbe05303d7705Fa",
+    "tokenID": "37002036",
+    "type": "Expense",
+    "reason": "Equipment",
+    "vendorSupplier": "優質辦公設備有限公司",
+    "description": "Buy a new printer",
+    "totalPrice": 30000,
+    "paymentMethod": "Transfer- 004 2888810000824888",
+    "paymentPeriod": "Pay at once",
+    "paymentStatus": "Paid",
+    "project": "BAIFA",
+    "contract": "-",
+    "accountVoucher": {
+      "date": "2024-12-29",
+      "vouchIndex": "1229001",
+      "type": "Receiving",
+      "from_or_to": "Isuncloud Limited",
+      "lineItem": [
+        {
+          "lineItemIndex": "1229001001",
+          "account": "銀行存款",
+          "description": "港幣120000 * 3.916",
+          "debit": true,
+          "amount": 469920
+        },
+        {
+          "lineItemIndex": "1229001002",
+          "account": "營業收入",
+          "description": "港幣120000 * 3.916",
+          "debit": false,
+          "amount": 469920
+        }
+      ]
+    }
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Accounting event not found or you do not have permission to view it",
+  "payload": {}
+}
+```
+
 
 # listAdmin
 - description: list all admin
