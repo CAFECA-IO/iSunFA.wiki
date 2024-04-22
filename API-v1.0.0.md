@@ -400,240 +400,6 @@ AccountLineItem
 }
 ```
 
-# OCR Upload Invoice/Picture
-
-- description: 
-	- Get Invoice Images array, will return a list of OCR `resultId` and `status` of OCR analyzed. 
-	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. If `status` is incomplete, Front end user need to renew result from `/ocr/process_statue/[resultId]` .
-	- If return result `status` is complete,  Front end user need to get result json from `/ocr/result/[resultId]`
-
-## Request
-
-### Request url
-```
-POST /ocr/upload
-```
-### Body
-
-| name     | type     | description                                                                | require | default |
-| -------- | -------- | -------------------------------------------------------------------------- | ------- | ------- |
-| formData | FormData | Need to use `new FormData` to post invoice images (see example down below) | true    | -       |
-
-formData內包含
-
-| name     | type     | description                              | require | default |
-| -------- | -------- | ---------------------------------------- | ------- | ------- |
-| invoices | File\[\] | An array of Invoice To be analyze by ocr | true    | -       |
-### Request Example
-這邊需要使用像是 `FormData` Post `File`格式的檔案。但是後端的接收image的功能還沒有實作，也沒有先檢測是否有上傳圖片，所以可以先不用上傳圖片就可以用 (20240418 Murky)
-```ts
-  const formData = new FormData()
-  formData.append('invoices', [image]) // 這邊放要上傳的array的image
-
-  // send the file to your server and return
-  // the URL of the uploaded image in the response
-  const response = await fetch('/api/v1/app/ocr/upload', {
-    method: 'POST',
-    body: formData
-  })
-```
-
-## Response
-### Response Parameters
-
-| name    | type             | description                                                                                               |
-| ------- | ---------------- | --------------------------------------------------------------------------------------------------------- |
-| powerby | string           | ISunFa api 1.0.0                                                                                          |
-| success | boolean          | true \| false                                                                                             |
-| code    | string           | response code                                                                                             |
-| message | string           | description of response data                                                                              |
-| payload | ResultStatus\[\] | Every image upload will return an set of ocrResultData, which contain:<br>1. resultId<br>2. result status |
-
-ResultStatus`
-
-| name    | type                                | description                                                        |
-| ------- | ----------------------------------- | ------------------------------------------------------------------ |
-| reultId | string                              | result Id for getting result from `/ocr/process_statue/[resultId]` |
-| status  | "success" \| "inProgress"\| "error" | status of current OCR ResultId                                     |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "upload {numberOfImage} images sucessfully",
-  "payload": [
-    {
-      "resultId": "20240416-001-001",
-      "status": "success"
-    },
-    {
-      "resultId": "20240416-001-002",
-      "status": "inProgress"
-    }
-  ]
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": false,
-  "code":  "400",
-  "message": "upload images fail",
-  "payload": []
-}
-```
-
-# OCR Check Current Analyzing Progress Status
-
-> (This api need to and will be  migrate to microservice)
--  Description: Get current analyzing status of current result by giving `resultId` .
-
-## Request
-### Request url
-
-```
-GET /ocr/[resultId]/process_statue
-```
-
-### Param
-
-| name     | type   | description | require | default   |
-| -------- | ------ | ----------- | ------- | --------- |
-| resultId | string | resultId    | true    | undefined |
-
-### Request Example
-```
-GET /api/v1/app/ocr/20240101-001-001/process_statue
-```
-
-## Response
-### Response Parameters
-
-| name    | type                  | description                         |
-| ------- | --------------------- | ----------------------------------- |
-| powerby | string                | ISunFa api 1.0.0                    |
-| success | boolean               | true \| false                       |
-| code    | string                | response code                       |
-| message | string                | description of response data        |
-| payload | AccountProgressStatus | "success" \| "inProgress"\| "error" |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "OCR analyzing progress status of id:${resultId} return successfully",
-  "payload": "inProgress"
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": false,
-  "code":  "400",
-  "message": "Reason why request has failed",
-}
-```
-
-
-# OCR Get Analyzed Result
-
->  (This api need to migrate to microservice)
-- Description Get Result of Invoice data processed by OCR recognition.
-
-## Request
-### Request url
-```
-GET /ocr/[resultId]/result
-```
-
-### Param
-
-| name     | type   | description | require | default   |
-| -------- | ------ | ----------- | ------- | --------- |
-| resultId | string | resultId    | true    | undedined |
-### Request Example
-```
-GET /api/v1/app/ocr/20240101-001-001/result
-```
-
-## Response
-### Response Parameters
-
-| name    | type                   | description                  |
-| ------- | ---------------------- | ---------------------------- |
-| powerby | string                 | ISunFa api 1.0.0             |
-| success | boolean                | true \| false                |
-| code    | string                 | response code                |
-| message | string                 | description of response data |
-| payload | AccountInvoiceData\[\] | result of ocr analyzing      |
-
- AccountInvoiceData
-
-| name              | type                  | description                                                                                             |
-| ----------------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
-| date              | string (yyyy-mm-dd)   | date of invoice occur                                                                                   |
-| eventType         | "income" \| "expense" | invoice causing imcome or expense                                                                       |
-| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                                      |
-| client            | string                | the company that pay money                                                                              |
-| description       | string                | text to describe why invoice is existed                                                                 |
-| price             | string                | amount of money produce by account                                                                      |
-| tax               | "require" \| "free"   | type of tax this invoice used. It will be either "應稅", “免稅”                                             |
-| taxtaxPercentange | string (0~100)        | percentage of tax this invoice will pay. “零稅率” will be provided "0", but `tax`need to provide `require` |
-| fee               | string                | amount of charge this invoice produce                                                                   |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "OCR analyzing result of id:${resultId} return successfully",
-  "payload": [
-    {
-	  "date": "2024-12-29",
-	  "eventType": "income",
-	  "incomeReason": "勞務收入",
-	  "client": "Isuncloud Limited"
-	  "description": "技術開發軟件與服務, 港幣 120000 * 3.916",
-	  "price": "469920",
-	  "tax": "free",
-	  "taxPercentange": "null",
-	  "fee": "0",
-	}
-  ]
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "400",
-  "message": "Reason why api request failed",
-}
-```
-
 # listClient
 - description: list all clients
 ## Request
@@ -1834,6 +1600,242 @@ AccountLineItem
   "message": "Failed to create event. Invalid data provided.",
 }
 ```
+
+
+# OCR Upload Invoice/Picture
+
+- description: 
+	- Get Invoice Images array, will return a list of OCR `resultId` and `status` of OCR analyzed. 
+	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. If `status` is incomplete, Front end user need to renew result from `/ocr/process_statue/[resultId]` .
+	- If return result `status` is complete,  Front end user need to get result json from `/ocr/result/[resultId]`
+
+## Request
+
+### Request url
+```
+POST /ocr/upload
+```
+### Body
+
+| name     | type     | description                                                                | require | default |
+| -------- | -------- | -------------------------------------------------------------------------- | ------- | ------- |
+| formData | FormData | Need to use `new FormData` to post invoice images (see example down below) | true    | -       |
+
+formData內包含
+
+| name     | type     | description                              | require | default |
+| -------- | -------- | ---------------------------------------- | ------- | ------- |
+| invoices | File\[\] | An array of Invoice To be analyze by ocr | true    | -       |
+### Request Example
+這邊需要使用像是 `FormData` Post `File`格式的檔案。但是後端的接收image的功能還沒有實作，也沒有先檢測是否有上傳圖片，所以可以先不用上傳圖片就可以用 (20240418 Murky)
+```ts
+  const formData = new FormData()
+  formData.append('invoices', [image]) // 這邊放要上傳的array的image
+
+  // send the file to your server and return
+  // the URL of the uploaded image in the response
+  const response = await fetch('/api/v1/app/ocr/upload', {
+    method: 'POST',
+    body: formData
+  })
+```
+
+## Response
+### Response Parameters
+
+| name    | type             | description                                                                                               |
+| ------- | ---------------- | --------------------------------------------------------------------------------------------------------- |
+| powerby | string           | ISunFa api 1.0.0                                                                                          |
+| success | boolean          | true \| false                                                                                             |
+| code    | string           | response code                                                                                             |
+| message | string           | description of response data                                                                              |
+| payload | ResultStatus\[\] | Every image upload will return an set of ocrResultData, which contain:<br>1. resultId<br>2. result status |
+
+ResultStatus`
+
+| name    | type                                | description                                                        |
+| ------- | ----------------------------------- | ------------------------------------------------------------------ |
+| reultId | string                              | result Id for getting result from `/ocr/process_statue/[resultId]` |
+| status  | "success" \| "inProgress"\| "error" | status of current OCR ResultId                                     |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "upload {numberOfImage} images sucessfully",
+  "payload": [
+    {
+      "resultId": "20240416-001-001",
+      "status": "success"
+    },
+    {
+      "resultId": "20240416-001-002",
+      "status": "inProgress"
+    }
+  ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": false,
+  "code":  "400",
+  "message": "upload images fail",
+  "payload": []
+}
+```
+
+# OCR Check Current Analyzing Progress Status
+
+> (This api need to and will be  migrate to microservice)
+-  Description: Get current analyzing status of current result by giving `resultId` .
+
+## Request
+### Request url
+
+```
+GET /ocr/[resultId]/process_statue
+```
+
+### Param
+
+| name     | type   | description | require | default   |
+| -------- | ------ | ----------- | ------- | --------- |
+| resultId | string | resultId    | true    | undefined |
+
+### Request Example
+```
+GET /api/v1/app/ocr/20240101-001-001/process_statue
+```
+
+## Response
+### Response Parameters
+
+| name    | type                  | description                         |
+| ------- | --------------------- | ----------------------------------- |
+| powerby | string                | ISunFa api 1.0.0                    |
+| success | boolean               | true \| false                       |
+| code    | string                | response code                       |
+| message | string                | description of response data        |
+| payload | AccountProgressStatus | "success" \| "inProgress"\| "error" |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "OCR analyzing progress status of id:${resultId} return successfully",
+  "payload": "inProgress"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": false,
+  "code":  "400",
+  "message": "Reason why request has failed",
+}
+```
+
+
+# OCR Get Analyzed Result
+
+>  (This api need to migrate to microservice)
+- Description Get Result of Invoice data processed by OCR recognition.
+
+## Request
+### Request url
+```
+GET /ocr/[resultId]/result
+```
+
+### Param
+
+| name     | type   | description | require | default   |
+| -------- | ------ | ----------- | ------- | --------- |
+| resultId | string | resultId    | true    | undedined |
+### Request Example
+```
+GET /api/v1/app/ocr/20240101-001-001/result
+```
+
+## Response
+### Response Parameters
+
+| name    | type                   | description                  |
+| ------- | ---------------------- | ---------------------------- |
+| powerby | string                 | ISunFa api 1.0.0             |
+| success | boolean                | true \| false                |
+| code    | string                 | response code                |
+| message | string                 | description of response data |
+| payload | AccountInvoiceData\[\] | result of ocr analyzing      |
+
+ AccountInvoiceData
+
+| name              | type                  | description                                                                                             |
+| ----------------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
+| date              | string (yyyy-mm-dd)   | date of invoice occur                                                                                   |
+| eventType         | "income" \| "expense" | invoice causing imcome or expense                                                                       |
+| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                                      |
+| client            | string                | the company that pay money                                                                              |
+| description       | string                | text to describe why invoice is existed                                                                 |
+| price             | string                | amount of money produce by account                                                                      |
+| tax               | "require" \| "free"   | type of tax this invoice used. It will be either "應稅", “免稅”                                             |
+| taxtaxPercentange | string (0~100)        | percentage of tax this invoice will pay. “零稅率” will be provided "0", but `tax`need to provide `require` |
+| fee               | string                | amount of charge this invoice produce                                                                   |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "200",
+  "message": "OCR analyzing result of id:${resultId} return successfully",
+  "payload": [
+    {
+	  "date": "2024-12-29",
+	  "eventType": "income",
+	  "incomeReason": "勞務收入",
+	  "client": "Isuncloud Limited"
+	  "description": "技術開發軟件與服務, 港幣 120000 * 3.916",
+	  "price": "469920",
+	  "tax": "free",
+	  "taxPercentange": "null",
+	  "fee": "0",
+	}
+  ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "ISunFa api 1.0.0",
+  "success": true,
+  "code":  "400",
+  "message": "Reason why api request failed",
+}
+```
+
 
 # listPayment
 - description: list all payment
