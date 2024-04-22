@@ -61,7 +61,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S010004](#deleteSubscriptionById) - `DELETE /subscription/:id`
 - [S011001](#getSubscriptionReceiptById) - `GET /subscription/:id/receipt`
 - [V010001](#list-all-vouchers) - `GET /vouchers`
-- [V011001](#voucher-get-by-id) - `GET /voucher/:id`
+- [V011001](#voucher-get-by-id) - `GET /vouchers/:id`
 - [V012001](#voucher-upload-invoices) - `GET /voucher/upload_invoice`
 - [V013001](#voucher-get-preview-creating-process-state-by-resultid) - `GET /voucher/[resultId]/process_statue`
 - [V013002](#voucher-get-preview-voucher-by-resultid) - `GET /voucher/[resultId]/preview`
