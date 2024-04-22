@@ -18,6 +18,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C010003](#createClient) - `POST /client`
 - [C010004](#updateClientById) - `PUT /client/:id`
 - [C010005](#deleteClientById) - `DELETE /client/:id`
+- [C020001](#get-certificate) - `GET /certificate/:id`
 - [E010001](#upload-event-documentimage) - `POST /events/document/upload`
 - [E010002](#check-events-processing-status) - `GET /events/document/process_status/:resultId`
 - [E010003](#retrieve-processed-event-data) - `GET /events/document/result/:resultId`
