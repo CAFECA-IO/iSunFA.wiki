@@ -67,31 +67,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [V013002](#voucher-get-preview-voucher-by-resultid) - `GET /voucher/[resultId]/preview`
 - [V014001](#voucher-generate) - `POST /voucher`
 
-## URL /api/v1/subject ==> 原 configuration 改成 subject, 與 setting 共用
-1. Get `/all?code=&subject=`
-2. Get `?type=&liquid=`
-3. Post 
-4. PUT `/[:id]`
-5. DELETE `/[:id]`
-
-## URL /api/v1/profit
-1. GET 
-
-## URL /api/v1/employees
-1. Get `?id=`
-2. Get `/departments`
-3. Post 
-4. Delete `?id=`
-5. Put `?id=`
-
-## URL /api/v1/salary
-1. Get `?id=`
-2. Put `?id=`
-
-## URL /api/v1/report
-1. Post `/financial`
-2. Post `/analysis`
-
 # Format
 
 ## BaseUrl = /api/v1
