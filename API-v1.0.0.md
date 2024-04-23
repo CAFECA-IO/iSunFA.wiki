@@ -6135,3 +6135,543 @@ DELETE `/account/1`
         "message": "delete failed",
     }
     ```
+
+# getAllEmployees
+- description: This API provides the functionality to get all employees information.
+## Request
+### Request url
+```typescript
+GET `/employees`
+```
+
+### Query
+| name   | type   | description                                         | required | default |
+| ------ | ------ | --------------------------------------------------- | -------- | ------- |
+| page   | int    | specify the page number of results to return        | no       | 1       |
+| limit  | int    | the maximum number of results to return per page    | no       | 10      |
+
+### Request Example
+```typescript
+GET `/employees?page=2&limit=5`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | response data[] \| null    | array of response data |
+
+### Response data
+| name                | type     | description                                          |
+| ------------------- | -------- | ---------------------------------------------------- |
+| id                  | number   | the employee's id                                    |
+| name                | string   | the employee's name                                  |
+| salary              | number   | the employee's base salary                           |
+| department          | string   | the department the employee belongs to               |
+
+### Response Example
+  - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+          { 
+            "id": 1,
+            "name": "John Doe",
+            "salary": 45000,
+            "department": "Tech Dev",
+          },
+          {
+            "id": 2,
+            "name": "Jane Smith",
+            "salary": 55000,
+            "department": "Product Design",
+          },
+          { 
+            "id": 3,
+            "name": "Bob Brown",
+            "salary": 60000,
+            "department": "Marketing",
+          }
+        ]
+    }
+    ```
+  - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# getAnEmployee
+- description: This API provides the functionality to query specific employee information.
+## Request
+### Request url
+```typescript
+GET `/employees?id=`
+```
+### Query
+| name | type   | description              | required | default |
+| ---- | ------ | ------------------------ | -------- | ------- |
+| id   | number | specific employee number | yes       | -       |
+
+
+### Request Example
+```typescript
+GET `/employees?id=3`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | response data[] \| null    | array of response data |
+
+### Response data
+| name                | type     | description                                          |
+| ------------------- | -------- | ---------------------------------------------------- |
+| id                  | number   | the employee's id                                    |
+| name                | string   | the employee's name                                  |
+| salary              | number   | the employee's base salary                           |
+| department          | string   | the department the employee belongs to               |
+| e_mail              | string   | the employee's email address                         |
+| start_date          | date     | the date the employee started working                |
+| bonus       | number   | bonus received by the employee  |
+| salary_payment_mode | string   | method of salary payment                             |
+| pay_frequency       | string   | frequency of salary payment                          |
+| projects            | string[] | list of projects the employee is involved in         |
+| insurance_payments     | number   | total insurance paid by the employer (eg, labor and health)             |
+| additional_of_total    | number   |  salary + bonus - insurance_payments             |
+
+### Response Example
+ - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+          { 
+            "id": 3,
+            "name": "Bob Brown",
+            "salary": 60000,
+            "department": "Marketing",
+            "email": "bobbrown@example.org",
+            "start_date": "2021-08-10",
+            "bonus": 7500,
+            "salary_payment_mode": "Bank Transfer",
+            "pay_frequency": "Hourly",
+            "projects": ["Project A", "Project B", "Project C"],
+            "insurance_payments": 5500,
+            "additional_of_total": 62000
+          }
+        ]
+    }
+    ```
+  - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# getAllDepartments
+- description: This API provides the functionality to get all departments information.
+## Request
+### Request url
+```typescript
+GET `/employees/departments`
+```
+
+### Request Example
+```typescript
+GET `/employees/departments`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type             | description                  |
+| ------- | ---------------- | ---------------------------- |
+| powerby | string           | iSunFa api 1.0.0             |
+| success | boolean          | true or false                |
+| code    | string           | response code                |
+| message | string           | description of response data |
+| payload | string[] \| null | array of departments         |
+
+### Response Example
+  - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": ["Marketing", "Accounting", "Human Resource", "UI/UX", "PM", "Develop"]
+    }
+    ```
+  - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# CreateAnEmployee
+- description: This API provides the functionality to create a new employee information.
+## Request
+### Request url
+```typescript
+POST `/employees`
+```
+### Body
+| name                | type   | description                            |
+| ------------------- | ------ | -------------------------------------- |
+| name                | string | the employee's name                    |
+| salary              | number | the employee's base salary             |
+| department          | string | the department the employee belongs to |
+| start_date          | date   | the date the employee started working  |
+| bonus               | number | bonus received by the employee         |
+| salary_payment_mode | string | method of salary payment               |
+| pay_frequency       | string | frequency of salary payment            |
+
+
+### Request Example
+```typescript
+POST `/employees`
+
+const body = {
+  name: "Michael Chen",
+  salary: 70000,
+  department: "Engineering",
+  start_date: "2024-04-18", //(當下日期)
+  bonus: 5000,
+  salary_payment_mode: "Cash",
+  pay_frequency: "Monthly"
+}
+
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description the status of the post |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "create employee successful",
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "create employee failed",
+    }
+    ```
+
+# DeleteAnEmployee
+- description: This API provides the functionality to delete an employee information.
+## Request
+### Request url
+```typescript
+DELETE `/employees?id=`
+```
+### Query
+| name | type   | description            | required | default |
+| ---- | ------ | ---------------------- | - | - |
+| id   | number | the id of the employee | yes | - |
+
+
+### Request Example
+```typescript
+DELETE `/employees?id=3`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description the status of the delete |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "delete employee successful",
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "delete employee failed",
+    }
+    ```
+
+# UpdateAnEmployee
+- description: This API provides the functionality to update specific employee information.
+## Request
+### Request url
+```typescript
+PUT `/employees?id=`
+```
+### Query
+| name | type   | description              | required | default |
+| ---- | ------ | ------------------------ | -------- | ------- |
+| id   | number | specific employee number | yes       | -       |
+
+### Body
+| name                | type   | description                            |
+| ------------------- | ------ | -------------------------------------- |
+| name                | string | the employee's name                    |
+| salary              | number | the employee's base salary             |
+| department          | string | the department the employee belongs to |
+| start_date          | date   | the date the employee started working  |
+| bonus               | number | bonus received by the employee         |
+| salary_payment_mode | string | method of salary payment               |
+| pay_frequency       | string | frequency of salary payment            |
+
+
+### Request Example
+```typescript
+PUT `/employees?id=3`
+
+const body = {
+  name: "Tiger",
+  salary: 75000,
+  department: "Engineering",
+  bonus: 5100,
+  salary_payment_mode: "Cash",
+  pay_frequency: "Monthly"
+}
+
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description the update status |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "update employee information successful",
+    }
+    ```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "update employee information failed",
+    }
+    ```
+
+# getEmployeesNamesByDepartments
+- description: This API provides the functionality to get all employees' names by departments.
+## Request
+### Request url
+```typescript
+GET `/salary`
+```
+
+### Request Example
+```typescript
+GET `/salary`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | response data[] \| null    | array of response data |
+
+### Response data
+| name       | type     | description                             |
+| ---------- | -------- | --------------------------------------- |
+| department | string   | the department the employees belongs to |
+| names_ids      | employ data[] | the employees' names  and ids      |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+          { 
+            "department": "Tech Dev",
+            "names_ids": [
+              { "name": "John Doe", "id": 1 },
+              { "name": "Andy", "id": 2 },
+              { "name": "Eva", "id": 3 }
+            ],
+          },
+          {
+            "department": "Product Design",
+            "names_ids": [
+              { "name": "Jane Smith", "id": 4 },
+              { "name": "Paul", "id": 5 }
+            ],
+          },
+          { 
+            "department": "Marketing",
+            "names_ids":[
+              { "name": "Bob Brown", "id": 6 },
+              { "name": "Johnny", "id": 7 },
+              { "name": "Queen", "id": 8 },
+              { "name": "Lion", "id": 9 }
+            ]
+          }
+        ]
+    }
+    ```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# CreateAnSalaryBookkeeping
+- description: This API provides the functionality to create an employee salary bookkeeping.
+## Request
+### Request url
+```typescript
+POST `/salary?id=`
+```
+### Query
+| name | type   | description              | required | default |
+| ---- | ------ | ------------------------ | -------- | ------- |
+| id   | number | specific employee number | yes      | -       |
+
+### Body
+| name        | type   | description                     |
+| ----------- | ------ | ------------------------------- |
+| start_date  | date   | start date of the salary period |
+| end_Date    | date   | end date of the salary period   |
+| description | string | salary description              |
+
+
+### Request Example
+```typescript
+POST `/salary?id=3`
+
+const body = {
+  start_date: 2023/03/01,
+  end_date: 2023/03/31,
+  description: "March salary"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFa api 1.0.0 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description the status of create salary bookkeeping |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "create salary bookkeeping successful",
+    }
+    ```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "create salary bookkeeping failed",
+    }
+    ```
