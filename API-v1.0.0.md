@@ -11,7 +11,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010003](#createAdmin) - `POST /admin`
 - [A010004](#updateAdminById) - `PUT /admin/:id`
 - [A010005](#deleteAdminById) - `DELETE /admin/:id`
-- [A020001](#audit_reports) - `GET /audit_reports`
+- [A020001](#getAuditReports) - `GET /audit_reports`
 - [A030001](#get-accounting-event-details) - `GET /accounting/:id`
 - [C010001](#listClient) - `GET /client`
 - [C010002](#getClientById) - `GET /client/:id`
@@ -4521,7 +4521,7 @@ const body = formData
 }
 ```
 
-# audit_reports
+# getAuditReports
 - description: This API provides the functionality to query financial reports information of various companies.
 ## Request
 ### Request url
@@ -4541,11 +4541,11 @@ GET /audit_reports
 ### Request Example
 - example 1
 ```typescript
-GET `/api/v1/audit_reports`
+GET `/audit_reports`
 ```
 - example 2
 ```typescript
-GET `api/v1/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&search=TSMC`
+GET `/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&search=TSMC`
 ```
 ## Response
 
@@ -4660,17 +4660,17 @@ GET `api/v1/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-
     }
     ```
 
-# GET `/projects/status`
+# getProjectsStatus
 - description: This API provides the functionality to get the status of various projects.
 ## Request
 ### Request url
 ```typescript
-GET `/api/v1/projects/status`
+GET `/projects/status`
 ```
 
 ### Request Example
 ```typescript
-GET `/api/v1/projects/status`
+GET `/projects/status`
 ```
 
 ## Response
@@ -4739,17 +4739,17 @@ GET `/api/v1/projects/status`
     }
     ```
 
-# GET `/projects/value`
+# getProjectsValue
 - Description: This API provides the functionality to retrieve financial details of various projects.
 ## Request
 ### Request URL
 ```typescript
-GET `/api/v1/projects/value`
+GET `/projects/value`
 ```
 
 ### Request Example
 ```typescript
-GET `/api/v1/projects/value`
+GET `/projects/value`
 ```
 
 ## Response
@@ -4819,12 +4819,12 @@ GET `/api/v1/projects/value`
 }
 ```
 
-# GET `/profit`
+# getPeriodProfit
 - description: This API provides the functionality to query total income and expenses within the designed period.
 ## Request
 ### Request url
 ```typescript
-GET `/api/v1/profit`
+GET `/profit`
 ```
 ### Query
 | name   | type   | description          | required | default |
@@ -4835,7 +4835,7 @@ GET `/api/v1/profit`
 ### Request Example
 - example
 ```typescript
-GET `/api/v1/profit`
+GET `/profit`
 ```
 
 ## Response
