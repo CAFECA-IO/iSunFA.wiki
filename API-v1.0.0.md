@@ -5590,3 +5590,548 @@ Body: JSON
   "message": "Reason why request has failed",
 }
 ```
+
+# generateFinancialReport
+- description: This API provides the functionality to create a financial report (Balance Sheet, Income Statement, or Cash Flow Statement).
+## Request
+### Request url
+```typescript
+POST `/report/financial`
+```
+### Body
+| name       | type   | description                                                                     |required|default|
+| ---------- | ------ | ------------------------------------------------------------------------------- |-|-|
+| type       | string | type of financial report (Balance Sheet/ Income Statement/ Cash Flow Statement) |yes|-|
+| language   | string | applied language of the report                                                  |yes|-|
+| start_date | date   | the start date of the report                                                    |yes|-|
+| end_date   | date   | the end date of the report                                                      |yes|-|
+
+
+### Request Example
+```typescript
+POST `/report/financial`
+
+// start date and end date are the same for balance sheet
+const body = {
+  type: "Balance Sheet",
+  language: "English",
+  start_date: 2024-03-31,
+  end_date: 2024-03-31
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                        |
+| ------- | ------- | ---------------------------------- |
+| powerby | string  | iSunFa api 1.0.0                   |
+| success | boolean | true or false                      |
+| code    | string  | response code                      |
+| message | string  | description the status of the post |
+| payload | string  | url link of the report             |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": "http://www.google.com.br"
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# generateAnalysisReport
+- description: This API provides the functionality to create an analysis report (Financial Performance / Cost Analysis / HR Utilization / Forecast Report).
+## Request
+### Request url
+```typescript
+POST `/report/analysis`
+```
+### Body
+| name       | type   | description                                                                                        |required|default|
+| ---------- | ------ | -------------------------------------------------------------------------------------------------- |-|-|
+| type       | string | type of analysis report - Financial Performance / Cost Analysis / HR Utilization / Forecast Report |yes|-|
+| language   | string | applied language of the report                                                                     |yes|-|
+| start_date | date   | the start date of the report                                                                       |yes|-|
+| end_date   | date   | the end date of the report                                                                         |yes|-|
+
+
+### Request Example
+```typescript
+POST `/report/analysis`
+
+const body = {
+  type: "Financial Performance",
+  language: "English",
+  start_date: 2024-02-01,
+  end_date: 2024-03-31
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                        |
+| ------- | ------- | ---------------------------------- |
+| powerby | string  | iSunFa api 1.0.0                   |
+| success | boolean | true or false                      |
+| code    | string  | response code                      |
+| message | string  | description the status of the post |
+| payload | string  | url link of the report             |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": "http://www.google.com.br"
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# getAllAccounts
+- description: This API provides the functionality to get all accounting accounts.
+## Request
+### Request url
+```typescript
+GET `/account/all`
+```
+### Query
+| name    | type   | description                                     | required | default |
+| ------- | ------ | ----------------------------------------------- | -------- | ------- |
+| code    | number | the unique number of the accounting account     | no       | -       |
+| account | string | the accounting account name                     | no       | -       |
+| page    | number | which page of line items you want to get        | no       | 1       |
+| limit   | number | how many line items you want to get in one page | no       | 10      |
+
+### Request Example
+- example 1 
+```typescript
+GET `/account/all`
+```
+- example 2 
+```typescript
+GET `/account/all?code=1103&account="銀行存款"`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type            | description                           |
+| ------- | --------------- | ------------------------------------- |
+| powerby | string          | iSunFa api 1.0.0                      |
+| success | boolean         | true or false                         |
+| code    | string          | response code                         |
+| message | string          | description the status of the request |
+| payload | response data[] | array of response data                |
+
+### Response Data
+| name    | type   | description                        |
+| ------- | ------ | ---------------------------------- |
+| code    | number | the number code of the account     |
+| account | string | the name of the accounting account |
+
+
+### Response Example
+- example 1
+  - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+          {
+            "code": 1103,
+            "account": "銀行存款"
+          },
+          {
+            "code": 1104,
+            "account": "現金"
+          },
+          {
+            "code": 1105,
+            "account": "應收帳款"
+          },
+          {
+            "code": 1106,
+            "account": "預付款項"
+          },
+          {
+            "code": 1107,
+            "account": "存貨"
+          },
+        ]
+    }
+    ```
+  - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+- example 2
+  - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+          {
+            "code": 1103,
+            "account": "銀行存款"
+          },
+        ]
+    }
+    ```
+  - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# getOwnAccounts
+- description: This API provides the functionality to get all already owned accounting accounts in designated type and liquidity.
+## Request
+### Request url
+```typescript
+GET `/account?type=&liquidity=`
+```
+### Query
+| name   | type   | description                | required | default |
+| ------ | ------ | -------------------------- | -------- | ------- |
+| type   | string | asset / liability / equity | yes      | -       |
+| liquidity | string | current / non-current / na     | yes      | -       |
+
+- only asset / liability has to choose liquidity as current or non-current
+
+### Request Example
+```typescript
+GET `/account?type="asset"&liquidity="current"`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type            | description                           |
+| ------- | --------------- | ------------------------------------- |
+| powerby | string          | iSunFa api 1.0.0                      |
+| success | boolean         | true or false                         |
+| code    | string          | response code                         |
+| message | string          | description the status of the request |
+| payload | response data[] | array of response data                |
+
+### Response Data
+| name    | type   | description                          |
+| ------- | ------ | ------------------------------------ |
+|id	|number|	the auto generated id of the created account|
+| code    | number | the number code of the account       |
+| account | string | the name of the accounting account   |
+| amount  | number | the amount of the accounting account |
+
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": [
+          {
+            "id": 1,
+            "code": 1100,
+            "account": "現金及約當現金",
+            "amount": 30000,
+          },
+          {
+            "id": 2,
+            "code": 1310,
+            "account": "存貨",
+            "amount": 2200000,
+          }, 
+          {
+            "id": 3,
+            "code": 1180,
+            "account": "應收款項",
+            "amount": 530000,
+          },
+        ]
+    }
+    ```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
+
+# createNewAccountingAccount
+- description: This API provides the functionality to create a new accounting account.
+## Request
+### Request url
+```typescript
+POST `/account`
+```
+### Body
+| name      | type   | description                               | required | default |
+| --------- | ------ | ----------------------------------------- | -------- | ------- |
+| type      | string | asset / liability / equity                | yes      | -       |
+| liquidity | string | current / non-current / na                | yes      | -       |
+| account   | string | the name of the accounting account        | yes      | -       |
+| code      | string | the code number of the accounting account | yes      | -       |
+| name      | string | teh note of the accounting account        | yes      | -       |
+
+### Request Example
+```typescript
+POST `/account`
+
+const body = {
+  "type": "asset",
+  "liquidity": "current",
+  "account": "cash",
+  "code": "1103-1",
+  "name": "Taiwan Bank"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type            | description                           |
+| ------- | --------------- | ------------------------------------- |
+| powerby | string          | iSunFa api 1.0.0                      |
+| success | boolean         | true or false                         |
+| code    | string          | response code                         |
+| message | string          | description the status of the post |
+| payload | response data[] | array of response data                |
+
+### Response Data
+| name      | type   | description                                  |
+| --------- | ------ | -------------------------------------------- |
+| id        | number | the auto generated id of the created account |
+| type      | string | asset / liability / equity                   |
+| liquidity | string | current / non-current / na                   |
+| account   | string | the name of the accounting account           |
+| code      | string | the code number of the accounting account    |
+| name      | string | the note of the accounting account           |
+
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "create successful",
+        "payload": [
+          { 
+            "id": 1,
+            "type": "asset",
+            "liquidity": "current",
+            "account": "cash",
+            "code": "1103-1",
+            "name": "Taiwan Bank"
+          },
+        ]
+    }
+    ```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "create failed",
+        "payload": null
+    }
+    ```
+
+# updateOwnAccountInfoById
+- description: This API provides the functionality to update the information of owned account.
+## Request
+### Request url
+```typescript
+PUT `/account/[:id]`
+```
+
+### Param
+| name | type   | description                                  | required | default |
+| ---- | ------ | -------------------------------------------- | -------- | ------- |
+| id   | number | the auto generated id of the created account | yes      | -       |
+
+### Body
+| name      | type   | description                               | required | default |
+| --------- | ------ | ----------------------------------------- | -------- | ------- |
+| type      | string | asset / liability / equity                | yes      | -       |
+| liquidity | string | current / non-current / na                | yes      | -       |
+| account   | string | the name of the accounting account        | yes      | -       |
+| code      | string | the code number of the accounting account | yes      | -       |
+| name      | string | teh note of the accounting account        | yes      | -       |
+
+### Request Example
+```typescript
+PUT `/account/1`
+
+const body = {
+  "type": "asset",
+  "liquidity": "non-current",
+  "account": "cash",
+  "code": "1103-2",
+  "name": "Sun Bank"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type            | description                           |
+| ------- | --------------- | ------------------------------------- |
+| powerby | string          | iSunFa api 1.0.0                      |
+| success | boolean         | true or false                         |
+| code    | string          | response code                         |
+| message | string          | description the status of the put |
+| payload | response data[] | array of response data                |
+
+### Response Data
+| name      | type   | description                                  |
+| --------- | ------ | -------------------------------------------- |
+| id        | number | the auto generated id of the created account |
+| type      | string | asset / liability / equity                   |
+| liquidity | string | current / non-current / na                   |
+| account   | string | the name of the accounting account           |
+| code      | string | the code number of the accounting account    |
+| name      | string | teh note of the accounting account           |
+
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "update successful",
+        "payload": [
+          { 
+            "id": 1,
+            "type": "asset",
+            "liquidity": "non-current",
+            "account": "cash",
+            "code": "1103-2",
+            "name": "Sun Bank"
+          },
+        ]
+    }
+    ```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "update failed",
+        "payload": null
+    }
+    ```
+
+# deleteOwnAccountById
+- description: This API provides the functionality to delete an owned account.
+## Request
+### Request url
+```typescript
+DELETE `/account/[:id]`
+```
+### Param
+| name | type   | description                                  | required | default |
+| ---- | ------ | -------------------------------------------- | -------- | ------- |
+| id   | number | the auto generated id of the created account | yes      | -       |
+
+### Request Example
+```typescript
+DELETE `/account/1`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type            | description                           |
+| ------- | --------------- | ------------------------------------- |
+| powerby | string          | iSunFa api 1.0.0                      |
+| success | boolean         | true or false                         |
+| code    | string          | response code                         |
+| message | string          | description the status of the delete |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": true,
+        "code":  "200",
+        "message": "delete successful",
+    }
+    ```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFa api 1.0.0",
+        "success": false,
+        "code":  "400",
+        "message": "delete failed",
+    }
+    ```
