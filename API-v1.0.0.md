@@ -5608,8 +5608,8 @@ POST `/report/financial`
 const body = {
   type: "Balance Sheet",
   language: "English",
-  start_date: 2024-03-31,
-  end_date: 2024-03-31
+  start_date: "2024-03-31",
+  end_date: "2024-03-31"
 }
 ```
 
@@ -5671,8 +5671,8 @@ POST `/report/analysis`
 const body = {
   type: "Financial Performance",
   language: "English",
-  start_date: 2024-02-01,
-  end_date: 2024-03-31
+  start_date: "2024-02-01",
+  end_date: "2024-03-31"
 }
 ```
 
