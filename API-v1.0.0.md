@@ -55,6 +55,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P023002](#get-property-management) - `GET /projects/property_management/:id`
 - [P023003](#put-property-management) - `GET /projects/property_management/:id`
 - [P010004](#deletePaymentByid) - `DELETE /payment/:id`
+- [R011001] (#generateFinancialReport) - `POST /report/financial`
+- [R012001] (#generateAnalysisReport) - `POST /report/analysis`
 - [S010001](#listSubscription) - `GET /subscription`
 - [S010002](#createSubscription) - `POST /subscription`
 - [S010003](#updateSubscriptionById) - `PUT /subscription/:id`
