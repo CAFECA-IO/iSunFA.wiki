@@ -6632,8 +6632,8 @@ POST `/salary?id=`
 POST `/salary?id=3`
 
 const body = {
-  start_date: 2023-03-01,
-  end_date: 2023-03-31,
+  start_date: "2023-03-01",
+  end_date: "2023-03-31",
   description: "March salary"
 }
 ```
