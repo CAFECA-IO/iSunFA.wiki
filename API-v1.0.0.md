@@ -60,6 +60,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S010003](#updateSubscriptionById) - `PUT /subscription/:id`
 - [S010004](#deleteSubscriptionById) - `DELETE /subscription/:id`
 - [S011001](#getSubscriptionReceiptById) - `GET /subscription/:id/receipt`
+- [S020001](#getEmployeesNamesByDepartments) - `GET /salary`
+- [S020002](#CreateAnSalaryBookkeeping) - `POST /salary?id=`
 - [V010001](#list-all-vouchers) - `GET /vouchers`
 - [V011001](#voucher-get-by-id) - `GET /vouchers/:id`
 - [V012001](#voucher-upload-invoices) - `GET /voucher/upload_invoice`
