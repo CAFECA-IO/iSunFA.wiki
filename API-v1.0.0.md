@@ -42,6 +42,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010001](#listPayment) - `GET /payment`
 - [P010002](#getPaymentByid) - `GET /payment/:id`
 - [P010003](#createPayment) - `POST /payment`
+- [P010004](#deletePaymentByid) - `DELETE /payment/:id`
 - [P020001](#list-all-projects) - `GET /projects`
 - [P020002](#add-new-project) - `POST /projects`
 - [P021001](#get-project-financial-values) - `GET /projects/:id/values`
@@ -54,7 +55,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P023001](#post-property-management) - `POST /projects/property_management`
 - [P023002](#get-property-management) - `GET /projects/property_management/:id`
 - [P023003](#put-property-management) - `GET /projects/property_management/:id`
-- [P010004](#deletePaymentByid) - `DELETE /payment/:id`
+- [P024001](#getProjectsStatus) - `GET /projects/status`
+- [P025001](#getProjectsValue) - `GET /projects/value`
+- [P030001] (#getPeriodProfit) - `GET /profit`
 - [R011001](#generateFinancialReport) - `POST /report/financial`
 - [R012001](#generateAnalysisReport) - `POST /report/analysis`
 - [S010001](#listSubscription) - `GET /subscription`
