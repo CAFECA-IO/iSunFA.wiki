@@ -13,6 +13,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010005](#deleteAdminById) - `DELETE /admin/:id`
 - [A020001](#getAuditReports) - `GET /audit_reports`
 - [A030001](#get-accounting-event-details) - `GET /accounting/:id`
+- [A040001](#getOwnAccounts) - `GET /account?type=&liquidity=`
+- [A040002](#createNewAccountingAccount) - `POST /account`
+- [A040003](#updateOwnAccountInfoById) - `PUT /account/[:id]`
+- [A040004](#deleteOwnAccountById) - `DELETE /account/[:id]`
+- [A041001](#getAllAccounts) - `GET /account/all`
 - [C010001](#listClient) - `GET /client`
 - [C010002](#getClientById) - `GET /client/:id`
 - [C010003](#createClient) - `POST /client`
@@ -30,14 +35,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E010002](#check-events-processing-status) - `GET /events/document/process_status/:resultId`
 - [E010003](#retrieve-processed-event-data) - `GET /events/document/result/:resultId`
 - [E020001](#post-incomeexpense-event) - `POST /events/add`
-
 - [E030001](#getAllEmployees) - `GET /employees`
 - [E030002](#getAnEmployee) - `GET /employees?id=`
 - [E030003](#CreateAnEmployee) - `POST /employees`
 - [E030004](#DeleteAnEmployee) - `DELETE /employees?id=`
 - [E030005](#UpdateAnEmployee) - `PUT /employees?id=`
 - [E031001](#getAllDepartments) - `GET /employees/departments`
-
 - [I010001](#get-invoice) - `GET /invoice/:id`
 - [K011001](#authorityKYC) - `POST /kyc/authority`
 - [K012001](#entityKYC) - `POST /kyc/entity`
