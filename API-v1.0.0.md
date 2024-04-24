@@ -30,6 +30,14 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E010002](#check-events-processing-status) - `GET /events/document/process_status/:resultId`
 - [E010003](#retrieve-processed-event-data) - `GET /events/document/result/:resultId`
 - [E020001](#post-incomeexpense-event) - `POST /events/add`
+
+- [E030001](#getAllEmployees) - `GET /employees`
+- [E030002](#getAnEmployee) - `GET /employees?id=`
+- [E030003](#CreateAnEmployee) - `POST /employees`
+- [E030004](#DeleteAnEmployee) - `DELETE /employees?id=`
+- [E030005](#UpdateAnEmployee) - `PUT /employees?id=`
+- [E031001](#getAllDepartments) - `GET /employees/departments`
+
 - [I010001](#get-invoice) - `GET /invoice/:id`
 - [K011001](#authorityKYC) - `POST /kyc/authority`
 - [K012001](#entityKYC) - `POST /kyc/entity`
