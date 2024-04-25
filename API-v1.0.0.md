@@ -6491,6 +6491,7 @@ const body = {
   name: "Tiger",
   salary: 75000,
   department: "Engineering",
+  start_date: "2021-08-10"
   bonus: 5100,
   salary_payment_mode: "Cash",
   pay_frequency: "Monthly"
