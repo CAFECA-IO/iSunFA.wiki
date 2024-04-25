@@ -6247,7 +6247,7 @@ GET `/employees?id=3`
 | name                | string   | the employee's name                                  |
 | salary              | number   | the employee's base salary                           |
 | department          | string   | the department the employee belongs to               |
-| e_mail              | string   | the employee's email address                         |
+| email              | string   | the employee's email address                         |
 | start_date          | date     | the date the employee started working                |
 | bonus       | number   | bonus received by the employee  |
 | salary_payment_mode | string   | method of salary payment                             |
