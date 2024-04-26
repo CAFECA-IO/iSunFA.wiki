@@ -6433,7 +6433,7 @@ DELETE `/employees?id=3`
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description the status of the delete |
