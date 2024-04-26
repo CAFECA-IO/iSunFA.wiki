@@ -4546,7 +4546,7 @@ GET `/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sea
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
@@ -4569,7 +4569,7 @@ GET `/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sea
     - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -4601,7 +4601,7 @@ GET `/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sea
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -4613,7 +4613,7 @@ GET `/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sea
     - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -4645,7 +4645,7 @@ GET `/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sea
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -4672,7 +4672,7 @@ GET `/projects/status`
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
@@ -4688,7 +4688,7 @@ GET `/projects/status`
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -4724,7 +4724,7 @@ GET `/projects/status`
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -4751,7 +4751,7 @@ GET `/projects/value`
 
 | Name     | Type      | Description               |
 | -------- | --------- | ------------------------- |
-| powerby | string    | iSunFa api 1.0.0          |
+| powerby | string    | iSunFA v0.1.2+50          |
 | success  | boolean   | true or false             |
 | code     | string    | response code             |
 | message  | string    | description of response data |
@@ -4768,7 +4768,7 @@ GET `/projects/value`
 - 成功的回傳
 ```json
 {
-    "powerby": "iSunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": true,
     "code":  "200",
     "message": "request successful",
@@ -4804,7 +4804,7 @@ GET `/projects/value`
 - 失敗的回傳
 ```json
 {
-    "powerby": "iSunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": false,
     "code":  "400",
     "message": "bad request",
@@ -4837,7 +4837,7 @@ GET `/profit`
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
@@ -4854,7 +4854,7 @@ GET `/profit`
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -5021,7 +5021,7 @@ GET `/profit`
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -5619,7 +5619,7 @@ const body = {
 
 | name    | type    | description                        |
 | ------- | ------- | ---------------------------------- |
-| powerby | string  | iSunFa api 1.0.0                   |
+| powerby | string  | iSunFA v0.1.2+50                   |
 | success | boolean | true or false                      |
 | code    | string  | response code                      |
 | message | string  | description the status of the post |
@@ -5629,7 +5629,7 @@ const body = {
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -5640,7 +5640,7 @@ const body = {
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -5682,7 +5682,7 @@ const body = {
 
 | name    | type    | description                        |
 | ------- | ------- | ---------------------------------- |
-| powerby | string  | iSunFa api 1.0.0                   |
+| powerby | string  | iSunFA v0.1.2+50                   |
 | success | boolean | true or false                      |
 | code    | string  | response code                      |
 | message | string  | description the status of the post |
@@ -5692,7 +5692,7 @@ const body = {
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -5703,7 +5703,7 @@ const body = {
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -5742,7 +5742,7 @@ GET `/account/all?code=1103&account="銀行存款"`
 
 | name    | type            | description                           |
 | ------- | --------------- | ------------------------------------- |
-| powerby | string          | iSunFa api 1.0.0                      |
+| powerby | string          | iSunFA v0.1.2+50                      |
 | success | boolean         | true or false                         |
 | code    | string          | response code                         |
 | message | string          | description the status of the request |
@@ -5760,7 +5760,7 @@ GET `/account/all?code=1103&account="銀行存款"`
   - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -5792,7 +5792,7 @@ GET `/account/all?code=1103&account="銀行存款"`
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -5803,7 +5803,7 @@ GET `/account/all?code=1103&account="銀行存款"`
   - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -5819,7 +5819,7 @@ GET `/account/all?code=1103&account="銀行存款"`
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -5853,7 +5853,7 @@ GET `/account?type="asset"&liquidity="current"`
 
 | name    | type            | description                           |
 | ------- | --------------- | ------------------------------------- |
-| powerby | string          | iSunFa api 1.0.0                      |
+| powerby | string          | iSunFA v0.1.2+50                      |
 | success | boolean         | true or false                         |
 | code    | string          | response code                         |
 | message | string          | description the status of the request |
@@ -5872,7 +5872,7 @@ GET `/account?type="asset"&liquidity="current"`
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -5901,7 +5901,7 @@ GET `/account?type="asset"&liquidity="current"`
 - 失敗的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -5944,7 +5944,7 @@ const body = {
 
 | name    | type            | description                           |
 | ------- | --------------- | ------------------------------------- |
-| powerby | string          | iSunFa api 1.0.0                      |
+| powerby | string          | iSunFA v0.1.2+50                      |
 | success | boolean         | true or false                         |
 | code    | string          | response code                         |
 | message | string          | description the status of the post |
@@ -5965,7 +5965,7 @@ const body = {
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "create successful",
@@ -5984,7 +5984,7 @@ const body = {
 - 失敗的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "create failed",
@@ -6033,7 +6033,7 @@ const body = {
 
 | name    | type            | description                           |
 | ------- | --------------- | ------------------------------------- |
-| powerby | string          | iSunFa api 1.0.0                      |
+| powerby | string          | iSunFA v0.1.2+50                      |
 | success | boolean         | true or false                         |
 | code    | string          | response code                         |
 | message | string          | description the status of the put |
@@ -6054,7 +6054,7 @@ const body = {
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "update successful",
@@ -6073,7 +6073,7 @@ const body = {
 - 失敗的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "update failed",
@@ -6104,7 +6104,7 @@ DELETE `/account/1`
 
 | name    | type            | description                           |
 | ------- | --------------- | ------------------------------------- |
-| powerby | string          | iSunFa api 1.0.0                      |
+| powerby | string          | iSunFA v0.1.2+50                      |
 | success | boolean         | true or false                         |
 | code    | string          | response code                         |
 | message | string          | description the status of the delete |
@@ -6113,7 +6113,7 @@ DELETE `/account/1`
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "delete successful",
@@ -6122,7 +6122,7 @@ DELETE `/account/1`
 - 失敗的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "delete failed",
@@ -6154,7 +6154,7 @@ GET `/employees?page=2&limit=5`
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
@@ -6172,7 +6172,7 @@ GET `/employees?page=2&limit=5`
   - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -6202,7 +6202,7 @@ GET `/employees?page=2&limit=5`
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -6234,7 +6234,7 @@ GET `/employees?id=3`
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
@@ -6260,7 +6260,7 @@ GET `/employees?id=3`
  - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -6286,7 +6286,7 @@ GET `/employees?id=3`
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -6313,7 +6313,7 @@ GET `/employees/departments`
 
 | name    | type             | description                  |
 | ------- | ---------------- | ---------------------------- |
-| powerby | string           | iSunFa api 1.0.0             |
+| powerby | string           | iSunFA v0.1.2+50             |
 | success | boolean          | true or false                |
 | code    | string           | response code                |
 | message | string           | description of response data |
@@ -6323,7 +6323,7 @@ GET `/employees/departments`
   - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -6334,7 +6334,7 @@ GET `/employees/departments`
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -6383,7 +6383,7 @@ const body = {
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description the status of the post |
@@ -6392,7 +6392,7 @@ const body = {
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "create employee successful",
@@ -6402,7 +6402,7 @@ const body = {
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "create employee failed",
@@ -6442,7 +6442,7 @@ DELETE `/employees?id=3`
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "delete employee successful",
@@ -6452,7 +6452,7 @@ DELETE `/employees?id=3`
 
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "delete employee failed",
@@ -6505,7 +6505,7 @@ const body = {
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description the update status |
@@ -6514,7 +6514,7 @@ const body = {
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "update employee information successful",
@@ -6523,7 +6523,7 @@ const body = {
 - 失敗的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "update employee information failed",
@@ -6549,7 +6549,7 @@ GET `/salary`
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
@@ -6565,7 +6565,7 @@ GET `/salary`
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "request successful",
@@ -6600,7 +6600,7 @@ GET `/salary`
 - 失敗的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "bad request",
@@ -6645,7 +6645,7 @@ const body = {
 
 | name     | type      | description |
 | -------- | --------- | ----------- |
-| powerby  | string    | iSunFa api 1.0.0 |
+| powerby  | string    | iSunFA v0.1.2+50 |
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description the status of create salary bookkeeping |
@@ -6654,7 +6654,7 @@ const body = {
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
         "message": "create salary bookkeeping successful",
@@ -6663,7 +6663,7 @@ const body = {
 - 失敗的回傳
     ```json
     {
-        "powerby": "iSunFa api 1.0.0",
+        "powerby": "iSunFA v0.1.2+50",
         "success": false,
         "code":  "400",
         "message": "create salary bookkeeping failed",
