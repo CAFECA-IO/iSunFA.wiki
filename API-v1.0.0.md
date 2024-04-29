@@ -17,7 +17,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040002](#createNewAccountingAccount) - `POST /account`
 - [A040003](#updateOwnAccountInfoById) - `PUT /account/[:id]`
 - [A040004](#deleteOwnAccountById) - `DELETE /account/[:id]`
-- [A041001](#getAllAccounts) - `GET /account/all`
+- [A041001](#getAllAccounts) - `GET /account`
 - [C010001](#listClient) - `GET /client`
 - [C010002](#getClientById) - `GET /client/:id`
 - [C010003](#createClient) - `POST /client`
@@ -5716,7 +5716,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-GET `/account/all`
+GET `/account`
 ```
 ### Query
 | name    | type   | description                                     | required | default |
@@ -5729,11 +5729,11 @@ GET `/account/all`
 ### Request Example
 - example 1 
 ```typescript
-GET `/account/all`
+GET `/account`
 ```
 - example 2 
 ```typescript
-GET `/account/all?code=1103&account="銀行存款"`
+GET `/account?code=1103&account="銀行存款"`
 ```
 
 ## Response
