@@ -12,7 +12,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010004](#updateAdminById) - `PUT /company/:id/admin/:id`
 - [A010005](#deleteAdminById) - `DELETE /company/:id/admin/:id`
 - [A020001](#getAuditReports) - `GET /audit_reports`
-- [A030001](#get-accounting-event-details) - `GET /company/:id/accounting/:id`
+- [A030001](#getAccountingEventDetails) - `GET /company/:id/accounting/:id`
 - [A040001](#getOwnAccounts) - `GET /company/:id/account?type=&liquidity=`
 - [A040002](#createNewAccountingAccount) - `POST /company/:id/account`
 - [A040003](#updateOwnAccountInfoById) - `PUT /company/:id/account/:id`
@@ -23,49 +23,49 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C010003](#createClient) - `POST /company/:id/client`
 - [C010004](#updateClientById) - `PUT /company/:id/client/:id`
 - [C010005](#deleteClientById) - `DELETE /company/:id/client/:id`
-- [C020001](#get-certificate) - `GET /company/:id/certificate/:id`
-- [C030001](#list-contracts) - `GET /company/:id/contracts`
-- [C030002](#post-create-contract) - `POST /company/:id/contracts`
-- [C030003](#put-update-contract) - `PUT /company/:id/contracts/:contractId`
-- [C031001](#get-contract--data) - `GET /company/:id/contracts/document/result/:resultId`
-- [C031002](#post-upload-contract-documentimage) - `POST /company/:id/contracts/document/upload`
-- [C031003](#get-contract-ocr-processing-status) - `GET /company/:id/contracts/document/process_status/:resultId`
-- [C031004](#get-contract-ocr-processed-data) - `GET /company/:id/contracts/document/result/:resultId`
-- [E010001](#upload-event-documentimage) - `POST /company/:id/events/document/upload`
-- [E010002](#check-events-processing-status) - `GET /company/:id/events/document/process_status/:resultId`
-- [E010003](#retrieve-processed-event-data) - `GET /company/:id/events/document/result/:resultId`
-- [E020001](#post-incomeexpense-event) - `POST /company/:id/events/add`
+- [C020001](#getCertificate) - `GET /company/:id/certificate/:id`
+- [C030001](#listContracts) - `GET /company/:id/contracts`
+- [C030002](#createContract) - `POST /company/:id/contracts`
+- [C030003](#updateContract) - `PUT /company/:id/contracts/:contractId`
+- [C031001](#getContractData) - `GET /company/:id/contracts/document/result/:resultId`
+- [C031002](#uploadContractDocumentimage) - `POST /company/:id/contracts/document/upload`
+- [C031003](#getContractOcrProcessingStatus) - `GET /company/:id/contracts/document/process_status/:resultId`
+- [C031004](#getContractOcrProcessedData) - `GET /company/:id/contracts/document/result/:resultId`
+- [E010001](#uploadEventDocumentImage) - `POST /company/:id/events/document/upload`
+- [E010002](#getEventsProcessingStatus) - `GET /company/:id/events/document/process_status/:resultId`
+- [E010003](#getProcessedEventData) - `GET /company/:id/events/document/result/:resultId`
+- [E020001](#createIncomeExpenseEvent) - `POST /company/:id/events/add`
 - [E030001](#getAllEmployees) - `GET /company/:id/employees`
 - [E030002](#getAnEmployee) - `GET /company/:id/employees?id=`
 - [E030003](#CreateAnEmployee) - `POST /company/:id/employees`
 - [E030004](#DeleteAnEmployee) - `DELETE /company/:id/employees?id=`
 - [E030005](#UpdateAnEmployee) - `PUT /company/:id/employees?id=`
 - [E031001](#getAllDepartments) - `GET /company/:id/employees/departments`
-- [I010001](#get-invoice) - `GET /company/:id/invoice/:id`
+- [I010001](#getInvoice) - `GET /company/:id/invoice/:id`
 - [K011001](#authorityKYC) - `POST /company/:id/kyc/authority`
 - [K012001](#entityKYC) - `POST /company/:id/kyc/entity`
 - [L010001](#login) - `POST /login`
-- [L020001](#list-all-line-items) - `GET /company/:id/line_items`
-- [L020002](#line-items-get-by-lineitemid) - `GET /company/:id/line_items/:lineItemId`
-- [O010001](#ocr-upload-invoicepicture) - `POST /company/:id/ocr/upload`
-- [O011001](#ocr-check-current-analyzing-progress-status) - `GET /company/:id/ocr/:resultId/process_statue`
-- [O011002](#ocr-get-analyzed-result) - `GET /company/:id/ocr/:resultId/result`
+- [L020001](#listAllLineItems) - `GET /company/:id/line_items`
+- [L020002](#getLineItemsByLineItemId) - `GET /company/:id/line_items/:lineItemId`
+- [O010001](#OcrUploadInvoicePicture) - `POST /company/:id/ocr/upload`
+- [O011001](#OcrCheckCurrentAnalyzingProgressStatus) - `GET /company/:id/ocr/:resultId/process_statue`
+- [O011002](#OcrGetAnalyzedResult) - `GET /company/:id/ocr/:resultId/result`
 - [P010001](#listPayment) - `GET /company/:id/payment`
 - [P010002](#getPaymentByid) - `GET /company/:id/payment/:id`
 - [P010003](#createPayment) - `POST /company/:id/payment`
 - [P010004](#deletePaymentByid) - `DELETE /company/:id/payment/:id`
-- [P020001](#list-all-projects) - `GET /company/:id/projects`
-- [P020002](#add-new-project) - `POST /company/:id/projects`
-- [P021001](#get-project-financial-values) - `GET /company/:id/projects/:id/values`
-- [P021002](#get-project-cases-count) - `GET /company/:id/projects/:id/cases_count`
-- [P021003](#get-project-progress-and-milestone) - `GET /company/:id/projects/:id/progress`
-- [P021004](#get-project-sales-data) - `GET /company/:id/projects/:id/sales`
-- [P021005](#get-project-worker-involvement-rate) - `GET /company/:id/projects/:id/worker_rate`
-- [P021006](#get-project-contracts) - `GET /company/:id/projects/:id/contracts`
-- [P021007](#get-project-accounting-events) - `GET /company/:id/projects/:id/accounting`
-- [P023001](#post-property-management) - `POST /company/:id/projects/property_management`
-- [P023002](#get-property-management) - `GET /company/:id/projects/property_management/:id`
-- [P023003](#put-property-management) - `GET /company/:id/projects/property_management/:id`
+- [P020001](#listAllProjects) - `GET /company/:id/projects`
+- [P020002](#AddNewProject) - `POST /company/:id/projects`
+- [P021001](#getProjectFinancialValues) - `GET /company/:id/projects/:id/values`
+- [P021002](#getProjectCasesCount) - `GET /company/:id/projects/:id/cases_count`
+- [P021003](#getProjectProgressAndMilestone) - `GET /company/:id/projects/:id/progress`
+- [P021004](#getProjectSalesData) - `GET /company/:id/projects/:id/sales`
+- [P021005](#geProjectWorkerInvolvementRate) - `GET /company/:id/projects/:id/worker_rate`
+- [P021006](#getProjectContracts) - `GET /company/:id/projects/:id/contracts`
+- [P021007](#getProjectAccountingEvents) - `GET /company/:id/projects/:id/accounting`
+- [P023001](#createPropertyManagement) - `POST /company/:id/projects/property_management`
+- [P023002](#getPropertyManagement) - `GET /company/:id/projects/property_management/:id`
+- [P023003](#updatePropertyManagement) - `PUT /company/:id/projects/property_management/:id`
 - [P024001](#getProjectsStatus) - `GET /company/:id/projects/status`
 - [P025001](#getProjectsValue) - `GET /company/:id/projects/value`
 - [P030001](#getPeriodProfit) - `GET /company/:id/profit`
@@ -78,12 +78,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S011001](#getSubscriptionReceiptById) - `GET /company/:id/subscription/:id/receipt`
 - [S020001](#getEmployeesNamesByDepartments) - `GET /company/:id/salary`
 - [S020002](#CreateAnSalaryBookkeeping) - `POST /company/:id/salary?id=`
-- [V010001](#list-all-vouchers) - `GET /company/:id/vouchers`
-- [V011001](#voucher-get-by-id) - `GET /company/:id/vouchers/:id`
-- [V012001](#voucher-upload-invoices) - `GET /company/:id/voucher/upload_invoice`
-- [V013001](#voucher-get-preview-creating-process-state-by-resultid) - `GET /company/:id/voucher/:resultId/process_statue`
-- [V013002](#voucher-get-preview-voucher-by-resultid) - `GET /company/:id/voucher/:resultId/preview`
-- [V014001](#voucher-generate) - `POST /company/:id/voucher`
+- [V010001](#listAllVouchers) - `GET /company/:id/vouchers`
+- [V011001](#voucherGetById) - `GET /company/:id/vouchers/:id`
+- [V012001](#voucherUploadInvoices) - `GET /company/:id/voucher/upload_invoice`
+- [V013001](#voucherGetPreviewCreatingProcessStateByResultId) - `GET /company/:id/voucher/:resultId/process_statue`
+- [V013002](#voucherGetPreviewVoucherByResultId) - `GET /company/:id/voucher/:resultId/preview`
+- [V014001](#voucherGenerate) - `POST /company/:id/voucher`
 
 # Format
 
@@ -699,7 +699,7 @@ DELETE /company/1/client/2
 }
 ```
 
-# GET Certificate
+# getCertificate
 
 ## Description
 Retrieve an image of a specific certificate （會計憑證等).
@@ -1504,7 +1504,7 @@ AccountLineItems
 ```
 
 
-# Get Accounting Event Details
+# getAccountingEventDetails
 
 - Description: Retrieve detailed information about a single accounting event by its unique identifier.
 
