@@ -15,8 +15,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A030001](#get-accounting-event-details) - `GET /company/:id/accounting/:id`
 - [A040001](#getOwnAccounts) - `GET /company/:id/account?type=&liquidity=`
 - [A040002](#createNewAccountingAccount) - `POST /company/:id/account`
-- [A040003](#updateOwnAccountInfoById) - `PUT /company/:id/account/[:id]`
-- [A040004](#deleteOwnAccountById) - `DELETE /company/:id/account/[:id]`
+- [A040003](#updateOwnAccountInfoById) - `PUT /company/:id/account/:id`
+- [A040004](#deleteOwnAccountById) - `DELETE /company/:id/account/:id`
 - [A050001](#getPublicAccounts) - `GET /account_public`
 - [C010001](#listClient) - `GET /company/:id/client`
 - [C010002](#getClientById) - `GET /company/:id/client/:id`
@@ -46,10 +46,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [K012001](#entityKYC) - `POST /company/:id/kyc/entity`
 - [L010001](#login) - `POST /login`
 - [L020001](#list-all-line-items) - `GET /company/:id/line_items`
-- [L020002](#line-items-get-by-lineitemid) - `GET /company/:id/line_items/[lineItemId]`
+- [L020002](#line-items-get-by-lineitemid) - `GET /company/:id/line_items/:lineItemId`
 - [O010001](#ocr-upload-invoicepicture) - `POST /company/:id/ocr/upload`
-- [O011001](#ocr-check-current-analyzing-progress-status) - `GET /company/:id/ocr/[resultId]/process_statue`
-- [O011002](#ocr-get-analyzed-result) - `GET /company/:id/ocr/[resultId]/result`
+- [O011001](#ocr-check-current-analyzing-progress-status) - `GET /company/:id/ocr/:resultId/process_statue`
+- [O011002](#ocr-get-analyzed-result) - `GET /company/:id/ocr/:resultId/result`
 - [P010001](#listPayment) - `GET /company/:id/payment`
 - [P010002](#getPaymentByid) - `GET /company/:id/payment/:id`
 - [P010003](#createPayment) - `POST /company/:id/payment`
@@ -81,8 +81,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [V010001](#list-all-vouchers) - `GET /company/:id/vouchers`
 - [V011001](#voucher-get-by-id) - `GET /company/:id/vouchers/:id`
 - [V012001](#voucher-upload-invoices) - `GET /company/:id/voucher/upload_invoice`
-- [V013001](#voucher-get-preview-creating-process-state-by-resultid) - `GET /company/:id/voucher/[resultId]/process_statue`
-- [V013002](#voucher-get-preview-voucher-by-resultid) - `GET /company/:id/voucher/[resultId]/preview`
+- [V013001](#voucher-get-preview-creating-process-state-by-resultid) - `GET /company/:id/voucher/:resultId/process_statue`
+- [V013002](#voucher-get-preview-voucher-by-resultid) - `GET /company/:id/voucher/:resultId/preview`
 - [V014001](#voucher-generate) - `POST /company/:id/voucher`
 
 # Format
@@ -291,7 +291,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-GET /line_items/[lineItemId]
+GET /line_items/:lineItemId
 ```
 ### Parameters
 | name      | type   | description | require | default   |
@@ -2363,8 +2363,8 @@ The response will be the image file itself, not a JSON object.
 
 - description: 
 	- Get Invoice Images array, will return a list of OCR `resultId` and `status` of OCR analyzed. 
-	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. If `status` is incomplete, Front end user need to renew result from `/ocr/process_statue/[resultId]` .
-	- If return result `status` is complete,  Front end user need to get result json from `/ocr/result/[resultId]`
+	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. If `status` is incomplete, Front end user need to renew result from `/ocr/process_statue/:resultId` .
+	- If return result `status` is complete,  Front end user need to get result json from `/ocr/result/:resultId`
 
 ## Request
 
@@ -2412,7 +2412,7 @@ ResultStatus`
 
 | name    | type                                | description                                                        |
 | ------- | ----------------------------------- | ------------------------------------------------------------------ |
-| reultId | string                              | result Id for getting result from `/ocr/process_statue/[resultId]` |
+| reultId | string                              | result Id for getting result from `/ocr/process_statue/:resultId` |
 | status  | "success" \| "inProgress"\| "error" | status of current OCR ResultId                                     |
 
 ### Response Example
@@ -2459,7 +2459,7 @@ ResultStatus`
 ### Request url
 
 ```
-GET /ocr/[resultId]/process_statue
+GET /ocr/:resultId/process_statue
 ```
 
 ### Param
@@ -2518,7 +2518,7 @@ GET /api/v1/app/ocr/20240101-001-001/process_statue
 ## Request
 ### Request url
 ```
-GET /ocr/[resultId]/result
+GET /ocr/:resultId/result
 ```
 
 ### Param
@@ -5224,7 +5224,7 @@ AccountLineItem
 
 # Voucher Upload invoices
 
--  Description: Upload Array of invoices data from `GET /ocr/[resultId]/result`, need to be  `AccountInvoiceData` Type, return an array of analyzing `status` with `resultId` .
+-  Description: Upload Array of invoices data from `GET /ocr/:resultId/result`, need to be  `AccountInvoiceData` Type, return an array of analyzing `status` with `resultId` .
 
 ## Request
 ### Request url
@@ -5329,7 +5329,7 @@ Body: JSON type
 ### Request url
 
 ```
-GET /voucher/[resultId]/process_statue
+GET /voucher/:resultId/process_statue
 ```
 
 ### Param
@@ -5387,7 +5387,7 @@ GET /api/v1/app/voucher/1229001/process_statue
 ## Request
 ### Request url
 ```
-GET /voucher/[resultId]/preview
+GET /voucher/:resultId/preview
 ```
 
 ### Param
@@ -5997,7 +5997,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT `/account/[:id]`
+PUT `/account/:id`
 ```
 
 ### Param
@@ -6086,7 +6086,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE `/account/[:id]`
+DELETE `/account/:id`
 ```
 ### Param
 | name | type   | description                                  | required | default |
