@@ -27,8 +27,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C030001](#listContracts) - `GET /company/:id/contracts`
 - [C030002](#createContract) - `POST /company/:id/contracts`
 - [C030003](#updateContract) - `PUT /company/:id/contracts/:contractId`
-- [C031001](#getContractData) - `GET /company/:id/contracts/document/result/:resultId`
-- [C031002](#uploadContractDocumentimage) - `POST /company/:id/contracts/document/upload`
+- [C031001](#getContractData) - `GET /company/:id/contracts/document/:resultId`
+- [C031002](#uploadContractDocumentImage) - `POST /company/:id/contracts/document/upload`
 - [C031003](#getContractOcrProcessingStatus) - `GET /company/:id/contracts/document/process_status/:resultId`
 - [C031004](#getContractOcrProcessedData) - `GET /company/:id/contracts/document/result/:resultId`
 - [E010001](#uploadEventDocumentImage) - `POST /company/:id/events/document/upload`
@@ -37,9 +37,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E020001](#createIncomeExpenseEvent) - `POST /company/:id/events/add`
 - [E030001](#getAllEmployees) - `GET /company/:id/employees`
 - [E030002](#getAnEmployee) - `GET /company/:id/employees?id=`
-- [E030003](#CreateAnEmployee) - `POST /company/:id/employees`
-- [E030004](#DeleteAnEmployee) - `DELETE /company/:id/employees?id=`
-- [E030005](#UpdateAnEmployee) - `PUT /company/:id/employees?id=`
+- [E030003](#createAnEmployee) - `POST /company/:id/employees`
+- [E030004](#deleteAnEmployee) - `DELETE /company/:id/employees?id=`
+- [E030005](#updateAnEmployee) - `PUT /company/:id/employees?id=`
 - [E031001](#getAllDepartments) - `GET /company/:id/employees/departments`
 - [I010001](#getInvoice) - `GET /company/:id/invoice/:id`
 - [K011001](#authorityKYC) - `POST /company/:id/kyc/authority`
@@ -47,20 +47,20 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [L010001](#login) - `POST /login`
 - [L020001](#listAllLineItems) - `GET /company/:id/line_items`
 - [L020002](#getLineItemsByLineItemId) - `GET /company/:id/line_items/:lineItemId`
-- [O010001](#OcrUploadInvoicePicture) - `POST /company/:id/ocr/upload`
-- [O011001](#OcrCheckCurrentAnalyzingProgressStatus) - `GET /company/:id/ocr/:resultId/process_statue`
-- [O011002](#OcrGetAnalyzedResult) - `GET /company/:id/ocr/:resultId/result`
+- [O010001](#ocrUploadInvoicePicture) - `POST /company/:id/ocr/upload`
+- [O011001](#ocrCheckCurrentAnalyzingProgressStatus) - `GET /company/:id/ocr/:resultId/process_statue`
+- [O011002](#ocrGetAnalyzedResult) - `GET /company/:id/ocr/:resultId/result`
 - [P010001](#listPayment) - `GET /company/:id/payment`
-- [P010002](#getPaymentByid) - `GET /company/:id/payment/:id`
+- [P010002](#getPaymentById) - `GET /company/:id/payment/:id`
 - [P010003](#createPayment) - `POST /company/:id/payment`
-- [P010004](#deletePaymentByid) - `DELETE /company/:id/payment/:id`
+- [P010004](#deletePaymentById) - `DELETE /company/:id/payment/:id`
 - [P020001](#listAllProjects) - `GET /company/:id/projects`
-- [P020002](#AddNewProject) - `POST /company/:id/projects`
+- [P020002](#addNewProject) - `POST /company/:id/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:id/projects/:id/values`
 - [P021002](#getProjectCasesCount) - `GET /company/:id/projects/:id/cases_count`
 - [P021003](#getProjectProgressAndMilestone) - `GET /company/:id/projects/:id/progress`
 - [P021004](#getProjectSalesData) - `GET /company/:id/projects/:id/sales`
-- [P021005](#geProjectWorkerInvolvementRate) - `GET /company/:id/projects/:id/worker_rate`
+- [P021005](#getProjectWorkerInvolvementRate) - `GET /company/:id/projects/:id/worker_rate`
 - [P021006](#getProjectContracts) - `GET /company/:id/projects/:id/contracts`
 - [P021007](#getProjectAccountingEvents) - `GET /company/:id/projects/:id/accounting`
 - [P023001](#createPropertyManagement) - `POST /company/:id/projects/property_management`
@@ -77,7 +77,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S010004](#deleteSubscriptionById) - `DELETE /company/:id/subscription/:id`
 - [S011001](#getSubscriptionReceiptById) - `GET /company/:id/subscription/:id/receipt`
 - [S020001](#getEmployeesNamesByDepartments) - `GET /company/:id/salary`
-- [S020002](#CreateAnSalaryBookkeeping) - `POST /company/:id/salary?id=`
+- [S020002](#createAnSalaryBookkeeping) - `POST /company/:id/salary?id=`
 - [V010001](#listAllVouchers) - `GET /company/:id/vouchers`
 - [V011001](#voucherGetById) - `GET /company/:id/vouchers/:id`
 - [V012001](#voucherUploadInvoices) - `GET /company/:id/voucher/upload_invoice`
@@ -206,7 +206,7 @@ const body = {
     "message": "Error: Method Not Allowed"
 }
 ```
-# List All Line Items
+# listAllLineItems
 - Description: List all Line Items 
 
 ## Request
@@ -285,7 +285,7 @@ AccountLineItem
 }
 ```
 
-# Line Items Get By `[lineItemId]`
+# getLineItemsByLineItemId
 - Description: Get line item by providing `[lineItemId]`
 
 ## Request
@@ -731,7 +731,7 @@ The body of the response will be the binary data of the image.
 ### Response Example
 The response will be the image file itself, not a JSON object.
 
-# List Contracts
+# listContracts
 
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
@@ -842,7 +842,7 @@ PageMeta
 ```
 
 
-# POST Create Contract
+# createContract
 
 ## Description
 
@@ -962,7 +962,7 @@ POST /company/1/contracts
   "message": "Contract created failed"
 }
 ```
-# PUT Update Contract
+# updateContract
 
 ## Description
 
@@ -1086,7 +1086,7 @@ Same as the POST create contract endpoint.
 
 
 
-# GET Contract  Data
+# getContractData
 
 ## Description
 
@@ -1097,7 +1097,7 @@ Retrieve detailed information extracted from a contract document after OCR proce
 ### Request URL
 
 ```
-GET /company/:id/contracts/document/result/:resultId
+GET /company/:id/contracts/document/:resultId
 ```
 
 ### Parameters
@@ -1109,7 +1109,7 @@ GET /company/:id/contracts/document/result/:resultId
 ### Request Example
 
 ```bash
-GET /company/1/contracts/document/result/1234567890abcdef
+GET /company/1/contracts/document/1234567890abcdef
 ```
 ## Response
 
@@ -1232,7 +1232,7 @@ AccountLineItems
 }
 ```
 
-# POST Upload Contract Document/Image
+# uploadContractDocumentImage
 
 ## Description
 Upload a contract document or image for OCR processing. This process will extract necessary information for contract management. The response will include a `resultId` that can be used to check the status of the processing and later retrieve the processed data.
@@ -1301,7 +1301,7 @@ OCRResultStatus
 }
 ```
 
-# GET Contract OCR Processing Status
+# getContractOcrProcessingStatus
 
 ## Description
 Retrieve the current processing status of a contract document's OCR analysis using the provided `resultId`.
@@ -1360,7 +1360,7 @@ GET /company/1/contracts/document/process_status/1234567890abcdef
 ```
 
 
-# GET Contract OCR Processed Data
+# getContractOcrProcessedData
 ![[ISunFa API-20240419154334911.png]]
 ## Description
 Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
@@ -2025,7 +2025,7 @@ DELETE /company/1/admin/1
 }
 ```
 
-# Upload Event Document/Image
+# uploadEventDocumentImage
 
 ## Description
 Upload a document or image for an event, which will be processed to extract necessary information. The API will return a `resultId` and `status` to track the OCR processing.
@@ -2078,7 +2078,7 @@ AccountResultStatus
 }
 ```
 
-# Check Events Processing Status
+# getEventsProcessingStatus
 
 ## Description
 Check the current status of the OCR processing for a given `resultId`.
@@ -2115,7 +2115,7 @@ GET /company/:id/events/document/process_status/:resultId
 }
 ```
 
-# Retrieve Processed Event Data
+# getProcessedEventData
 
 ## Description
 Retrieve the data processed from the document/image upload, which can be used to create a new income or expense event.
@@ -2241,7 +2241,7 @@ AccountLineItem
 
 
 
-# Post Income/Expense Event
+# createIncomeExpenseEvent
 
 ## Description
 Create a new Income or Expense event based on the user-adjusted data from the OCR-processed document.
@@ -2328,7 +2328,7 @@ AccountLineItem
 }
 ```
 
-# GET Invoice
+# getInvoice
 
 ## Description
 Retrieve an image of a specific invoice.
@@ -2359,7 +2359,7 @@ The body of the response will be the binary data of the image.
 ### Response Example
 The response will be the image file itself, not a JSON object.
 
-# OCR Upload Invoice/Picture
+# ocrUploadInvoicePicture
 
 - description: 
 	- Get Invoice Images array, will return a list of OCR `resultId` and `status` of OCR analyzed. 
@@ -2450,7 +2450,7 @@ ResultStatus`
 }
 ```
 
-# OCR Check Current Analyzing Progress Status
+# ocrCheckCurrentAnalyzingProgressStatus
 
 > (This api need to and will be  migrate to microservice)
 -  Description: Get current analyzing status of current result by giving `resultId` .
@@ -2510,7 +2510,7 @@ GET /company/1/ocr/20240101-001-001/process_statue
 ```
 
 
-# OCR Get Analyzed Result
+# ocrGetAnalyzedResult
 
 >  (This api need to migrate to microservice)
 - Description Get Result of Invoice data processed by OCR recognition.
@@ -2899,7 +2899,7 @@ DELETE /company/1/payment/1
 }
 ```
 
-# List ALL Projects
+# listAllProjects
 
 - Description: Retrieve a list of all projects with details about income, expenses, and profit for each.
 
@@ -2986,7 +2986,7 @@ Project
 }
 ```
 
-# Add New Project
+# addNewProject
 
 - Description: Create a new project with the specified details including the project name, stage, and team members.
 
@@ -3090,7 +3090,7 @@ Project
 ```
 
 
-# Get Project Financial Values
+# getProjectFinancialValues
 
 > This api is for Project main page
 
@@ -3241,7 +3241,7 @@ caseForMain
 
 For the `projects/:id/progress` API endpoint, which retrieves the project progress details, here's the suggested documentation:
 
-# Get Project Progress and Milestone
+# getProjectProgressAndMilestone
 
 > This api is for Project main page, Progress block and Milestone block
 
@@ -3331,7 +3331,7 @@ Milestone
 
 For the `projects/:id/sales` API endpoint, which retrieves the sales information for a specific project including the ability to filter by day, month, or year, here's the suggested documentation:
 
-# Get Project Sales Data
+# getProjectSalesData
 
 > This api is for Project main page, Monthly sales block
 - Description: Retrieve the sales data for a specified project, with optional filters for daily, monthly, or yearly granularity.
@@ -3425,7 +3425,7 @@ SalesData
 }
 ```
 
-# Get Project Worker Involvement Rate
+# getProjectWorkerInvolvementRate
 
 > This api is for Project main page, Worker Involvement Rate Block
 
@@ -3507,7 +3507,7 @@ WorkerRate
 ```
 
 
-# Get Project Contracts
+# getProjectContracts
 
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
@@ -3623,7 +3623,7 @@ PageMeta
 }
 ```
 
-# Get Project Accounting Events
+# getProjectAccountingEvents
 
 - Description: Retrieve a paginated list of accounting events associated with a specific project, with various filtering and search capabilities.
 
@@ -3741,7 +3741,7 @@ PageMeta
 }
 ```
 
-# POST Property Management
+# createPropertyManagement
 
 ## Description
 Create a new property asset that will automatically depreciate over time and generate the appropriate accounting vouchers.
@@ -3828,7 +3828,7 @@ PropertyAsset
 
 Here's the API documentation for updating (PUT) and retrieving (GET) a property asset within your property management system:
 
-# GET Property Management
+# getPropertyManagement
 
 ## Description
 Retrieve the details of a specific property asset for review or editing.
@@ -3886,7 +3886,7 @@ PropertyAsset (as defined in POST)
 }
 ```
 
-# PUT Property Management
+# updatePropertyManagement
 
 ## Description
 Update the details of an existing property asset.
@@ -5029,7 +5029,7 @@ GET `/company/1/profit`
     }
     ```
 
-# List All Vouchers
+# listAllVouchers
 - Description: List all vouchers that have been created
 
 ## Request
@@ -5126,7 +5126,7 @@ AccountLineItem
 ```
 
 
-# Voucher Get By `[id]`
+# voucherGetById
 - Description: Get voucher by providing `[id]`
 
 ## Request
@@ -5222,7 +5222,7 @@ AccountLineItem
 }
 ```
 
-# Voucher Upload invoices
+# voucherUploadInvoices
 
 -  Description: Upload Array of invoices data from `GET /ocr/:resultId/result`, need to be  `AccountInvoiceData` Type, return an array of analyzing `status` with `resultId` .
 
@@ -5312,7 +5312,7 @@ Body: JSON type
   "message": "Reason why request has failed",
 }
 ```
-# Voucher Get Preview Creating Process State By `[resultId]`
+# voucherGetPreviewCreatingProcessStateByResultId
 
 > (This api need to and will be migrate to microservice)
 
@@ -5379,7 +5379,7 @@ GET /company/1/voucher/1229001/process_statue
 }
 ```
 
-# Voucher Get Preview Voucher By `[resultId]`
+# voucherGetPreviewVoucherByResultId
 
 > (This api need to and will be migrate to microservice)
 - Description Get Preview Voucher by providing `[resultId]`, this preview data need to be checked by user then POST to `/voucher` and create real voucher
@@ -5480,7 +5480,7 @@ AccountLineItem
 ```
 
 
-# Voucher generate
+# voucherGenerate
 
 - Description: Generate real voucher by providing `AccountingVoucher`
 
