@@ -212,7 +212,7 @@ const body = {
 ## Request
 ### Request url
 ```
-GET /line_items
+GET /company/:id/line_items
 ```
 ### Query
 | name | type | description | require | default |
@@ -222,7 +222,7 @@ GET /line_items
 
 ### Request Example
 ```
-GET /api/v1/app/line_items?page=1&limit=10
+GET /company/1/line_items?page=1&limit=10
 ```
 ## Response
 ### Response Parameters
@@ -291,7 +291,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-GET /line_items/:lineItemId
+GET /company/:id/line_items/:lineItemId
 ```
 ### Parameters
 | name      | type   | description | require | default   |
@@ -300,7 +300,7 @@ GET /line_items/:lineItemId
 
 ### Request Example
 ```
-GET /api/v1/app/line_items/1229001001
+GET /company/1/line_items/1229001001
 ```
 ## Response
 ### Response Parameters
@@ -360,7 +360,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```typescript
-GET /client
+GET /company/:id/client
 ```
 ### Parameters
 | name     | type    | description             | required | default |
@@ -370,7 +370,7 @@ GET /client
 ### Request Example
 
 ```typescript
-GET /client?favorite=false
+GET /company/1/client?favorite=false
 ```
 ## Response
 
@@ -435,13 +435,13 @@ GET /client?favorite=false
 ## Request
 ### Request url
 ```typescript
-GET /client/:id
+GET /company/:id/client/:id
 ```
 
 ### Request Example
 
 ```typescript
-GET /client/1
+GET /company/1/client/1
 ```
 ## Response
 
@@ -497,7 +497,7 @@ GET /client/1
 ## Request
 ### Request url
 ```typescript
-POST /client/
+POST /company/:id/client/
 ```
 ### body
 | name      | type    | description | required | default |
@@ -509,7 +509,7 @@ POST /client/
 ### Request Example
 
 ```typescript
-POST /client
+POST /company/1/client
 
 const body = {
           "name": "cafeca",
@@ -570,7 +570,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /client/:id
+PUT /company/:id/client/:id
 ```
 ### body
 | name      | type    | description | required | default |
@@ -582,7 +582,7 @@ PUT /client/:id
 ### Request Example
 
 ```typescript
-PUT /client/1234
+PUT /company/1/client/1234
 
 const body = {
         name: 'cafeca',
@@ -643,12 +643,12 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE /client/:id
+DELETE /company/:id/client/:id
 ```
 ### Request Example
 
 ```typescript
-DELETE /client/2
+DELETE /company/1/client/2
 ```
 ## Response
 
@@ -707,7 +707,7 @@ Retrieve an image of a specific certificate （會計憑證等).
 ## Request
 ### URL
 ```
-GET /certificate/:id
+GET /company/:id/certificate/:id
 ```
 
 ### Parameters
@@ -718,7 +718,7 @@ GET /certificate/:id
 
 ### Request Example
 ```
-GET /api/v1/certificate/:id
+GET /company/1/certificate/1
 ```
 
 ## Response
@@ -739,7 +739,7 @@ The response will be the image file itself, not a JSON object.
 ### Request URL
 
 ```
-GET /contracts
+GET /company/:id/contracts
 ```
 
 ### Query Parameters
@@ -754,7 +754,7 @@ GET /contracts
 ### Request Example
 
 ```
-GET /api/v1/contracts?page=2&limit=5&status=designing&sort=asc
+GET /company/1/contracts?page=2&limit=5&status=designing&sort=asc
 ```
 
 ## Response
@@ -853,7 +853,7 @@ This API endpoint is for creating a new contract in the system using data that m
 ### Request URL
 
 ```
-POST /contracts
+POST /company/:id/contracts
 ```
 
 ### Headers
@@ -912,7 +912,7 @@ Use the `Contract` schema provided in the `GET` contract data to structure your 
 ### Request Example
 
 ```bash
-POST "http://api.example.com/contracts"
+POST /company/1/contracts
 ```
 
 ### Body Example
@@ -973,7 +973,7 @@ Update existing contract details in the system using the unique identifier for a
 ### Request URL
 
 ```
-PUT /contracts/:contractId
+PUT /company/:id/contracts/:contractId
 ```
 
 ### URL Parameters
@@ -1038,7 +1038,7 @@ Use the `Contract` schema provided in the `GET` contract data to structure your 
 ### Request Example
 
 ```bash
-POST "http://api.example.com/contracts"
+POST /company/1/contracts
 ```
 
 ### Body Example
@@ -1097,7 +1097,7 @@ Retrieve detailed information extracted from a contract document after OCR proce
 ### Request URL
 
 ```
-GET /contracts/document/result/:resultId
+GET /company/:id/contracts/document/result/:resultId
 ```
 
 ### Parameters
@@ -1109,7 +1109,7 @@ GET /contracts/document/result/:resultId
 ### Request Example
 
 ```bash
-GET "http://api.example.com/contracts/document/result/1234567890abcdef"
+GET /company/1/contracts/document/result/1234567890abcdef
 ```
 ## Response
 
@@ -1240,7 +1240,7 @@ Upload a contract document or image for OCR processing. This process will extrac
 ## Request
 ### URL
 ```
-POST /contracts/document/upload
+POST /company/:id/contracts/document/upload
 ```
 
 ### Headers
@@ -1255,7 +1255,7 @@ POST /contracts/document/upload
 
 ### Request Example
 ```
-POST /contracts/document/upload
+POST /company/1/contracts/document/upload
 ```
 
 ## Response
@@ -1309,7 +1309,7 @@ Retrieve the current processing status of a contract document's OCR analysis usi
 ## Request
 ### URL
 ```
-GET /contracts/document/process_status/:resultId
+GET /company/:id/contracts/document/process_status/:resultId
 ```
 
 ### URL Parameters
@@ -1319,7 +1319,7 @@ GET /contracts/document/process_status/:resultId
 
 ### Request Example
 ```curl
-GET /contracts/document/process_status/1234567890abcdef
+GET /company/1/contracts/document/process_status/1234567890abcdef
 ```
 
 ## Response
@@ -1368,7 +1368,7 @@ Retrieve detailed information extracted from a contract document after OCR proce
 ## Request
 ### URL
 ```
-GET /contracts/document/result/:resultId
+GET /company/:id/contracts/document/result/:resultId
 ```
 
 ### URL Parameters
@@ -1378,7 +1378,7 @@ GET /contracts/document/result/:resultId
 
 ### Request Example
 ```bash
-GET "http://api.example.com/contracts/document/result/1234567890abcdef"
+GET /company/1/contracts/document/result/1234567890abcdef
 ```
 
 ## Response
@@ -1512,7 +1512,7 @@ AccountLineItems
 ### Request URL
 
 ```
-GET /accounting/:id
+GET /company/:id/accounting/:id
 ```
 
 ### URL Parameters
@@ -1524,7 +1524,7 @@ GET /accounting/:id
 ### Request Example
 
 ```
-GET /api/v1/accounting/20231229001
+GET /company/1/accounting/20231229001
 ```
 
 ## Response
@@ -1644,12 +1644,12 @@ AccountLineItem
 ## Request
 ### Request url
 ```typescript
-GET /admin
+GET /company/:id/admin
 ```
 ### Request Example
 
 ```typescript
-GET /admin
+GET /company/1/admin
 ```
 ## Response
 
@@ -1724,13 +1724,13 @@ GET /admin
 ## Request
 ### Request url
 ```typescript
-GET /admin/:id
+GET /company/:id/admin/:id
 ```
 
 ### Request Example
 
 ```typescript
-GET /admin/1
+GET /company/1/admin/1
 ```
 ## Response
 
@@ -1793,7 +1793,7 @@ GET /admin/1
 ## Request
 ### Request url
 ```typescript
-POST /admin/
+POST /company/:id/admin/
 ```
 ### body
 | name      | type    | description | required | default |
@@ -1805,7 +1805,7 @@ POST /admin/
 ### Request Example
 
 ```typescript
-POST /admin/
+POST /company/1/admin/
 
 const body = {
         name: 'bob',
@@ -1873,7 +1873,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /admin/:id
+PUT /company/:id/admin/:id
 ```
 ### body
 | name      | type    | description | required | default |
@@ -1888,7 +1888,7 @@ PUT /admin/:id
 ### Request Example
 
 ```typescript
-PUT /admin/1
+PUT /company/1/admin/1
 
 const body = {
         id:"1",
@@ -1962,13 +1962,13 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE /admin/:id
+DELETE /company/:id/admin/:id
 ```
 
 ### Request Example
 
 ```typescript
-DELETE /admin/1
+DELETE /company/1/admin/1
 ```
 
 ## Response
@@ -2033,7 +2033,7 @@ Upload a document or image for an event, which will be processed to extract nece
 ## Request
 ### URL
 ```
-POST /events/document/upload
+POST /company/:id/events/document/upload
 ```
 
 ### Headers
@@ -2086,7 +2086,7 @@ Check the current status of the OCR processing for a given `resultId`.
 ## Request
 ### URL
 ```
-GET /events/document/process_status/:resultId
+GET /company/:id/events/document/process_status/:resultId
 ```
 
 ### Parameters
@@ -2123,7 +2123,7 @@ Retrieve the data processed from the document/image upload, which can be used to
 ## Request
 ### URL
 ```
-GET /events/document/result/:resultId
+GET /company/:id/events/document/result/:resultId
 ```
 
 ### Parameters
@@ -2249,7 +2249,7 @@ Create a new Income or Expense event based on the user-adjusted data from the OC
 ## Request
 ### URL
 ```
-POST /events/add
+POST /company/:id/events/add
 ```
 
 ### Headers
@@ -2336,7 +2336,7 @@ Retrieve an image of a specific invoice.
 ## Request
 ### URL
 ```
-GET /invoice/:id
+GET /company/:id/invoice/:id
 ```
 
 ### Parameters
@@ -2346,7 +2346,7 @@ GET /invoice/:id
 | id   | string | Unique identifier for the invoice | true     |
 ### Request Example
 ```
-GET /api/v1/certificate/:id
+GET /company/1/invoice/1
 ```
 
 ## Response
@@ -2370,7 +2370,7 @@ The response will be the image file itself, not a JSON object.
 
 ### Request url
 ```
-POST /ocr/upload
+POST /company/:id/ocr/upload
 ```
 ### Body
 
@@ -2459,7 +2459,7 @@ ResultStatus`
 ### Request url
 
 ```
-GET /ocr/:resultId/process_statue
+GET /company/:id/ocr/:resultId/process_statue
 ```
 
 ### Param
@@ -2470,7 +2470,7 @@ GET /ocr/:resultId/process_statue
 
 ### Request Example
 ```
-GET /api/v1/app/ocr/20240101-001-001/process_statue
+GET /company/1/ocr/20240101-001-001/process_statue
 ```
 
 ## Response
@@ -2518,7 +2518,7 @@ GET /api/v1/app/ocr/20240101-001-001/process_statue
 ## Request
 ### Request url
 ```
-GET /ocr/:resultId/result
+GET /company/:id/ocr/:resultId/result
 ```
 
 ### Param
@@ -2528,7 +2528,7 @@ GET /ocr/:resultId/result
 | resultId | string | resultId    | true    | undedined |
 ### Request Example
 ```
-GET /api/v1/app/ocr/20240101-001-001/result
+GET /company/1/ocr/20240101-001-001/result
 ```
 
 ## Response
@@ -2599,12 +2599,12 @@ GET /api/v1/app/ocr/20240101-001-001/result
 ## Request
 ### Request url
 ```typescript
-GET /payment
+GET /company/:id/payment
 ```
 ### Request Example
 
 ```typescript
-GET /payment
+GET /company/1/payment
 ```
 ## Response
 
@@ -2679,13 +2679,13 @@ GET /payment
 ## Request
 ### Request url
 ```typescript
-GET /payment/:id
+GET /company/:id/payment/:id
 ```
 
 ### Request Example
 
 ```typescript
-GET /payment/1
+GET /company/1/payment/1
 ```
 ## Response
 
@@ -2748,7 +2748,7 @@ GET /payment/1
 ## Request
 ### Request url
 ```typescript
-POST /payment
+POST /company/:id/payment
 ```
 ### body
 | name      | type    | description | required | default |
@@ -2763,7 +2763,7 @@ POST /payment
 ### Request Example
 
 ```typescript
-POST /payment
+POST /company/1/payment
 
 const body = {
         type: 'VISA',
@@ -2836,13 +2836,13 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE /payment/:id
+DELETE /company/:id/payment/:id
 ```
 
 ### Request Example
 
 ```typescript
-DELETE /payment/1
+DELETE /company/1/payment/1
 ```
 
 ## Response
@@ -2907,7 +2907,7 @@ DELETE /payment/1
 ### Request URL
 
 ```
-GET /projects
+GET /company/:id/projects
 ```
 
 ### Query
@@ -2921,7 +2921,7 @@ GET /projects
 ### Request Example
 
 ```
-GET /api/v1/projects?page=1&limit=10&search=BaiFa
+GET /company/1/projects?page=1&limit=10&search=BaiFa
 ```
 
 ## Response
@@ -2994,7 +2994,7 @@ Project
 ### Request URL
 
 ```
-POST /projects
+POST /company/:id/projects
 ```
 
 ### Headers
@@ -3014,7 +3014,7 @@ POST /projects
 ### Request Example
 
 ```json
-POST /api/v1/projects
+POST /company/1/projects
 Content-Type: application/json
 (If "Straw Ho" is S0001 , "Jodie Wu" is J0001)
 
@@ -3100,7 +3100,7 @@ Project
 ### Request URL
 
 ```
-GET /projects/:id/values
+GET /company/:id/projects/:id/values
 ```
 
 ### Parameters
@@ -3112,7 +3112,7 @@ GET /projects/:id/values
 ### Request Example
 
 ```
-GET /api/v1/projects/baifa/values
+GET /company/1/projects/baifa/values
 ```
 
 ## Response
@@ -3174,7 +3174,7 @@ valueForMain
 ### Request URL
 
 ```
-GET /projects/:id/cases_count
+GET /company/:id/projects/:id/cases_count
 ```
 
 ### URL Parameters
@@ -3186,7 +3186,7 @@ GET /projects/:id/cases_count
 ### Request Example
 
 ```
-GET /api/v1/projects/baifa/cases_count
+GET /company/1/projects/baifa/cases_count
 ```
 
 ## Response
@@ -3251,7 +3251,7 @@ For the `projects/:id/progress` API endpoint, which retrieves the project progre
 ### Request URL
 
 ```
-GET /projects/:id/progress
+GET /company/:id/projects/:id/progress
 ```
 
 ### URL Parameters
@@ -3263,7 +3263,7 @@ GET /projects/:id/progress
 ### Request Example
 
 ```
-GET /api/v1/projects/baifa/progress
+GET /company/1/projects/baifa/progress
 ```
 
 ## Response
@@ -3340,7 +3340,7 @@ For the `projects/:id/sales` API endpoint, which retrieves the sales information
 ### Request URL
 
 ```
-GET /projects/:id/sales
+GET /company/:id/projects/:id/sales
 ```
 
 ### URL Parameters
@@ -3359,17 +3359,17 @@ GET /projects/:id/sales
 
 For monthly sales data (default):
 ```
-GET /api/v1/projects/batfa/sales
+GET /company/1/projects/batfa/sales
 ```
 
 For daily sales data:
 ```
-GET /api/v1/projects/batfa/sales?period=day
+GET /company/1/projects/batfa/sales?period=day
 ```
 
 For yearly sales data:
 ```
-GET /api/v1/projects/batfa/sales?period=year
+GET /company/1/projects/batfa/sales?period=year
 ```
 
 ## Response
@@ -3435,7 +3435,7 @@ SalesData
 ### Request URL
 
 ```
-GET /projects/:id/worker_rate
+GET /company/:id/projects/:id/worker_rate
 ```
 
 ### URL Parameters
@@ -3447,7 +3447,7 @@ GET /projects/:id/worker_rate
 ### Request Example
 
 ```
-GET /api/v1/projects/baifa/worker_rate
+GET /company/1/projects/baifa/worker_rate
 ```
 
 ## Response
@@ -3515,7 +3515,7 @@ WorkerRate
 ### Request URL
 
 ```
-GET /projects/:id/contracts
+GET /company/:id/projects/:id/contracts
 ```
 
 ### URL Parameters
@@ -3536,7 +3536,7 @@ GET /projects/:id/contracts
 ### Request Example
 
 ```
-GET /api/v1/projects/batfa/contracts?page=2&limit=5&status=designing&sort=asc
+GET /company/1/projects/batfa/contracts?page=2&limit=5&status=designing&sort=asc
 ```
 
 ## Response
@@ -3631,7 +3631,7 @@ PageMeta
 ### Request URL
 
 ```
-GET /projects/:id/accounting
+GET /company/:id/projects/:id/accounting
 ```
 
 ### Parameters
@@ -3655,7 +3655,7 @@ GET /projects/:id/accounting
 ### Request Example
 
 ```
-GET /api/v1/projects/baifa/accounting?page=2&limit=5&type=payment&contract=Contract1&start_date=2024-01-01&end_date2024-12-31&search=apple
+GET /company/1/projects/baifa/accounting?page=2&limit=5&type=payment&contract=Contract1&start_date=2024-01-01&end_date2024-12-31&search=apple
 ```
 
 ## Response
@@ -3749,7 +3749,7 @@ Create a new property asset that will automatically depreciate over time and gen
 ## Request
 ### URL
 ```
-POST /projects/property_management
+POST /company/:id/projects/property_management
 ```
 
 ### Headers
@@ -3836,7 +3836,7 @@ Retrieve the details of a specific property asset for review or editing.
 ## Request
 ### URL
 ```
-GET /projects/property_management/:id
+GET /company/:id/projects/property_management/:id
 ```
 
 ### URL Parameters
@@ -3894,7 +3894,7 @@ Update the details of an existing property asset.
 ## Request
 ### URL
 ```
-PUT /projects/property_management/:id
+PUT /company/:id/projects/property_management/:id
 ```
 
 ### URL Parameters
@@ -3966,12 +3966,12 @@ Same as the POST response parameters.
 ## Request
 ### Request url
 ```typescript
-GET /subscription
+GET /company/:id/subscription
 ```
 ### Request Example
 
 ```typescript
-GET /subscribe
+GET /company/1/subscribe
 ```
 ## Response
 
@@ -4039,7 +4039,7 @@ GET /subscribe
 ## Request
 ### Request url
 ```typescript
-POST /subscription
+POST /company/:id/subscription
 ```
 ### body
 | name      | type    | description | required | default |
@@ -4051,7 +4051,7 @@ POST /subscription
 ### Request Example
 
 ```typescript
-POST /payment
+POST /company/1/subscription
 
 const body = {
         plan: 'pro',
@@ -4122,7 +4122,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /subscription/:id
+PUT /company/:id/subscription/:id
 ```
 ### body
 | name      | type    | description | required | default |
@@ -4134,7 +4134,7 @@ PUT /subscription/:id
 ### Request Example
 
 ```typescript
-POST /payment
+POST /company/1/subscription/1
 
 const body = {
         plan: 'team',
@@ -4206,13 +4206,13 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE /subscription/:id
+DELETE /company/:id/subscription/:id
 ```
 
 ### Request Example
 
 ```typescript
-DELETE /subscription/1
+DELETE /company/1/subscription/1
 ```
 
 ## Response
@@ -4279,13 +4279,13 @@ DELETE /subscription/1
 ### Request url
 
 ```typescript
-GET /subscription/:id/receipt
+GET /company/:id/subscription/:id/receipt
 ```
 
 ### Request Example
 
 ```typescript
-GET /subscription/1/receipt
+GET /company/1/subscription/1/receipt
 ```
 
 ## Response
@@ -4338,7 +4338,7 @@ GET /subscription/1/receipt
 ## Request
 ### Request url
 ```typescript
-POST /kyc/authority
+POST /company/:id/kyc/authority
 ```
 ### body
 | name      | type    | description | required | default |
@@ -4362,7 +4362,7 @@ POST /kyc/authority
 ### Request Example
 
 ```typescript
-POST /kyc/authority
+POST /company/1/kyc/authority
 
 const formData = new FormData();
 formData.append('country', 'Taiwan');
@@ -4423,7 +4423,7 @@ const body = formData
 ## Request
 ### Request url
 ```typescript
-POST /kyc/entity
+POST /company/:id/kyc/entity
 ```
 ### body
 | name      | type    | description | required | default |
@@ -4453,7 +4453,7 @@ POST /kyc/entity
 ### Request Example
 
 ```typescript
-POST /kyc/entity
+POST /company/1/kyc/entity
 
 const formData = new FormData();
 formData.append('entityName', 'mermer');
@@ -4658,12 +4658,12 @@ GET `/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sea
 ## Request
 ### Request url
 ```typescript
-GET `/projects/status`
+GET `/company/:id/projects/status`
 ```
 
 ### Request Example
 ```typescript
-GET `/projects/status`
+GET `/company/1/projects/status`
 ```
 
 ## Response
@@ -4737,12 +4737,12 @@ GET `/projects/status`
 ## Request
 ### Request URL
 ```typescript
-GET `/projects/value`
+GET `/company/:id/projects/value`
 ```
 
 ### Request Example
 ```typescript
-GET `/projects/value`
+GET `/company/1/projects/value`
 ```
 
 ## Response
@@ -4817,7 +4817,7 @@ GET `/projects/value`
 ## Request
 ### Request url
 ```typescript
-GET `/profit`
+GET `/company/:id/profit`
 ```
 ### Query
 | name   | type   | description          | required | default |
@@ -4828,7 +4828,7 @@ GET `/profit`
 ### Request Example
 - example
 ```typescript
-GET `/profit`
+GET `/company/1/profit`
 ```
 
 ## Response
@@ -5035,7 +5035,7 @@ GET `/profit`
 ## Request
 ### Request url
 ```
-GET /vouchers`
+GET /company/:id/vouchers`
 ```
 ### Query
 | name | type | description | require | default |
@@ -5045,7 +5045,7 @@ GET /vouchers`
 
 ### Request Example
 ```
-GET /api/v1/app/vouchers?page=1&limit=10
+GET /company/1/app/vouchers?page=1&limit=10
 ```
 ## Response
 ### Response Parameters
@@ -5132,7 +5132,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-GET /voucher/:id
+GET /company/:id/voucher/:id
 ```
 
 ### Parameters
@@ -5143,7 +5143,7 @@ GET /voucher/:id
 
 ### Request Example
 ```
-GET /api/v1/app/voucher/1229001
+GET /company/1/app/voucher/1229001
 ```
 
 ## Response
@@ -5230,7 +5230,7 @@ AccountLineItem
 ### Request url
 
 ```
-GET /voucher/upload_invoice
+GET /company/:id/voucher/upload_invoice
 ```
 
 ### Body
@@ -5253,7 +5253,7 @@ AccountingInvoiceData
 | fee               | string                | amount of charge this invoice produce                                                                   |
 ### Request Example
 ```
-GET /api/v1/app/voucher/upload_invoice
+GET /company/1/voucher/upload_invoice
 ```
 
 Body: JSON type
@@ -5329,7 +5329,7 @@ Body: JSON type
 ### Request url
 
 ```
-GET /voucher/:resultId/process_statue
+GET /company/:id/voucher/:resultId/process_statue
 ```
 
 ### Param
@@ -5340,7 +5340,7 @@ GET /voucher/:resultId/process_statue
 
 ### Request Example
 ```
-GET /api/v1/app/voucher/1229001/process_statue
+GET /company/1/voucher/1229001/process_statue
 ```
 
 ## Response
@@ -5387,7 +5387,7 @@ GET /api/v1/app/voucher/1229001/process_statue
 ## Request
 ### Request url
 ```
-GET /voucher/:resultId/preview
+GET /company/:id/voucher/:resultId/preview
 ```
 
 ### Param
@@ -5397,7 +5397,7 @@ GET /voucher/:resultId/preview
 | resultId | string | resultId    | true    | undefined |
 ### Request Example
 ```
-GET /api/v1/app/ocr/1229001/result
+GET /company/1/ocr/1229001/result
 ```
 
 ## Response
@@ -5487,7 +5487,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-POST /voucher
+POST /company/:id/voucher
 ```
 ### Body
 | name    | type              | description                                  | require | default |
@@ -5516,7 +5516,7 @@ AccountLineItem
 ### Request Example
 
 ```
-GET /api/v1/app/voucher
+POST /company/1/voucher
 ```
 
 Body: JSON
@@ -5589,7 +5589,7 @@ Body: JSON
 ## Request
 ### Request url
 ```typescript
-POST `/report/financial`
+POST `/company/:id/report/financial`
 ```
 ### Body
 | name       | type   | description                                                                     |required|default|
@@ -5602,7 +5602,7 @@ POST `/report/financial`
 
 ### Request Example
 ```typescript
-POST `/report/financial`
+POST `/company/1/report/financial`
 
 // start date and end date are the same for balance sheet
 const body = {
@@ -5653,7 +5653,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-POST `/report/analysis`
+POST `/company/:id/report/analysis`
 ```
 ### Body
 | name       | type   | description                                                                                        |required|default|
@@ -5666,7 +5666,7 @@ POST `/report/analysis`
 
 ### Request Example
 ```typescript
-POST `/report/analysis`
+POST `/company/1/report/analysis`
 
 const body = {
   type: "Financial Performance",
@@ -5832,7 +5832,7 @@ GET `/account_public?code=1103&account="銀行存款"`
 ## Request
 ### Request url
 ```typescript
-GET `/account?type=&liquidity=`
+GET `/company/:id/account?type=&liquidity=`
 ```
 ### Query
 | name   | type   | description                | required | default |
@@ -5844,7 +5844,7 @@ GET `/account?type=&liquidity=`
 
 ### Request Example
 ```typescript
-GET `/account?type="asset"&liquidity="current"`
+GET `/company/1/account?type="asset"&liquidity="current"`
 ```
 
 ## Response
@@ -5914,7 +5914,7 @@ GET `/account?type="asset"&liquidity="current"`
 ## Request
 ### Request url
 ```typescript
-POST `/account`
+POST `/company/:id/account`
 ```
 ### Body
 | name      | type   | description                               | required | default |
@@ -5927,7 +5927,7 @@ POST `/account`
 
 ### Request Example
 ```typescript
-POST `/account`
+POST `/company/1/account`
 
 const body = {
   "type": "asset",
@@ -5997,7 +5997,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT `/account/:id`
+PUT `/company/:id/account/:id`
 ```
 
 ### Param
@@ -6016,7 +6016,7 @@ PUT `/account/:id`
 
 ### Request Example
 ```typescript
-PUT `/account/1`
+PUT `/company/1/account/1`
 
 const body = {
   "type": "asset",
@@ -6086,7 +6086,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE `/account/:id`
+DELETE `/company/:id/account/:id`
 ```
 ### Param
 | name | type   | description                                  | required | default |
@@ -6095,7 +6095,7 @@ DELETE `/account/:id`
 
 ### Request Example
 ```typescript
-DELETE `/account/1`
+DELETE `/company/1/account/1`
 ```
 
 ## Response
@@ -6134,7 +6134,7 @@ DELETE `/account/1`
 ## Request
 ### Request url
 ```typescript
-GET `/employees`
+GET `/company/:id/employees`
 ```
 
 ### Query
@@ -6145,7 +6145,7 @@ GET `/employees`
 
 ### Request Example
 ```typescript
-GET `/employees?page=2&limit=5`
+GET `/company/1/employees?page=2&limit=5`
 ```
 
 ## Response
@@ -6215,7 +6215,7 @@ GET `/employees?page=2&limit=5`
 ## Request
 ### Request url
 ```typescript
-GET `/employees?id=`
+GET `/company/:id/employees?id=`
 ```
 ### Query
 | name | type   | description              | required | default |
@@ -6225,7 +6225,7 @@ GET `/employees?id=`
 
 ### Request Example
 ```typescript
-GET `/employees?id=3`
+GET `/company/1/employees?id=3`
 ```
 
 ## Response
@@ -6299,12 +6299,12 @@ GET `/employees?id=3`
 ## Request
 ### Request url
 ```typescript
-GET `/employees/departments`
+GET `/company/:id/employees/departments`
 ```
 
 ### Request Example
 ```typescript
-GET `/employees/departments`
+GET `/company/1/employees/departments`
 ```
 
 ## Response
@@ -6347,7 +6347,7 @@ GET `/employees/departments`
 ## Request
 ### Request url
 ```typescript
-POST `/employees`
+POST `/company/:id/employees`
 ```
 ### Body
 | name                | type   | description                            |
@@ -6363,7 +6363,7 @@ POST `/employees`
 
 ### Request Example
 ```typescript
-POST `/employees`
+POST `/company/1/employees`
 
 const body = {
   name: "Michael Chen",
@@ -6414,7 +6414,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE `/employees?id=`
+DELETE `/company/:id/employees?id=`
 ```
 ### Query
 | name | type   | description            | required | default |
@@ -6424,7 +6424,7 @@ DELETE `/employees?id=`
 
 ### Request Example
 ```typescript
-DELETE `/employees?id=3`
+DELETE `/company/1/employees?id=3`
 ```
 
 ## Response
@@ -6464,7 +6464,7 @@ DELETE `/employees?id=3`
 ## Request
 ### Request url
 ```typescript
-PUT `/employees?id=`
+PUT `/company/:id/employees?id=`
 ```
 ### Query
 | name | type   | description              | required | default |
@@ -6485,7 +6485,7 @@ PUT `/employees?id=`
 
 ### Request Example
 ```typescript
-PUT `/employees?id=3`
+PUT `/company/1/employees?id=3`
 
 const body = {
   name: "Tiger",
@@ -6535,12 +6535,12 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-GET `/salary`
+GET `/company/:id/salary`
 ```
 
 ### Request Example
 ```typescript
-GET `/salary`
+GET `/company/1/salary`
 ```
 
 ## Response
@@ -6613,7 +6613,7 @@ GET `/salary`
 ## Request
 ### Request url
 ```typescript
-POST `/salary?id=`
+POST `/company/:id/salary?id=`
 ```
 ### Query
 | name | type   | description              | required | default |
@@ -6630,7 +6630,7 @@ POST `/salary?id=`
 
 ### Request Example
 ```typescript
-POST `/salary?id=3`
+POST `/company/1/salary?id=3`
 
 const body = {
   start_date: "2023-03-01",
