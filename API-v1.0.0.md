@@ -58,7 +58,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P020002](#addNewProject) - `POST /company/:id/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:id/projects/:id/values`
 - [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:id/projects/:id/progress`
-- [P021004](#getProjectSalesData) - `GET /company/:id/projects/:id/sales`
+- [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:id/projects/:id/sales`
 - [P021005](#getProjectWorkerInvolvementRate) - `GET /company/:id/projects/:id/worker_rate`
 - [P021006](#getProjectContracts) - `GET /company/:id/projects/:id/contracts`
 - [P021007](#getProjectAccountingEvents) - `GET /company/:id/projects/:id/accounting`
@@ -3392,7 +3392,9 @@ WorkerRate
 
 | name            | type   | description                                           |
 | --------------- | ------ | ----------------------------------------------------- |
+| id              | string | id of imployee                                        |
 | name            | string | Name of the worker                                    |
+| avatar.         | string | URL of avatar                                         |
 | involvementRate | number | The rate of involvement by the worker for the project |
 | hours           | number | The total number of hours contributed by the worker   |
 
@@ -3408,12 +3410,16 @@ WorkerRate
   "message": "Project worker rates retrieved successfully",
   "payload": [
       {
+        "id" "123456",
         "name": "Jodie Wu",
+        "avatar": "http://jodie.jpg",
         "involvementRate": 27.5,
         "hours": 23
       },
       {
+        "id": "123457",
         "name": "Straw Ho",
+        "avatar": "http://straw.jpg",
         "involvementRate": 11.2,
         "hours": 20
       }
