@@ -752,7 +752,7 @@ GET /company/:id/contracts
 | ------ | ------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
 | page   | number | Page number of the contracts list                                                                                                | false    | 1         |
 | limit  | number | Number of contracts to return per page                                                                                           | false    | 10        |
-| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "Archived") | false    | undefined |
+| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived") | false    | undefined |
 | sort   | string | if not provided or provided "desc", will be sort by descent, provide other words will be sort by absent                          | false    | desc      |
 
 ### Request Example
@@ -2946,7 +2946,7 @@ Project
 | id         | string   | Unique identifier for the project                  |
 | name       | string   | Name of the project                                |
 | contractAmount | string.  | Mockup Name 旁邊的黃色圈圈， how many contract this project have|
-| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "Archived") | true     |
+| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived") | true     |
 | employees | Employee[] (partial) | employee that participate in this project |
 | income     | number   | Total income related to the project                |
 | expense    | number   | Total expense related to the project               |
@@ -3022,7 +3022,7 @@ POST /company/:id/projects
 | name          | type     | description                                        | required |
 | ------------- | -------- | -------------------------------------------------- | -------- |
 | name          | string   | Name of the new project                            | true     |
-| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "Archived") | true     |
+| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived") | true     |
 | teamMemberIds | string[] | List of team member Id associated with the project | false    |
 
 ### Request Example
@@ -3476,7 +3476,7 @@ GET /company/:id/projects/:id/contracts
 | ------ | ------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
 | page   | number | Page number of the contracts list                                                                                                | false    | 1         |
 | limit  | number | Number of contracts to return per page                                                                                           | false    | 10        |
-| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "Archived") | false    | undefined |
+| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived") | false    | undefined |
 | sort   | string | if not provided or provided "desc", will be sort by descent, provide other words will be sort by absent                          | false    | desc      |
 
 ### Request Example
@@ -4627,7 +4627,7 @@ GET `/company/1/projects/status`
 ### Response data
 | name   | type   | description            |
 | ------ | ------ | ---------------------- |
-| status | string | stauts of the projects |
+| status | string | stauts of the projects ("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived")|
 | names  | string[] | names of the projects  |
 
 ### Response Example
@@ -4644,23 +4644,23 @@ GET `/company/1/projects/status`
                 "names": ["Project 1", "Project 2", "Project 3"]
             },
             {
-                "status": "Beta Testing",
+                "status": "betaTesting",
                 "names": ["Project 4", "Project 5"]
             },
             {
-                "status": "Developing",
+                "status": "developing",
                 "names": ["Project 6", "Project 7", "Project 8"]
             },
             {
-                "status": "Sold",
+                "status": "sold",
                 "names": ["Project 9"]
             },
             {
-                "status": "Selling",
+                "status": "selling",
                 "names": ["Project 10", "Project 11"]
             },
             {
-                "status": "Archived",
+                "status": "archived",
                 "names": ["Project 12", "Project 13", "Project 14"]
             }
         ]
