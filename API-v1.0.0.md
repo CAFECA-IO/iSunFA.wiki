@@ -3234,10 +3234,9 @@ Milestone
 
 | name        | type    | description                             |
 |-------------|---------|-----------------------------------------|
-| name        | string  | Name of the milestone                   |
 | startDate   | string  | Start date of the milestone (yyyy-mm-dd)|
 | endDate     | string  | End date of the milestone (yyyy-mm-dd)  |
-| status      | string  | Current status of the milestone         |
+| status      | string  | Current status of the milestone("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived")|
 
 ### Response Example
 
@@ -3253,10 +3252,9 @@ Milestone
     "completionPercent": 67,
     "milestones": [
       {
-        "name": "Designing",
         "startDate": "2021-10-01",
         "endDate": "2021-10-16",
-        "status": "Completed"
+        "status": "designing"
       },
       // ... additional milestones
     ]
@@ -3277,7 +3275,7 @@ Milestone
 
 For the `projects/:id/sales` API endpoint, which retrieves the sales information for a specific project including the ability to filter by day, month, or year, here's the suggested documentation:
 
-# getProjectSalesData
+# getProjectMonthSalesData (ISFMK00033)
 
 > This api is for Project main page, Monthly sales block
 - Description: Retrieve the sales data for a specified project, with optional filters for daily, monthly, or yearly granularity.
@@ -3295,27 +3293,11 @@ GET /company/:id/projects/:id/sales
 |------|--------|--------------------------------|----------|
 | id   | string | Unique identifier for the project | true     |
 
-### Query Parameters
-
-| name  | type   | description                               | required | default |
-|-------|--------|-------------------------------------------|----------|---------|
-| period| string | The granularity of the sales data ('day', 'month', 'year') | false    | 'month' |
-
 ### Request Examples
 
 For monthly sales data (default):
 ```
-GET /company/1/projects/batfa/sales
-```
-
-For daily sales data:
-```
-GET /company/1/projects/batfa/sales?period=day
-```
-
-For yearly sales data:
-```
-GET /company/1/projects/batfa/sales?period=year
+GET /company/1/projects/baifa/sales
 ```
 
 ## Response
@@ -3327,15 +3309,14 @@ GET /company/1/projects/batfa/sales?period=year
 | success | boolean       | Indicates if the API call was successful |
 | code    | string        | HTTP response code                       |
 | message | string        | Description of the response              |
-| payload | SalesData\[\] | Array of sales data objects              |
+| payload | SalesData\[\] | Array of sales data objects(length is 12)|
 
 SalesData
 
 | name       | type   | description                                                                                              |
 | ---------- | ------ | -------------------------------------------------------------------------------------------------------- |
-| date       | string | Starting Date of Period (ex January will be 2024-1-1)，tall Murky if you want timestamp instead of string |
-| totalSales | number | Total sales amount for the period                                                                        |
-| comparison | number | Percentage change compared to the previous period                                                        |
+| totalMonthlySalesThisYear | number | Total sales amount for this month, current year                              |
+| totalMonthlySalesLastYear | number | Total sales amount for this month, last yeard                                    |
 
 ### Response Example
 
