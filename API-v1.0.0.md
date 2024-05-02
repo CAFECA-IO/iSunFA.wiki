@@ -24,7 +24,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C010004](#updateClientById) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C010005](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
-- [C030001](#listContracts) - `GET /company/:companyId/contracts`
+- [C030001](#listContracts) - `GET /company/:companyId/contracts` - `ISFMK00003`
 - [C030002](#createContract) - `POST /company/:companyId/contracts`
 - [C030003](#updateContract) - `PUT /company/:companyId/contracts/:contractId`
 - [C031001](#getContractData) - `GET /company/:companyId/contracts/document/:resultId`
@@ -735,7 +735,7 @@ The body of the response will be the binary data of the image.
 ### Response Example
 The response will be the image file itself, not a JSON object.
 
-# listContracts
+# listContracts (ISFMK00003)
 
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
