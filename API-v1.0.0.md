@@ -2335,13 +2335,28 @@ POST /company/:id/events/add
 
 AccountVoucher
 
-| name       | type                | description                                                                                                                  |
-| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
-| vouchIndex | string              | index of vouch                                                                                                               |
-| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
-| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+| name       | type                | description                                                                             |
+| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
+| vouchIndex | string              | index of vouch                                                                          |
+| metaDatas |AccountVoucherMetaData[]
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+
+AccountVoucherMetaData
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| date          | string (yyyy-mm-dd) | date of invoice occur                         |
+| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
+| venderOrSupplyer | string | vender or supplyer of the voucher |
+|description| string | description of the voucher |
+|totalPrice | number | total price of one side(credit or debit, because it is the same)|
+|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
+|fee| number | total fee(手續費) of the voucher|
+|paymentMethod | string | How the voucher will be paid|
+|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
+|installmentPeriod| number | 分期付款的期數|
+|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+|alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
 
@@ -2349,7 +2364,7 @@ AccountLineItem
 | ------------- | ------------------- | --------------------------------------------- |
 | lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
 | account       | string              | account (會計科目) that this lineItem will impact |
-| description   | string              | description of lineItem                       |
+| particular   | string              | description of lineItem                       |
 | debit         | boolean             | - true: is Debit<br>- false: is Credit        |
 | amount        | number              | amounts of money a line item has              |
 
@@ -5056,13 +5071,28 @@ GET /company/1/app/vouchers?page=1&limit=10
 
 AccountVoucher
 
-| name       | type                | description                                                                                                                  |
-| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
-| vouchIndex | string              | index of vouch                                                                                                               |
-| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
-| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+| name       | type                | description                                                                             |
+| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
+| vouchIndex | string              | index of vouch                                                                          |
+| metaDatas |AccountVoucherMetaData[]
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+
+AccountVoucherMetaData
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| date          | string (yyyy-mm-dd) | date of invoice occur                         |
+| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
+| venderOrSupplyer | string | vender or supplyer of the voucher |
+|description| string | description of the voucher |
+|totalPrice | number | total price of one side(credit or debit, because it is the same)|
+|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
+|fee| number | total fee(手續費) of the voucher|
+|paymentMethod | string | How the voucher will be paid|
+|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
+|installmentPeriod| number | 分期付款的期數|
+|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+|alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
 
@@ -5070,7 +5100,7 @@ AccountLineItem
 | ------------- | ------------------- | --------------------------------------------- |
 | lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
 | account       | string              | account (會計科目) that this lineItem will impact |
-| description   | string              | description of lineItem                       |
+| particular   | string              | description of lineItem                       |
 | debit         | boolean             | - true: is Debit<br>- false: is Credit        |
 | amount        | number              | amounts of money a line item has              |
 
@@ -5153,15 +5183,31 @@ GET /company/1/app/voucher/1229001
 | message | string              | description of response data                          |
 | payload | AccountVoucher | voucher review               |
 
+
 AccountVoucher
 
-| name       | type                | description                                                                                                                  |
-| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
-| vouchIndex | string              | index of vouch                                                                                                               |
-| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
-| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+| name       | type                | description                                                                             |
+| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
+| vouchIndex | string              | index of vouch                                                                          |
+| metaDatas |AccountVoucherMetaData[]
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+
+AccountVoucherMetaData
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| date          | string (yyyy-mm-dd) | date of invoice occur                         |
+| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
+| venderOrSupplyer | string | vender or supplyer of the voucher |
+|description| string | description of the voucher |
+|totalPrice | number | total price of one side(credit or debit, because it is the same)|
+|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
+|fee| number | total fee(手續費) of the voucher|
+|paymentMethod | string | How the voucher will be paid|
+|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
+|installmentPeriod| number | 分期付款的期數|
+|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+|alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
 
@@ -5169,7 +5215,7 @@ AccountLineItem
 | ------------- | ------------------- | --------------------------------------------- |
 | lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
 | account       | string              | account (會計科目) that this lineItem will impact |
-| description   | string              | description of lineItem                       |
+| particular   | string              | description of lineItem                       |
 | debit         | boolean             | - true: is Debit<br>- false: is Credit        |
 | amount        | number              | amounts of money a line item has              |
 
@@ -5407,15 +5453,31 @@ GET /company/1/ocr/1229001/result
 | message | string         | description of response data |
 | payload | AccountVoucher | voucher review               |
 
+
 AccountVoucher
 
-| name       | type                | description                                                                                                                  |
-| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
-| vouchIndex | string              | index of vouch                                                                                                               |
-| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
-| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+| name       | type                | description                                                                             |
+| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
+| vouchIndex | string              | index of vouch                                                                          |
+| metaDatas |AccountVoucherMetaData[]
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+
+AccountVoucherMetaData
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| date          | string (yyyy-mm-dd) | date of invoice occur                         |
+| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
+| venderOrSupplyer | string | vender or supplyer of the voucher |
+|description| string | description of the voucher |
+|totalPrice | number | total price of one side(credit or debit, because it is the same)|
+|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
+|fee| number | total fee(手續費) of the voucher|
+|paymentMethod | string | How the voucher will be paid|
+|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
+|installmentPeriod| number | 分期付款的期數|
+|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+|alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
 
@@ -5423,7 +5485,7 @@ AccountLineItem
 | ------------- | ------------------- | --------------------------------------------- |
 | lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
 | account       | string              | account (會計科目) that this lineItem will impact |
-| description   | string              | description of lineItem                       |
+| particular   | string              | description of lineItem                       |
 | debit         | boolean             | - true: is Debit<br>- false: is Credit        |
 | amount        | number              | amounts of money a line item has              |
 ### Response Example
@@ -5490,15 +5552,31 @@ POST /company/:id/voucher
 | ------- | ----------------- | -------------------------------------------- | ------- | ------- |
 | voucher | AccountingVoucher | voucher data that will generate real voucher | true    | -       |
 
+
 AccountVoucher
 
-| name       | type                | description                                                                                                                  |
-| ---------- | ------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| date       | string (yyyy-mm-dd) | date of invoice occur                                                                                                        |
-| vouchIndex | string              | index of vouch                                                                                                               |
-| type       | string              | type of vouch, "Receiving" \| "Expensing"                                                                                    |
-| from_or_to | string              | if type is "Receiving", it will be the client we receive payment from, otherwise  it will be the provider we pay payment to. |
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                     |
+| name       | type                | description                                                                             |
+| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
+| vouchIndex | string              | index of vouch                                                                          |
+| metaDatas |AccountVoucherMetaData[]
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+
+AccountVoucherMetaData
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| date          | string (yyyy-mm-dd) | date of invoice occur                         |
+| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
+| venderOrSupplyer | string | vender or supplyer of the voucher |
+|description| string | description of the voucher |
+|totalPrice | number | total price of one side(credit or debit, because it is the same)|
+|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
+|fee| number | total fee(手續費) of the voucher|
+|paymentMethod | string | How the voucher will be paid|
+|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
+|installmentPeriod| number | 分期付款的期數|
+|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+|alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
 
@@ -5506,7 +5584,7 @@ AccountLineItem
 | ------------- | ------------------- | --------------------------------------------- |
 | lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
 | account       | string              | account (會計科目) that this lineItem will impact |
-| description   | string              | description of lineItem                       |
+| particular   | string              | description of lineItem                       |
 | debit         | boolean             | - true: is Debit<br>- false: is Credit        |
 | amount        | number              | amounts of money a line item has              |
 ### Request Example
