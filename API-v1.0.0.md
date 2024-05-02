@@ -1125,55 +1125,39 @@ PUT /company/:id/contracts/:contractId
 
 ### Body
 
-Use the `Contract` schema provided in the `GET` contract data to structure your `POST` body.
+| name              | type              | description                                                                          |
+| ----------------- | ----------------- | ------------------------------------------------------------------------------------ |
+| contractName      | string            | Name of the contract                                                                 |
+| signatory         | string            | Name of the signatory of the contract                                                |
+| serviceType       | ServiceType       | Type of service (buyout \| usage \| subscription\| technicalSupport)                 |
+| projectId         | string            | Id of the associated project                                                         |
+| payment           | PaymentWithMethod | Payment place of contract                                                            |
+| status            | string            | Current status of the contract (e.g., 'valid \| inWarrenty \|inProgress \| expired') |
+| paymentReceivable | number            | Payment of total Receivable                                                          |
+| paymentReceived   | number            | Payment of actually received                                                         |
+| startDate         | string            | Start date of the contract (yyyy-mm-dd)                                              |
+| endDate           | string            | End date of the contract (yyyy-mm-dd)                                                |
+| progress          | number            | Progress percentage of the contract 0~100                                            |
 
-#### Contract Schema
+PaymentWithMethod
 
-```json
-{
-  "contractName": "string",
-  "serviceType": "string",
-  "signatory": "string",
-  "signingDate": "YYYY-MM-DD",
-  "contractDuration": {
-    "start": "YYYY-MM-DD",
-    "end": "YYYY-MM-DD"
-  },
-  "deadline": "YYYY-MM-DD",
-  "warrantyPeriod": {
-    "start": "YYYY-MM-DD",
-    "end": "YYYY-MM-DD"
-  },
-  "paymentDetails": "string",
-  "totalPrice": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "estimatedCost": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "tax": "number",
-  "fee": {
-    "amount": "number",
-    "currency": "string"
-  },
-  "accountingVoucher": [
-    {
-      "lineItemIndex": "string",
-      "account": "string",
-      "description": "string",
-      "debit": "boolean",
-      "amount": "number"
-    }
-  ]
-}
-```
+| name              | type              | description                                                 |
+| ----------------- | ----------------- | ----------------------------------------------------------- |
+| price             | number            | payment price of the contract                               |
+| hasTax            | boolean           | Is this payment has tax?                                    |
+| taxPercentage     | number            | percentage of tax 0 ~ 100                                   |
+| hasFee            | boolean           | Is this payment has fee?                                    |
+| fee               | number            | price of fee(手續費) that this payment will paid               |
+| paymentMethod     | string            | what method this payment will use to pay project `Transfer` |
+| paymentPeriod     | PaymentPeriodType | "adOnce" \| "installment"                                   |
+| installmentPeriod | number            | 分期付款的次數                                                     |
+| paymentStatus     | PaymentStatusType | 'paid' \| 'unpaid' \| 'partial'                             |
+| alreadyPaidAmount | number            | how many money already paid                                 |
 
 ### Request Example
 
 ```bash
-POST /company/1/contracts
+PUT /company/1/contracts/:contractId
 ```
 
 ### Body Example
@@ -1183,14 +1167,23 @@ POST /company/1/contracts
   "contractName": "Contract Name",
   "serviceType": "Subscription-based model",
   "signatory": "華碩雲端股份有限公司",
-  "signingDate": "2024-03-28",
-  "contractDuration": {
-    "start": "2024-03-28",
-    "end": "2025-03-28"
-  },
-  // Additional fields as described in the Contract schema
+  "projectId": "string",
+  "payment": {
+	  "price": number,
+	  "hasTax": true,
+	  "taxPercentage": 5,
+	  "hasFee": true,
+	  "fee": 1000,
+	  "paymentMethod": "transfer",
+	  "paymentPeriod": "installment",
+	  "installmentPeriod": 3,
+	  "paymentStatus": "partial",
+	  "alreadyPaidAmount": 300
+  }
 }
 ```
+
+
 
 ## Response
 
