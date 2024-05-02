@@ -63,8 +63,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021006](#getprojectcontracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getprojectvouchers-isfmk00038-isfmk00018) - `GET /company/:companyId/projects/:projectId/vouchers`
 - [P023001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management`
-- [P023002](#getPropertyManagement) - `GET /company/:companyId/projects/property_management/:id`
-- [P023003](#updatePropertyManagement) - `PUT /company/:companyId/projects/property_management/:id`
+- [P023002](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id`
+- [P023003](#updateAssetManagement) - `PUT /company/:companyId/projects/asset_management/:id`
 - [P024001](#getProjectsStatus) - `GET /company/:companyId/projects/status`
 - [P025001](#getProjectsValue) - `GET /company/:companyId/projects/value`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit`
@@ -3898,9 +3898,15 @@ PropertyAsset (as defined in POST)
   "code": "200",
   "message": "Property asset details retrieved successfully.",
   "payload": {
-    "id": "property123",
+    "id": "123456",
+    "assetName": "mac",
     "description":"property discription",
-    "purchaseDate": "2024-01-01",
+    "purchaseStartDate": "2024-01-01",
+    "purchaseEndDate": "2024-01-01",
+    "purchasePrice": 20,
+    "purchaseAmount": 2,
+    "totalPrice": 40,
+    "totalDepreciatedValue": 0,
     "depreciationMethod": "stright",
     "estimatedUsefulLife": 36
   }
@@ -3938,22 +3944,30 @@ PUT /company/:id/projects/property_management/:id
 
 | name                | type   | description                                       | required | default |
 |---------------------|--------|---------------------------------------------------|----------|---------|
-| propertyName        | string | The name of the property                          | true     | -       |
+| assetName        | string | The name of the property                          | true     | -       |
 | description         | string | A description of the property                     | true     | -       |
-| purchaseDate        | string | The date the property was purchased (YYYY-MM-DD)  | true     | -       |
+| purchaseStartDate    | string | The start date the property was purchased, (YYYY-MM-DD) | true     | -       |
+| purchaseEndingDate    | string | The end date the property was purchased, (YYYY-MM-DD) | true     | -       |
 | purchasePrice       | number | The purchase price of the property                | true     | -       |
+| purchaseAmount      | number | How many same id will be purchased               | true     | -       |
+| totalPrice          | number | the accural price that spend on all asset being purchase | true     | -       |
 | depreciationMethod  | string | The method of depreciation                        | true     | -       |
+| totalDepreciatedValue| number | The amount of depreciated value that ha
 | estimatedUsefulLife | number | The estimated useful life in months               | true     | -       |
 
 ### Request Example
 ```json
 {
-    "propertyName": "Updated Property Name",
-    "description": "Updated property description",
-    "purchaseDate": "2024-01-02",
-    "purchasePrice": 10000,
-    "depreciationMethod": "reducing balance",
-    "estimatedUsefulLife": 48
+    "assetName": "mac",
+    "description":"property discription",
+    "purchaseStartDate": "2024-01-01",
+    "purchaseEndDate": "2024-01-01",
+    "purchasePrice": 20,
+    "purchaseAmount": 2,
+    "totalPrice": 40,
+    "totalDepreciatedValue": 0,
+    "depreciationMethod": "stright",
+    "estimatedUsefulLife": 36
 }
 ```
 
@@ -3971,9 +3985,15 @@ Same as the POST response parameters.
   "code": "200",
   "message": "Property asset updated successfully.",
   "payload": {
-    "id": "property123",
+    "id": "123456",
+    "assetName": "mac",
     "description":"property discription",
-    "purchaseDate": "2024-01-01",
+    "purchaseStartDate": "2024-01-01",
+    "purchaseEndDate": "2024-01-01",
+    "purchasePrice": 20,
+    "purchaseAmount": 2,
+    "totalPrice": 40,
+    "totalDepreciatedValue": 0,
     "depreciationMethod": "stright",
     "estimatedUsefulLife": 36
   }
