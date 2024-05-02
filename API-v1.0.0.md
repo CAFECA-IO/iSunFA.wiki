@@ -57,7 +57,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P020001](#listallprojects-isfmk00017) - `GET /company/:id/projects`
 - [P020002](#addNewProject) - `POST /company/:id/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:id/projects/:id/values`
-- [P021002](#getProjectCasesCount) - `GET /company/:id/projects/:id/cases_count`
 - [P021003](#getProjectProgressAndMilestone) - `GET /company/:id/projects/:id/progress`
 - [P021004](#getProjectSalesData) - `GET /company/:id/projects/:id/sales`
 - [P021005](#getProjectWorkerInvolvementRate) - `GET /company/:id/projects/:id/worker_rate`
@@ -2947,6 +2946,7 @@ Project
 | id         | string   | Unique identifier for the project                  |
 | name       | string   | Name of the project                                |
 | contractAmount | string.  | Mockup Name 旁邊的黃色圈圈， how many contract this project have|
+| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "Archived") | true     |
 | employees | Employee[] (partial) | employee that participate in this project |
 | income     | number   | Total income related to the project                |
 | expense    | number   | Total expense related to the project               |
@@ -3022,7 +3022,7 @@ POST /company/:id/projects
 | name          | type     | description                                        | required |
 | ------------- | -------- | -------------------------------------------------- | -------- |
 | name          | string   | Name of the new project                            | true     |
-| stage         | string   | Current stage of the project (e.g., 'Designing')   | true     |
+| status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "Archived") | true     |
 | teamMemberIds | string[] | List of team member Id associated with the project | false    |
 
 ### Request Example
@@ -3034,7 +3034,7 @@ Content-Type: application/json
 
 {
   "name": "example",
-  "stage": "Designing",
+  "status": "designing",
   "teamMemberIds": ["S0001", "J0001"]
 }
 ```
@@ -3077,7 +3077,7 @@ Project
   "payload": {
     "id": "new-project-id",
     "name": "example",
-    "stage": "Designing",
+    "status": "designing",
     "teamMembers": [
 	  {
 	    "teamMemberId": "S0001"
@@ -3186,81 +3186,6 @@ valueForDashboard
 }
 ```
 
-# Get Project Cases Count
-
-> This api is for Project main page
-- Description: Retrieve the counts of cases (contracts) associated with the project, categorized by their current status.
-
-## Request
-### Request URL
-
-```
-GET /company/:id/projects/:id/cases_count
-```
-
-### URL Parameters
-
-| name | type   | description                    | required |
-|------|--------|--------------------------------|----------|
-| id   | string | Unique identifier for the project | true     |
-
-### Request Example
-
-```
-GET /company/1/projects/baifa/cases_count
-```
-
-## Response
-### Response Parameters
-
-| name    | type        | description                                 |
-| ------- | ----------- | ------------------------------------------- |
-| powerby | string      | Version of the API powering the request     |
-| success | boolean     | Indicates if the API call was successful    |
-| code    | string      | HTTP response code                          |
-| message | string      | Description of the response                 |
-| payload | caseForMain | Object containing counts of cases by status |
-
-caseForMain
-
-| name        | type   | description                                             |
-|-------------|--------|---------------------------------------------------------|
-| totalCount  | number | Total number of cases (contracts)                       |
-| validCount  | number | Number of valid cases                                   |
-| warrantyCount| number| Number of cases under warranty                         |
-| completedCount | number| Number of completed cases                             |
-
-### Response Example
-
-- Success Response
-
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "200",
-  "message": "Project cases count retrieved successfully",
-  "payload": {
-    "totalCount": 10,
-    "validCount": 3,
-    "warrantyCount": 2,
-    "completedCount": 5
-  }
-}
-```
-
-- Failure Response
-
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": false,
-  "code": "404",
-  "message": "Project not found or you do not have permission to view the cases count",
-}
-```
-
-For the `projects/:id/progress` API endpoint, which retrieves the project progress details, here's the suggested documentation:
 
 # getProjectProgressAndMilestone
 
@@ -4715,7 +4640,7 @@ GET `/company/1/projects/status`
         "message": "request successful",
         "payload": [
             {
-                "status": "Designing",
+                "status": "designing",
                 "names": ["Project 1", "Project 2", "Project 3"]
             },
             {
