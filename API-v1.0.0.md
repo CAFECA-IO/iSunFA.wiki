@@ -3923,7 +3923,7 @@ PropertyAsset (as defined in POST)
 }
 ```
 
-# updatePropertyManagement
+# updateAssetManagement
 
 ## Description
 Update the details of an existing property asset.
@@ -3931,7 +3931,7 @@ Update the details of an existing property asset.
 ## Request
 ### URL
 ```
-PUT /company/:id/projects/property_management/:id
+PUT /company/:id/projects/asset_management/:id
 ```
 
 ### URL Parameters
