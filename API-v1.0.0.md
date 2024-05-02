@@ -57,7 +57,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P020001](#listallprojects-isfmk00017) - `GET /company/:id/projects`
 - [P020002](#addNewProject) - `POST /company/:id/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:id/projects/:id/values`
-- [P021003](#getProjectProgressAndMilestone) - `GET /company/:id/projects/:id/progress`
+- [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:id/projects/:id/progress`
 - [P021004](#getProjectSalesData) - `GET /company/:id/projects/:id/sales`
 - [P021005](#getProjectWorkerInvolvementRate) - `GET /company/:id/projects/:id/worker_rate`
 - [P021006](#getProjectContracts) - `GET /company/:id/projects/:id/contracts`
@@ -3187,7 +3187,7 @@ valueForDashboard
 ```
 
 
-# getProjectProgressAndMilestone
+# getProjectProgressAndMilestone (ISFMK00033)
 
 > This api is for Project main page, Progress block and Milestone block
 
