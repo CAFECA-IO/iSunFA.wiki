@@ -25,7 +25,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C010005](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
 - [C030001](#listContracts) - `GET /company/:companyId/contracts` - `ISFMK00003`
-- [C031001](#getContract) - `GET /company/:companyId/contracts/:companyId`
+- [C031001](#getContract-isfmk0008) - `GET /company/:companyId/contracts/:companyId`-`ISFMK0008`
 - [C030002](#createContract) - `POST /company/:companyId/contracts`
 - [C030003](#updateContract) - `PUT /company/:companyId/contracts/:contractId`
 - [C031002](#uploadContractDocumentImage) - `POST /company/:companyId/contracts/document/upload`
@@ -852,7 +852,7 @@ PageMeta
 
 
 
-# getContract
+# getContract (ISFMK0008)
 
 ## Description
 
@@ -863,74 +863,75 @@ Retrieve detailed information extracted from a contract document after OCR proce
 ### Request URL
 
 ```
-GET /company/:companyId/contracts/:companyId
+GET /company/:companyId/contracts/:contractId
 ```
 
 ### Parameters
 
-|name|type|description|required|
-|---|---|---|---|
-|resultId|string|The unique identifier for the OCR processing result|true|
+| name       | type   | description                                         | required |
+| ---------- | ------ | --------------------------------------------------- | -------- |
+| contractId | string | The id of the contract | true     |
 
 ### Request Example
 
 ```bash
-GET /company/1/contracts/12345
+GET /company/1/contracts/123456
 ```
+
 ## Response
 
 ### Response Parameters
 
-|name|type|description|
-|---|---|---|
-|powerby|string|The version of the API|
-|success|boolean|Whether the data retrieval was successful|
-|code|string|The response code|
-|message|string|A message detailing the result of the request|
-|payload|Contract|The structured data extracted from the document|
+| name    | type     | description                                     |
+| ------- | -------- | ----------------------------------------------- |
+| powerby | string   | The version of the API                          |
+| success | boolean  | Whether the data retrieval was successful       |
+| code    | string   | The response code                               |
+| message | string   | A message detailing the result of the request   |
+| payload | Contract | The structured data extracted from the document |
 
 Contract
 
-|name|type|description|
-|---|---|---|
-|contractName|string|Name of contract|
-|serviceType|string|Type of service|
-|signatory|string|Who issued this contract|
-|signingDate|string|Signing date of contract YYYY-MM-DD|
-|contractDuration|Duration|Start and end day of contract|
-|deadline|string|Deadline of contract YYYY-MM-DD|
-|warrantyPeriod|Duration|Start and end day of warranty|
-|paymentDetails|string|Detail of payment|
-|totalPrice|PriceData|Price of total price|
-|estimatedCost|PriceData|Estimated cost|
-|tax|number|Percentage of tax|
-|fee|PriceData|Price of total fee|
-|signatory|string|Company name|
-|accountingVoucher|AccountLineItems[]|Details of accounting entries|
+| name          | type                | description                                                          |
+| ------------- | ------------------- | -------------------------------------------------------------------- |
+| contractId    | string              | Id of contract                                                       |
+| contractName  | string              | Name of contract                                                     |
+| projectName   | string              | Name of project this contract belongs to                             |
+| serviceType   | ServiceType         | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| period        | ContractPeriodType  | time interval of contract                                            |
+| payment       | ContractPaymentType | Detail of payment                                                    |
+| signatory     | string              | Who issued this contract                                             |
+| signingDate   | string              | Signing date of contract YYYY-MM-DD                                  |
+| estimatedCost | number              | The estimate cost of this contract                                   |
 
-Duration
+ContractPeriodType
 
-|name|type|description|
-|---|---|---|
-|start|string|Start day of contract YYYY-MM-DD|
-|end|string|End day of contract YYYY-MM-DD|
+| name             | type                | description                   |
+| ---------------- | ------------------- | ----------------------------- |
+| contractDuration | StartAndEndDateType | start and end day of contract |
+| deadLine         | string              | YYYY-MM-DD                    |
+| warrantyDuration | StartAndEndDateType | start and end day of contract |
 
-PriceData
+StartAndEndDateType
 
-|name|type|description|
-|---|---|---|
-|amount|number|Amount of price|
-|currency|string|The currency of price|
+| name  | type   | description           |
+| ----- | ------ | --------------------- |
+| start | string | Start day  YYYY-MM-DD |
+| end   | string | End day  YYYY-MM-DD   |
 
-AccountLineItems
+ContractPaymentType
 
-| name          | type    | description                                   |
-| ------------- | ------- | --------------------------------------------- |
-| lineItemIndex | string  | index of lineItem                             |
-| account       | string  | account (會計科目) that this lineItem will impact |
-| description   | string  | description of lineItem                       |
-| debit         | boolean | - true: is Debit<br>- false: is Credit        |
-| amount        | number  | amounts of money a line item has              |
+| name              | type        | description                                  |
+| ----------------- | ----------- | -------------------------------------------- |
+| paymentMethod     | string      | Detail of payment                            |
+| installment       | number(int) | 分期付款的次數                                      |
+| totalPrice        | number      | Price of total price                         |
+| paymentReceivable | number      | Payment of total Receivable                  |
+| paymentReceived   | number      | Payment of actually received                 |
+| taxPercentage     | number      | Percentage of tax 0~100                      |
+| fee               | PriceData   | Price of total fee                           |
+| progress          | number      | Percentage of <br>progress of contract 0~100 |
+
 ### Response Example
 - Success Response
 ```json
@@ -940,50 +941,34 @@ AccountLineItems
   "code": "200",
   "message": "Contract data retrieved successfully.",
   "payload": {
+    "contractId": "1234566"
     "contractName": "Contract Name",
-    "serviceType": "Subscription-based model",
+    "projectName": "BAIFA",
+    "serviceType": "subscription",
+    "period": {
+       "contractDuration": {
+	     "start": "2024-01-01",
+	     "end": "2024-02-01"
+       },
+       "deadline": "2025-03-28",
+       "warrantyDuration": {
+         "start": "2025-03-28",
+         "end": "2026-03-28"
+       },
+    },
+    "payment": {
+	    "paymentMethod": "Payment Detail",
+	    "installment": "3",
+	    "totalPrice": 50000,
+	    "paymentReceivable": 50000,
+	    "paymentReceived": 18000,
+	    "taxPercentage": 5,
+	    "fee": 1000,
+	    "progress": 36
+    }
     "signatory": "華碩雲端股份有限公司"
     "signingDate": "2024-03-28",
-    "contractDuration": {
-      "start": "2024-03-28",
-      "end": "2025-03-28"
-    },
-    "deadline": "2025-03-28",
-    "warrantyPeriod": {
-      "start": "2025-03-28",
-      "end": "2026-03-28"
-    },
-    "paymentDetails": "Transfer-004 2888810000824888 - 3 Installment"
-    "totalPrice": {
-      "amout": 1785000,
-      "currency": "TWD"
-    },
-	"estimatedCost": {
-      "amout": 785000,
-      "currency": "TWD"
-    },
-    "tax": 5,
-    "fee": {
-      "amout": 0,
-      "currency": "TWD"
-    },
-    "signatory": "Company Name",
-    "accountingVoucher": [
-      {
-	    "lineItemIndex": "20240328001"
-        "account": "1441 - Machinery",
-        "description": "Contract Total Price",
-        "debit": true
-        "amount": 1785000,
-      },
-      {
-        "lineItemIndex": "20240328001"
-        "account": "1113 - Cash in banks",
-        "description": "Transaction",
-        "debit": false,
-        "amount": 785000
-      }
-    ],
+	"estimatedCost": "amout": 785000,
   }
 }
 ```
@@ -997,6 +982,7 @@ AccountLineItems
   "message": "Contract OCR result data not found for the provided resultId.",
 }
 ```
+
 
 
 # createContract
