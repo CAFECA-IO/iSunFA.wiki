@@ -57,10 +57,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P020001](#listallprojects-isfmk00017) - `GET /company/:companyId/projects`
 - [P020002](#addNewProject) - `POST /company/:companyId/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:companyId/projects/:id/values`
-- [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`isfmk00033`
-- [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`isfmk00033`
-- [P021005](#getProjectWorkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`isfmk00033`
-- [P021006](#getProjectContracts) - `GET /company/:companyId/projects/:id/contracts`
+- [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`ISFMK00033`
+- [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
+- [P021005](#getProjectWorkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`ISFMK00033`
+- [P021006](#getProjectContracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getProjectAccountingEvents) - `GET /company/:companyId/projects/:id/accounting`
 - [P023001](#createPropertyManagement) - `POST /company/:companyId/projects/property_management`
 - [P023002](#getPropertyManagement) - `GET /company/:companyId/projects/property_management/:id`
@@ -3362,7 +3362,7 @@ SalesData
 ### Request URL
 
 ```
-GET /company/:id/projects/:id/worker_rate
+GET /company/:id/projects/:projectId/worker_rate
 ```
 
 ### URL Parameters
@@ -3440,7 +3440,7 @@ WorkerRate
 ```
 
 
-# getProjectContracts
+# getProjectContracts (ISFMK00048)
 
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
@@ -3448,7 +3448,7 @@ WorkerRate
 ### Request URL
 
 ```
-GET /company/:id/projects/:id/contracts
+GET /companyId/projects/:projectId/contracts
 ```
 
 ### URL Parameters
@@ -3465,6 +3465,8 @@ GET /company/:id/projects/:id/contracts
 | limit  | number | Number of contracts to return per page                                                    | false    | 10        |
 | status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived") | false    | undefined |
 | sort   | string | if not provided or provided "desc", will be sort by descent, provide other words will be sort by absent| false    | desc      |
+|startDate| timestamp |  false    | today      |
+|endDate| timestamp |  false    | today      |
 
 ### Request Example
 
@@ -3500,7 +3502,7 @@ Contract
 | contractId.   | string  |id    of the contract                        |
 | contractName  | string  | Name of the contract                        |
 | signatory     | string  | Name of the signatory of the contract       |
-| status        | string  | Current status of the contract (e.g., 'inProgress | expired') |
+| status        | string  | Current status of the contract (e.g., 'valid | inWarrenty |inProgress | expired') |
 | paymentReceivable   | number  | Payment of total Receivable           |
 | paymentReceived   | number  | Payment of actually received           |
 | startDate     | string  | Start date of the contract (yyyy-mm-dd)     |
