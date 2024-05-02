@@ -61,7 +61,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
 - [P021005](#getProjectWorkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`ISFMK00033`
 - [P021006](#getProjectContracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
-- [P021007](#getProjectAccountingEvents) - `GET /company/:companyId/projects/:id/accounting`
+- [P021007](#getProjectVouchers) - `GET /company/:companyId/projects/:projectId/vouchers`
 - [P023001](#createPropertyManagement) - `POST /company/:companyId/projects/property_management`
 - [P023002](#getPropertyManagement) - `GET /company/:companyId/projects/property_management/:id`
 - [P023003](#updatePropertyManagement) - `PUT /company/:companyId/projects/property_management/:id`
@@ -3564,22 +3564,22 @@ PageMeta
 }
 ```
 
-# getProjectAccountingEvents
+# getProjectVouchers (ISFMK00038) (ISFMK00018)
 
-- Description: Retrieve a paginated list of accounting events associated with a specific project, with various filtering and search capabilities.
+- Description: Retrieve a paginated list of vouchers associated with a specific project, with various filtering and search capabilities. **This api only provide information for Uploaded/ Upcoming Events, not all voucher information will be provided**
 
 ## Request
 ### Request URL
 
 ```
-GET /company/:id/projects/:id/accounting
+GET /company/:companyId/projects/:projectId/vouchers
 ```
 
 ### Parameters
 
 | name | type   | description                       | required |
 |------|--------|-----------------------------------|----------|
-| id   | string | Unique identifier for the project | true     |
+| projectId   | string | Unique identifier for the project | true  |
 
 ### Query
 
