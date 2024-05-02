@@ -3149,8 +3149,8 @@ valueForDashboard
 | totalExpense   | number  | Total expenses incurred by the project     |
 | totalExpenseGrouthIn30d| number  | Total expense groth last in 30 days, this number will be multiplied by 100 to reprecent percentage |
 | netProfit      | number  | Net profit calculated for the project      |
-| totalNetProfitGrouthIn30d | number  | Total net profit groth last in 30 days, this number will be multiplied by 100 to reprecent percentage |
-| totalExpenseGrouthInYear | number  | Total net profit groth last in last year, this number will be multiplied by 100 to reprecent percentage |
+| netProfitGrouthIn30d | number  | Net profit groth last in 30 days, this number will be multiplied by 100 to reprecent percentage |
+| netProfitGrouthInYear | number  | Net profit groth last in last year, this number will be multiplied by 100 to reprecent percentage |
 
 
 ### Response Example
@@ -3164,10 +3164,13 @@ valueForDashboard
   "code": "200",
   "message": "Project financial values retrieved successfully",
   "payload": {
-    "projectValue": 187000,
     "totalRevenue": 187000,
+    "totalRevenueGrouthIn30d: 1.5,
+    "totalExpense": 56000,
+    "totalRevenueGrouthIn30d": 1.5,
     "netProfit": 131000,
-    "totalExpense": 56000
+    "netProfitGrouthIn30d": 131000,
+    "netProfitGrouthInYear": 3
   }
 }
 ```
