@@ -3752,15 +3752,15 @@ PageMeta
 }
 ```
 
-# createPropertyManagement
+# createAssetManagement (ISFMK00052)
 
 ## Description
-Create a new property asset that will automatically depreciate over time and generate the appropriate accounting vouchers.
+Create a new property asset (in asset management Model) that will automatically depreciate over time and generate the appropriate accounting vouchers.
 
 ## Request
 ### URL
 ```
-POST /company/:id/projects/property_management
+POST /company/:id/projects/asset_management
 ```
 
 ### Headers
@@ -3772,18 +3772,27 @@ POST /company/:id/projects/property_management
 
 | name                | type   | description                                       | required | default |
 | ------------------- | ------ | ------------------------------------------------- | -------- | ------- |
-| propertyName        | string | The name of the property                          | true     | -       |
+| assetName        | string | The name of the property                          | true     | -       |
 | description         | string | A description of the property                     | true     | -       |
-| purchaseDate        | string | The date the property was purchased, (YYYY-MM-DD) | true     | -       |
+| purchaseStartDate    | string | The start date the property was purchased, (YYYY-MM-DD) | true     | -       |
+| purchaseEndingDate    | string | The end date the property was purchased, (YYYY-MM-DD) | true     | -       |
 | purchasePrice       | number | The purchase price of the property                | true     | -       |
+| purchaseAmount      | number | How many same id will be purchased               | true     | -       |
+| totalPrice          | number | the accural price that spend on all asset being purchase | true     | -       |
 | depreciationMethod  | string | The method of depreciation                        | true     | -       |
 | estimatedUsefulLife | number | The estimated useful life in months               | true     | -       |
+
 ### Request Example
 ```json
 {
-    "description":"property discription",
-    "purchaseDate": "2024-01-01",
-    "depreciationMethod": "stright",
+    "assetName": "Mac"
+    "description":"Mac for develop",
+    "purchaseStartDate": "2024-01-01",
+    "purchaseEndDate": "2024-01-01",
+    "purchasePrice": "20",
+    "purchaseAmount": "2",
+    "totalPrice": "40"
+    "depreciationMethod": "straight",
     "estimatedUsefulLife": 36
   }
 ```
