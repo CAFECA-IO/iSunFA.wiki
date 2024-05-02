@@ -3811,12 +3811,17 @@ PropertyAsset
 | name                | type   | description                                      |
 | ------------------- | ------ | ------------------------------------------------ |
 | id                  | string | property id                                      |
-| propertyName        | string | The name of the property                         |
-| description         | string | A description of the property                    |
-| purchaseDate        | string | The date the property was purchased (YYYY-MM-DD) |
-| purchasePrice       | number | The purchase price of the property               |
-| depreciationMethod  | string | The method of depreciation                       |
-| estimatedUsefulLife | number | The estimated useful life in months              |
+| assetName        | string | The name of the property                          | true     | -       |
+| description         | string | A description of the property                     | true     | -       |
+| purchaseStartDate    | string | The start date the property was purchased, (YYYY-MM-DD) | true     | -       |
+| purchaseEndingDate    | string | The end date the property was purchased, (YYYY-MM-DD) | true     | -       |
+| purchasePrice       | number | The purchase price of the property                | true     | -       |
+| purchaseAmount      | number | How many same id will be purchased               | true     | -       |
+| totalPrice          | number | the accural price that spend on all asset being purchase | true     | -       |
+| depreciationMethod  | string | The method of depreciation                        | true     | -       |
+| totalDepreciatedValue| number | The amount of depreciated value that ha
+| estimatedUsefulLife | number | The estimated useful life in months               | true     | -       |
+
 
 ### Response Example
 - Success Response
@@ -3827,9 +3832,15 @@ PropertyAsset
   "code": "201",
   "message": "Property asset created successfully.",
   "payload": {
-    "id": "property123",
+    "id": "123456",
+    "assetName": "mac",
     "description":"property discription",
-    "purchaseDate": "2024-01-01",
+    "purchaseStartDate": "2024-01-01",
+    "purchaseEndDate": "2024-01-01",
+    "purchasePrice": 20,
+    "purchaseAmount": 2,
+    "totalPrice": 40,
+    "totalDepreciatedValue": 0,
     "depreciationMethod": "stright",
     "estimatedUsefulLife": 36
   }
@@ -3848,7 +3859,7 @@ PropertyAsset
 
 Here's the API documentation for updating (PUT) and retrieving (GET) a property asset within your property management system:
 
-# getPropertyManagement
+# getAssetManagement
 
 ## Description
 Retrieve the details of a specific property asset for review or editing.
@@ -3856,7 +3867,7 @@ Retrieve the details of a specific property asset for review or editing.
 ## Request
 ### URL
 ```
-GET /company/:id/projects/property_management/:id
+GET /company/:id/projects/asset_management/:assetId
 ```
 
 ### URL Parameters
