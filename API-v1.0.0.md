@@ -2193,23 +2193,38 @@ EventData
 
 AccountVoucher
 
-| name       | type                | description                                                                                                                  |
-|------------|---------------------|------------------------------------------------------------------------------------------------------------------------------|
-| date       | string (yyyy-mm-dd) | The date of the voucher                                                                                                      |
-| vouchIndex | string              | Index of the voucher                                                                                                         |
-| type       | string              | Type of the voucher, e.g., "Receiving" or "Expensing"                                                                        |
-| from_or_to | string              | If type is "Receiving", the client we receive payment from; otherwise, the provider we pay payment to                       |
-| lineItems  | AccountLineItem[]   | Line items of the voucher, each line item represents each line in a real-life voucher                                       |
+| name       | type                | description                                                                             |
+| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
+| vouchIndex | string              | index of vouch                                                                          |
+| metaDatas |AccountVoucherMetaData[]
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+
+AccountVoucherMetaData
+
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| date          | string (yyyy-mm-dd) | date of invoice occur                         |
+| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
+| venderOrSupplyer | string | vender or supplyer of the voucher |
+|description| string | description of the voucher |
+|totalPrice | number | total price of one side(credit or debit, because it is the same)|
+|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
+|fee| number | total fee(手續費) of the voucher|
+|paymentMethod | string | How the voucher will be paid|
+|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
+|installmentPeriod| number | 分期付款的期數|
+|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+|alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
 
-| name          | type                | description                                            |
-|---------------|---------------------|--------------------------------------------------------|
-| lineItemIndex | string (yyyy-mm-dd) | Index of the line item                                 |
-| account       | string              | Account (會計科目) that this line item will impact      |
-| description   | string              | Description of the line item                           |
-| debit         | boolean             | true if Debit, false if Credit                         |
-| amount        | number              | Amount of money a line item has                        |
+| name          | type                | description                                   |
+| ------------- | ------------------- | --------------------------------------------- |
+| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
+| account       | string              | account (會計科目) that this lineItem will impact |
+| particular   | string              | description of lineItem                       |
+| debit         | boolean             | - true: is Debit<br>- false: is Credit        |
+| amount        | number              | amounts of money a line item has              |
 
 
 ### Response Example
@@ -2234,29 +2249,41 @@ AccountLineItem
     "paymentStatus": "Paid",
     "project": "BAIFA",
     "contract": "Contract123",
-    "accountVoucher": {
-      "date": "2024-03-27",
-      "vouchIndex": "Voucher123",
-      "type": "Expensing",
-      "from_or_to": "Isuncloud Limited",
-      "lineItems": [
-        {
-          "lineItemIndex": "Item123",
-          "account": "1441 - Machinery",
-          "description": "Buy a new printer",
-          "debit": true,
-          "amount": 30000
-        },
-        {
-          "lineItemIndex": "Item124",
-          "account": "1113 - Cash in banks",
-          "description": "Payment for new printer",
-          "debit": false,
-          "amount": 30000
-        }
-      ]
+    "accountVoucher":{
+        "voucherIndex": "20240402299",
+        "metadatas": [
+            {
+                "date": 1713139200000,
+                "voucherType": "expense",
+                "venderOrSupplyer": "文中資訊股份有限公司",
+                "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
+                "totalPrice": 109725,
+                "taxPercentage": 5,
+                "fee": 0,
+                "paymentMethod": "transfer",
+                "paymentPeriod": "atOnce",
+                "installmentPeriod": 0,
+                "paymentStatus": "unpaid",
+                "alreadyPaidAmount": 0
+            }
+        ],
+        "lineItems": [
+            {
+                "lineItemIndex": "20240402001",
+                "accounting": "購買軟體",
+                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "debit": true,
+                "amount": 10450
+            },
+            {
+                "lineItemIndex": "20240402002",
+                "accounting": "銀行存款",
+                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "debit": false,
+                "amount": 10450
+            }
+        ]
     }
-  }
 }
 ```
 
