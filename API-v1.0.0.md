@@ -6,11 +6,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 # API list
 ### BaseUrl: `/api/v1`
 
-- [A010001](#listAdmin) - `GET /company/:id/admin`
-- [A010002](#getAdminById) - `GET /company/:id/admin/:id`
-- [A010003](#createAdmin) - `POST /company/:id/admin`
-- [A010004](#updateAdminById) - `PUT /company/:id/admin/:id`
-- [A010005](#deleteAdminById) - `DELETE /company/:id/admin/:id`
+- [A010001](#listAdmin) - `GET /company/:id/admin` - `ISFMK00031`, `ISFMK00040`
+- [A010002](#getAdminById) - `GET /company/:id/admin/:id` - `ISFMK00031`, `ISFMK00040`
+- [A010003](#createAdmin) - `POST /company/:id/admin` - `ISFMK00040`
+- [A010004](#updateAdminById) - `PUT /company/:id/admin/:id` - `ISFMK00040`
+- [A010005](#deleteAdminById) - `DELETE /company/:id/admin/:id` - `ISFMK00040`
 - [A020001](#getAuditReports) - `GET /audit_reports`
 - [A030001](#getAccountingEventDetails) - `GET /company/:id/accounting/:id`
 - [A040001](#getOwnAccounts) - `GET /company/:id/account?type=&liquidity=`
@@ -18,11 +18,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040003](#updateOwnAccountInfoById) - `PUT /company/:id/account/:id`
 - [A040004](#deleteOwnAccountById) - `DELETE /company/:id/account/:id`
 - [A050001](#getPublicAccounts) - `GET /account_public`
-- [C010001](#listClient) - `GET /company/:id/client`
-- [C010002](#getClientById) - `GET /company/:id/client/:id`
-- [C010003](#createClient) - `POST /company/:id/client`
-- [C010004](#updateClientById) - `PUT /company/:id/client/:id`
-- [C010005](#deleteClientById) - `DELETE /company/:id/client/:id`
+- [C010001](#listClient) - `GET /company/:id/client` - `ISFMK00032`
+- [C010002](#getClientById) - `GET /company/:id/client/:id` - `ISFMK00032`
+- [C010003](#createClient) - `POST /company/:id/client` - `ISFMK00032`
+- [C010004](#updateClientById) - `PUT /company/:id/client/:id` - `ISFMK00032`
+- [C010005](#deleteClientById) - `DELETE /company/:id/client/:id` - `ISFMK00032`
 - [C020001](#getCertificate) - `GET /company/:id/certificate/:id`
 - [C030001](#listContracts) - `GET /company/:id/contracts`
 - [C030002](#createContract) - `POST /company/:id/contracts`
@@ -44,16 +44,16 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [I010001](#getInvoice) - `GET /company/:id/invoice/:id`
 - [K011001](#authorityKYC) - `POST /company/:id/kyc/authority`
 - [K012001](#entityKYC) - `POST /company/:id/kyc/entity`
-- [L010001](#login) - `POST /login`
+- [L010001](#login) - `POST /login` - `ISFMK00001`
 - [L020001](#listAllLineItems) - `GET /company/:id/line_items`
 - [L020002](#getLineItemsByLineItemId) - `GET /company/:id/line_items/:lineItemId`
 - [O010001](#ocrUploadInvoicePicture) - `POST /company/:id/ocr/upload`
 - [O011001](#ocrCheckCurrentAnalyzingProgressStatus) - `GET /company/:id/ocr/:resultId/process_statue`
 - [O011002](#ocrGetAnalyzedResult) - `GET /company/:id/ocr/:resultId/result`
-- [P010001](#listPayment) - `GET /company/:id/payment`
-- [P010002](#getPaymentById) - `GET /company/:id/payment/:id`
-- [P010003](#createPayment) - `POST /company/:id/payment`
-- [P010004](#deletePaymentById) - `DELETE /company/:id/payment/:id`
+- [P010001](#listPayment) - `GET /company/:id/payment` - `ISFMK00036`
+- [P010002](#getPaymentById) - `GET /company/:id/payment/:id` - `ISFMK00036`
+- [P010003](#createPayment) - `POST /company/:id/payment` - `ISFMK00036`, `ISFMK00053`
+- [P010004](#deletePaymentById) - `DELETE /company/:id/payment/:id` - `ISFMK00036`
 - [P020001](#listallprojects-isfmk00017) - `GET /company/:id/projects`
 - [P020002](#addNewProject) - `POST /company/:id/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:id/projects/:id/values`
@@ -70,11 +70,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P030001](#getPeriodProfit) - `GET /company/:id/profit`
 - [R011001](#generateFinancialReport) - `POST /company/:id/report/financial`
 - [R012001](#generateAnalysisReport) - `POST /company/:id/report/analysis`
-- [S010001](#listSubscription) - `GET /company/:id/subscription`
-- [S010002](#createSubscription) - `POST /company/:id/subscription`
-- [S010003](#updateSubscriptionById) - `PUT /company/:id/subscription/:id`
-- [S010004](#deleteSubscriptionById) - `DELETE /company/:id/subscription/:id`
-- [S011001](#getSubscriptionReceiptById) - `GET /company/:id/subscription/:id/receipt`
+- [S010001](#listSubscription) - `GET /company/:id/subscription` - `ISFMK00036`
+- [S010002](#createSubscription) - `POST /company/:id/subscription` - `ISFMK00053 `
+- [S010003](#updateSubscriptionById) - `PUT /company/:id/subscription/:id` - `ISFMK00036`
+- [S010004](#deleteSubscriptionById) - `DELETE /company/:id/subscription/:id` - `ISFMK00036`
+- [S011001](#getSubscriptionReceiptById) - `GET /company/:id/subscription/:id/receipt` - `ISFMK00020`
 - [S020001](#getEmployeesNamesByDepartments) - `GET /company/:id/salary`
 - [S020002](#createAnSalaryBookkeeping) - `POST /company/:id/salary?id=`
 - [U010001](#listUser) - `GET /company/:id/user`
