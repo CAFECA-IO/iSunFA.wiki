@@ -3460,11 +3460,11 @@ GET /company/:id/projects/:id/contracts
 ### Query Parameters
 
 | name   | type   | description                                                                                                                      | required | default   |
-| ------ | ------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
-| page   | number | Page number of the contracts list                                                                                                | false    | 1         |
-| limit  | number | Number of contracts to return per page                                                                                           | false    | 10        |
+| ------ | ------ | ----------------------------------------------------------------------------------------- | -------- | --------- |
+| page   | number | Page number of the contracts list                                                         | false    | 1         |
+| limit  | number | Number of contracts to return per page                                                    | false    | 10        |
 | status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived") | false    | undefined |
-| sort   | string | if not provided or provided "desc", will be sort by descent, provide other words will be sort by absent                          | false    | desc      |
+| sort   | string | if not provided or provided "desc", will be sort by descent, provide other words will be sort by absent| false    | desc      |
 
 ### Request Example
 
@@ -3486,17 +3486,19 @@ GET /company/1/projects/batfa/contracts?page=2&limit=5&status=designing&sort=asc
 
 contractGetAllType
 
-| name      | type         | description               |
-| --------- | ------------ | ------------------------- |
-| contracts | Contract\[\] | Array of contract objects |
-| pageMeta  | PageMeta     | Pagination metadata       |
+| name       | type         | description               |
+| ---------  | ------------ | ------------------------- |
+| projectId  | string       | id of project             |
+| projectName| string.      | name of project.          |
+| contracts  | Contract\[\] | Array of contract objects |
+| pageMeta   | PageMeta     | Pagination metadata       |
 
 Contract
 
 | name          | type    | description                                 |
 |---------------|---------|---------------------------------------------|
+| contractId.   | string  |id    of the contract                        |
 | contractName  | string  | Name of the contract                        |
-| projectName   | string  | Name of the associated project              |
 | signatory     | string  | Name of the signatory of the contract       |
 | status        | string  | Current status of the contract (e.g., 'Valid') |
 | payment       | string  | Payment details or progress                 |
