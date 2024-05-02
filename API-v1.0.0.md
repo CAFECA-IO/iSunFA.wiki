@@ -54,7 +54,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010002](#getPaymentById) - `GET /company/:id/payment/:id`
 - [P010003](#createPayment) - `POST /company/:id/payment`
 - [P010004](#deletePaymentById) - `DELETE /company/:id/payment/:id`
-- [P020001](#listAllProjects) - `GET /company/:id/projects`
+- [P020001](#listAllProjects-(ISFMK00017)) - `GET /company/:id/projects`
 - [P020002](#addNewProject) - `POST /company/:id/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:id/projects/:id/values`
 - [P021002](#getProjectCasesCount) - `GET /company/:id/projects/:id/cases_count`
