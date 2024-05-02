@@ -25,7 +25,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C010005](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
 - [C030001](#listContracts) - `GET /company/:companyId/contracts` - `ISFMK00003`
-- [C031001](#getContractData) - `GET /company/:companyId/contracts/:companyId`
+- [C031001](#getContract) - `GET /company/:companyId/contracts/:companyId`
 - [C030002](#createContract) - `POST /company/:companyId/contracts`
 - [C030003](#updateContract) - `PUT /company/:companyId/contracts/:contractId`
 - [C031002](#uploadContractDocumentImage) - `POST /company/:companyId/contracts/document/upload`
@@ -852,7 +852,7 @@ PageMeta
 
 
 
-# getContractData
+# getContract
 
 ## Description
 
@@ -863,7 +863,7 @@ Retrieve detailed information extracted from a contract document after OCR proce
 ### Request URL
 
 ```
-GET /company/:id/contracts/document/:resultId
+GET /company/:companyId/contracts/:companyId
 ```
 
 ### Parameters
@@ -875,7 +875,7 @@ GET /company/:id/contracts/document/:resultId
 ### Request Example
 
 ```bash
-GET /company/1/contracts/document/1234567890abcdef
+GET /company/1/contracts/12345
 ```
 ## Response
 
