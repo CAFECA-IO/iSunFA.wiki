@@ -57,9 +57,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P020001](#listallprojects-isfmk00017) - `GET /company/:companyId/projects`
 - [P020002](#addNewProject) - `POST /company/:companyId/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:companyId/projects/:id/values`
-- [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`
-- [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`
-- [P021005](#getProjectWorkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`
+- [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`isfmk00033`
+- [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`isfmk00033`
+- [P021005](#getProjectWorkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`isfmk00033`
 - [P021006](#getProjectContracts) - `GET /company/:companyId/projects/:id/contracts`
 - [P021007](#getProjectAccountingEvents) - `GET /company/:companyId/projects/:id/accounting`
 - [P023001](#createPropertyManagement) - `POST /company/:companyId/projects/property_management`
