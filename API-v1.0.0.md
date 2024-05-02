@@ -27,10 +27,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C030001](#listcontracts-isfmk00003) - `GET /company/:companyId/contracts` - `ISFMK00003`
 - [C031001](#getcontract-isfmk0008) - `GET /company/:companyId/contracts/:companyId`-`ISFMK0008`
 - [C030002](#createcontract-isfmk00011) - `POST /company/:companyId/contracts` - `ISFMK00011`
-- [C030003](#updateContract) - `PUT /company/:companyId/contracts/:contractId`
+- [C030003](#updatecontract-isfmk00011) - `PUT /company/:companyId/contracts/:contractId` - `ISFMK00011`
 - [C031002](#uploadContractDocumentImage) - `POST /company/:companyId/contracts/document/upload`
-- [C031003](#getContractOcrProcessingStatus) - `GET /company/:companyId/contracts/document/process_status/:resultId`
-- [C031004](#getContractOcrProcessedData) - `GET /company/:companyId/contracts/document/result/:resultId`
+- [C031003](#getContractOcrProcessingStatus) - `GET /company/:companyId/contracts/document/:resultId/process_status/`
+- [C031004](#getContractOcrProcessedData) - `GET /company/:companyId/contracts/document/:resultId/result`
 - [E010001](#uploadEventDocumentImage) - `POST /company/:companyId/events/document/upload`
 - [E010002](#getEventsProcessingStatus) - `GET /company/:companyId/events/document/process_status/:resultId`
 - [E010003](#getProcessedEventData) - `GET /company/:companyId/events/document/result/:resultId`
@@ -1289,7 +1289,7 @@ Retrieve the current processing status of a contract document's OCR analysis usi
 ## Request
 ### URL
 ```
-GET /company/:id/contracts/document/process_status/:resultId
+GET /company/:id/contracts/document/:resultId/process_status/
 ```
 
 ### URL Parameters
@@ -1341,14 +1341,14 @@ GET /company/1/contracts/document/process_status/1234567890abcdef
 
 
 # getContractOcrProcessedData
-![[ISunFa API-20240419154334911.png]]
+
 ## Description
 Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
 
 ## Request
 ### URL
 ```
-GET /company/:id/contracts/document/result/:resultId
+GET /company/:id/contracts/document/:resultId/result
 ```
 
 ### URL Parameters
@@ -1416,6 +1416,7 @@ AccountLineItems
 | description   | string  | description of lineItem                       |
 | debit         | boolean | - true: is Debit<br>- false: is Credit        |
 | amount        | number  | amounts of money a line item has              |
+
 ### Response Example
 - Success Response
 ```json
