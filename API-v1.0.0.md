@@ -1007,21 +1007,18 @@ POST /company/:id/contracts
 
 ### Body
 
-| name              | type              | description                                                                          |
-| ----------------- | ----------------- | ------------------------------------------------------------------------------------ |
-| contractName      | string            | Name of the contract                                                                 |
-| signatory         | string            | Name of the signatory of the contract                                                |
-| serviceType       | ServiceType       | Type of service (buyout \| usage \| subscription\| technicalSupport)                 |
-| projectId         | string            | Id of the associated project                                                         |
-| payment           | PaymentWithMethod | Payment place of contract                                                            |
-| status            | string            | Current status of the contract (e.g., 'valid \| inWarrenty \|inProgress \| expired') |
-| paymentReceivable | number            | Payment of total Receivable                                                          |
-| paymentReceived   | number            | Payment of actually received                                                         |
-| startDate         | string            | Start date of the contract (yyyy-mm-dd)                                              |
-| endDate           | string            | End date of the contract (yyyy-mm-dd)                                                |
-| progress          | number            | Progress percentage of the contract 0~100                                            |
+| name          | type             | description                                                          |
+| ------------- | ---------------- | -------------------------------------------------------------------- |
+| contractName  | string           | Name of the contract                                                 |
+| signatory     | string           | Name of the signatory of the contract                                |
+| serviceType   | ServiceType      | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| projectId     | string           | Id of the associated project                                         |
+| signingDate   | string           | YYYY-MM-DD                                                           |
+| payment       | ContractPayment  | Payment Data of contract                                             |
+| time          | ContractDuration | Time data of contract                                                |
+| estimatedCost | number           | estimated total cost                                                 |
 
-PaymentWithMethod
+ContractPayment
 
 | name              | type              | description                                                 |
 | ----------------- | ----------------- | ----------------------------------------------------------- |
@@ -1029,12 +1026,30 @@ PaymentWithMethod
 | hasTax            | boolean           | Is this payment has tax?                                    |
 | taxPercentage     | number            | percentage of tax 0 ~ 100                                   |
 | hasFee            | boolean           | Is this payment has fee?                                    |
-| fee               | number            | price of fee(手續費) that this payment will paid               |
+| fee               | number            | price of fee(手續費) that this payment will paid            |
 | paymentMethod     | string            | what method this payment will use to pay project `Transfer` |
 | paymentPeriod     | PaymentPeriodType | "adOnce" \| "installment"                                   |
-| installmentPeriod | number            | 分期付款的次數                                                     |
+| installmentPeriod | number            | 分期付款的次數                                              | 
 | paymentStatus     | PaymentStatusType | 'paid' \| 'unpaid' \| 'partial'                             |
 | alreadyPaidAmount | number            | how many money already paid                                 |
+
+time
+
+| name                | type                | description                   |
+| ------------------- | ------------------- | ----------------------------- |
+| hasContractDuration | boolean             | use contractDuration          |
+| contractDuration    | StartAndEndDateType | start and end day of contract |
+| hasDeadline         | boolean             | use deadline                  |
+| deadline            | string              | YYYY-MM-DD                    |
+| hasWarranty         | boolean             | use warranty                  | 
+| warrantyDuration    | StartAndEndDateType | start and end day of contract |
+
+StartAndEndDateType
+
+| name  | type   | description           |
+| ----- | ------ | --------------------- |
+| start | string | Start day  YYYY-MM-DD |
+| end   | string | End day  YYYY-MM-DD   |
 
 ### Request Example
 
@@ -1051,7 +1066,7 @@ POST /company/1/contracts
   "signatory": "華碩雲端股份有限公司",
   "projectId": "string",
   "payment": {
-	  "price": 10000,
+	  "price": number,
 	  "hasTax": true,
 	  "taxPercentage": 5,
 	  "hasFee": true,
@@ -1061,7 +1076,19 @@ POST /company/1/contracts
 	  "installmentPeriod": 3,
 	  "paymentStatus": "partial",
 	  "alreadyPaidAmount": 300
-  }
+  },
+  "signingDate": "2024-01-01",
+   "time": {
+       "contractDuration": {
+	     "start": "2024-01-01",
+	     "end": "2024-02-01"
+       },
+       "deadline": "2025-03-28",
+       "warrantyDuration": {
+         "start": "2025-03-28",
+         "end": "2026-03-28"
+       },
+    },
 }
 ```
 
