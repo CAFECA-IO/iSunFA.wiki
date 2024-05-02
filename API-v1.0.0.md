@@ -25,9 +25,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C010005](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
 - [C030001](#listContracts) - `GET /company/:companyId/contracts` - `ISFMK00003`
+- [C031001](#getContractData) - `GET /company/:companyId/contracts/:companyId`
 - [C030002](#createContract) - `POST /company/:companyId/contracts`
 - [C030003](#updateContract) - `PUT /company/:companyId/contracts/:contractId`
-- [C031001](#getContractData) - `GET /company/:companyId/contracts/document/:resultId`
 - [C031002](#uploadContractDocumentImage) - `POST /company/:companyId/contracts/document/upload`
 - [C031003](#getContractOcrProcessingStatus) - `GET /company/:companyId/contracts/document/process_status/:resultId`
 - [C031004](#getContractOcrProcessedData) - `GET /company/:companyId/contracts/document/result/:resultId`
@@ -793,7 +793,7 @@ Contract
 | paymentReceived   | number  | Payment of actually received           |
 | startDate     | string  | Start date of the contract (yyyy-mm-dd)     |
 | endDate       | string  | End date of the contract (yyyy-mm-dd)       |
-| progress      | number  | Progress percentage of the contract 0~100        |
+| progress      | number  | Progress percentage of the contract 0~100   |
 
 PageMeta
 
@@ -850,6 +850,155 @@ PageMeta
 ```
 
 
+
+
+# getContractData
+
+## Description
+
+Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
+
+## Request
+
+### Request URL
+
+```
+GET /company/:id/contracts/document/:resultId
+```
+
+### Parameters
+
+|name|type|description|required|
+|---|---|---|---|
+|resultId|string|The unique identifier for the OCR processing result|true|
+
+### Request Example
+
+```bash
+GET /company/1/contracts/document/1234567890abcdef
+```
+## Response
+
+### Response Parameters
+
+|name|type|description|
+|---|---|---|
+|powerby|string|The version of the API|
+|success|boolean|Whether the data retrieval was successful|
+|code|string|The response code|
+|message|string|A message detailing the result of the request|
+|payload|Contract|The structured data extracted from the document|
+
+Contract
+
+|name|type|description|
+|---|---|---|
+|contractName|string|Name of contract|
+|serviceType|string|Type of service|
+|signatory|string|Who issued this contract|
+|signingDate|string|Signing date of contract YYYY-MM-DD|
+|contractDuration|Duration|Start and end day of contract|
+|deadline|string|Deadline of contract YYYY-MM-DD|
+|warrantyPeriod|Duration|Start and end day of warranty|
+|paymentDetails|string|Detail of payment|
+|totalPrice|PriceData|Price of total price|
+|estimatedCost|PriceData|Estimated cost|
+|tax|number|Percentage of tax|
+|fee|PriceData|Price of total fee|
+|signatory|string|Company name|
+|accountingVoucher|AccountLineItems[]|Details of accounting entries|
+
+Duration
+
+|name|type|description|
+|---|---|---|
+|start|string|Start day of contract YYYY-MM-DD|
+|end|string|End day of contract YYYY-MM-DD|
+
+PriceData
+
+|name|type|description|
+|---|---|---|
+|amount|number|Amount of price|
+|currency|string|The currency of price|
+
+AccountLineItems
+
+| name          | type    | description                                   |
+| ------------- | ------- | --------------------------------------------- |
+| lineItemIndex | string  | index of lineItem                             |
+| account       | string  | account (會計科目) that this lineItem will impact |
+| description   | string  | description of lineItem                       |
+| debit         | boolean | - true: is Debit<br>- false: is Credit        |
+| amount        | number  | amounts of money a line item has              |
+### Response Example
+- Success Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Contract data retrieved successfully.",
+  "payload": {
+    "contractName": "Contract Name",
+    "serviceType": "Subscription-based model",
+    "signatory": "華碩雲端股份有限公司"
+    "signingDate": "2024-03-28",
+    "contractDuration": {
+      "start": "2024-03-28",
+      "end": "2025-03-28"
+    },
+    "deadline": "2025-03-28",
+    "warrantyPeriod": {
+      "start": "2025-03-28",
+      "end": "2026-03-28"
+    },
+    "paymentDetails": "Transfer-004 2888810000824888 - 3 Installment"
+    "totalPrice": {
+      "amout": 1785000,
+      "currency": "TWD"
+    },
+	"estimatedCost": {
+      "amout": 785000,
+      "currency": "TWD"
+    },
+    "tax": 5,
+    "fee": {
+      "amout": 0,
+      "currency": "TWD"
+    },
+    "signatory": "Company Name",
+    "accountingVoucher": [
+      {
+	    "lineItemIndex": "20240328001"
+        "account": "1441 - Machinery",
+        "description": "Contract Total Price",
+        "debit": true
+        "amount": 1785000,
+      },
+      {
+        "lineItemIndex": "20240328001"
+        "account": "1113 - Cash in banks",
+        "description": "Transaction",
+        "debit": false,
+        "amount": 785000
+      }
+    ],
+  }
+}
+```
+
+- Failure Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "404",
+  "message": "Contract OCR result data not found for the provided resultId.",
+}
+```
+
+
 # createContract
 
 ## Description
@@ -872,7 +1021,17 @@ POST /company/:id/contracts
 
 ### Body
 
-Use the `Contract` schema provided in the `GET` contract data to structure your `POST` body.
+| name          | type    | description                                 |
+|---------------|---------|---------------------------------------------|
+| contractName  | string  | Name of the contract                        |
+| projectName   | string  | Name of the associated project              |
+| signatory     | string  | Name of the signatory of the contract       |
+| status        | string  | Current status of the contract (e.g., 'valid \| inWarrenty \|inProgress \| expired') |
+| paymentReceivable   | number  | Payment of total Receivable           |
+| paymentReceived   | number  | Payment of actually received           |
+| startDate     | string  | Start date of the contract (yyyy-mm-dd)     |
+| endDate       | string  | End date of the contract (yyyy-mm-dd)       |
+| progress      | number  | Progress percentage of the contract 0~100   |
 
 #### Contract Schema
 
@@ -1089,154 +1248,6 @@ Same as the POST create contract endpoint.
   "success": true,
   "code": "201",
   "message": "Contract created failed"
-}
-```
-
-
-
-# getContractData
-
-## Description
-
-Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
-
-## Request
-
-### Request URL
-
-```
-GET /company/:id/contracts/document/:resultId
-```
-
-### Parameters
-
-|name|type|description|required|
-|---|---|---|---|
-|resultId|string|The unique identifier for the OCR processing result|true|
-
-### Request Example
-
-```bash
-GET /company/1/contracts/document/1234567890abcdef
-```
-## Response
-
-### Response Parameters
-
-|name|type|description|
-|---|---|---|
-|powerby|string|The version of the API|
-|success|boolean|Whether the data retrieval was successful|
-|code|string|The response code|
-|message|string|A message detailing the result of the request|
-|payload|Contract|The structured data extracted from the document|
-
-Contract
-
-|name|type|description|
-|---|---|---|
-|contractName|string|Name of contract|
-|serviceType|string|Type of service|
-|signatory|string|Who issued this contract|
-|signingDate|string|Signing date of contract YYYY-MM-DD|
-|contractDuration|Duration|Start and end day of contract|
-|deadline|string|Deadline of contract YYYY-MM-DD|
-|warrantyPeriod|Duration|Start and end day of warranty|
-|paymentDetails|string|Detail of payment|
-|totalPrice|PriceData|Price of total price|
-|estimatedCost|PriceData|Estimated cost|
-|tax|number|Percentage of tax|
-|fee|PriceData|Price of total fee|
-|signatory|string|Company name|
-|accountingVoucher|AccountLineItems[]|Details of accounting entries|
-
-Duration
-
-|name|type|description|
-|---|---|---|
-|start|string|Start day of contract YYYY-MM-DD|
-|end|string|End day of contract YYYY-MM-DD|
-
-PriceData
-
-|name|type|description|
-|---|---|---|
-|amount|number|Amount of price|
-|currency|string|The currency of price|
-
-AccountLineItems
-
-| name          | type    | description                                   |
-| ------------- | ------- | --------------------------------------------- |
-| lineItemIndex | string  | index of lineItem                             |
-| account       | string  | account (會計科目) that this lineItem will impact |
-| description   | string  | description of lineItem                       |
-| debit         | boolean | - true: is Debit<br>- false: is Credit        |
-| amount        | number  | amounts of money a line item has              |
-### Response Example
-- Success Response
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "200",
-  "message": "Contract data retrieved successfully.",
-  "payload": {
-    "contractName": "Contract Name",
-    "serviceType": "Subscription-based model",
-    "signatory": "華碩雲端股份有限公司"
-    "signingDate": "2024-03-28",
-    "contractDuration": {
-      "start": "2024-03-28",
-      "end": "2025-03-28"
-    },
-    "deadline": "2025-03-28",
-    "warrantyPeriod": {
-      "start": "2025-03-28",
-      "end": "2026-03-28"
-    },
-    "paymentDetails": "Transfer-004 2888810000824888 - 3 Installment"
-    "totalPrice": {
-      "amout": 1785000,
-      "currency": "TWD"
-    },
-	"estimatedCost": {
-      "amout": 785000,
-      "currency": "TWD"
-    },
-    "tax": 5,
-    "fee": {
-      "amout": 0,
-      "currency": "TWD"
-    },
-    "signatory": "Company Name",
-    "accountingVoucher": [
-      {
-	    "lineItemIndex": "20240328001"
-        "account": "1441 - Machinery",
-        "description": "Contract Total Price",
-        "debit": true
-        "amount": 1785000,
-      },
-      {
-        "lineItemIndex": "20240328001"
-        "account": "1113 - Cash in banks",
-        "description": "Transaction",
-        "debit": false,
-        "amount": 785000
-      }
-    ],
-  }
-}
-```
-
-- Failure Response
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": false,
-  "code": "404",
-  "message": "Contract OCR result data not found for the provided resultId.",
 }
 ```
 
