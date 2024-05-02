@@ -2899,7 +2899,7 @@ DELETE /company/1/payment/1
 }
 ```
 
-# listAllProjects
+# listAllProjects (ISFMK00017)
 
 - Description: Retrieve a list of all projects with details about income, expenses, and profit for each.
 
@@ -2941,9 +2941,17 @@ Project
 |------------|----------|----------------------------------------------------|
 | id         | string   | Unique identifier for the project                  |
 | name       | string   | Name of the project                                |
+| contractAmount | string.  | Mockup Name 旁邊的黃色圈圈， how many contract this project have|
+| employees | Employee[] (partial) | employee that participate in this project |
 | income     | number   | Total income related to the project                |
 | expense    | number   | Total expense related to the project               |
-| profit     | number   | Calculated profit for the project (income - expense)|
+
+Employee (partial)
+| name                | type     | description                                          |
+| ------------------- | -------- | ---------------------------------------------------- |
+| id                  | number   | the employee's id                                    |
+| name                | string   | the employee's name                                  |
+| avatar              | string.  | url of avatar                                        |
 
 ### Response Example
 
