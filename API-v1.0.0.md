@@ -749,9 +749,9 @@ GET /company/:id/contracts
 ### Query Parameters
 
 | name   | type   | description                                                                                                                      | required | default   |
-| ------ | ------ | -------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
-| page   | number | Page number of the contracts list                                                                                                | false    | 1         |
-| limit  | number | Number of contracts to return per page                                                                                           | false    | 10        |
+| ------ | ------ | -------------------------------------------------------------------------------------- | -------- | --------- |
+| page   | number | Page number of the contract                                                            | false    | 1         |
+| limit  | number | Number of contracts to return per page                                                 | false    | 10        |
 | status | string | return contracts that on certain stage<br>("designing"  \|  "developing" \|  "betaTesting" \| "selling" \| "sold" \| "archived") | false    | undefined |
 | sort   | string | if not provided or provided "desc", will be sort by descent, provide other words will be sort by absent                          | false    | desc      |
 
@@ -784,14 +784,16 @@ Contract
 
 | name          | type    | description                                 |
 |---------------|---------|---------------------------------------------|
+| contractId    | string  | the id of  contract|
 | contractName  | string  | Name of the contract                        |
 | projectName   | string  | Name of the associated project              |
 | signatory     | string  | Name of the signatory of the contract       |
-| status        | string  | Current status of the contract (e.g., 'Valid') |
-| payment       | string  | Payment details or progress                 |
+| status        | string  | Current status of the contract (e.g., 'valid \| inWarrenty \|inProgress \| expired') |
+| paymentReceivable   | number  | Payment of total Receivable           |
+| paymentReceived   | number  | Payment of actually received           |
 | startDate     | string  | Start date of the contract (yyyy-mm-dd)     |
 | endDate       | string  | End date of the contract (yyyy-mm-dd)       |
-| progress      | string  | Progress percentage of the contract         |
+| progress      | number  | Progress percentage of the contract 0~100        |
 
 PageMeta
 
@@ -814,14 +816,16 @@ PageMeta
   "payload": {
     "contracts": [
       {
+        "contractId": "123456",
         "contractName": "Contract Name",
         "projectName": "BAIFA",
         "signatory": "Predovic - Beahan",
-        "status": "Valid",
-        "payment": "5,600/10,000",
+        "status": "valid",
+        "paymentReceivable": 5600,
+        "paymentReceived": 10000,
         "startDate": "2024-03-27",
         "endDate": "2025-03-26",
-        "progress": "25%"
+        "progress": 25
       },
       // ... additional contracts
     ]
@@ -3572,7 +3576,7 @@ Contract
 | contractId.   | string  |id    of the contract                        |
 | contractName  | string  | Name of the contract                        |
 | signatory     | string  | Name of the signatory of the contract       |
-| status        | string  | Current status of the contract (e.g., 'valid | inWarrenty |inProgress | expired') |
+| status        | string  | Current status of the contract (e.g., 'valid \| inWarrenty \|inProgress \| expired') |
 | paymentReceivable   | number  | Payment of total Receivable           |
 | paymentReceived   | number  | Payment of actually received           |
 | startDate     | string  | Start date of the contract (yyyy-mm-dd)     |
