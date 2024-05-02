@@ -3500,8 +3500,9 @@ Contract
 | contractId.   | string  |id    of the contract                        |
 | contractName  | string  | Name of the contract                        |
 | signatory     | string  | Name of the signatory of the contract       |
-| status        | string  | Current status of the contract (e.g., 'Valid') |
-| payment       | string  | Payment details or progress                 |
+| status        | string  | Current status of the contract (e.g., 'inProgress | expired') |
+| paymentReceivable   | number  | Payment of total Receivable           |
+| paymentReceived   | number  | Payment of actually received           |
 | startDate     | string  | Start date of the contract (yyyy-mm-dd)     |
 | endDate       | string  | End date of the contract (yyyy-mm-dd)       |
 | progress      | string  | Progress percentage of the contract         |
@@ -3525,13 +3526,16 @@ PageMeta
   "code": "200",
   "message": "Contracts retrieved successfully",
   "payload": {
+    "projectId": "123456",
+    "projectName": "BAIFA"
     "contracts": [
       {
+       "contractId": "123456",
         "contractName": "Contract Name",
-        "projectName": "BAIFA",
         "signatory": "Predovic - Beahan",
         "status": "Valid",
-        "payment": "5,600/10,000",
+        "paymentReceivable": 5600,
+        "paymentReceived" : 10000,
         "startDate": "2024-03-27",
         "endDate": "2025-03-26",
         "progress": "25%"
