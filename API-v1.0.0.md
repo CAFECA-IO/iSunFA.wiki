@@ -6,88 +6,88 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 # API list
 ### BaseUrl: `/api/v1`
 
-- [A010001](#listAdmin) - `GET /company/:id/admin` - `ISFMK00031`, `ISFMK00040`
-- [A010002](#getAdminById) - `GET /company/:id/admin/:id` - `ISFMK00031`, `ISFMK00040`
-- [A010003](#createAdmin) - `POST /company/:id/admin` - `ISFMK00040`
-- [A010004](#updateAdminById) - `PUT /company/:id/admin/:id` - `ISFMK00040`
-- [A010005](#deleteAdminById) - `DELETE /company/:id/admin/:id` - `ISFMK00040`
+- [A010001](#listAdmin) - `GET /company/:companyId/admin` - `ISFMK00031`, `ISFMK00040`
+- [A010002](#getAdminById) - `GET /company/:companyId/admin/:AdminId` - `ISFMK00031`, `ISFMK00040`
+- [A010003](#createAdmin) - `POST /company/:companyId/admin` - `ISFMK00040`
+- [A010004](#updateAdminById) - `PUT /company/:companyId/admin/:AdminId` - `ISFMK00040`
+- [A010005](#deleteAdminById) - `DELETE /company/:companyId/admin/:AdminId` - `ISFMK00040`
 - [A020001](#getAuditReports) - `GET /audit_reports`
-- [A030001](#getAccountingEventDetails) - `GET /company/:id/accounting/:id`
-- [A040001](#getOwnAccounts) - `GET /company/:id/account?type=&liquidity=`
-- [A040002](#createNewAccountingAccount) - `POST /company/:id/account`
-- [A040003](#updateOwnAccountInfoById) - `PUT /company/:id/account/:id`
-- [A040004](#deleteOwnAccountById) - `DELETE /company/:id/account/:id`
+- [A030001](#getAccountingEventDetails) - `GET /company/:companyId/accounting/:id`
+- [A040001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=`
+- [A040002](#createNewAccountingAccount) - `POST /company/:companyId/account`
+- [A040003](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:id`
+- [A040004](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:id`
 - [A050001](#getPublicAccounts) - `GET /account_public`
-- [C010001](#listClient) - `GET /company/:id/client` - `ISFMK00032`
-- [C010002](#getClientById) - `GET /company/:id/client/:id` - `ISFMK00032`
-- [C010003](#createClient) - `POST /company/:id/client` - `ISFMK00032`
-- [C010004](#updateClientById) - `PUT /company/:id/client/:id` - `ISFMK00032`
-- [C010005](#deleteClientById) - `DELETE /company/:id/client/:id` - `ISFMK00032`
-- [C020001](#getCertificate) - `GET /company/:id/certificate/:id`
-- [C030001](#listContracts) - `GET /company/:id/contracts`
-- [C030002](#createContract) - `POST /company/:id/contracts`
-- [C030003](#updateContract) - `PUT /company/:id/contracts/:contractId`
-- [C031001](#getContractData) - `GET /company/:id/contracts/document/:resultId`
-- [C031002](#uploadContractDocumentImage) - `POST /company/:id/contracts/document/upload`
-- [C031003](#getContractOcrProcessingStatus) - `GET /company/:id/contracts/document/process_status/:resultId`
-- [C031004](#getContractOcrProcessedData) - `GET /company/:id/contracts/document/result/:resultId`
-- [E010001](#uploadEventDocumentImage) - `POST /company/:id/events/document/upload`
-- [E010002](#getEventsProcessingStatus) - `GET /company/:id/events/document/process_status/:resultId`
-- [E010003](#getProcessedEventData) - `GET /company/:id/events/document/result/:resultId`
-- [E020001](#createIncomeExpenseEvent) - `POST /company/:id/events/add`
-- [E030001](#getAllEmployees) - `GET /company/:id/employees`
-- [E030002](#getAnEmployee) - `GET /company/:id/employees?id=`
-- [E030003](#createAnEmployee) - `POST /company/:id/employees`
-- [E030004](#deleteAnEmployee) - `DELETE /company/:id/employees?id=`
-- [E030005](#updateAnEmployee) - `PUT /company/:id/employees?id=`
-- [E031001](#getAllDepartments) - `GET /company/:id/employees/departments`
-- [I010001](#getInvoice) - `GET /company/:id/invoice/:id`
-- [K011001](#authorityKYC) - `POST /company/:id/kyc/authority`
-- [K012001](#entityKYC) - `POST /company/:id/kyc/entity`
+- [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
+- [C010002](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
+- [C010003](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
+- [C010004](#updateClientById) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
+- [C010005](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
+- [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
+- [C030001](#listContracts) - `GET /company/:companyId/contracts`
+- [C030002](#createContract) - `POST /company/:companyId/contracts`
+- [C030003](#updateContract) - `PUT /company/:companyId/contracts/:contractId`
+- [C031001](#getContractData) - `GET /company/:companyId/contracts/document/:resultId`
+- [C031002](#uploadContractDocumentImage) - `POST /company/:companyId/contracts/document/upload`
+- [C031003](#getContractOcrProcessingStatus) - `GET /company/:companyId/contracts/document/process_status/:resultId`
+- [C031004](#getContractOcrProcessedData) - `GET /company/:companyId/contracts/document/result/:resultId`
+- [E010001](#uploadEventDocumentImage) - `POST /company/:companyId/events/document/upload`
+- [E010002](#getEventsProcessingStatus) - `GET /company/:companyId/events/document/process_status/:resultId`
+- [E010003](#getProcessedEventData) - `GET /company/:companyId/events/document/result/:resultId`
+- [E020001](#createIncomeExpenseEvent) - `POST /company/:companyId/events/add`
+- [E030001](#getAllEmployees) - `GET /company/:companyId/employees`
+- [E030002](#getAnEmployee) - `GET /company/:companyId/employees?id=`
+- [E030003](#createAnEmployee) - `POST /company/:companyId/employees`
+- [E030004](#deleteAnEmployee) - `DELETE /company/:companyId/employees?id=`
+- [E030005](#updateAnEmployee) - `PUT /company/:companyId/employees?id=`
+- [E031001](#getAllDepartments) - `GET /company/:companyId/employees/departments`
+- [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
+- [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
+- [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
 - [L010001](#login) - `POST /login` - `ISFMK00001`
-- [L020001](#listAllLineItems) - `GET /company/:id/line_items`
-- [L020002](#getLineItemsByLineItemId) - `GET /company/:id/line_items/:lineItemId`
-- [O010001](#ocrUploadInvoicePicture) - `POST /company/:id/ocr/upload`
-- [O011001](#ocrCheckCurrentAnalyzingProgressStatus) - `GET /company/:id/ocr/:resultId/process_statue`
-- [O011002](#ocrGetAnalyzedResult) - `GET /company/:id/ocr/:resultId/result`
-- [P010001](#listPayment) - `GET /company/:id/payment` - `ISFMK00036`
-- [P010002](#getPaymentById) - `GET /company/:id/payment/:id` - `ISFMK00036`
-- [P010003](#createPayment) - `POST /company/:id/payment` - `ISFMK00036`, `ISFMK00053`
-- [P010004](#deletePaymentById) - `DELETE /company/:id/payment/:id` - `ISFMK00036`
-- [P020001](#listallprojects-isfmk00017) - `GET /company/:id/projects`
-- [P020002](#addNewProject) - `POST /company/:id/projects`
-- [P021001](#getProjectFinancialValues) - `GET /company/:id/projects/:id/values`
-- [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:id/projects/:id/progress`
-- [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:id/projects/:id/sales`
-- [P021005](#getProjectWorkerInvolvementRate-isfmk00033) - `GET /company/:id/projects/:id/worker_rate`
-- [P021006](#getProjectContracts) - `GET /company/:id/projects/:id/contracts`
-- [P021007](#getProjectAccountingEvents) - `GET /company/:id/projects/:id/accounting`
-- [P023001](#createPropertyManagement) - `POST /company/:id/projects/property_management`
-- [P023002](#getPropertyManagement) - `GET /company/:id/projects/property_management/:id`
-- [P023003](#updatePropertyManagement) - `PUT /company/:id/projects/property_management/:id`
-- [P024001](#getProjectsStatus) - `GET /company/:id/projects/status`
-- [P025001](#getProjectsValue) - `GET /company/:id/projects/value`
-- [P030001](#getPeriodProfit) - `GET /company/:id/profit`
-- [R011001](#generateFinancialReport) - `POST /company/:id/report/financial`
-- [R012001](#generateAnalysisReport) - `POST /company/:id/report/analysis`
-- [S010001](#listSubscription) - `GET /company/:id/subscription` - `ISFMK00036`
-- [S010002](#createSubscription) - `POST /company/:id/subscription` - `ISFMK00053 `
-- [S010003](#updateSubscriptionById) - `PUT /company/:id/subscription/:id` - `ISFMK00036`
-- [S010004](#deleteSubscriptionById) - `DELETE /company/:id/subscription/:id` - `ISFMK00036`
-- [S011001](#getSubscriptionReceiptById) - `GET /company/:id/subscription/:id/receipt` - `ISFMK00020`
-- [S020001](#getEmployeesNamesByDepartments) - `GET /company/:id/salary`
-- [S020002](#createAnSalaryBookkeeping) - `POST /company/:id/salary?id=`
-- [U010001](#listUser) - `GET /company/:id/user`
-- [U010002](#getUserById) - `GET /company/:id/user/:id` - `ISFMK00001`
-- [U010003](#createUser) - `POST /company/:id/user` - `ISFMK00001`
-- [U010004](#updateUser) - `PUT /company/:id/user/:id`
-- [U010005](#deleteUser) - `DELETE /company/:id/user/:id`
-- [V010001](#listAllVouchers) - `GET /company/:id/vouchers`
-- [V011001](#voucherGetById) - `GET /company/:id/vouchers/:id`
-- [V012001](#voucherUploadInvoices) - `GET /company/:id/voucher/upload_invoice`
-- [V013001](#voucherGetPreviewCreatingProcessStateByResultId) - `GET /company/:id/voucher/:resultId/process_statue`
-- [V013002](#voucherGetPreviewVoucherByResultId) - `GET /company/:id/voucher/:resultId/preview`
-- [V014001](#voucherGenerate) - `POST /company/:id/voucher`
+- [L020001](#listAllLineItems) - `GET /company/:companyId/line_items`
+- [L020002](#getLineItemsByLineItemId) - `GET /company/:companyId/line_items/:lineItemId`
+- [O010001](#ocrUploadInvoicePicture) - `POST /company/:companyId/ocr/upload`
+- [O011001](#ocrCheckCurrentAnalyzingProgressStatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
+- [O011002](#ocrGetAnalyzedResult) - `GET /company/:companyId/ocr/:resultId/result`
+- [P010001](#listPayment) - `GET /company/:companyId/payment` - `ISFMK00036`
+- [P010002](#getPaymentById) - `GET /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [P010003](#createPayment) - `POST /company/:companyId/payment` - `ISFMK00036`, `ISFMK00053`
+- [P010004](#deletePaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [P020001](#listallprojects-isfmk00017) - `GET /company/:companyId/projects`
+- [P020002](#addNewProject) - `POST /company/:companyId/projects`
+- [P021001](#getProjectFinancialValues) - `GET /company/:companyId/projects/:id/values`
+- [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`
+- [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`
+- [P021005](#getProjectWorkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`
+- [P021006](#getProjectContracts) - `GET /company/:companyId/projects/:id/contracts`
+- [P021007](#getProjectAccountingEvents) - `GET /company/:companyId/projects/:id/accounting`
+- [P023001](#createPropertyManagement) - `POST /company/:companyId/projects/property_management`
+- [P023002](#getPropertyManagement) - `GET /company/:companyId/projects/property_management/:id`
+- [P023003](#updatePropertyManagement) - `PUT /company/:companyId/projects/property_management/:id`
+- [P024001](#getProjectsStatus) - `GET /company/:companyId/projects/status`
+- [P025001](#getProjectsValue) - `GET /company/:companyId/projects/value`
+- [P030001](#getPeriodProfit) - `GET /company/:companyId/profit`
+- [R011001](#generateFinancialReport) - `POST /company/:companyId/report/financial`
+- [R012001](#generateAnalysisReport) - `POST /company/:companyId/report/analysis`
+- [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
+- [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
+- [S010003](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
+- [S010004](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
+- [S011001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`
+- [S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary`
+- [S020002](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary?id=`
+- [U010001](#listUser) - `GET /company/:companyId/user`
+- [U010002](#getUserById) - `GET /company/:companyId/user/:userId` - `ISFMK00001`
+- [U010003](#createUser) - `POST /company/:companyId/user` - `ISFMK00001`
+- [U010004](#updateUser) - `PUT /company/:companyId/user/:userId`
+- [U010005](#deleteUser) - `DELETE /company/:companyId/user/:userId`
+- [V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`
+- [V011001](#voucherGetById) - `GET /company/:companyId/vouchers/:id`
+- [V012001](#voucherUploadInvoices) - `GET /company/:companyId/voucher/upload_invoice`
+- [V013001](#voucherGetPreviewCreatingProcessStateByResultId) - `GET /company/:companyId/voucher/:resultId/process_statue`
+- [V013002](#voucherGetPreviewVoucherByResultId) - `GET /company/:companyId/voucher/:resultId/preview`
+- [V014001](#voucherGenerate) - `POST /company/:companyId/voucher`
 
 # Format
 
