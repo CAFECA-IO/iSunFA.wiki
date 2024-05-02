@@ -61,10 +61,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021004](#getprojectmonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
 - [P021005](#getprojectworkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`ISFMK00033`
 - [P021006](#getprojectcontracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
-- [P021007](#getprojectvouchers-isfmk00038-isfmk00018) - `GET /company/:companyId/projects/:projectId/vouchers`
-- [P023001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management`
-- [P023002](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id`
-- [P023003](#updateAssetManagement) - `PUT /company/:companyId/projects/asset_management/:id`
+- [P021007](#getprojectvouchers-isfmk00038-isfmk00018) - `GET /company/:companyId/projects/:projectId/vouchers`-`ISFMK00048`
+- [P023001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
+- [P023002](#getAssetManagement-isfmk00052) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
+- [P023003](#updateAssetManagement-isfmk00052) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [P024001](#getProjectsStatus) - `GET /company/:companyId/projects/status`
 - [P025001](#getProjectsValue) - `GET /company/:companyId/projects/value`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit`
@@ -3874,7 +3874,7 @@ PropertyAsset
 
 Here's the API documentation for updating (PUT) and retrieving (GET) a property asset within your property management system:
 
-# getAssetManagement
+# getAssetManagement (ISFMK00052)
 
 ## Description
 Retrieve the details of a specific property asset for review or editing.
@@ -3938,7 +3938,7 @@ PropertyAsset (as defined in POST)
 }
 ```
 
-# updateAssetManagement
+# updateAssetManagement  (ISFMK00052)
 
 ## Description
 Update the details of an existing property asset.
