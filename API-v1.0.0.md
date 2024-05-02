@@ -1051,7 +1051,7 @@ POST /company/1/contracts
   "signatory": "華碩雲端股份有限公司",
   "projectId": "string",
   "payment": {
-	  "price": number,
+	  "price": 10000,
 	  "hasTax": true,
 	  "taxPercentage": 5,
 	  "hasFee": true,
