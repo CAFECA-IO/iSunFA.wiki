@@ -46,21 +46,21 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
 - [L010001](#login) - `POST /login` - `ISFMK00001`
 - [L020001](#listAllLineItems) - `GET /company/:companyId/line_items`
-- [L020002](#getLineItemsByLineItemId) - `GET /company/:companyId/line_items/:lineItemId`
-- [O010001](#ocrUploadInvoicePicture) - `POST /company/:companyId/ocr/upload`
-- [O011001](#ocrCheckCurrentAnalyzingProgressStatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
-- [O011002](#ocrGetAnalyzedResult) - `GET /company/:companyId/ocr/:resultId/result`
-- [P010001](#listPayment) - `GET /company/:companyId/payment` - `ISFMK00036`
-- [P010002](#getPaymentById) - `GET /company/:companyId/payment/:paymentId` - `ISFMK00036`
-- [P010003](#createPayment) - `POST /company/:companyId/payment` - `ISFMK00036`, `ISFMK00053`
-- [P010004](#deletePaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [L020002](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
+- [O010001](#ocruploadinvoicepicture) - `POST /company/:companyId/ocr/upload`
+- [O011001](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
+- [O011002](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`
+- [P010001](#listpayment) - `GET /company/:companyId/payment` - `ISFMK00036`
+- [P010002](#gepPaymentbyid) - `GET /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [P010003](#createpayment) - `POST /company/:companyId/payment` - `ISFMK00036`, `ISFMK00053`
+- [P010004](#deletepaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
 - [P020001](#listallprojects-isfmk00017) - `GET /company/:companyId/projects`
-- [P020002](#addNewProject) - `POST /company/:companyId/projects`
+- [P020002](#addnewproject) - `POST /company/:companyId/projects`
 - [P021001](#getProjectFinancialValues) - `GET /company/:companyId/projects/:id/values`
-- [P021003](#getProjectProgressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`ISFMK00033`
-- [P021004](#getProjectMonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
-- [P021005](#getProjectWorkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`ISFMK00033`
-- [P021006](#getProjectContracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
+- [P021003](#getprojectprogressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`ISFMK00033`
+- [P021004](#getprojectmonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
+- [P021005](#getprojectworkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`ISFMK00033`
+- [P021006](#getprojectcontracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getprojectvouchers-isfmk00038-isfmk00018) - `GET /company/:companyId/projects/:projectId/vouchers`
 - [P023001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management`
 - [P023002](#getPropertyManagement) - `GET /company/:companyId/projects/property_management/:id`
