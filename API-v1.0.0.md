@@ -76,7 +76,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S010004](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
 - [S011001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`
 - [S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `
-- [S020002](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary?id=` - `ISFMK00023 `
+- [S020002](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `
 - [U010001](#listUser) - `GET /company/:companyId/user`
 - [U010002](#getUserById) - `GET /company/:companyId/user/:userId` - `ISFMK00001`
 - [U010003](#createUser) - `POST /company/:companyId/user` - `ISFMK00001`
@@ -6428,12 +6428,12 @@ GET `/company/1/employees?page=2&limit=5`
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/employees/:employeeId`
+GET `/company/:companyId/employees/:employeeId`
 ```
 ### Query
 | name | type   | description              | required | default |
 | ---- | ------ | ------------------------ | -------- | ------- |
-| id   | number | specific employee number | yes       | -       |
+| employeeId   | number | specific employee number | yes       | -       |
 
 
 ### Request Example
@@ -6627,12 +6627,12 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE `/company/:id/employees/:employeeId`
+DELETE `/company/:companyId/employees/:employeeId`
 ```
 ### Query
 | name | type   | description            | required | default |
 | ---- | ------ | ---------------------- | - | - |
-| id   | number | the id of the employee | yes | - |
+| employeeId   | number | the id of the employee | yes | - |
 
 
 ### Request Example
@@ -6677,12 +6677,12 @@ DELETE `/company/1/employees/3`
 ## Request
 ### Request url
 ```typescript
-PUT `/company/:id/employees/:employeeId`
+PUT `/company/:companyId/employees/:employeeId`
 ```
 ### Query
 | name | type   | description              | required | default |
 | ---- | ------ | ------------------------ | -------- | ------- |
-| id   | number | specific employee number | yes       | -       |
+| employeeId   | number | specific employee number | yes       | -       |
 
 ### Body
 | name                | type   | description                            |
@@ -6826,12 +6826,12 @@ GET `/company/1/salary`
 ## Request
 ### Request url
 ```typescript
-POST `/company/:id/salary?id=`
+POST `/company/:companyId/salary/:employeeId`
 ```
 ### Query
 | name | type   | description              | required | default |
 | ---- | ------ | ------------------------ | -------- | ------- |
-| id   | number | specific employee number | yes      | -       |
+| employeeId   | number | specific employee number | yes      | -       |
 
 ### Body
 | name        | type   | description                     |
@@ -6843,7 +6843,7 @@ POST `/company/:id/salary?id=`
 
 ### Request Example
 ```typescript
-POST `/company/1/salary?id=3`
+POST `/company/1/salary/3`
 
 const body = {
   start_date: "2023-03-01",
