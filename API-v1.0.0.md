@@ -84,8 +84,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U010005](#deleteUser) - `DELETE /company/:companyId/user/:userId`
 - [V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`
 - [V011001](#voucherGetById) - `GET /company/:companyId/vouchers/:id`
-- [V012001](#voucherUploadInvoices-isfmk00034) - `GET /company/:companyId/voucher/upload_invoice` - `ISFMK00034`
-- [V013001](#voucherGetPreviewCreatingProcessStateByResultId) - POST /company/:companyId/voucher/:resultId/process_statue` - `ISFMK00034`
+- [V012001](#voucherUploadInvoices) - `POST /company/:companyId/voucher/upload_invoice` - `ISFMK00034`
+- [V013001](#voucherGetPreviewCreatingProcessStateByResultId) - `GET /company/:companyId/voucher/:resultId/process_statue` - `ISFMK00034`
 - [V013002](#voucherGetPreviewVoucherByResultId-isfmk00034) - `GET /company/:companyId/voucher/:resultId/preview` - `ISFMK00034`
 - [V014001](#voucherGenerate) - `POST /company/:companyId/voucher`
 
@@ -5363,7 +5363,7 @@ AccountLineItem
 ### Request url
 
 ```
-GET /company/:companyid/voucher/upload_invoice
+POST /company/:companyId/voucher/upload_invoice
 ```
 
 ### Body
@@ -5407,7 +5407,7 @@ CompletePayment
 
 ### Request Example
 ```
-GET /company/1/voucher/upload_invoice
+POST /company/1/voucher/upload_invoice
 ```
 
 Body: JSON type
@@ -5495,7 +5495,7 @@ Body: JSON type
 ### Request url
 
 ```
-POST /company/:companyId/voucher/:resultId/process_statue
+GET /company/:companyId/voucher/:resultId/process_statue
 ```
 
 ### Param
@@ -5506,7 +5506,7 @@ POST /company/:companyId/voucher/:resultId/process_statue
 
 ### Request Example
 ```
-POST /company/1/voucher/1229001/process_statue
+GET /company/1/voucher/1229001/process_statue
 ```
 
 ## Response
