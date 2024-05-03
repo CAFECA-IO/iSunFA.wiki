@@ -1310,7 +1310,7 @@ OCRResultStatus
 | name     | type   | description                                      |
 |----------|--------|--------------------------------------------------|
 | resultId | string | Unique identifier for the OCR processing task    |
-| status   | string | "success", "error", or "inProgress"              |
+| status   | string | "success", "error", "inProgress" or "notFound"    |
 
 ### Response Example
 - Success Response
@@ -1369,7 +1369,7 @@ GET /company/1/contracts/document/process_status/1234567890abcdef
 | code    | string                | response code                       |
 | message | string                | description of response data        |
 | payload | AccountProgressStatus | "success" \| "inProgress"\| "error" |
-|         |                       |                                     |
+
 
 ### Response Example
 
