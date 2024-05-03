@@ -5105,7 +5105,7 @@ GET `/company/1/profit`
 ## Request
 ### Request url
 ```
-GET /:companyId/vouchers`
+GET /company/:companyid/vouchers`
 ```
 ### Query
 | name | type | description | require | default |
@@ -5115,7 +5115,7 @@ GET /:companyId/vouchers`
 
 ### Request Example
 ```
-GET /1/app/vouchers?page=1&limit=10
+GET /company/1/app/vouchers?page=1&limit=10
 ```
 ## Response
 ### Response Parameters
@@ -5233,7 +5233,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-GET /:companyId/voucher/:id
+GET /company/:companyid/voucher/:id
 ```
 
 ### Parameters
@@ -5363,7 +5363,7 @@ AccountLineItem
 ### Request url
 
 ```
-GET /company/:id/voucher/upload_invoice
+GET /company/:companyid/voucher/upload_invoice
 ```
 
 ### Body
@@ -5462,7 +5462,7 @@ Body: JSON type
 ### Request url
 
 ```
-GET /company/:id/voucher/:resultId/process_statue
+GET /company/:companyid/voucher/:resultId/process_statue
 ```
 
 ### Param
@@ -5520,7 +5520,7 @@ GET /company/1/voucher/1229001/process_statue
 ## Request
 ### Request url
 ```
-GET /:companyId/voucher/:resultId/preview
+GET /company/:companyid/voucher/:resultId/preview
 ```
 
 ### Param
@@ -5833,7 +5833,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-POST `/company/:id/report/analysis`
+POST `/company/:companyid/report/analysis`
 ```
 ### Body
 | name       | type   | description                                                                                        |required|default|
