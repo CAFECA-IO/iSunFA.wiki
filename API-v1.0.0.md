@@ -12,7 +12,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010004](#updateAdminById) - `PUT /company/:companyId/admin/:AdminId` - `ISFMK00040`
 - [A010005](#deleteAdminById) - `DELETE /company/:companyId/admin/:AdminId` - `ISFMK00040`
 - [A020001](#getAuditReports) - `GET /audit_reports` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
-- [A030001](#getAccountingEventDetails) - `GET /company/:companyId/accounting/:id`
+- [A030001](#getAnAccountingJournalDetails) - `GET /company/:companyId/accounting/:id` - `ISFMK00024`
 - [A040001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=` - `ISFMK00040`
 - [A040002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`
 - [A040003](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:id` - `ISFMK00040`
@@ -1527,7 +1527,7 @@ StartAndEndDateType
 ```
 
 
-# getAccountingEventDetails (ISFMK00008)
+# getAnAccountingJournalDetails (ISFMK00024)
 
 - Description: Retrieve detailed information about a single accounting event by its unique identifier.
 
