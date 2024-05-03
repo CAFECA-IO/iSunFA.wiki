@@ -34,17 +34,17 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C031002](#uploadContractDocumentImage-isfmk00016) - `POST /company/:companyId/contracts/document/upload` - `ISFMK00016`
 - [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00016`
 - [C031004](#getContractOcrProcessedData-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00016`
-- [E010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload`
-- [E010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/process_status/:resultId`
-- [E010003](#getProcessedJournalData) - `GET /company/:companyId/journals/document/result/:resultId`
-- [E020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/add`
-- [E030001](#getAllEmployees) - `GET /company/:companyId/employees`
-- [E030002](#getAnEmployee) - `GET /company/:companyId/employees?id=`
-- [E030003](#createAnEmployee) - `POST /company/:companyId/employees`
-- [E030004](#deleteAnEmployee) - `DELETE /company/:companyId/employees?id=`
-- [E030005](#updateAnEmployee) - `PUT /company/:companyId/employees?id=`
-- [E031001](#getAllDepartments) - `GET /company/:companyId/employees/departments`
+- [E010001](#getAllEmployees) - `GET /company/:companyId/employees`
+- [E010002](#getAnEmployee) - `GET /company/:companyId/employees?id=`
+- [E010003](#createAnEmployee) - `POST /company/:companyId/employees`
+- [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employees?id=`
+- [E010005](#updateAnEmployee) - `PUT /company/:companyId/employees?id=`
+- [E011001](#getAllDepartments) - `GET /company/:companyId/employees/departments`
 - [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
+- [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
+- [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/process_status/:resultId` - `ISFMK00015` `ISFMK00035` 
+- [J010003](#getProcessedJournalData) - `GET /company/:companyId/journals/document/result/:resultId` - `ISFMK00015` `ISFMK00035` 
+- [J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/add` - `ISFMK00015` `ISFMK00035` 
 - [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
 - [L010001](#login) - `POST /login` - `ISFMK00001`
@@ -2076,7 +2076,7 @@ DELETE /company/1/admin/1
 }
 ```
 
-# uploadJournalDocumentImage
+# uploadJournalDocumentImage (ISFMK00015) (ISFMK00035)
 
 ## Description
 Upload a document or image for an event, which will be processed to extract necessary information. The API will return a `resultId` and `status` to track the OCR processing.
@@ -2129,7 +2129,7 @@ AccountResultStatus
 }
 ```
 
-# getJournalProcessingStatus
+# getJournalProcessingStatus (ISFMK00015) (ISFMK00035)
 
 ## Description
 Check the current status of the OCR processing for a given `resultId`.
@@ -2166,7 +2166,7 @@ GET /company/:id/journals/document/process_status/:resultId
 }
 ```
 
-# getProcessedJournalData
+# getProcessedJournalData (ISFMK00015) (ISFMK00035)
 
 ## Description
 Retrieve the data processed from the document/image upload, which can be used to create a new income or expense event.
@@ -2319,7 +2319,7 @@ AccountLineItem
 
 
 
-# createIncomeExpenseEvent
+# createIncomeExpenseJournal  (ISFMK00015) (ISFMK00035)
 
 ## Description
 Create a new Income or Expense event based on the user-adjusted data from the OCR-processed document.
@@ -2327,7 +2327,7 @@ Create a new Income or Expense event based on the user-adjusted data from the OC
 ## Request
 ### URL
 ```
-POST /company/:id/events/add
+POST /company/:id/journals/add
 ```
 
 ### Headers
