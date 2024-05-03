@@ -35,10 +35,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00016`
 - [C031004](#getContractOcrProcessedData-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00016`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employees` - `ISFMK00041`
-- [E010002](#getAnEmployee) - `GET /company/:companyId/employees?id=` - `ISFMK00041`
+- [E010002](#getAnEmployee) - `GET /company/:companyId/employees/:employeeId` - `ISFMK00041`
 - [E010003](#createAnEmployee) - `POST /company/:companyId/employees` - `ISFMK00041`
-- [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employees?id=` - `ISFMK00041`
-- [E010005](#updateAnEmployee) - `PUT /company/:companyId/employees?id=` - `ISFMK00041`
+- [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employees/:employeeId` - `ISFMK00041`
+- [E010005](#updateAnEmployee) - `PUT /company/:companyId/employees/:employeeId` - `ISFMK00041`
 - [E011001](#getAllDepartments) - `GET /company/:companyId/employees/departments` - `ISFMK00041`
 - [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
@@ -6428,7 +6428,7 @@ GET `/company/1/employees?page=2&limit=5`
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/employees?id=`
+GET `/company/:id/employees/:employeeId`
 ```
 ### Query
 | name | type   | description              | required | default |
@@ -6438,7 +6438,7 @@ GET `/company/:id/employees?id=`
 
 ### Request Example
 ```typescript
-GET `/company/1/employees?id=3`
+GET `/company/1/employees/3`
 ```
 
 ## Response
@@ -6627,7 +6627,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE `/company/:id/employees?id=`
+DELETE `/company/:id/employees/:employeeId`
 ```
 ### Query
 | name | type   | description            | required | default |
@@ -6637,7 +6637,7 @@ DELETE `/company/:id/employees?id=`
 
 ### Request Example
 ```typescript
-DELETE `/company/1/employees?id=3`
+DELETE `/company/1/employees/3`
 ```
 
 ## Response
@@ -6677,7 +6677,7 @@ DELETE `/company/1/employees?id=3`
 ## Request
 ### Request url
 ```typescript
-PUT `/company/:id/employees?id=`
+PUT `/company/:id/employees/:employeeId`
 ```
 ### Query
 | name | type   | description              | required | default |
@@ -6698,7 +6698,7 @@ PUT `/company/:id/employees?id=`
 
 ### Request Example
 ```typescript
-PUT `/company/1/employees?id=3`
+PUT `/company/1/employees/3`
 
 const body = {
   name: "Tiger",
