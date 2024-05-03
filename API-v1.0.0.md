@@ -32,7 +32,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C031003](#getContractOcrProcessingStatus-isfmk00030) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00011`
 - [C031004](#getContractOcrProcessedData-isfmk00030) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00011`
 - [E010001](#uploadEventDocumentImage-isfmk00030) - `POST /company/:companyId/events/document/upload` - `ISFMK00011`
-- [E010002](#getEventsProcessingStatus-isfmk00008) - `GET /company/:companyId/events/document/process_status/:resultId`
+- [E010002](#getEventsProcessingStatus-isfmk00008) - `GET /company/:companyId/events/document/process_status/:resultId`-`ISFMK0008`
 - [E010003](#getProcessedEventData) - `GET /company/:companyId/events/document/result/:resultId`
 - [E020001](#createIncomeExpenseEvent) - `POST /company/:companyId/events/add`
 - [E030001](#getAllEmployees) - `GET /company/:companyId/employees`
