@@ -216,7 +216,7 @@ const body = {
 ## Request
 ### Request url
 ```
-GET /company/:id/line_items
+GET /company/:companyId/line_items
 ```
 ### Query
 | name | type | description | require | default |
@@ -295,7 +295,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-GET /company/:id/line_items/:lineItemId
+GET /company/:companyId/line_items/:lineItemId
 ```
 ### Parameters
 | name      | type   | description | require | default   |
@@ -364,7 +364,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```typescript
-GET /company/:id/client
+GET /company/:companyId/client
 ```
 ### Parameters
 | name     | type    | description             | required | default |
@@ -439,7 +439,7 @@ GET /company/1/client?favorite=false
 ## Request
 ### Request url
 ```typescript
-GET /company/:id/client/:id
+GET /company/:companyId/client/:id
 ```
 
 ### Request Example
@@ -501,7 +501,7 @@ GET /company/1/client/1
 ## Request
 ### Request url
 ```typescript
-POST /company/:id/client/
+POST /company/:companyId/client/
 ```
 ### body
 | name      | type    | description | required | default |
@@ -574,7 +574,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /company/:id/client/:id
+PUT /company/:companyId/client/:id
 ```
 ### body
 | name      | type    | description | required | default |
@@ -647,7 +647,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE /company/:id/client/:id
+DELETE /company/:companyId/client/:id
 ```
 ### Request Example
 
@@ -711,7 +711,7 @@ Retrieve an image of a specific certificate （會計憑證等).
 ## Request
 ### URL
 ```
-GET /company/:id/certificate/:id
+GET /company/:companyId/certificate/:id
 ```
 
 ### Parameters
@@ -743,7 +743,7 @@ The response will be the image file itself, not a JSON object.
 ### Request URL
 
 ```
-GET /company/:id/contracts
+GET /company/:companyId/contracts
 ```
 
 ### Query Parameters
@@ -996,7 +996,7 @@ This API endpoint is for creating a new contract in the system using data that m
 ### Request URL
 
 ```
-POST /company/:id/contracts
+POST /company/:companyId/contracts
 ```
 
 ### Headers
@@ -1137,7 +1137,7 @@ Update existing contract details in the system using the unique identifier for a
 ### Request URL
 
 ```
-PUT /company/:id/contracts/:contractId
+PUT /company/:companyId/contracts/:contractId
 ```
 
 ### URL Parameters
@@ -1277,7 +1277,7 @@ Upload a contract document or image for OCR processing. This process will extrac
 ## Request
 ### URL
 ```
-POST /company/:id/contracts/document/upload
+POST /company/:companyId/contracts/document/upload
 ```
 
 ### Headers
@@ -1346,7 +1346,7 @@ Retrieve the current processing status of a contract document's OCR analysis usi
 ## Request
 ### URL
 ```
-GET /company/:id/contracts/document/:resultId/process_status/
+GET /company/:companyId/contracts/document/:resultId/process_status/
 ```
 
 ### URL Parameters
@@ -1405,7 +1405,7 @@ Retrieve detailed information extracted from a contract document after OCR proce
 ## Request
 ### URL
 ```
-GET /company/:id/contracts/document/:resultId/result
+GET /company/:companyId/contracts/document/:resultId/result
 ```
 
 ### URL Parameters
@@ -1535,7 +1535,7 @@ StartAndEndDateType
 ### Request URL
 
 ```
-GET /company/:id/accounting/:id
+GET /company/:companyId/accounting/:id
 ```
 
 ### URL Parameters
@@ -1695,7 +1695,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```typescript
-GET /company/:id/admin
+GET /company/:companyId/admin
 ```
 ### Request Example
 
@@ -1775,7 +1775,7 @@ GET /company/1/admin
 ## Request
 ### Request url
 ```typescript
-GET /company/:id/admin/:id
+GET /company/:companyId/admin/:id
 ```
 
 ### Request Example
@@ -1844,7 +1844,7 @@ GET /company/1/admin/1
 ## Request
 ### Request url
 ```typescript
-POST /company/:id/admin/
+POST /company/:companyId/admin/
 ```
 ### body
 | name      | type    | description | required | default |
@@ -1924,7 +1924,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /company/:id/admin/:id
+PUT /company/:companyId/admin/:id
 ```
 ### body
 | name      | type    | description | required | default |
@@ -2013,7 +2013,7 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE /company/:id/admin/:id
+DELETE /company/:companyId/admin/:id
 ```
 
 ### Request Example
@@ -2084,7 +2084,7 @@ Upload a document or image for an event, which will be processed to extract nece
 ## Request
 ### URL
 ```
-POST /company/:id/journals/document/upload
+POST /company/:companyId/journals/document/upload
 ```
 
 ### Headers
@@ -2137,7 +2137,7 @@ Check the current status of the OCR processing for a given `resultId`.
 ## Request
 ### URL
 ```
-GET /company/:id/journals/document/process_status/:resultId
+GET /company/:companyId/journals/document/process_status/:resultId
 ```
 
 ### Parameters
@@ -2174,7 +2174,7 @@ Retrieve the data processed from the document/image upload, which can be used to
 ## Request
 ### URL
 ```
-GET /company/:id/journals/document/result/:resultId
+GET /company/:companyId/journals/document/result/:resultId
 ```
 
 ### Parameters
@@ -2327,7 +2327,7 @@ Create a new Income or Expense event based on the user-adjusted data from the OC
 ## Request
 ### URL
 ```
-POST /company/:id/journals/add
+POST /company/:companyId/journals/add
 ```
 
 ### Headers
@@ -2429,7 +2429,7 @@ Retrieve an image of a specific invoice.
 ## Request
 ### URL
 ```
-GET /company/:id/invoice/:id
+GET /company/:companyId/invoice/:id
 ```
 
 ### Parameters
@@ -2463,7 +2463,7 @@ The response will be the image file itself, not a JSON object.
 
 ### Request url
 ```
-POST /company/:id/ocr/upload
+POST /company/:companyId/ocr/upload
 ```
 ### Body
 
@@ -2552,7 +2552,7 @@ ResultStatus`
 ### Request url
 
 ```
-GET /company/:id/ocr/:resultId/process_statue
+GET /company/:companyId/ocr/:resultId/process_statue
 ```
 
 ### Param
@@ -2611,7 +2611,7 @@ GET /company/1/ocr/20240101-001-001/process_statue
 ## Request
 ### Request url
 ```
-GET /company/:id/ocr/:resultId/result
+GET /company/:companyId/ocr/:resultId/result
 ```
 
 ### Param
@@ -2692,7 +2692,7 @@ GET /company/1/ocr/20240101-001-001/result
 ## Request
 ### Request url
 ```typescript
-GET /company/:id/payment
+GET /company/:companyId/payment
 ```
 ### Request Example
 
@@ -2772,7 +2772,7 @@ GET /company/1/payment
 ## Request
 ### Request url
 ```typescript
-GET /company/:id/payment/:id
+GET /company/:companyId/payment/:id
 ```
 
 ### Request Example
@@ -2841,7 +2841,7 @@ GET /company/1/payment/1
 ## Request
 ### Request url
 ```typescript
-POST /company/:id/payment
+POST /company/:companyId/payment
 ```
 ### body
 | name      | type    | description | required | default |
@@ -2929,7 +2929,7 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE /company/:id/payment/:id
+DELETE /company/:companyId/payment/:id
 ```
 
 ### Request Example
