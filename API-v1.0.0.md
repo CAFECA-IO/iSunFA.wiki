@@ -1014,11 +1014,11 @@ POST /company/:companyId/contracts
 | serviceType   | ServiceType      | Type of service (buyout \| usage \| subscription\| technicalSupport) |
 | projectId     | string           | Id of the associated project                                         |
 | signingDate   | string           | YYYY-MM-DD                                                           |
-| payment       | ContractPayment  | Payment Data of contract                                             |
+| payment       | CompletePayment  | Payment Data of contract                                             |
 | time          | ContractDuration | Time data of contract                                                |
 | estimatedCost | number           | estimated total cost                                                 |
 
-ContractPayment
+CompletePayment
 
 | name              | type              | description                                                 |
 | ----------------- | ----------------- | ----------------------------------------------------------- |
@@ -1161,11 +1161,11 @@ PUT /company/:companyId/contracts/:contractId
 | serviceType   | ServiceType      | Type of service (buyout \| usage \| subscription\| technicalSupport) |
 | projectId     | string           | Id of the associated project                                         |
 | signingDate   | string           | YYYY-MM-DD                                                           |
-| payment       | ContractPayment  | Payment Data of contract                                             |
+| payment       | CompletePayment  | Payment Data of contract                                             |
 | time          | ContractDuration | Time data of contract                                                |
 | estimatedCost | number           | estimated total cost                                                 |
 
-ContractPayment
+CompletePayment
 
 | name              | type              | description                                                 |
 | ----------------- | ----------------- | ----------------------------------------------------------- |
@@ -1437,11 +1437,11 @@ Contract
 | serviceType   | ServiceType      | Type of service (buyout \| usage \| subscription\| technicalSupport) |
 | projectId     | string           | Id of the associated project                                         |
 | signingDate   | string           | YYYY-MM-DD                                                           |
-| payment       | ContractPayment  | Payment Data of contract                                             |
+| payment       | CompletePayment  | Payment Data of contract                                             |
 | time          | ContractDuration | Time data of contract                                                |
 | estimatedCost | number           | estimated total cost                                                 |
 
-ContractPayment
+CompletePayment
 
 | name              | type              | description                                                 |
 | ----------------- | ----------------- | ----------------------------------------------------------- |
@@ -5375,15 +5375,36 @@ AccountingInvoiceData
 
 | name              | type                  | description                                                                                             |
 | ----------------- | --------------------- | -------------------------------------------------------------------------------------- |
-| date              | string (yyyy-mm-dd)   | date of invoice occur                                                                  |
-| eventType         | "income" \| "expense" | invoice causing imcome or expense                                                      |
-| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                 |
-| client            | string                | the company that pay money                                                             |
+| date              | StartAndEndDateType   | start and end date of invoice occur                                                   |
+| eventType         | EventType "income" \| "expense" | invoice causing imcome or expense                                   |
+|paymentReason|string| 會計科目|
 | description       | string                | text to describe why invoice is existed                                                |
-| price             | string                | amount of money produce by account                                                     |
-| tax               | "require" \| "free"   | type of tax this invoice used. It will be either "應稅", “免稅”                        |
-| taxtaxPercentange | string (0~100)        | percentage of tax this invoice will pay. “零稅率” will be provided "0", but `tax`need to provide `require` |
-| fee               | string                | amount of charge this invoice produce                                                   |
+| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                 |
+|venderOrSupplyer | string| Who did money come from or pay to |
+|payment|CompletePayment|payment detail of voucher|
+
+StartAndEndDateType
+
+| name  | type   | description           |
+| ----- | ------ | --------------------- |
+| start | string | Start day  YYYY-MM-DD |
+| end   | string | End day  YYYY-MM-DD   |
+
+CompletePayment
+
+| name              | type              | description                                                 |
+| ----------------- | ----------------- | ----------------------------------------------------------- |
+| price             | number            | payment price of the contract                               |
+| hasTax            | boolean           | Is this payment has tax?                                    |
+| taxPercentage     | number            | percentage of tax 0 ~ 100                                   |
+| hasFee            | boolean           | Is this payment has fee?                                    |
+| fee               | number            | price of fee(手續費) that this payment will paid            |
+| paymentMethod     | string            | what method this payment will use to pay project `Transfer` |
+| paymentPeriod     | PaymentPeriodType | "adOnce" \| "installment"                                   |
+| installmentPeriod | number            | 分期付款的次數                                              | 
+| paymentStatus     | PaymentStatusType | 'paid' \| 'unpaid' \| 'partial'                             |
+| alreadyPaidAmount | number            | how many money already paid                                 |
+
 ### Request Example
 ```
 GET /company/1/voucher/upload_invoice
@@ -5392,17 +5413,29 @@ GET /company/1/voucher/upload_invoice
 Body: JSON type
 ```json
 [
-    {
-	  "date": "2024-12-29",
-	  "eventType": "income",
-	  "incomeReason": "勞務收入",
-	  "client": "Isuncloud Limited"
-	  "description": "技術開發軟件與服務, 港幣 120000 * 3.916",
-	  "price": "469920",
-	  "tax": "free",
-	  "taxPercentange": "null",
-	  "fee": "0",
-	}
+{  
+  "date": {
+    "start_date": "use YYYY-MM-DD format",
+    "end_date": "use YYYY-MM-DD format",
+  },
+  "eventType": ""income" | "payment" | "transfer"",
+  "paymentReason": "string",
+  "description": "string",
+  "venderOrSupplyer": "string",
+  "payment": {
+    "price": "number",
+    "hasTax": "boolean",
+    "taxPercentage": "number",
+    "hasFee": "boolean",
+    "fee": "number",
+    "paymentMethod": "transfer",
+    "paymentPeriod": "installment",
+    "installmentPeriod": 3,
+    "paymentStatus": "partial",
+    "alreadyPaidAmount": 300
+
+  }
+}
 ]
 ```
 ## Response
