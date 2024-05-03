@@ -85,7 +85,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`
 - [V011001](#voucherGetById) - `GET /company/:companyId/vouchers/:id`
 - [V012001](#voucherUploadInvoices-isfmk00034) - `GET /company/:companyId/voucher/upload_invoice` - `ISFMK00034`
-- [V013001](#voucherGetPreviewCreatingProcessStateByResultId-isfmk00034) - `GET /company/:companyId/voucher/:resultId/process_statue` - `ISFMK00034`
+- [V013001](#voucherGetPreviewCreatingProcessStateByResultId) - POST /company/:companyId/voucher/:resultId/process_statue` - `ISFMK00034`
 - [V013002](#voucherGetPreviewVoucherByResultId-isfmk00034) - `GET /company/:companyId/voucher/:resultId/preview` - `ISFMK00034`
 - [V014001](#voucherGenerate) - `POST /company/:companyId/voucher`
 
@@ -5495,7 +5495,7 @@ Body: JSON type
 ### Request url
 
 ```
-GET /company/:companyid/voucher/:resultId/process_statue
+POST /company/:companyId/voucher/:resultId/process_statue
 ```
 
 ### Param
@@ -5506,7 +5506,7 @@ GET /company/:companyid/voucher/:resultId/process_statue
 
 ### Request Example
 ```
-GET /company/1/voucher/1229001/process_statue
+POST /company/1/voucher/1229001/process_statue
 ```
 
 ## Response
