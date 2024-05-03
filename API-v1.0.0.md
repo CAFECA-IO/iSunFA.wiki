@@ -29,9 +29,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C030002](#createcontract-isfmk00011) - `POST /company/:companyId/contracts` - `ISFMK00011`
 - [C030003](#updatecontract-isfmk00011) - `PUT /company/:companyId/contracts/:contractId` - `ISFMK00011`
 - [C031002](#uploadContractDocumentImage) - `POST /company/:companyId/contracts/document/upload`
-- [C031003](#getContractOcrProcessingStatus) - `GET /company/:companyId/contracts/document/:resultId/process_status/`
-- [C031004](#getContractOcrProcessedData) - `GET /company/:companyId/contracts/document/:resultId/result`
-- [E010001](#uploadEventDocumentImage) - `POST /company/:companyId/events/document/upload`
+- [C031003](#getContractOcrProcessingStatus-isfmk00030) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00011`
+- [C031004](#getContractOcrProcessedData-isfmk00030) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00011`
+- [E010001](#uploadEventDocumentImage-isfmk00030) - `POST /company/:companyId/events/document/upload` - `ISFMK00011`
 - [E010002](#getEventsProcessingStatus) - `GET /company/:companyId/events/document/process_status/:resultId`
 - [E010003](#getProcessedEventData) - `GET /company/:companyId/events/document/result/:resultId`
 - [E020001](#createIncomeExpenseEvent) - `POST /company/:companyId/events/add`
@@ -1338,7 +1338,7 @@ OCRResultStatus
 }
 ```
 
-# getContractOcrProcessingStatus
+# getContractOcrProcessingStatus (ISFMK00030)
 
 ## Description
 Retrieve the current processing status of a contract document's OCR analysis using the provided `resultId`.
@@ -1397,7 +1397,7 @@ GET /company/1/contracts/document/process_status/1234567890abcdef
 ```
 
 
-# getContractOcrProcessedData
+# getContractOcrProcessedData (ISFMK00030)
 
 ## Description
 Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
@@ -1542,7 +1542,7 @@ AccountLineItems
 ```
 
 
-# getAccountingEventDetails
+# getAccountingEventDetails (ISFMK00030)
 
 - Description: Retrieve detailed information about a single accounting event by its unique identifier.
 
