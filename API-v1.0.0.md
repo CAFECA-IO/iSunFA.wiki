@@ -18,6 +18,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040003](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:id`
 - [A040004](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:id`
 - [A050001](#getPublicAccounts) - `GET /account_public`
+- [A060001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
+- [A060002](#getAssetManagement-isfmk00052) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
+- [A060003](#updateAssetManagement-isfmk00052) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
 - [C010002](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C010003](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
@@ -31,10 +34,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C031002](#uploadContractDocumentImage-isfmk00016) - `POST /company/:companyId/contracts/document/upload` - `ISFMK00016`
 - [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00016`
 - [C031004](#getContractOcrProcessedData-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00016`
-- [E010001](#uploadEventDocumentImage) - `POST /company/:companyId/events/document/upload`
-- [E010002](#getEventsProcessingStatus) - `GET /company/:companyId/events/document/process_status/:resultId`
-- [E010003](#getProcessedEventData) - `GET /company/:companyId/events/document/result/:resultId`
-- [E020001](#createIncomeExpenseEvent) - `POST /company/:companyId/events/add`
+- [E010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload`
+- [E010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/process_status/:resultId`
+- [E010003](#getProcessedJournalData) - `GET /company/:companyId/journals/document/result/:resultId`
+- [E020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/add`
 - [E030001](#getAllEmployees) - `GET /company/:companyId/employees`
 - [E030002](#getAnEmployee) - `GET /company/:companyId/employees?id=`
 - [E030003](#createAnEmployee) - `POST /company/:companyId/employees`
@@ -62,11 +65,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021005](#getprojectworkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`ISFMK00033`
 - [P021006](#getprojectcontracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getprojectvouchers-isfmk00038-isfmk00018) - `GET /company/:companyId/projects/:projectId/vouchers`-`ISFMK00048`
-- [P023001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
-- [P023002](#getAssetManagement-isfmk00052) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
-- [P023003](#updateAssetManagement-isfmk00052) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
-- [P024001](#getProjectsStatus) - `GET /company/:companyId/projects/status`
-- [P025001](#getProjectsValue) - `GET /company/:companyId/projects/value`
+- [P023001](#getProjectsStatus) - `GET /company/:companyId/projects/status`
+- [P024001](#getProjectsValue) - `GET /company/:companyId/projects/value`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit`
 - [R011001](#generateFinancialReport) - `POST /company/:companyId/report/financial`
 - [R012001](#generateAnalysisReport) - `POST /company/:companyId/report/analysis`
@@ -2076,7 +2076,7 @@ DELETE /company/1/admin/1
 }
 ```
 
-# uploadEventDocumentImage
+# uploadJournalDocumentImage
 
 ## Description
 Upload a document or image for an event, which will be processed to extract necessary information. The API will return a `resultId` and `status` to track the OCR processing.
@@ -2084,7 +2084,7 @@ Upload a document or image for an event, which will be processed to extract nece
 ## Request
 ### URL
 ```
-POST /company/:id/events/document/upload
+POST /company/:id/journals/document/upload
 ```
 
 ### Headers
@@ -2129,7 +2129,7 @@ AccountResultStatus
 }
 ```
 
-# getEventsProcessingStatus
+# getJournalProcessingStatus
 
 ## Description
 Check the current status of the OCR processing for a given `resultId`.
@@ -2137,7 +2137,7 @@ Check the current status of the OCR processing for a given `resultId`.
 ## Request
 ### URL
 ```
-GET /company/:id/events/document/process_status/:resultId
+GET /company/:id/journals/document/process_status/:resultId
 ```
 
 ### Parameters
@@ -2166,7 +2166,7 @@ GET /company/:id/events/document/process_status/:resultId
 }
 ```
 
-# getProcessedEventData
+# getProcessedJournalData
 
 ## Description
 Retrieve the data processed from the document/image upload, which can be used to create a new income or expense event.
@@ -2174,7 +2174,7 @@ Retrieve the data processed from the document/image upload, which can be used to
 ## Request
 ### URL
 ```
-GET /company/:id/events/document/result/:resultId
+GET /company/:id/journals/document/result/:resultId
 ```
 
 ### Parameters
