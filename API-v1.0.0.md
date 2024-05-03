@@ -1430,49 +1430,49 @@ GET /company/1/contracts/document/result/1234567890abcdef
 
 Contract
 
-| name             | type      | description                                     |
-| ---------------- | --------- | ----------------------------------------------- |
-| contractName     | string    | Name of contract                                |
-| serviceType      | string    | type of service                                 |
-| signatory<br>    | string    | who issue this contract                         |
-| signingDate      | string    | Signing date of contract YYYY-MM-DD             |
-| contractDuration | Duration  | start day and end day of contract               |
-| deadline         | string    | deadline of contract YYYY-MM-DD                 |
-| warrantyPeriod   | Duration  | start day and end day of warrenty               |
-| paymentDetails   | string    | detail of payment                               |
-| totalPrice       | PriceData | price of total price                            |
-| estimateCost     | PriceData | estimate cost                                   |
-| tax              | number    | % of tax                                        |
-| fee              | PriceData | price of total fee                              |
-| signatory        | string    | company name                                    |
-| message          | string    | A message detailing the result of the request   |
-| payload          | Contract  | The structured data extracted from the document |
+| name          | type             | description                                                          |
+| ------------- | ---------------- | -------------------------------------------------------------------- |
+| contractName  | string           | Name of the contract                                                 |
+| signatory     | string           | Name of the signatory of the contract                                |
+| serviceType   | ServiceType      | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| projectId     | string           | Id of the associated project                                         |
+| signingDate   | string           | YYYY-MM-DD                                                           |
+| payment       | ContractPayment  | Payment Data of contract                                             |
+| time          | ContractDuration | Time data of contract                                                |
+| estimatedCost | number           | estimated total cost                                                 |
 
-Duration
+ContractPayment
 
-| name  | type   | description                      |
-| ----- | ------ | -------------------------------- |
-| start | string | start day of contract YYYY-MM-DD |
-| end   | string | end day of contract YYYY-MM-DD   |
-|       |        |                                  |
+| name              | type              | description                                                 |
+| ----------------- | ----------------- | ----------------------------------------------------------- |
+| price             | number            | payment price of the contract                               |
+| hasTax            | boolean           | Is this payment has tax?                                    |
+| taxPercentage     | number            | percentage of tax 0 ~ 100                                   |
+| hasFee            | boolean           | Is this payment has fee?                                    |
+| fee               | number            | price of fee(手續費) that this payment will paid            |
+| paymentMethod     | string            | what method this payment will use to pay project `Transfer` |
+| paymentPeriod     | PaymentPeriodType | "adOnce" \| "installment"                                   |
+| installmentPeriod | number            | 分期付款的次數                                              | 
+| paymentStatus     | PaymentStatusType | 'paid' \| 'unpaid' \| 'partial'                             |
+| alreadyPaidAmount | number            | how many money already paid                                 |
 
-PriceData
+time
 
-| name     | type   | description           |
-| -------- | ------ | --------------------- |
-| amount   | number | amount of price       |
-| currency | string | the currency of price |
-|          |        |                       |
+| name                | type                | description                   |
+| ------------------- | ------------------- | ----------------------------- |
+| hasContractDuration | boolean             | use contractDuration          |
+| contractDuration    | StartAndEndDateType | start and end day of contract |
+| hasDeadline         | boolean             | use deadline                  |
+| deadline            | string              | YYYY-MM-DD                    |
+| hasWarranty         | boolean             | use warranty                  | 
+| warrantyDuration    | StartAndEndDateType | start and end day of contract |
 
-AccountLineItems
+StartAndEndDateType
 
-| name          | type    | description                                   |
-| ------------- | ------- | --------------------------------------------- |
-| lineItemIndex | string  | index of lineItem                             |
-| account       | string  | account (會計科目) that this lineItem will impact |
-| description   | string  | description of lineItem                       |
-| debit         | boolean | - true: is Debit<br>- false: is Credit        |
-| amount        | number  | amounts of money a line item has              |
+| name  | type   | description           |
+| ----- | ------ | --------------------- |
+| start | string | Start day  YYYY-MM-DD |
+| end   | string | End day  YYYY-MM-DD   |
 
 ### Response Example
 - Success Response
@@ -1483,50 +1483,35 @@ AccountLineItems
   "code": "200",
   "message": "Contract data retrieved successfully.",
   "payload": {
-    "contractName": "Contract Name",
-    "serviceType": "Subscription-based model",
-    "signatory": "華碩雲端股份有限公司"
-    "signingDate": "2024-03-28",
-    "contractDuration": {
-      "start": "2024-03-28",
-      "end": "2025-03-28"
+  "contractName": "Contract Name",
+  "serviceType": "Subscription-based model",
+  "signatory": "華碩雲端股份有限公司",
+  "projectId": "string",
+  "payment": {
+     {
+	  "price": number,
+	  "hasTax": true,
+	  "taxPercentage": 5,
+	  "hasFee": true,
+	  "fee": 1000,
+	  "paymentMethod": "transfer",
+	  "paymentPeriod": "installment",
+	  "installmentPeriod": 3,
+	  "paymentStatus": "partial",
+	  "alreadyPaidAmount": 300
+ . },
+  "signingDate": "2024-01-01",
+   "time": {
+       "contractDuration": {
+	     "start": "2024-01-01",
+	     "end": "2024-02-01"
+       },
+       "deadline": "2025-03-28",
+       "warrantyDuration": {
+         "start": "2025-03-28",
+         "end": "2026-03-28"
+       },
     },
-    "deadline": "2025-03-28",
-    "warrantyPeriod": {
-      "start": "2025-03-28",
-      "end": "2026-03-28"
-    },
-    "paymentDetails": "Transfer-004 2888810000824888 - 3 Installment"
-    "totalPrice": {
-      "amout": 1785000,
-      "currency": "TWD"
-    },
-	"estimatedCost": {
-      "amout": 785000,
-      "currency": "TWD"
-    },
-    "tax": 5,
-    "fee": {
-      "amout": 0,
-      "currency": "TWD"
-    },
-    "signatory": "Company Name",
-    "accountingVoucher": [
-      {
-	    "lineItemIndex": "20240328001"
-        "account": "1441 - Machinery",
-        "description": "Contract Total Price",
-        "debit": true
-        "amount": 1785000,
-      },
-      {
-        "lineItemIndex": "20240328001"
-        "account": "1113 - Cash in banks",
-        "description": "Transaction",
-        "debit": false,
-        "amount": 785000
-      }
-    ],
   }
 }
 ```
