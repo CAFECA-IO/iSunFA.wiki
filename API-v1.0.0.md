@@ -5105,7 +5105,7 @@ GET `/company/1/profit`
 ## Request
 ### Request url
 ```
-GET /company/:id/vouchers`
+GET /:companyId/vouchers`
 ```
 ### Query
 | name | type | description | require | default |
@@ -5115,7 +5115,7 @@ GET /company/:id/vouchers`
 
 ### Request Example
 ```
-GET /company/1/app/vouchers?page=1&limit=10
+GET /1/app/vouchers?page=1&limit=10
 ```
 ## Response
 ### Response Parameters
@@ -5134,7 +5134,8 @@ AccountVoucher
 | ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
 | vouchIndex | string              | index of vouch                                                                          |
 | metaDatas |AccountVoucherMetaData[]
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher 
+
 
 AccountVoucherMetaData
 
@@ -5163,6 +5164,8 @@ AccountLineItem
 | debit         | boolean             | - true: is Debit<br>- false: is Credit        |
 | amount        | number              | amounts of money a line item has              |
 
+
+
 ### Response Example
 - 成功的回傳
 
@@ -5173,28 +5176,41 @@ AccountLineItem
   "code":  "200",
   "message": "List of vouchers return successfully",
   "payload": [
-  {
-    "date": "2024-12-29",
-    "vouchIndex": "1229001",
-    "type": "Receiving",
-    "from_or_to": "Isuncloud Limited",
-    "description": "技術開發軟件與服務",
-    "lineItem": [
-    {
-      "lineItemIndex": "1229001001",
-      "account": "銀行存款",
-      "description": "港幣120000 * 3.916",
-      "debit": true,
-      "amount": 469920,
-    },
-    {
-      "lineItemIndex": "1229001002",
-      "account": "營業收入",
-      "description": "港幣120000 * 3.916",
-      "debit": false,
-      "amount": 469920,
+{
+        "voucherIndex": "20240402299",
+        "metadatas": [
+            {
+                "date": 1713139200000,
+                "voucherType": "expense",
+                "venderOrSupplyer": "文中資訊股份有限公司",
+                "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
+                "totalPrice": 109725,
+                "taxPercentage": 5,
+                "fee": 0,
+                "paymentMethod": "transfer",
+                "paymentPeriod": "atOnce",
+                "installmentPeriod": 0,
+                "paymentStatus": "unpaid",
+                "alreadyPaidAmount": 0
+            }
+        ],
+        "lineItems": [
+            {
+                "lineItemIndex": "20240402001",
+                "accounting": "購買軟體",
+                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "debit": true,
+                "amount": 10450
+            },
+            {
+                "lineItemIndex": "20240402002",
+                "accounting": "銀行存款",
+                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "debit": false,
+                "amount": 10450
+            }
+        ]
     }
-  ]},
   ]
 }
 ```
@@ -5217,7 +5233,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-GET /company/:id/voucher/:id
+GET /:companyId/voucher/:id
 ```
 
 ### Parameters
@@ -5249,7 +5265,8 @@ AccountVoucher
 | ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
 | vouchIndex | string              | index of vouch                                                                          |
 | metaDatas |AccountVoucherMetaData[]
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher 
+
 
 AccountVoucherMetaData
 
@@ -5278,6 +5295,8 @@ AccountLineItem
 | debit         | boolean             | - true: is Debit<br>- false: is Credit        |
 | amount        | number              | amounts of money a line item has              |
 
+
+
 ### Response Example
 - 成功的回傳
 
@@ -5288,27 +5307,40 @@ AccountLineItem
   "code":  "200",
   "message": "List of vouchers return successfully",
   "payload": {
-    "date": "2024-12-29",
-    "vouchIndex": "1229001",
-    "type": "Receiving",
-    "from_or_to": "Isuncloud Limited",
-    "description": "技術開發軟件與服務",
-    "lineItem": [
-    {
-      "lineItemIndex": "1229001001",
-      "account": "銀行存款",
-      "description": "港幣120000 * 3.916",
-      "debit": true,
-      "amount": 469920,
-    },
-    {
-      "lineItemIndex": "1229001002",
-      "account": "營業收入",
-      "description": "港幣120000 * 3.916",
-      "debit": false,
-      "amount": 469920,
+        "voucherIndex": "20240402299",
+        "metadatas": [
+            {
+                "date": 1713139200000,
+                "voucherType": "expense",
+                "venderOrSupplyer": "文中資訊股份有限公司",
+                "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
+                "totalPrice": 109725,
+                "taxPercentage": 5,
+                "fee": 0,
+                "paymentMethod": "transfer",
+                "paymentPeriod": "atOnce",
+                "installmentPeriod": 0,
+                "paymentStatus": "unpaid",
+                "alreadyPaidAmount": 0
+            }
+        ],
+        "lineItems": [
+            {
+                "lineItemIndex": "20240402001",
+                "accounting": "購買軟體",
+                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "debit": true,
+                "amount": 10450
+            },
+            {
+                "lineItemIndex": "20240402002",
+                "accounting": "銀行存款",
+                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "debit": false,
+                "amount": 10450
+            }
+        ]
     }
-  ]},
 }
 ```
 
@@ -5488,7 +5520,7 @@ GET /company/1/voucher/1229001/process_statue
 ## Request
 ### Request url
 ```
-GET /company/:id/voucher/:resultId/preview
+GET /:companyId/voucher/:resultId/preview
 ```
 
 ### Param
@@ -5519,7 +5551,8 @@ AccountVoucher
 | ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
 | vouchIndex | string              | index of vouch                                                                          |
 | metaDatas |AccountVoucherMetaData[]
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher 
+
 
 AccountVoucherMetaData
 
@@ -5547,6 +5580,7 @@ AccountLineItem
 | particular   | string              | description of lineItem                       |
 | debit         | boolean             | - true: is Debit<br>- false: is Credit        |
 | amount        | number              | amounts of money a line item has              |
+
 ### Response Example
 
 - 成功的回傳
@@ -5559,29 +5593,42 @@ AccountLineItem
   "message": "OCR analyzing result of id:${resultId} return successfully",
   "payload": [
 	{
-	  "date": "2024-12-29",
-	  "vouchIndex": "1229001",
-	  "type": "Receiving",
-	  "from_or_to": "Isuncloud Limited",
-	  "description": "技術開發軟件與服務",
-	  "lineItem": [
-		{
-		  "lineItemIndex": "1229001001",
-		  "account": "銀行存款",
-		  "description": "港幣120000 * 3.916",
-		  "debit": true,
-		  "amount": 469920,
-		},
-		{
-		  "lineItemIndex": "1229001002",
-		  "account": "營業收入",
-		  "description": "港幣120000 * 3.916",
-		  "debit": false,
-		  "amount": 469920,
-		}
-	  ]
-	}
+        "voucherIndex": "20240402299",
+        "metadatas": [
+            {
+                "date": 1713139200000,
+                "voucherType": "expense",
+                "venderOrSupplyer": "文中資訊股份有限公司",
+                "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
+                "totalPrice": 109725,
+                "taxPercentage": 5,
+                "fee": 0,
+                "paymentMethod": "transfer",
+                "paymentPeriod": "atOnce",
+                "installmentPeriod": 0,
+                "paymentStatus": "unpaid",
+                "alreadyPaidAmount": 0
+            }
+        ],
+        "lineItems": [
+            {
+                "lineItemIndex": "20240402001",
+                "accounting": "購買軟體",
+                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "debit": true,
+                "amount": 10450
+            },
+            {
+                "lineItemIndex": "20240402002",
+                "accounting": "銀行存款",
+                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "debit": false,
+                "amount": 10450
+            }
+        ]
+    }
   ]
+  }
 }
 ```
 
