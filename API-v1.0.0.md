@@ -5374,16 +5374,16 @@ GET /company/:companyid/voucher/upload_invoice
 AccountingInvoiceData
 
 | name              | type                  | description                                                                                             |
-| ----------------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
-| date              | string (yyyy-mm-dd)   | date of invoice occur                                                                                   |
-| eventType         | "income" \| "expense" | invoice causing imcome or expense                                                                       |
-| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                                      |
-| client            | string                | the company that pay money                                                                              |
-| description       | string                | text to describe why invoice is existed                                                                 |
-| price             | string                | amount of money produce by account                                                                      |
-| tax               | "require" \| "free"   | type of tax this invoice used. It will be either "應稅", “免稅”                                             |
+| ----------------- | --------------------- | -------------------------------------------------------------------------------------- |
+| date              | string (yyyy-mm-dd)   | date of invoice occur                                                                  |
+| eventType         | "income" \| "expense" | invoice causing imcome or expense                                                      |
+| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                 |
+| client            | string                | the company that pay money                                                             |
+| description       | string                | text to describe why invoice is existed                                                |
+| price             | string                | amount of money produce by account                                                     |
+| tax               | "require" \| "free"   | type of tax this invoice used. It will be either "應稅", “免稅”                        |
 | taxtaxPercentange | string (0~100)        | percentage of tax this invoice will pay. “零稅率” will be provided "0", but `tax`need to provide `require` |
-| fee               | string                | amount of charge this invoice produce                                                                   |
+| fee               | string                | amount of charge this invoice produce                                                   |
 ### Request Example
 ```
 GET /company/1/voucher/upload_invoice
