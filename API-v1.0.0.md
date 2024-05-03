@@ -11,13 +11,13 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010003](#createAdmin) - `POST /company/:companyId/admin` - `ISFMK00040`
 - [A010004](#updateAdminById) - `PUT /company/:companyId/admin/:AdminId` - `ISFMK00040`
 - [A010005](#deleteAdminById) - `DELETE /company/:companyId/admin/:AdminId` - `ISFMK00040`
-- [A020001](#getAuditReports) - `GET /audit_reports`
+- [A020001](#getAuditReports) - `GET /audit_reports` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
 - [A030001](#getAccountingEventDetails) - `GET /company/:companyId/accounting/:id`
-- [A040001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=`
-- [A040002](#createNewAccountingAccount) - `POST /company/:companyId/account`
-- [A040003](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:id`
-- [A040004](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:id`
-- [A050001](#getPublicAccounts) - `GET /account_public`
+- [A040001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=` - `ISFMK00040`
+- [A040002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`
+- [A040003](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:id` - `ISFMK00040`
+- [A040004](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:id` - `ISFMK00040`
+- [A050001](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`
 - [A060001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
 - [A060002](#getAssetManagement-isfmk00052) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [A060003](#updateAssetManagement-isfmk00052) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
@@ -34,12 +34,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C031002](#uploadContractDocumentImage-isfmk00016) - `POST /company/:companyId/contracts/document/upload` - `ISFMK00016`
 - [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00016`
 - [C031004](#getContractOcrProcessedData-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00016`
-- [E010001](#getAllEmployees) - `GET /company/:companyId/employees`
-- [E010002](#getAnEmployee) - `GET /company/:companyId/employees?id=`
-- [E010003](#createAnEmployee) - `POST /company/:companyId/employees`
-- [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employees?id=`
-- [E010005](#updateAnEmployee) - `PUT /company/:companyId/employees?id=`
-- [E011001](#getAllDepartments) - `GET /company/:companyId/employees/departments`
+- [E010001](#getAllEmployees) - `GET /company/:companyId/employees` - `ISFMK00041`
+- [E010002](#getAnEmployee) - `GET /company/:companyId/employees?id=` - `ISFMK00041`
+- [E010003](#createAnEmployee) - `POST /company/:companyId/employees` - `ISFMK00041`
+- [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employees?id=` - `ISFMK00041`
+- [E010005](#updateAnEmployee) - `PUT /company/:companyId/employees?id=` - `ISFMK00041`
+- [E011001](#getAllDepartments) - `GET /company/:companyId/employees/departments` - `ISFMK00041`
 - [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
 - [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/process_status/:resultId` - `ISFMK00015` `ISFMK00035` 
@@ -65,18 +65,18 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021005](#getprojectworkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`ISFMK00033`
 - [P021006](#getprojectcontracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getprojectvouchers-isfmk00038-isfmk00018) - `GET /company/:companyId/projects/:projectId/vouchers`-`ISFMK00048`
-- [P023001](#getProjectsStatus) - `GET /company/:companyId/projects/status`
-- [P024001](#getProjectsValue) - `GET /company/:companyId/projects/value`
-- [P030001](#getPeriodProfit) - `GET /company/:companyId/profit`
-- [R011001](#generateFinancialReport) - `POST /company/:companyId/report/financial`
-- [R012001](#generateAnalysisReport) - `POST /company/:companyId/report/analysis`
+- [P023001](#getProjectsStatus) - `GET /company/:companyId/projects/status` - `ISFMK00006`
+- [P024001](#getProjectsValue) - `GET /company/:companyId/projects/value` - `ISFMK00006`
+- [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
+- [R011001](#generateFinancialReport) - `POST /company/:companyId/report/financial` - `ISFMK00029`
+- [R012001](#generateAnalysisReport) - `POST /company/:companyId/report/analysis` - `ISFMK00037 `
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
 - [S010003](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
 - [S010004](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
 - [S011001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`
-- [S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary`
-- [S020002](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary?id=`
+- [S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `
+- [S020002](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary?id=` - `ISFMK00023 `
 - [U010001](#listUser) - `GET /company/:companyId/user`
 - [U010002](#getUserById) - `GET /company/:companyId/user/:userId` - `ISFMK00001`
 - [U010003](#createUser) - `POST /company/:companyId/user` - `ISFMK00001`
