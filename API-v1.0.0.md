@@ -47,9 +47,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/add` - `ISFMK00015` `ISFMK00035` 
 - [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
-- [L010001](#signUp) - `POST /auth/sign-up` - `ISFMK00001`
-- [L010002](#signIn) - `POST /auth/sign-in` - `ISFMK00001`
-- [L010003](#signOut) - `GET /auth/sign-out` - `ISFMK00001`
+- [L010001](#sign-up) - `POST /auth/sign-up` - `ISFMK00001`
+- [L010002](#sign-in) - `POST /auth/sign-in` - `ISFMK00001`
+- [L010003](#sign-out) - `GET /auth/sign-out` - `ISFMK00001`
 - [L020001](#listAllLineItems) - `GET /company/:companyId/line_items`
 - [L020002](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
 - [O010001](#ocruploadinvoicepicture) - `POST /company/:companyId/ocr/upload`
@@ -215,7 +215,7 @@ const body = {
 }
 ```
 
-# signOut
+# sign-out
 
 # listAllLineItems
 - Description: List all Line Items 
