@@ -147,7 +147,7 @@ GET /example
 
 # sign-up
 
-# sing-in
+# sign-in
 - description: for user to login into ISF system
 ## Request
 ### Request url
