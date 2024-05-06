@@ -35,11 +35,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00016`
 - [C031004](#getContractOcrProcessedData-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00016`
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
-- [E010001](#getAllEmployees) - `GET /company/:companyId/employees` - `ISFMK00041`
-- [E010002](#getAnEmployee) - `GET /company/:companyId/employees/:employeeId` - `ISFMK00041`
-- [E010003](#createAnEmployee) - `POST /company/:companyId/employees` - `ISFMK00041`
-- [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employees/:employeeId` - `ISFMK00041`
-- [E010005](#updateAnEmployee) - `PUT /company/:companyId/employees/:employeeId` - `ISFMK00041`
+- [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
+- [E010002](#getAnEmployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041`
+- [E010003](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
+- [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041`
+- [E010005](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00041`
 - [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
 - [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/process_status/:resultId` - `ISFMK00015` `ISFMK00035` 
@@ -6354,7 +6354,7 @@ DELETE `/company/1/account/1`
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/employees`
+GET `/company/:id/employee`
 ```
 
 ### Query
@@ -6365,7 +6365,7 @@ GET `/company/:id/employees`
 
 ### Request Example
 ```typescript
-GET `/company/1/employees?page=2&limit=5`
+GET `/company/1/employee?page=2&limit=5`
 ```
 
 ## Response
@@ -6435,7 +6435,7 @@ GET `/company/1/employees?page=2&limit=5`
 ## Request
 ### Request url
 ```typescript
-GET `/company/:companyId/employees/:employeeId`
+GET `/company/:companyId/employee/:employeeId`
 ```
 ### Query
 | name | type   | description              | required | default |
@@ -6445,7 +6445,7 @@ GET `/company/:companyId/employees/:employeeId`
 
 ### Request Example
 ```typescript
-GET `/company/1/employees/3`
+GET `/company/1/employee/3`
 ```
 
 ## Response
@@ -6567,7 +6567,7 @@ GET `/company/1/department`
 ## Request
 ### Request url
 ```typescript
-POST `/company/:id/employees`
+POST `/company/:id/employee`
 ```
 ### Body
 | name                | type   | description                            |
@@ -6583,7 +6583,7 @@ POST `/company/:id/employees`
 
 ### Request Example
 ```typescript
-POST `/company/1/employees`
+POST `/company/1/employee`
 
 const body = {
   name: "Michael Chen",
@@ -6634,7 +6634,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE `/company/:companyId/employees/:employeeId`
+DELETE `/company/:companyId/employee/:employeeId`
 ```
 ### Query
 | name | type   | description            | required | default |
@@ -6644,7 +6644,7 @@ DELETE `/company/:companyId/employees/:employeeId`
 
 ### Request Example
 ```typescript
-DELETE `/company/1/employees/3`
+DELETE `/company/1/employee/3`
 ```
 
 ## Response
@@ -6684,7 +6684,7 @@ DELETE `/company/1/employees/3`
 ## Request
 ### Request url
 ```typescript
-PUT `/company/:companyId/employees/:employeeId`
+PUT `/company/:companyId/employee/:employeeId`
 ```
 ### Query
 | name | type   | description              | required | default |
@@ -6705,7 +6705,7 @@ PUT `/company/:companyId/employees/:employeeId`
 
 ### Request Example
 ```typescript
-PUT `/company/1/employees/3`
+PUT `/company/1/employee/3`
 
 const body = {
   name: "Tiger",
