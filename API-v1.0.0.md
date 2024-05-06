@@ -5482,19 +5482,22 @@ AccountLineItem
 
 ```json
 {
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "OCR analyzing result of id:${resultId} return successfully",
-  "payload": [
-	{
-        "voucherIndex": "20240402299",
+    "powerby": "ISunFa api 0.1.3+23",
+    "success": true,
+    "code": "200",
+    "message": "get voucher analyzation result by id",
+    "payload": {
+        "voucherIndex": "2024040620",
         "metadatas": [
             {
                 "date": 1713139200000,
+                "invoiceId": "0ab700d1b95466e1e0a7b3504.jpg",
+                "projectId": "aaa",
+                "contractId": "bbb",
+                "paymentReason": "購買軟體",
                 "voucherType": "expense",
                 "venderOrSupplyer": "文中資訊股份有限公司",
-                "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
+                "description": "WSTP會計師工作輔助幫手:WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
                 "totalPrice": 109725,
                 "taxPercentage": 5,
                 "fee": 0,
@@ -5507,23 +5510,28 @@ AccountLineItem
         ],
         "lineItems": [
             {
-                "lineItemIndex": "20240402001",
-                "accounting": "購買軟體",
-                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+                "lineItemIndex": "20240406124",
+                "accounting": "其他費用-軟體費用",
+                "particular": "WSTP會計師工作輔助幫手",
                 "debit": true,
-                "amount": 10450
+                "amount": 88725
             },
             {
-                "lineItemIndex": "20240402002",
-                "accounting": "銀行存款",
-                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
-                "debit": false,
-                "amount": 10450
+                "lineItemIndex": "2024040634",
+                "accounting": "其他費用-軟體費用",
+                "particular": "文中網路版主機授權費用",
+                "debit": true,
+                "amount": 8400
+            },
+            {
+                "lineItemIndex": "20240406187",
+                "accounting": "其他費用-軟體費用",
+                "particular": "文中工作站授權費用",
+                "debit": true,
+                "amount": 6300
             }
         ]
     }
-  ]
-  }
 }
 ```
 
