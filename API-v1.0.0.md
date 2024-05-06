@@ -2655,10 +2655,16 @@ GET /company/1/ocr/20240101-001-001/result
 
 
 
-| price             | string                | amount of money produce by account                                                                      |
-| tax               | "require" \| "free"   | type of tax this invoice used. It will be either "應稅", “免稅”                                             |
-| taxtaxPercentange | string (0~100)        | percentage of tax this invoice will pay. “零稅率” will be provided "0", but `tax`need to provide `require` |
-| fee               | string                | amount of charge this invoice produce                                                                   |
+PaymentType
+
+| name              | type        | description                                  |
+| ----------------- | ----------- | -------------------------------------------- |
+| price     | string      | invoice的價格                           |
+| hasTax   | number      | 是否有tax                |
+| taxPercentage     | number      | Percentage of tax 0~100                      |
+| hasFee          | number      | 是否有fee |
+| fee               | PriceData   | Price of total fee                           |
+
 
 ### Response Example
 
