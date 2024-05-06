@@ -3021,7 +3021,7 @@ DELETE /company/1/payment/1
 ### Request URL
 
 ```
-GET /company/:id/projects
+GET /company/:companyId/projects
 ```
 
 ### Query
@@ -3118,7 +3118,7 @@ Employee (partial)
 ### Request URL
 
 ```
-POST /company/:id/projects
+POST /company/:companyId/projects
 ```
 
 ### Headers
@@ -3224,7 +3224,7 @@ Project
 ### Request URL
 
 ```
-GET /company/:id/projects/:id/values
+GET /company/:companyId/projects/:id/values
 ```
 
 ### Parameters
@@ -3307,7 +3307,7 @@ valueForDashboard
 ### Request URL
 
 ```
-GET /company/:id/projects/:id/progress
+GET /company/:companyId/projects/:id/progress
 ```
 
 ### URL Parameters
@@ -3394,7 +3394,7 @@ For the `projects/:id/sales` API endpoint, which retrieves the sales information
 ### Request URL
 
 ```
-GET /company/:id/projects/:id/sales
+GET /company/:companyId/projects/:id/sales
 ```
 
 ### URL Parameters
@@ -3472,7 +3472,7 @@ SalesData
 ### Request URL
 
 ```
-GET /company/:id/projects/:projectId/worker_rate
+GET /company/:companyId/projects/:projectId/worker_rate
 ```
 
 ### URL Parameters
@@ -3800,7 +3800,7 @@ Create a new property asset (in asset management Model) that will automatically 
 ## Request
 ### URL
 ```
-POST /company/:id/projects/asset_management
+POST /company/:companyId/projects/asset_management
 ```
 
 ### Headers
@@ -3907,7 +3907,7 @@ Retrieve the details of a specific property asset for review or editing.
 ## Request
 ### URL
 ```
-GET /company/:id/projects/asset_management/:assetId
+GET /company/:companyId/projects/asset_management/:assetId
 ```
 
 ### URL Parameters
@@ -3971,7 +3971,7 @@ Update the details of an existing property asset.
 ## Request
 ### URL
 ```
-PUT /company/:id/projects/asset_management/:id
+PUT /company/:companyId/projects/asset_management/:id
 ```
 
 ### URL Parameters
@@ -4057,7 +4057,7 @@ Same as the POST response parameters.
 ## Request
 ### Request url
 ```typescript
-GET /company/:id/subscription
+GET /company/:companyId/subscription
 ```
 ### Request Example
 
@@ -4130,7 +4130,7 @@ GET /company/1/subscribe
 ## Request
 ### Request url
 ```typescript
-POST /company/:id/subscription
+POST /company/:companyId/subscription
 ```
 ### body
 | name      | type    | description | required | default |
@@ -4213,7 +4213,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /company/:id/subscription/:id
+PUT /company/:companyId/subscription/:id
 ```
 ### body
 | name      | type    | description | required | default |
@@ -4297,7 +4297,7 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE /company/:id/subscription/:id
+DELETE /company/:companyId/subscription/:id
 ```
 
 ### Request Example
@@ -4370,7 +4370,7 @@ DELETE /company/1/subscription/1
 ### Request url
 
 ```typescript
-GET /company/:id/subscription/:id/receipt
+GET /company/:companyId/subscription/:id/receipt
 ```
 
 ### Request Example
@@ -4429,7 +4429,7 @@ GET /company/1/subscription/1/receipt
 ## Request
 ### Request url
 ```typescript
-POST /company/:id/kyc/authority
+POST /company/:companyId/kyc/authority
 ```
 ### body
 | name      | type    | description | required | default |
@@ -4514,7 +4514,7 @@ const body = formData
 ## Request
 ### Request url
 ```typescript
-POST /company/:id/kyc/entity
+POST /company/:companyId/kyc/entity
 ```
 ### body
 | name      | type    | description | required | default |
@@ -4749,7 +4749,7 @@ GET `/audit_report?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sear
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/profit`
+GET `/company/:companyId/profit`
 ```
 ### Query
 | name   | type   | description          | required | default |
@@ -4967,7 +4967,7 @@ GET `/company/1/profit`
 ## Request
 ### Request url
 ```
-GET /company/:companyid/vouchers`
+GET /company/:companyId/vouchers`
 ```
 ### Query
 | name | type | description | require | default |
@@ -5095,7 +5095,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-GET /company/:companyid/voucher/:id
+GET /company/:companyId/voucher/:id
 ```
 
 ### Parameters
@@ -5415,7 +5415,7 @@ GET /company/1/voucher/1229001/process_statue
 ## Request
 ### Request url
 ```
-GET /company/:companyid/voucher/:voucherId
+GET /company/:companyId/voucher/:voucherId
 ```
 
 ### Param
@@ -5546,7 +5546,7 @@ AccountLineItem
 ## Request
 ### Request url
 ```
-POST /company/:id/voucher
+POST /company/:companyId/voucher
 ```
 ### Body
 | name    | type              | description                                  | require | default |
@@ -5907,7 +5907,7 @@ GET `/account_public?code=1103&account="銀行存款"`
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/account?type=&liquidity=`
+GET `/company/:companyId/account?type=&liquidity=`
 ```
 ### Query
 | name   | type   | description                | required | default |
@@ -5989,7 +5989,7 @@ GET `/company/1/account?type="asset"&liquidity="current"`
 ## Request
 ### Request url
 ```typescript
-POST `/company/:id/account`
+POST `/company/:companyId/account`
 ```
 ### Body
 | name      | type   | description                               | required | default |
@@ -6072,7 +6072,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT `/company/:id/account/:id`
+PUT `/company/:companyId/account/:id`
 ```
 
 ### Param
@@ -6161,7 +6161,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE `/company/:id/account/:id`
+DELETE `/company/:companyId/account/:id`
 ```
 ### Param
 | name | type   | description                                  | required | default |
@@ -6209,7 +6209,7 @@ DELETE `/company/1/account/1`
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/employee`
+GET `/company/:companyId/employee`
 ```
 
 ### Query
@@ -6374,7 +6374,7 @@ GET `/company/1/employee/3`
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/department`
+GET `/company/:companyId/department`
 ```
 
 ### Request Example
@@ -6422,7 +6422,7 @@ GET `/company/1/department`
 ## Request
 ### Request url
 ```typescript
-POST `/company/:id/employee`
+POST `/company/:companyId/employee`
 ```
 ### Body
 | name                | type   | description                            |
@@ -6610,7 +6610,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/salary`
+GET `/company/:companyId/salary`
 ```
 
 ### Request Example
