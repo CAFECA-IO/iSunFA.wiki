@@ -65,8 +65,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021003](#getprojectprogressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`ISFMK00033`
 - [P021004](#getprojectmonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
 - [P021005](#getprojectworkerInvolvementRate-isfmk00033) - `GET /company/:companyId/projects/:id/worker_rate`-`ISFMK00033`
-- [P021006](#getprojectcontracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
-- [P021007](#getprojectvouchers-isfmk00038-isfmk00018) - `GET /company/:companyId/projects/:projectId/vouchers`-`ISFMK00038`
+- [P021006](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
+- [P021007](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
 - [R011001](#generateFinancialReport) - `POST /company/:companyId/report_financial` - `ISFMK00029`
 - [R012001](#generateAnalysisReport) - `POST /company/:companyId/report_analysis` - `ISFMK00037 `
@@ -3534,7 +3534,7 @@ WorkerRate
 ```
 
 
-# getProjectContracts (ISFMK00048)
+# getProjectContracts
 
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
@@ -3542,7 +3542,7 @@ WorkerRate
 ### Request URL
 
 ```
-GET /companyId/projects/:projectId/contracts
+GET /company/:companyId/project/:projectId/contracts
 ```
 
 ### URL Parameters
@@ -3565,7 +3565,7 @@ GET /companyId/projects/:projectId/contracts
 ### Request Example
 
 ```
-GET /company/1/projects/batfa/contracts?page=2&limit=5&status=designing&sort=asc
+GET /company/1/project/baifa/contracts?page=2&limit=5&status=designing&sort=asc
 ```
 
 ## Response
@@ -3658,7 +3658,7 @@ PageMeta
 }
 ```
 
-# getProjectVouchers (ISFMK00038) (ISFMK00018)
+# getProjectVouchers
 
 - Description: Retrieve a paginated list of vouchers associated with a specific project, with various filtering and search capabilities. **This api only provide information for Uploaded/ Upcoming Events, not all voucher information will be provided**
 
@@ -3666,7 +3666,7 @@ PageMeta
 ### Request URL
 
 ```
-GET /company/:companyId/projects/:projectId/vouchers
+GET /company/:companyId/project/:projectId/vouchers
 ```
 
 ### Parameters
@@ -3690,7 +3690,7 @@ GET /company/:companyId/projects/:projectId/vouchers
 ### Request Example
 
 ```
-GET /company/1/projects/baifa/accounting?page=2&limit=5&type=payment&contract=Contract1&start_date=2024-01-01&end_date2024-12-31&search=apple
+GET /company/1/project/baifa/vouchers?page=2&limit=5&type=payment&contract=Contract1&start_date=2024-01-01&end_date2024-12-31&search=apple
 ```
 
 ## Response
