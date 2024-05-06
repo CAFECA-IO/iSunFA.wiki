@@ -11,7 +11,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010003](#createAdmin) - `POST /company/:companyId/admin` - `ISFMK00040`
 - [A010004](#updateAdminById) - `PUT /company/:companyId/admin/:AdminId` - `ISFMK00040`
 - [A010005](#deleteAdminById) - `DELETE /company/:companyId/admin/:AdminId` - `ISFMK00040`
-- [A020001](#getAuditReports) - `GET /audit_reports` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
+- [A020001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
 - [A030001](#getAnAccountingJournalDetails) - `GET /company/:companyId/accounting/:id` - `ISFMK00024`
 - [A040001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=` - `ISFMK00040`
 - [A040002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`
@@ -4596,7 +4596,7 @@ const body = formData
 ## Request
 ### Request url
 ```typescript
-GET /audit_reports
+GET /audit_report
 ```
 ### Query
 | name   | type   | description                                         | required | default |
@@ -4611,11 +4611,11 @@ GET /audit_reports
 ### Request Example
 - example 1
 ```typescript
-GET `/audit_reports`
+GET `/audit_report`
 ```
 - example 2
 ```typescript
-GET `/audit_reports?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&search=TSMC`
+GET `/audit_report?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&search=TSMC`
 ```
 ## Response
 
