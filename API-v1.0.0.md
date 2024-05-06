@@ -68,8 +68,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021006](#getprojectcontracts-isfmk00048) - `GET /company/:companyId/projects/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getprojectvouchers-isfmk00038-isfmk00018) - `GET /company/:companyId/projects/:projectId/vouchers`-`ISFMK00048`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
-- [R011001](#generateFinancialReport) - `POST /company/:companyId/report/financial` - `ISFMK00029`
-- [R012001](#generateAnalysisReport) - `POST /company/:companyId/report/analysis` - `ISFMK00037 `
+- [R011001](#generateFinancialReport) - `POST /company/:companyId/report_financial` - `ISFMK00029`
+- [R012001](#generateAnalysisReport) - `POST /company/:companyId/report_analysis` - `ISFMK00037 `
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
 - [S010003](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
@@ -5648,7 +5648,7 @@ Body: JSON
 ## Request
 ### Request url
 ```typescript
-POST `/company/:id/report/financial`
+POST `/company/:companyId/report_financial`
 ```
 ### Body
 | name       | type   | description                                                                     |required|default|
@@ -5661,7 +5661,7 @@ POST `/company/:id/report/financial`
 
 ### Request Example
 ```typescript
-POST `/company/1/report/financial`
+POST `/company/1/report_financial`
 
 // start date and end date are the same for balance sheet
 const body = {
@@ -5712,7 +5712,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-POST `/company/:companyid/report/analysis`
+POST `/company/:companyId/report_analysis`
 ```
 ### Body
 | name       | type   | description                                                                                        |required|default|
@@ -5725,7 +5725,7 @@ POST `/company/:companyid/report/analysis`
 
 ### Request Example
 ```typescript
-POST `/company/1/report/analysis`
+POST `/company/1/report_analysis`
 
 const body = {
   type: "Financial Performance",
