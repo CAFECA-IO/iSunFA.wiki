@@ -2647,10 +2647,14 @@ GET /company/1/ocr/20240101-001-001/result
 | name              | type                  | description                                                                                             |
 | ----------------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
 | date              | string (yyyy-mm-dd)   | date of invoice occur                                                                                   |
-| eventType         | "income" \| "expense" | invoice causing imcome or expense                                                                       |
-| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                                      |
-| client            | string                | the company that pay money                                                                              |
-| description       | string                | text to describe why invoice is existed                                                                 |
+|invoiceId          | string                | Invoice file name that store in /tmp|
+| eventType         | "income" \| "expense" | invoice causing imcome or expense                        |
+| paymentReason      | string                | which account（會計科目） should this invoice belongs to        |
+| venderOrSupplyer  | string                | the company that pay money                       |
+| description       | string                | text to describe why invoice is existed                            |
+
+
+
 | price             | string                | amount of money produce by account                                                                      |
 | tax               | "require" \| "free"   | type of tax this invoice used. It will be either "應稅", “免稅”                                             |
 | taxtaxPercentange | string (0~100)        | percentage of tax this invoice will pay. “零稅率” will be provided "0", but `tax`need to provide `require` |
@@ -2662,23 +2666,27 @@ GET /company/1/ocr/20240101-001-001/result
 
 ```json
 {
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "OCR analyzing result of id:${resultId} return successfully",
-  "payload": [
-    {
-	  "date": "2024-12-29",
-	  "eventType": "income",
-	  "incomeReason": "勞務收入",
-	  "client": "Isuncloud Limited"
-	  "description": "技術開發軟件與服務, 港幣 120000 * 3.916",
-	  "price": "469920",
-	  "tax": "free",
-	  "taxPercentange": "null",
-	  "fee": "0",
-	}
-  ]
+    "powerby": "ISunFa api 0.1.3+23",
+    "success": true,
+    "code": "200",
+    "message": "OCR analyzing result of id:f182420a62 return successfully",
+    "payload": [
+        {
+            "date": 1649946244,
+            "invoiceId": "0ab700d1b95466e1e0a7b3504.jpg",
+            "eventType": "payment",
+            "paymentReason": "會員折扣",
+            "description": "(會)會員折扣紅與黑(精裝版)2682444550006$80090%-$80黑貓太郎2682122250006$33090%-$33沒有國家的人(第2版)2681272303006$20090%-$20",
+            "venderOrSupplyer": "誠品股份有限公司中山書街分公司",
+            "payment": {
+                "price": 1595,
+                "hasTax": false,
+                "taxPercentage": 5,
+                "hasFee": true,
+                "fee": 45
+            }
+        }
+    ]
 }
 ```
 
