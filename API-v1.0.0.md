@@ -34,12 +34,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C031002](#uploadContractDocumentImage-isfmk00016) - `POST /company/:companyId/contracts/document/upload` - `ISFMK00016`
 - [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00016`
 - [C031004](#getContractOcrProcessedData-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00016`
+- [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employees` - `ISFMK00041`
 - [E010002](#getAnEmployee) - `GET /company/:companyId/employees/:employeeId` - `ISFMK00041`
 - [E010003](#createAnEmployee) - `POST /company/:companyId/employees` - `ISFMK00041`
 - [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employees/:employeeId` - `ISFMK00041`
 - [E010005](#updateAnEmployee) - `PUT /company/:companyId/employees/:employeeId` - `ISFMK00041`
-- [E011001](#getAllDepartments) - `GET /company/:companyId/employees/departments` - `ISFMK00041`
 - [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
 - [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/process_status/:resultId` - `ISFMK00015` `ISFMK00035` 
@@ -6519,12 +6519,12 @@ GET `/company/1/employees/3`
 ## Request
 ### Request url
 ```typescript
-GET `/company/:id/employees/departments`
+GET `/company/:id/department`
 ```
 
 ### Request Example
 ```typescript
-GET `/company/1/employees/departments`
+GET `/company/1/department`
 ```
 
 ## Response
