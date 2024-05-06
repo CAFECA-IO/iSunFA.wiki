@@ -41,6 +41,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041`
 - [E010005](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00041`
 - [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
+
+- [I010002](#createInvoice) - `POST /company/:companyId/invoice/`
+
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
 - [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/process_status/:resultId` - `ISFMK00015` `ISFMK00035` 
 - [J010003](#getProcessedJournalData) - `GET /company/:companyId/journals/document/result/:resultId` - `ISFMK00015` `ISFMK00035` 
@@ -52,7 +55,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [L010003](#sign-out) - `GET /sign-out` - `ISFMK00001`
 - [L020001](#listAllLineItems) - `GET /company/:companyId/line_items`
 - [L020002](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
-- [O010001](#ocruploadinvoicepicture) - `POST /company/:companyId/ocr/upload`
 - [O011001](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
 - [O011002](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`
 - [P010001](#listpayment) - `GET /company/:companyId/payment` - `ISFMK00036`
@@ -2457,7 +2459,7 @@ The body of the response will be the binary data of the image.
 ### Response Example
 The response will be the image file itself, not a JSON object.
 
-# ocrUploadInvoicePicture
+# createInvoice
 
 - description: 
 	- Get Invoice Images array, will return a list of OCR `resultId` and `status` of OCR analyzed. 
@@ -2468,7 +2470,7 @@ The response will be the image file itself, not a JSON object.
 
 ### Request url
 ```
-POST /company/:companyId/ocr/upload
+POST /company/:companyId/invoice
 ```
 ### Body
 
