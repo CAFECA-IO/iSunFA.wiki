@@ -71,7 +71,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R011001](#generateFinancialReport) - `POST /company/:companyId/report_financial` - `ISFMK00029`
 - [R011002](#postreportananlysisjson) - `POST /company/:companyId/report_financial/generate`
 - [R011003](#getreportananlysisjsonstatus) - `POST /company/:companyId/report_financial/generate/:reportId/status`
-- [R011004]
+- [R011004](#getreportananlysisjsonresult) - `POST /company/:companyId/report_financial/generate/:reportId`
 - [R012001](#generateAnalysisReport) - `POST /company/:companyId/report_analysis` - `ISFMK00037 `
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
@@ -5792,7 +5792,7 @@ POST /company/:companyId/report_financial/generate/:reportId/status
 ## Request
 ### Request url
 ```typescript
-POST /company/:companyId/report_financial/generate/:reportId/status
+POST /company/:companyId/report_financial/generate/:reportId
 ```
 
 ### Param
