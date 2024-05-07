@@ -68,10 +68,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021006](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
-- [R011001](#generateFinancialReport) - `POST /company/:companyId/report_financial` - `ISFMK00029`
-- [R011002](#postreportananlysisjson) - `POST /company/:companyId/report_financial/generate`
-- [R011003](#getreportananlysisjsonstatus) - `POST /company/:companyId/report_financial/generate/:reportId/status`
-- [R011004](#getreportananlysisjsonresult) - `POST /company/:companyId/report_financial/generate/:reportId`
+- [R011001](#generateFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
+- [R011002](#postreportananlysisjson) - `POST /company/:companyId/report_financial`
+- [R011003](#getreportananlysisjsonstatus) - `GET /company/:companyId/report_financial/:reportId/status`
+- [R011004](#getreportananlysisjsonresult) - `GET /company/:companyId/report_financial/:reportId`
 - [R012001](#generateAnalysisReport) - `POST /company/:companyId/report_analysis` - `ISFMK00037 `
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
@@ -5673,9 +5673,9 @@ Body: JSON
 ## Request
 ### Request url
 ```typescript
-POST `/company/:companyId/report_financial`
+GET `/company/:companyId/report_financial`
 ```
-### Body
+### Query
 | name       | type   | description                                                                     |required|default|
 | ---------- | ------ | ------------------------------------------------------------------------------- |-|-|
 | type       | string | type of financial report (Balance Sheet/ Income Statement/ Cash Flow Statement) |yes|-|
@@ -5686,15 +5686,7 @@ POST `/company/:companyId/report_financial`
 
 ### Request Example
 ```typescript
-POST `/company/1/report_financial`
-
-// start date and end date are the same for balance sheet
-const body = {
-  type: "Balance Sheet",
-  language: "English",
-  start_date: "2024-03-31",
-  end_date: "2024-03-31"
-}
+GET `/company/1/report_financial`?type=Balance Sheet&language=English&start_date=2024-03-31&end_date=2024-03-31
 ```
 
 ## Response
@@ -5738,7 +5730,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-POST `/company/:companyId/report_financial/generate`
+POST `/company/:companyId/report_financial`
 ```
 ### Body
 
@@ -5765,7 +5757,7 @@ Body: 目前從缺，但是傳入的檔案是BAIFA [evidence context](https://gi
 ## Request
 ### Request url
 ```typescript
-POST /company/:companyId/report_financial/generate/:reportId/status
+GET /company/:companyId/report_financial/:reportId/status
 ```
 
 ### Param
@@ -5792,7 +5784,7 @@ POST /company/:companyId/report_financial/generate/:reportId/status
 ## Request
 ### Request url
 ```typescript
-POST /company/:companyId/report_financial/generate/:reportId
+GET /company/:companyId/report_financial/:reportId
 ```
 
 ### Param
