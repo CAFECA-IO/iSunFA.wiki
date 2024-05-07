@@ -7651,3 +7651,69 @@ const body = {
         "payload": "error"
     }
     ```
+
+# signUp
+- description: This API is used to register an user through WebAuthn.
+## Request
+### Request URL
+```typescript
+POST `/sign-up`
+```
+### Body Parameters
+| name         | type   | description                                | required | default |
+| ------------ | ------ | ------------------------------------------ | -------- | ------- |
+| registration | object | object containing the registration details | yes      | -       |
+
+
+### Request Example
+```typescript
+POST `/sign-up`
+
+const body = {
+  username: "Arnaud",
+  credential: {
+    id: "3924HhJdJMy_svnUowT8eoXrOOO6NLP8SK85q2RPxdU",
+    publicKey: "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgyYqQmUAmDn9J7dR5xl-HlyAA0R2XV5sgQRnSGXbLt_xCrEdD1IVvvkyTmRD16y9p3C2O4PTZ0OF_ZYD2JgTVA==",
+    algorithm: "ES256"
+  },
+  authenticatorData: "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2NFAAAAAAiYcFjK3EuBtuEw3lDcvpYAIN_duB4SXSTMv7L51KME_HqF6zjjujSz_EivOatkT8XVpQECAyYgASFYIIMmKkJlAJg5_Se3UecZfh5cgANEdl1ebIEEZ0hl2y7fIlgg8QqxHQ9SFb75Mk5kQ9esvadwtjuD02dDhf2WA9iYE1Q=",
+  clientData: "eyJ0eXBlIjoid2ViYXV0aG4uY3JlYXRlIiwiY2hhbGxlbmdlIjoiYTdjNjFlZjktZGMyMy00ODA2LWI0ODYtMjQyODkzOGE1NDdlIiwib3JpZ2luIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwIiwiY3Jvc3NPcmlnaW4iOmZhbHNlfQ=="
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type          | description                                                                    |
+| ------- | ------------- | ------------------------------------------------------------------------------ |
+| payload | object / null | user authentication information on successful registration, or null on failure |
+
+### Response Example
+- Successful Response
+    ```json
+    {
+        "payload": {
+          "username": "Arnaud",
+          "credential": {
+              "id": "3924HhJdJMy_svnUowT8eoXrOOO6NLP8SK85q2RPxdU",
+              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgyYqQmUAmDn9J7dR5xl-HlyAA0R2XV5sgQRnSGXbLt_xCrEdD1IVvvkyTmRD16y9p3C2O4PTZ0OF_ZYD2JgTVA==",
+              "algorithm": "ES256"
+          },
+          "authenticator": {
+              ...
+              "name": "Windows Hello",
+              "icon_dark": "https://webauthn.passwordless.id/authenticators/08987058-cadc-4b81-b6e1-30de50dcbe96-dark.png",
+              "icon_light": "https://webauthn.passwordless.id/authenticators/08987058-cadc-4b81-b6e1-30de50dcbe96-light.png",
+              "synced": true
+          },
+          ...
+        }
+    }
+    ```
+- Unsuccessful Response
+    ```json
+    {
+        "payload": null
+    }
+    ```
