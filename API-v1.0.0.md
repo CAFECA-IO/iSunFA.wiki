@@ -32,7 +32,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C030002](#createcontract-isfmk00011) - `POST /company/:companyId/contracts` - `ISFMK00011`
 - [C030003](#updatecontract-isfmk00011) - `PUT /company/:companyId/contracts/:contractId` - `ISFMK00011`
 - [C031002](#uploadContractDocumentImage-isfmk00016) - `POST /company/:companyId/contracts/document/upload` - `ISFMK00016`
-- [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/process_status/` - `ISFMK00016`
+- [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/status/` - `ISFMK00016`
 - [C031004](#getContractOcrProcessedData-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00016`
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
@@ -45,7 +45,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [I010002](#createInvoice) - `POST /company/:companyId/invoice`
 
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
-- [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/process_status/:resultId` - `ISFMK00015` `ISFMK00035` 
+- [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/status/:resultId` - `ISFMK00015` `ISFMK00035` 
 - [J010003](#getProcessedJournalData) - `GET /company/:companyId/journals/document/result/:resultId` - `ISFMK00015` `ISFMK00035` 
 - [J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/add` - `ISFMK00015` `ISFMK00035` 
 - [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
@@ -1353,7 +1353,7 @@ Retrieve the current processing status of a contract document's OCR analysis usi
 ## Request
 ### URL
 ```
-GET /company/:companyId/contracts/document/:resultId/process_status/
+GET /company/:companyId/contracts/document/:resultId/status/
 ```
 
 ### URL Parameters
@@ -1363,7 +1363,7 @@ GET /company/:companyId/contracts/document/:resultId/process_status/
 
 ### Request Example
 ```curl
-GET /company/1/contracts/document/process_status/1234567890abcdef
+GET /company/1/contracts/document/status/1234567890abcdef
 ```
 
 ## Response
@@ -2144,7 +2144,7 @@ Check the current status of the OCR processing for a given `resultId`.
 ## Request
 ### URL
 ```
-GET /company/:companyId/journals/document/process_status/:resultId
+GET /company/:companyId/journals/document/status/:resultId
 ```
 
 ### Parameters
