@@ -7901,7 +7901,7 @@ DELETE `/user/1`
   }
   ```
 
-#updateAnUser
+# updateAnUser
 - description: This API provides the functionality to update an user.
 ## Request
 ### Request url
