@@ -82,7 +82,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S020002](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `
 - [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 `
 - [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 `
-- [S050001](#signOut) - `GET /sign-out`
+- [S050001](#signOut) - `POST /sign-out`
 - [U010001](#getAllUsers) - `GET /user`
 - [U010002](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
 - [U010003](#createUser) - `POST /company/:companyId/user` - `ISFMK00001`
@@ -7862,12 +7862,12 @@ const body = {
 ## Request
 ### Request URL
 ```typescript
-GET `/sign-out`
+POST `/sign-out`
 ```
 
 ### Request Example
 ```typescript
-GET `/sign-out`
+POST `/sign-out`
 ```
 
 ## Response
