@@ -85,7 +85,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S050001](#signOut) - `GET /sign-out`
 - [U010001](#getAllUsers
 ) - `GET /user`
-- [U010002](#getUserById) - `GET /company/:companyId/user/:userId` - `ISFMK00001`
+- [U010002](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
 - [U010003](#createUser) - `POST /company/:companyId/user` - `ISFMK00001`
 - [U010004](#updateUser) - `PUT /company/:companyId/user/:userId`
 - [U010005](#deleteUser) - `DELETE /company/:companyId/user/:userId`
@@ -7751,3 +7751,78 @@ GET `/sign-out`
       "message": "Successfully signed out"
     }
     ```
+
+# getAnUser
+- description: This API provides the functionality to get an user.
+## Request
+### Request url
+```typescript
+GET `/user/:userId`
+```
+### Query
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+
+### Request Example
+```typescript
+GET `/user/1`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFA v0.1.2+50 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | response data \| {}    | response data or {} |
+
+### Response data
+| name         | type   | description                         |
+| ------------ | ------ | ----------------------------------- |
+| id           | string | the unique identifier for the user  |
+| name         | string | the user's name                     |
+| fullName     | string | the user's full name (optional)     |
+| email        | string | the user's email address (optional) |
+| phone        | string | the user's phone number (optional)  |
+| kycStatus    | string | the user's KYC status (optional)    |
+| credentialId | string | the credential ID                   |
+| publicKey    | string | the public key                      |
+| algorithm    | string | the encryption algorithm used       |
+
+### Response Example
+  - 成功的回傳
+    ```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Get User sucessfully",
+      "payload": 
+        {
+          "id": "1",
+          "name": "John",
+          "fullName": "John Doe",
+          "email": "john@mermer.cc",
+          "phone": "12345678",
+          "kycStatus": "verified",
+          "credentialId": "1",
+          "publicKey": "public-key",
+          "algorithm": "ES256"
+        },
+    }
+    ```
+- 失敗的回傳
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "500",
+    "message": error.message,
+    "payload": {}
+  }
+  ```
