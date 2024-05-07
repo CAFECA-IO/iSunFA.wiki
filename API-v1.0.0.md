@@ -69,7 +69,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021007](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
 - [R011001](#generateFinancialReport) - `POST /company/:companyId/report_financial` - `ISFMK00029`
-- [R011002](#postreportananlysisjson)- `POST /company/:companyId/report_financial/generate`
+- [R011002](#postreportananlysisjson) - `POST /company/:companyId/report_financial/generate`
+- [R011003](#getreportananlysisjsonstatus) - `POST /company/:companyId/report_financial/generate/:reportId/status`
+- [R011004]
 - [R012001](#generateAnalysisReport) - `POST /company/:companyId/report_analysis` - `ISFMK00037 `
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
