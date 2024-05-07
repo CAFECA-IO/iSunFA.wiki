@@ -41,9 +41,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041`
 - [E010005](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00041`
 - [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
-
 - [I010002](#createInvoice) - `POST /company/:companyId/invoice`
-
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
 - [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/status/:resultId` - `ISFMK00015` `ISFMK00035` 
 - [J010003](#getProcessedJournalData) - `GET /company/:companyId/journals/document/result/:resultId` - `ISFMK00015` `ISFMK00035` 
@@ -71,6 +69,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021007](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
 - [R011001](#generateFinancialReport) - `POST /company/:companyId/report_financial` - `ISFMK00029`
+- [R011002](#postreportananlysisjson)- `POST /company/:companyId/report_financial/generate`
 - [R012001](#generateAnalysisReport) - `POST /company/:companyId/report_analysis` - `ISFMK00037 `
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
