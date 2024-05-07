@@ -5731,6 +5731,783 @@ const body = {
     }
     ```
 
+# postReportAnanlysisJson
+
+- description: 用來從AICH產生Audit report的json檔案
+## Request
+### Request url
+```typescript
+POST `/company/:companyId/report_financial/generate`
+```
+### Body
+
+Body: 目前從缺，但是傳入的檔案是BAIFA [evidence context](https://github.com/CAFECA-IO/BAIFA/wiki/API-v1.1.1#balance_sheet) 的內容一模一樣
+
+### Response
+- 成功的回傳
+```json
+{
+    "powerby": "powered by AICH 0.0.1+2",
+    "success": true,
+    "code": "200",
+    "message": "Audit Report uploaded successfully",
+    "payload": {
+        "resultId": "74a6274624",
+        "status": "inProgress"
+    }
+}
+```
+
+# getReportAnanlysisJsonStatus
+- description: 用來取得AICH把資料處理好了嗎(處理的速度很慢)
+
+## Request
+### Request url
+```typescript
+POST /company/:companyId/report_financial/generate/:reportId/status
+```
+
+### Param
+| name    | type    | description                        |
+| ------- | ------- | ---------------------------------- |
+| reportId| string  | 從postReportAnanlysisJson回傳取得的ID|
+
+### Response
+
+- 成功的回傳
+```
+{
+    "powerby": "powered by AICH 0.0.1+2",
+    "success": true,
+    "code": "200",
+    "message": "Process status",
+    "payload": "success"
+}
+```
+
+# getReportAnanlysisJsonResult
+- description: 用來取得AICH把資料處理好了嗎(處理的速度很慢)
+
+## Request
+### Request url
+```typescript
+POST /company/:companyId/report_financial/generate/:reportId/status
+```
+
+### Param
+| name    | type    | description                        |
+| ------- | ------- | ---------------------------------- |
+| reportId| string  | 從postReportAnanlysisJson回傳取得的ID|
+
+### Response
+
+#### Response Parameters
+從缺
+
+#### Response Example
+
+```json
+{
+    "powerby": "powered by AICH 0.0.1+2",
+    "success": true,
+    "code": "200",
+    "message": "Process result retrieved successfully",
+    "payload": {
+        "balanceSheet": {
+            "balanceSheet": {
+                "reportID": "187",
+                "reportName": "TideBit_Daily_19700326",
+                "reportStartTime": 7257601,
+                "reportEndTime": 7344001,
+                "reportType": "balance sheet",
+                "totalAssetsFairValue": "60622.93",
+                "totalLiabilitiesAndEquityFairValue": "41986.01",
+                "assets": {
+                    "fairValue": "54306.64",
+                    "details": {
+                        "cryptocurrency": {
+                            "fairValue": "56154.69",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "96592.22",
+                                    "fairValue": "83919.0"
+                                },
+                                "ETH": {
+                                    "amount": "93318.91",
+                                    "fairValue": "39431.79"
+                                },
+                                "BTC": {
+                                    "amount": "40956.03",
+                                    "fairValue": "64387.83"
+                                }
+                            }
+                        },
+                        "cashAndCashEquivalent": {
+                            "fairValue": "60732.72",
+                            "breakdown": {
+                                "USD": {
+                                    "amount": "30802.62",
+                                    "fairValue": "36684.49"
+                                }
+                            }
+                        },
+                        "accountsReceivable": {
+                            "fairValue": "69806.38",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "23439.38",
+                                    "fairValue": "96969.48"
+                                },
+                                "BTC": {
+                                    "amount": "33863.51",
+                                    "fairValue": "35291.38"
+                                },
+                                "ETH": {
+                                    "amount": "67546.79",
+                                    "fairValue": "42092.95"
+                                }
+                            }
+                        }
+                    }
+                },
+                "nonAssets": {
+                    "fairValue": "22165.04"
+                },
+                "liabilities": {
+                    "fairValue": "59795.23",
+                    "details": {
+                        "userDeposit": {
+                            "fairValue": "61855.82",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "23496.6",
+                                    "fairValue": "48622.59"
+                                },
+                                "USD": {
+                                    "amount": "46750.59",
+                                    "fairValue": "46706.61"
+                                },
+                                "ETH": {
+                                    "amount": "99309.82",
+                                    "fairValue": "82200.29"
+                                },
+                                "BTC": {
+                                    "amount": "17329.52",
+                                    "fairValue": "45943.83"
+                                }
+                            }
+                        },
+                        "accountsPayable": {
+                            "fairValue": "58336.38",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "57877.13",
+                                    "fairValue": "35068.35"
+                                },
+                                "USD": {
+                                    "amount": "88901.24",
+                                    "fairValue": "49093.92"
+                                },
+                                "BTC": {
+                                    "amount": "80351.06",
+                                    "fairValue": "69704.31"
+                                },
+                                "ETH": {
+                                    "amount": "69059.1",
+                                    "fairValue": "81584.47"
+                                }
+                            }
+                        }
+                    }
+                },
+                "equity": {
+                    "fairValue": "39640.02",
+                    "details": {
+                        "retainedEarning": {
+                            "fairValue": "46107.52",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "17163.97",
+                                    "fairValue": "78874.64"
+                                },
+                                "ETH": {
+                                    "amount": "9359.88",
+                                    "fairValue": "99958.12"
+                                },
+                                "BTC": {
+                                    "amount": "54615.1",
+                                    "fairValue": "68290.81"
+                                },
+                                "USD": {
+                                    "amount": "28598.14",
+                                    "fairValue": "52873.4"
+                                }
+                            }
+                        },
+                        "otherCapitalReserve": {
+                            "fairValue": "17332.51",
+                            "breakdown": {
+                                "USD": {
+                                    "amount": "41277.05",
+                                    "fairValue": "84998.06"
+                                },
+                                "USDT": {
+                                    "amount": "63273.68",
+                                    "fairValue": "21887.55"
+                                },
+                                "ETH": {
+                                    "amount": "13376.42",
+                                    "fairValue": "22817.96"
+                                },
+                                "BTC": {
+                                    "amount": "58069.38",
+                                    "fairValue": "45250.01"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "balanceSheetRatios": {
+                "currentRatio": 0.9082102368366172,
+                "leverageRatio": 1.101066646730492,
+                "debtToEquityRatio": 1.5084561006780524,
+                "equityMultiplier": 1.369995272454454,
+                "workingCapital": -5488.590000000004
+            },
+            "balanceSheetAnalysis": "**資產負債表分析**\n\n總資產：60622.93億元，主要由CRYPTOCURRENCY（fair value：54306.64億元）、CASH AND CASH EQUIVALENT（fair value：60732.72億元）和ACCOUNTS RECEIVABLE（fair value：69806.38億元）組成。\n\n總負債：41986.01億元，主要由USER DEPOSIT（fair value：61855.82億元）和ACCOUNTS PAYABLE（fair value：58336.38億元）組成。\n\n**比率分析**\n\n1. **Current Ratio**：0.9082102368366172 (< 1)，表示目前無法支付短期負債的現金如下。\n2. **Leverage Ratio**：1.101066646730492 (> 1)，表明公司對資產的杠桿率較高，需要增加核心業務或減少負債以改善這個指標。\n3. **Debt-to-Equity Ratio**：1.5084561006780524 (> 1)， 表明公司的債務佔了大量的股本金額，需要提高資產流動性和降低負債以恢復平衡。\n4. **Equity Multiplier**：1.369995272454454 (< 2_instruction of equity ratio)，表明公司的股本金額未能充分使用，需要提高資產 vznikl levy a equity owing to improve the ratio.\n5. **Working Capital**：-5488.590000000004 wallpapers deficit現金傾向短缺，需要提高貨款流動性和降低負債以恢復平衡。\n\n總的來說，這家公司在目前的資產負債表上存在一些壓力，需要提高資產流動性、降低負債和提高股本金額以改善長期發展。"
+        },
+        "comprehensiveIncome": {
+            "comprehensiveIncome": {
+                "reportType": "comprehensive income",
+                "reportID": "873",
+                "reportName": "TideBit_Daily_19700326",
+                "reportStartTime": 7257601,
+                "reportEndTime": 7344001,
+                "netProfit": "85558.23",
+                "income": {
+                    "weightedAverageCost": "26862.58",
+                    "details": {
+                        "depositFee": {
+                            "weightedAverageCost": "84192.04",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "73294.93",
+                                    "weightedAverageCost": "20013.65"
+                                },
+                                "ETH": {
+                                    "amount": "40166.46",
+                                    "weightedAverageCost": "96843.29"
+                                },
+                                "BTC": {
+                                    "amount": "41602.39",
+                                    "weightedAverageCost": "20511.69"
+                                },
+                                "USD": {
+                                    "amount": "37436.69",
+                                    "weightedAverageCost": "39997.96"
+                                }
+                            }
+                        },
+                        "withdrawalFee": {
+                            "weightedAverageCost": "69378.7",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "18042.36",
+                                    "weightedAverageCost": "3643.95"
+                                },
+                                "ETH": {
+                                    "amount": "3780.59",
+                                    "weightedAverageCost": "11956.62"
+                                },
+                                "BTC": {
+                                    "amount": "89845.44",
+                                    "weightedAverageCost": "22526.78"
+                                },
+                                "USD": {
+                                    "amount": "40518.79",
+                                    "weightedAverageCost": "21443.48"
+                                }
+                            }
+                        },
+                        "tradingFee": {
+                            "weightedAverageCost": "10627.04",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "24178.03",
+                                    "weightedAverageCost": "60522.88"
+                                },
+                                "BTC": {
+                                    "amount": "45511.19",
+                                    "weightedAverageCost": "66008.63"
+                                },
+                                "USDT": {
+                                    "amount": "86402.89",
+                                    "weightedAverageCost": "35755.19"
+                                },
+                                "USD": {
+                                    "amount": "49177.02",
+                                    "weightedAverageCost": "96879.27"
+                                }
+                            }
+                        },
+                        "spreadFee": {
+                            "weightedAverageCost": "71464.3",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "49759.66",
+                                    "weightedAverageCost": "99987.13"
+                                },
+                                "BTC": {
+                                    "amount": "92389.36",
+                                    "weightedAverageCost": "4973.08"
+                                },
+                                "USDT": {
+                                    "amount": "23135.88",
+                                    "weightedAverageCost": "88014.93"
+                                },
+                                "USD": {
+                                    "amount": "71462.86",
+                                    "weightedAverageCost": "38807.06"
+                                }
+                            }
+                        },
+                        "liquidationFee": {
+                            "weightedAverageCost": "81293.71",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "80611.37",
+                                    "weightedAverageCost": "66261.25"
+                                },
+                                "BTC": {
+                                    "amount": "7741.32",
+                                    "weightedAverageCost": "65816.33"
+                                },
+                                "USDT": {
+                                    "amount": "93775.81",
+                                    "weightedAverageCost": "47760.15"
+                                },
+                                "USD": {
+                                    "amount": "18403.16",
+                                    "weightedAverageCost": "54474.38"
+                                }
+                            }
+                        },
+                        "guaranteedStopLossFee": {
+                            "weightedAverageCost": "74812.44",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "75267.69",
+                                    "weightedAverageCost": "87994.32"
+                                },
+                                "BTC": {
+                                    "amount": "40573.78",
+                                    "weightedAverageCost": "30162.4"
+                                },
+                                "USDT": {
+                                    "amount": "70220.98",
+                                    "weightedAverageCost": "19174.57"
+                                },
+                                "USD": {
+                                    "amount": "54182.25",
+                                    "weightedAverageCost": "4383.37"
+                                }
+                            }
+                        }
+                    }
+                },
+                "costs": {
+                    "weightedAverageCost": "83555.17",
+                    "details": {
+                        "technicalProviderFee": {
+                            "weightedAverageCost": "19175.68",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "32775.78",
+                                    "weightedAverageCost": "4116.57"
+                                },
+                                "BTC": {
+                                    "amount": "55940.45",
+                                    "weightedAverageCost": "38421.56"
+                                },
+                                "USDT": {
+                                    "amount": "8988.18",
+                                    "weightedAverageCost": "80046.34"
+                                },
+                                "USD": {
+                                    "amount": "18607.02",
+                                    "weightedAverageCost": "1299.1"
+                                }
+                            }
+                        },
+                        "marketDataProviderFee": {
+                            "weightedAverageCost": "84737.56"
+                        },
+                        "newCoinListingCost": {
+                            "weightedAverageCost": "45181.79"
+                        }
+                    }
+                },
+                "operatingExpenses": {
+                    "weightedAverageCost": "77664.07",
+                    "details": {
+                        "salaries": "84052.6",
+                        "rent": "45225.37",
+                        "marketing": "47207.81",
+                        "rebateExpenses": {
+                            "weightedAverageCost": "97729.1",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "45951.74",
+                                    "weightedAverageCost": "67843.7"
+                                },
+                                "BTC": {
+                                    "amount": "73952.33",
+                                    "weightedAverageCost": "78638.59"
+                                },
+                                "USDT": {
+                                    "amount": "84276.98",
+                                    "weightedAverageCost": "33773.48"
+                                },
+                                "USD": {
+                                    "amount": "46041.19",
+                                    "weightedAverageCost": "21691.74"
+                                }
+                            }
+                        }
+                    }
+                },
+                "financialCosts": {
+                    "weightedAverageCost": "84761.09",
+                    "details": {
+                        "interestExpense": "43237.64",
+                        "cryptocurrencyForexLosses": {
+                            "weightedAverageCost": "38551.32",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "31644.67",
+                                    "weightedAverageCost": "68542.5"
+                                },
+                                "BTC": {
+                                    "amount": "50060.69",
+                                    "weightedAverageCost": "6460.4"
+                                },
+                                "USDT": {
+                                    "amount": "39314.23",
+                                    "weightedAverageCost": "45073.07"
+                                },
+                                "USD": {
+                                    "amount": "12808.1",
+                                    "weightedAverageCost": "98880.31"
+                                }
+                            }
+                        },
+                        "fiatToCryptocurrencyConversionLosses": "66814.28",
+                        "cryptocurrencyToFiatConversionLosses": "80495.07",
+                        "fiatToFiatConversionLosses": "67377.93"
+                    }
+                },
+                "otherGainLosses": {
+                    "weightedAverageCost": "70612.75",
+                    "details": {
+                        "investmentGains": "97909.93",
+                        "forexGains": "72483.33",
+                        "cryptocurrencyGains": {
+                            "weightedAverageCost": "57920.51",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "42990.46",
+                                    "weightedAverageCost": "72401.47"
+                                },
+                                "ETH": {
+                                    "amount": "23616.03",
+                                    "weightedAverageCost": "66006.49"
+                                },
+                                "BTC": {
+                                    "amount": "68806.14",
+                                    "weightedAverageCost": "82863.92"
+                                },
+                                "USD": {
+                                    "amount": "28308.26",
+                                    "weightedAverageCost": "55269.93"
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "comprehensiveIncomeRatios": {
+                "ROE": 2.1583800916346663,
+                "ROA": 1.575465357459051,
+                "grossMargin": -211.04670511916575,
+                "profitMargin": 318.5033976632177,
+                "operatingExpenseRatio": 289.1161980718159
+            },
+            "comprehensiveIncomeAnalysis": "根據提供的綜合損益表和報表比率分析，我將對損益表進行簡要分析：\n\n**綜合損益表分析**\n\n從損益表中可以看到，TideBit於2023年第13周展現出良好的財務表現。公司的淨利潤為85558.23元，較之前期網絡處理費用增加了11396.35元。\n\n三大業務收入主要來自：\n\n1.  weightedAverageCost（權重平均成本）：26862.58元，涉及DepositFee、WithdrawalFee和TradingFee等方面。\n2.  spreadFee：71464.3元，主要為Crypto Currency Market Spread Fee。\n\n三大業務費用則是：\n\n1.  operationExpenses：77664.07元，包含Salaries、Rent、Marketing等方面的費用。\n2.  financialCosts：84761.09元，包括Interest Expense、CryptocurrencyForexLosses等方面的費用。\n3.  otherGainLosses：70612.75元，主要包括InvestmentGains和FX Gains等方面。\n\n**報表比率分析**\n\n1. ROE（Return on Equity）：2.1583800916346663%，顯示公司淨利潤的高於權益的能力。\n2. ROA（Return on Assets）：1.575465357459051%，顯示公司淨利潤的高於資產的能力。\n3. Gross Margin：-211.04670511916575%，表明公司的Gross Profit Margin 下跌，損失增加。\n4. Profit Margin：318.5033976632177%，顯示公司的Profit Margin 上升，顯示利潤率提高。\n5. Operating Expense Ratio：289.1161980718159%，顯示公司的Operating Expenses 逐漸增加。\n\n總體而言，TideBit於2023年第13周展現出良好的財務表現，但仍需要注意Gross Margin 的下降和Operating Expenses 的增加。"
+        },
+        "cashFlow": {
+            "cashFlow": {
+                "reportType": "cash flow sheet",
+                "reportID": "47",
+                "reportName": "TideBit_Daily_19700326",
+                "reportStartTime": 7257601,
+                "reportEndTime": 7344001,
+                "supplementalScheduleOfNonCashOperatingActivities": {
+                    "weightedAverageCost": "59984.74",
+                    "details": {
+                        "cryptocurrenciesPaidToCustomersForPerpetualContractProfits": {
+                            "weightedAverageCost": "32642.76"
+                        },
+                        "cryptocurrenciesDepositedByCustomers": {
+                            "weightedAverageCost": "29724.97",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "53087.2",
+                                    "weightedAverageCost": "48797.53"
+                                },
+                                "ETH": {
+                                    "amount": "49824.09",
+                                    "weightedAverageCost": "82141.47"
+                                },
+                                "BTC": {
+                                    "amount": "17338.04",
+                                    "weightedAverageCost": "39160.27"
+                                }
+                            }
+                        },
+                        "cryptocurrenciesWithdrawnByCustomers": {
+                            "weightedAverageCost": "74003.87",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "80680.72",
+                                    "weightedAverageCost": "21020.82"
+                                },
+                                "ETH": {
+                                    "amount": "32747.42",
+                                    "weightedAverageCost": "80023.61"
+                                },
+                                "BTC": {
+                                    "amount": "99507.72",
+                                    "weightedAverageCost": "88137.51"
+                                }
+                            }
+                        },
+                        "cryptocurrenciesPaidToSuppliersForExpenses": {
+                            "weightedAverageCost": "47980.49",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "37419.6",
+                                    "weightedAverageCost": "90305.07"
+                                },
+                                "USDT": {
+                                    "amount": "49378.58",
+                                    "weightedAverageCost": "82599.99"
+                                },
+                                "BTC": {
+                                    "amount": "73444.13",
+                                    "weightedAverageCost": "77317.16"
+                                }
+                            }
+                        },
+                        "cryptocurrencyInflows": {
+                            "weightedAverageCost": "96528.35",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "66623.49",
+                                    "weightedAverageCost": "59398.87"
+                                },
+                                "BTC": {
+                                    "amount": "87159.97",
+                                    "weightedAverageCost": "77577.08"
+                                },
+                                "USDT": {
+                                    "amount": "50060.4",
+                                    "weightedAverageCost": "59028.57"
+                                }
+                            }
+                        },
+                        "cryptocurrencyOutflows": {
+                            "weightedAverageCost": "56048.73",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "6518.73",
+                                    "weightedAverageCost": "63922.4"
+                                },
+                                "BTC": {
+                                    "amount": "91198.97",
+                                    "weightedAverageCost": "58554.76"
+                                },
+                                "USDT": {
+                                    "amount": "63677.54",
+                                    "weightedAverageCost": "17689.71"
+                                }
+                            }
+                        },
+                        "purchaseOfCryptocurrenciesWithNonCashConsideration": {
+                            "weightedAverageCost": "29634.52",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "29485.62",
+                                    "weightedAverageCost": "62030.46"
+                                },
+                                "BTC": {
+                                    "amount": "88613.42",
+                                    "weightedAverageCost": "5266.93"
+                                },
+                                "USDT": {
+                                    "amount": "58405.27",
+                                    "weightedAverageCost": "42606.1"
+                                }
+                            }
+                        },
+                        "disposalOfCryptocurrenciesForNonCashConsideration": {
+                            "weightedAverageCost": "86900.7",
+                            "breakdown": {
+                                "ETH": {
+                                    "amount": "69288.45",
+                                    "weightedAverageCost": "72406.87"
+                                },
+                                "BTC": {
+                                    "amount": "94891.04",
+                                    "weightedAverageCost": "29567.23"
+                                },
+                                "USDT": {
+                                    "amount": "51973.64",
+                                    "weightedAverageCost": "23007.03"
+                                }
+                            }
+                        },
+                        "cryptocurrenciesReceivedFromCustomersAsTransactionFees": {
+                            "weightedAverageCost": "24968.44",
+                            "breakdown": {
+                                "USDT": {
+                                    "amount": "38673.19",
+                                    "weightedAverageCost": "89256.67"
+                                },
+                                "ETH": {
+                                    "amount": "66757.64",
+                                    "weightedAverageCost": "83443.7"
+                                },
+                                "BTC": {
+                                    "amount": "89426.21",
+                                    "weightedAverageCost": "36448.23"
+                                }
+                            }
+                        }
+                    }
+                },
+                "otherSupplementaryItems": {
+                    "details": {
+                        "relatedToNonCash": {
+                            "cryptocurrenciesEndOfPeriod": {
+                                "weightedAverageCost": "47481.91"
+                            },
+                            "cryptocurrenciesBeginningOfPeriod": {
+                                "weightedAverageCost": "44646.07"
+                            }
+                        },
+                        "relatedToCash": {
+                            "netIncreaseDecreaseInCashCashEquivalentsAndRestrictedCash": {
+                                "weightedAverageCost": "91481.74"
+                            },
+                            "cryptocurrenciesBeginningOfPeriod": {
+                                "weightedAverageCost": "77185.99"
+                            },
+                            "cryptocurrenciesEndOfPeriod": {
+                                "weightedAverageCost": "32865.01"
+                            }
+                        }
+                    }
+                },
+                "operatingActivities": {
+                    "weightedAverageCost": "87297.03",
+                    "details": {
+                        "cashDepositedByCustomers": {
+                            "weightedAverageCost": "30335.77",
+                            "breakdown": {
+                                "USD": {
+                                    "amount": "2044.13",
+                                    "weightedAverageCost": "45018.73"
+                                }
+                            }
+                        },
+                        "cashWithdrawnByCustomers": {
+                            "weightedAverageCost": "21175.23",
+                            "breakdown": {
+                                "USD": {
+                                    "amount": "33615.48",
+                                    "weightedAverageCost": "19295.27"
+                                }
+                            }
+                        },
+                        "purchaseOfCryptocurrencies": {
+                            "weightedAverageCost": "47383.6"
+                        },
+                        "disposalOfCryptocurrencies": {
+                            "weightedAverageCost": "73200.01"
+                        },
+                        "cashReceivedFromCustomersAsTransactionFee": {
+                            "weightedAverageCost": "61208.69",
+                            "breakdown": {
+                                "USD": {
+                                    "amount": "26852.56",
+                                    "weightedAverageCost": "17862.78"
+                                }
+                            }
+                        },
+                        "cashPaidToSuppliersForExpenses": {
+                            "weightedAverageCost": "87527.31",
+                            "breakdown": {
+                                "USD": {
+                                    "amount": "1228.7",
+                                    "weightedAverageCost": "51991.09"
+                                }
+                            }
+                        }
+                    }
+                },
+                "investingActivities": {
+                    "weightedAverageCost": "18317.81"
+                },
+                "financingActivities": {
+                    "weightedAverageCost": "20127.4",
+                    "details": {
+                        "proceedsFromIssuanceOfCommonStock": {
+                            "weightedAverageCost": "45141.34"
+                        },
+                        "longTermDebt": {
+                            "weightedAverageCost": "70659.27"
+                        },
+                        "shortTermBorrowings": {
+                            "weightedAverageCost": "4821.31"
+                        },
+                        "paymentsOfDividends": {
+                            "weightedAverageCost": "48741.31"
+                        },
+                        "treasuryStock": {
+                            "weightedAverageCost": "80137.56"
+                        }
+                    }
+                }
+            },
+            "cashFlowRatios": {
+                "cashFlowFromOperatingActivities": 87297.03,
+                "cashFlowFromInvestingActivities": 18317.81,
+                "cashFlowFromFinancingActivities": 20127.4,
+                "OCFRatio": 1.4112985649531442,
+                "FCFRatio": 0.7901668590558006,
+                "cashReturnOnAssets": 1.6074835416074351
+            },
+            "cashFlowAnalysis": "根據提供的財務報表和比率分析，我將進行現金流量表分析。\n\n**總體情況**\n\n公司的現金流量表展示了源於營運、投資和融資活動的現金流量。我們可以看到，在報表期間，公司的現金流量表主要由營運活動生成，營運活動收支差額為 87297.03 萬元，而投資活動與融資活動則繼續進行。\n\n**營運活動分析**\n\n營運活動是公司主要的現金獲取來源。按weighted average cost計，營運活動的現金流量為 87297.03 萬元，其中包括：\n\n* 客戶存入（ cash deposited by customers），總額為 30335.77 萬元。\n* 客戶提款（cash withdrawn by customers），總額為 21175.23 萬元。\n* 購買加密貨幣（purchase of cryptocurrencies），總額為 47383.6 萬元。\n* 處理客戶交易手續費用（cash received from customers as transaction fee），總額為 61208.69 萬元。\n\n這些活動的現金流量總和，是營運活動的主要來源。\n\n**投資活動分析**\n\nInvestment activities had a net inflow of HK$18317.81 million, which represents the company's investment in various assets, including cryptocurrencies.\n\n**融資活動分析**\n\nFinancing activities showed a net outflow of HK$20127.40 million, which includes the issuance of common stock, long-term debt, and short-term borrowings.\n\n**比率分析**\n\nBase on the cash flow report and ratios analysis, we can calculate several key ratios:\n\n* Operating Cash Flow Ratio (OCF Ratio): 1.4112985649531442 This shows that the company's operating activities generate more than 41% of its total cash flow.\n* Financing Cash Flow Ratio (FCF Ratio): 0.7901668590558006 This indicates that the company relies heavily on financing activities to support its operations.\n* Cash Return On Assets (CROA): 1.6074835416074351 This ratio suggests that the company's cash flow return on assets is over 60%.\n\nIn conclusion, our analysis shows that TideBit's present financial condition is relatively stable, with strong operating cash flows and a solid funding structure in place."
+        },
+        "lifeCycle": "未知",
+        "creditRating": "**綜合損益表分析**\n\n從損益表中可以看到，TideBit於2023年第13周展現出良好的財務表現。公司的淨利潤為85558.23元，較之前期網絡處理費用增加了11396.35元。\n\n**報表比率分析**\n\n1. ROE（Return on Equity）：2.1583800916346663%，顯示公司淨利潤的高於權益的能力。\n2. ROA（Return on Assets）：1.575465357459051%，顯示公司淨利潤的高於資產的能力。\n3. Gross Margin：-211.04670511916575%，表明公司的Gross Profit Margin 下跌，損失增加。\n4. Profit Margin：318.5033976632177%，顯示公司的Profit Margin 上升，顯示利潤率提高。\n5. Operating Expense Ratio：289.1161980718159%，顯示公司的Operating Expenses 逐漸增加。\n\n**總體而言**\n\nTideBit於2023年第13周展現出良好的財務表現，惟仍需要注意Gross Margin 的下降和Operating Expenses 的增加。\n\n**現金流量表分析**\n\n總體情況：公司的現金流量表展示了源於營運、投資和融資活動的現金流量。我們可以看到，公司的現金流量表主要由營運活動生成，在報表期間，營運活動收支差額為 87297.03 萬元。\n\n**營運活動分析**\n\n營運活動是公司主要的現金獲取來源。按weighted average cost計，營運活動的現金流量總和為 87297.03 萬元，主要包括客戶存入、客戶提款、購買加密貨幣和處理客戶交易手續費用等方面。\n\n**投資活動分析**\n\n投資活動有一定的現金流量，總額為 18317.81 萬元，這些資金是公司在報表期間向不同資產進行投資的結果。\n\n**融資活動分析**\n\n融資活動展示了一定的現金流量，總額為 20127.40 萬元，主要包括發行共同股、長期債券和短期借款等方面。\n\n**比率分析**\n\n1. Operating Cash Flow Ratio（OCF Ratio）：1.4112985649531442，這個比率顯示公司的營運活動生成了超過41%的總現金流量。\n2. Financing Cash Flow Ratio（FCF Ratio）：0.7901668590558006，這個比率表明公司對融資活動的依賴。\n3. Cash Return On Assets（CROA）：1.6074835416074351 這個比率顯示公司的現金流量在資產上面的回報率為超過60%。\n\n**總體結論**\n\n我們的分析表明，TideBit的目前財務狀況相對穩定，拥有强大的營運現金流量和良好的融資結構。",
+        "financialStatementsAnalysis": "**綜合損益表分析**\n從損益表中可以看到，TideBit於2023年第13周展現出良好的財務表現。公司的淨利潤為85558.23元，較之前期網絡處理費用增加了11396.35元。\n\n**報表比率分析**\n1. ROE（Return on Equity）：2.1583800916346663%，顯示公司淨利潤的高於權益的能力。\n2. ROA（Return on Assets）：1.575465357459051%，顯示公司淨利潤的高於資產的能力。\n3. Gross Margin：-211.04670511916575%，表明公司的Gross Profit Margin 下跌，損失增加。\n4. Profit Margin：318.5033976632177%，顯示公司的Profit Margin 上升，顯示利潤率提高。\n5. Operating Expense Ratio：289.1161980718159%，顯示公司的Operating Expenses 逐漸增加。\n\n**總體而言**\nTideBit於2023年第13周展現出良好的財務表現，但仍需要注意Gross Margin 的下降和Operating Expenses 的增加。\n\n**現金流量表分析**\n總體情況：公司的現金流量表展示了源於營運、投資和融資活動的現金流量。我們可以看到，公司的現金流量表主要由營運活動生成，在報表期間，營運活動收支差額為 87297.03 萬元。\n\n**營運活動分析**\n營運活動是公司主要的現金獲取來源。按weighted average cost計，營運活動的現金流量總和為 87297.03 萬元，主要包括客戶存入、客戶提款、購買加密貨幣和處理客戶交易手續費用等方面。\n\n**投資活動分析**\n投資活動有一定的現金流量，總額為 18317.81 萬元，這些資金是公司在報表期間向不同資產進行投資的結果。\n\n**融資活動分析**\n融資活動展示了一定的現金流量，總額為 20127.40 萬元，主要包括發行共同股、長期債券和短期借款等方面。\n\n**比率分析**\n1. Operating Cash Flow Ratio（OCF Ratio）：1.4112985649531442，這個比率顯示公司的營運活動生成了超過41%的總現金流量。\n2. Financing Cash Flow Ratio（FCF Ratio）：0.7901668590558006，這個比率表明公司對融資活動的依賴。\n3. Cash Return On Assets（CROA）：1.6074835416074351 這個比率顯示公司的現金流量在資產上面的回報率為超過60%。\n\n**總體結論**\n我們的分析表明，TideBit的目前財務狀況相對穩定， dengan 強大的營運現金流量和良好的融資結構。",
+        "summary": "Based on the provided financial report and ratios analysis, I will perform a cash flow statement analysis.\n\n**Overall Situation**\nThe company's cash flow statement shows that the company generated cash flows from operating, investing, and financing activities during the reporting period. We can see that the company's cash flow statement is mainly driven by its operating activities, with an operating cash flow of HK$87,297.03 million.\n\n**Operating Activities Analysis**\nOperating activities are the company's main source of cash inflows. With a weighted average cost of 1.4112985649531442, our operating activities' cash inflow total is HK$87,297.03 million, mainly consisting of:\n\n* Cash deposited by customers: HK$30,335.77 million\n* Cash withdrawn by customers: HK$21,175.23 million\n* Purchase of cryptocurrencies: HK$47,383.6 million\n* Cash received from customers as transaction fee: HK$61,208.69 million\n\nThese activities' cash inflows are the main source of our operating activities.\n\n**Investing Activities Analysis**\nInvesting activities had a net outflow of HK$18,317.81 million, which represents the company's investment in various assets, including cryptocurrencies.\n\n**Financing Activities Analysis**\nFinancing activities showed a net outflow of HK$20,127.40 million, which includes the issuance of common stock, long-term debt, and short-term borrowings.\n\n**Ratios Analysis**\nBased on the cash flow report and ratios analysis, we can calculate several key ratios:\n\n* Operating Cash Flow Ratio (OCF Ratio): 1.4112985649531442 This shows that our operating activities generate more than 41% of our total cash flows.\n* Financing Cash Flow Ratio (FCF Ratio): 0.7901668590558006 This indicates that our company relies heavily on financing activities to support its operations.\n* Cash Return On Assets (CROA): 1.6074835416074351 This ratio suggests that our cash flow return on assets is over 60%.\n\nIn conclusion, our analysis shows that TideBit's current financial condition is relatively stable, with strong operating cash flows and a solid funding structure in place.\n\n**Financial Statement Analysis**\nThe income statement shows that TideBit had an excellent financial performance in the 13th week of 2023. The company's net profit was HK$85,558.23 million, up from the previous period by HK$11,396.35 million.\n\n**Ratios Analysis**\n1. ROE (Return on Equity): 2.1583800916346663%, showing that our company's net profit is higher than its equity.\n2. ROA (Return on Assets): 1.575465357459051%, showing that our company's net profit is higher than its assets.\n3. Gross Margin: -211.04670511916575%, indicating that our company's Gross Profit Margin has decreased and losses have increased.\n4. Profit Margin: 318.5033976632177%, showing that our company's Profit Margin has increased, indicating an improvement in profitability.\n5. Operating Expense Ratio: 289.1161980718159%, indicating that our company's Operating Expenses are gradually increasing.\n\n**Overall Conclusion**\nTideBit had an excellent financial performance in the 13th week of 2023, but it still needs to be cautious about its Gross Margin decreasing and Operating Expenses increasing.\n\nThis is the end of my analysis. Please let me know if you have any further questions or if there's anything else I can help you with!"
+    }
+}
+```
+
 # generateAnalysisReport
 - description: This API provides the functionality to create an analysis report (Financial Performance / Cost Analysis / HR Utilization / Forecast Report).
 ## Request
@@ -5793,6 +6570,7 @@ const body = {
         "payload": null
     }
     ```
+
 
 # getPublicAccounts
 - description: This API provides the functionality to get all public accounting accounts.
