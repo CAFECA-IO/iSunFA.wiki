@@ -7592,3 +7592,60 @@ GET `/user`
         ]
     }
     ```
+
+# signIn
+- description: This API provides user authentication functionality through WebAuthn.
+## Request
+### Request URL
+```typescript
+POST `/sign-in`
+```
+### Body Parameters
+| name                 | type   | description                                      | required | default |
+| -------------------- | ------ | ------------------------------------------------ | -------- | ------- |
+| authentication       | object | object containing the authentication information | yes      | -       |
+| registeredCredential | string | the credential already registered on the server  | yes      | -       |
+| challenge            | string | challenge used for authentication                | yes      | -       |
+
+### Request Example
+```typescript
+POST `/sign-in`
+
+const body = {
+  authentication: {
+    // authentication data
+    credentialId: "3924HhJdJMy_svnUowT8eoXrOOO6NLP8SK85q2RPxdU",
+    authenticatorData: "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAQ==",
+    clientData: "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiNTY1MzViMTMtNWQ5My00MTk0LWEyODItZjIzNGMxYzI0NTAwIiwib3JpZ2luIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwIiwiY3Jvc3NPcmlnaW4iOmZhbHNlLCJvdGhlcl9rZXlzX2Nhbl9iZV9hZGRlZF9oZXJlIjoiZG8gbm90IGNvbXBhcmUgY2xpZW50RGF0YUpTT04gYWdhaW5zdCBhIHRlbXBsYXRlLiBTZWUgaHR0cHM6Ly9nb28uZ2wveWFiUGV4In0=",
+    signature: "MEUCIAqtFVRrn7q9HvJCAsOhE3oKJ-Hb4ISfjABu4lH70MKSAiEA666slmop_oCbmNZdc-QemTv2Rq4g_D7UvIhWT_vVp8M="
+  },
+  registeredCredential: 
+    // registered credential
+  "3924HhJdJMy_svnUowT8eoXrOOO6NLP8SK85q2RPxdU",
+  challenge: 
+  // randomly generated challenge code
+  "a7c61ef9-dc23-4806-b486-2428938a547e"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type   | description                                                            |
+| ------- | ------ | ---------------------------------------------------------------------- |
+| payload | string | Returns 'Success!' if sign-in is successful, otherwise returns 'error' |
+
+### Response Example
+- Successful Response
+    ```json
+    {
+        "payload": "Success!"
+    }
+    ```
+- Unsuccessful Response
+    ```json
+    {
+        "payload": "error"
+    }
+    ```
