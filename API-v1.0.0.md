@@ -7718,3 +7718,35 @@ const body = {
         "payload": null
     }
     ```
+
+# signOut
+- description: This API is used to sign out an user by clearing the FIDO2 cookie.
+## Request
+### Request URL
+```typescript
+GET `/sign-out`
+```
+
+### Request Example
+```typescript
+GET `/sign-out`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                                            |
+| ------- | ------- | ---------------------------------------------------------------------- |
+| success | boolean | indicates whether the operation was successful                         |
+| message | string  | provides a message related to the success or failure of the operation. |
+		
+	
+### Response Example
+- Successful Response
+    ```json
+    {
+      "success": true,
+      "message": "Successfully signed out"
+    }
+    ```
