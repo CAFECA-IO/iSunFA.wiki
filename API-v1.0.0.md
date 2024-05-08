@@ -44,7 +44,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [I010002](#createInvoice) - `POST /company/:companyId/invoice`
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
 - [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/status/:resultId` - `ISFMK00015` `ISFMK00035` 
-- [J010003](#getProcessedJournalData) - `GET /company/:companyId/journals/document/result/:resultId` - `ISFMK00015` `ISFMK00035` 
+- [J010003](#getProcessedJournalData) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00035` 
 - [J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/add` - `ISFMK00015` `ISFMK00035` 
 - [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
@@ -2104,8 +2104,7 @@ GET /company/:companyId/journals/document/status/:resultId
 }
 ```
 
-# getProcessedJournalData (ISFMK00015) (ISFMK00035)
-
+# getProcessedJournalData
 ## Description
 Retrieve the data processed from the document/image upload, which can be used to create a new income or expense event.
 
