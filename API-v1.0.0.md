@@ -5283,7 +5283,7 @@ AccountLineItem
 }
 ```
 
-# voucherUploadInvoices (ISFMK00034)
+# voucherGenerate (ISFMK00034)
 
 -  Description: Upload Array of invoices data from `GET /ocr/:resultId/result`, need to be  `AccountInvoiceData` Type, return an array of analyzing `status` with `resultId` .
 
@@ -5299,26 +5299,20 @@ POST /company/:companyId/voucher
 | -------- | ---------------------- | ----------------------- |
 | invoices | AccountInvoiceData\[\] | result of ocr analyzing |
 
-AccountingInvoiceData
+IInvoiceWithPaymentMethod 
 
 | name              | type                  | description                                                                                             |
 | ----------------- | --------------------- | -------------------------------------------------------------------------------------- |
-| date              | StartAndEndDateType   | start and end date of invoice occur                                                   |
+| invoiceId         |                       | 發票的invoice|
+| date              | number   |     timestamp to millisecond                                        |
 | eventType         | EventType "income" \| "expense" | invoice causing imcome or expense                                   |
-|paymentReason|string| 會計科目|
+|paymentReason   |string| 會計科目|
 | description       | string                | text to describe why invoice is existed                                                |
-| incomeReason      | string                | which account（會計科目） should this invoice belongs to                                 |
 |venderOrSupplyer | string| Who did money come from or pay to |
 |payment|CompletePayment|payment detail of voucher|
 
-StartAndEndDateType
 
-| name  | type   | description           |
-| ----- | ------ | --------------------- |
-| start | string | Start day  YYYY-MM-DD |
-| end   | string | End day  YYYY-MM-DD   |
-
-CompletePayment
+CompletePayment (這個不是真的type，只是包在payment裡的東西)
 
 | name              | type              | description                                                 |
 | ----------------- | ----------------- | ----------------------------------------------------------- |
@@ -5341,11 +5335,9 @@ POST /company/1/voucher
 Body: JSON type
 ```json
 [
-{  
-  "date": {
-    "start_date": "use YYYY-MM-DD format",
-    "end_date": "use YYYY-MM-DD format",
-  },
+{ 
+  "invoiceId": string
+  "date": timestamp到毫米秒,
   "eventType": ""income" | "payment" | "transfer"",
   "paymentReason": "string",
   "description": "string",
@@ -5609,127 +5601,6 @@ AccountLineItem
   "success": true,
   "code":  "400",
   "message": "Reason why api request failed",
-}
-```
-
-
-# voucherGenerate (ISFMK00034)
-
-- Description: Generate real voucher by providing `AccountingVoucher`
-
-## Request
-### Request url
-```
-POST /company/:companyId/voucher
-```
-### Body
-| name    | type              | description                                  | require | default |
-| ------- | ----------------- | -------------------------------------------- | ------- | ------- |
-| voucher | AccountingVoucher | voucher data that will generate real voucher | true    | -       |
-
-
-AccountVoucher
-
-| name       | type                | description                                                                             |
-| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
-| vouchIndex | string              | index of vouch                                                                          |
-| metaDatas |AccountVoucherMetaData[]
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
-
-AccountVoucherMetaData
-
-| name          | type                | description                                   |
-| ------------- | ------------------- | --------------------------------------------- |
-| date          | string (yyyy-mm-dd) | date of invoice occur                         |
-| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
-| venderOrSupplyer | string | vender or supplyer of the voucher |
-|description| string | description of the voucher |
-|totalPrice | number | total price of one side(credit or debit, because it is the same)|
-|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
-|fee| number | total fee(手續費) of the voucher|
-|paymentMethod | string | How the voucher will be paid|
-|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
-|installmentPeriod| number | 分期付款的期數|
-|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
-|alreadyPaidAmount | number | amount of number that already paid |
-
-AccountLineItem
-
-| name          | type                | description                                   |
-| ------------- | ------------------- | --------------------------------------------- |
-| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
-| account       | string              | account (會計科目) that this lineItem will impact |
-| particular   | string              | description of lineItem                       |
-| debit         | boolean             | - true: is Debit<br>- false: is Credit        |
-| amount        | number              | amounts of money a line item has              |
-### Request Example
-
-```
-POST /company/1/voucher
-```
-
-Body: JSON
-```json
-{
-  "date": "2024-12-29",
-  "vouchIndex": "1229001",
-  "type": "Receiving",
-  "from_or_to": "Isuncloud Limited",
-  "description": "技術開發軟件與服務",
-  "lineItem": [
-  {
-    "lineItemIndex": "1229001001",
-    "account": "銀行存款",
-    "description": "港幣120000 * 3.916",
-    "debit": true,
-    "amount": 469920,
-  },
-  {
-    "lineItemIndex": "1229001002",
-    "account": "營業收入",
-    "description": "港幣120000 * 3.916",
-    "debit": false,
-    "amount": 469920,
-  }
-  ]
-}
-```
-
-## Response
-### Response Parameters
-
-| name    | type                | description                                           |
-| ------- | ------------------- | ----------------------------------------------------- |
-| powerby | string              | ISunFa api 1.0.0                                      |
-| success | boolean             | true \| false                                         |
-| code    | string              | response code                                         |
-| message | string              | description of response data                          |
-| payload | AccountResultStatus | the status that voucher is successfully create or not |
-|         |                     |                                                       |
-
-### Response Example
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "Voucher is successfully generated",
-  "payload": {
-    "resultId": "1229001",
-    "status": "success",
-  }
-}
-```
-- 失敗的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": false,
-  "code":  "400",
-  "message": "Reason why request has failed",
 }
 ```
 
