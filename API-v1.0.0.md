@@ -60,6 +60,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P020003](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033` 
 - [P020004](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061` 
+- [P020005](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
 - [P021001](#getProjectFinancialValues-isfmk00033) - `GET /company/:companyId/projects/:id/values` - `ISFMK00033, ISFMK00006`
 - [P021003](#getprojectprogressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`ISFMK00033`
 - [P021004](#getprojectmonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
@@ -8123,6 +8124,72 @@ const body = {
     name: "Project 3A",
     stage: "Selling",
     members: ["Eva"]
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "400",
+  "message": error.message,
+  "payload": {} 
+}
+```
+
+# deleteAProject
+
+- Description: delete a project
+
+## Request
+### Request URL
+
+```
+DELETE /company/:companyId/project/:projectId
+```
+### Query
+| name      | type   | description                       | required |
+| --------- | ------ | --------------------------------- | -------- |
+| projectId | string | Unique identifier for the project | yes      |
+
+### Request Example
+
+```typescript
+DELETE /company/1/project/3
+```
+
+## Response
+### Response Parameters
+
+| name     | type     | description                                  |
+|----------|----------|----------------------------------------------|
+| powerby  | string   | iSunFA v0.1.2+50      |
+| success  | boolean  | Indicates if the API call was successful     |
+| code     | string   | HTTP response code                           |
+| message  | string   | Description of the response                  |
+| payload  | deleteProject \| {} | project object or {}        |
+
+### deleteProject
+| name    | type     | description                          |
+| ------- | -------- | ------------------------------------ |
+| name    | string   | name of the project                  |
+
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "delete project",
+  "payload": {
+    name: "Project 3A",
   }
 }
 ```
