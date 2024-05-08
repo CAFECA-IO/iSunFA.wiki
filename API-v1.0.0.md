@@ -58,7 +58,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010004](#deletepaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
-- [P020003](#getAnProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033` 
+- [P020003](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033` 
 - [P021001](#getProjectFinancialValues-isfmk00033) - `GET /company/:companyId/projects/:id/values` - `ISFMK00033, ISFMK00006`
 - [P021003](#getprojectprogressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`ISFMK00033`
 - [P021004](#getprojectmonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
@@ -7887,7 +7887,7 @@ PUT `/user/1`
   }
   ```
 
-# getAnProject
+# getAProject
 - Description: Retrieve a project with the specified details including the project name, stage, and team members...
 
 ## Request
