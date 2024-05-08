@@ -58,6 +58,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010004](#deletepaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
+- [P020003](#getAnProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033` 
 - [P021001](#getProjectFinancialValues-isfmk00033) - `GET /company/:companyId/projects/:id/values` - `ISFMK00033, ISFMK00006`
 - [P021003](#getprojectprogressAndMilestone-isfmk00033) - `GET /company/:companyId/projects/:id/progress`-`ISFMK00033`
 - [P021004](#getprojectmonthSalesData-isfmk00033) - `GET /company/:companyId/projects/:id/sales`-`ISFMK00033`
@@ -8078,3 +8079,168 @@ PUT `/user/1`
   }
   ```
 
+# getAnProject
+- Description: Retrieve a project with the specified details including the project name, stage, and team members...
+
+## Request
+### Request URL
+
+```
+GET /company/:companyId/project/:projectId
+```
+
+### Query
+| name      | type   | description                       | required |
+| --------- | ------ | --------------------------------- | -------- |
+| projectId | string | Unique identifier for the project | true     |
+
+
+### Request Example
+
+```typescript
+GET /company/1/project/3
+```
+
+## Response
+### Response Parameters
+
+| name     | type     | description                                  |
+|----------|----------|----------------------------------------------|
+| powerby  | string   | iSunFA v0.1.2+50      |
+| success  | boolean  | Indicates if the API call was successful     |
+| code     | string   | HTTP response code                           |
+| message  | string   | Description of the response                  |
+| payload  | Project \| {} | project object or {}        |
+
+### Project
+| name              | type         | description                           |
+| ----------------- | ------------ | ------------------------------------- |
+| id                | string       | unique identifier for the project     |
+| name              | string       | name of the project                   |
+| value             | ProjectValue | data related to the project's value   |
+| completionPercent | number       | percentage of project completion      |
+| milestones        | Milestone[]  | list of milestones within the project |
+| salesData         | SalesData[]  | list of sales data records            |
+| workerRate        | WorkerRate[] | list of worker rates                  |
+| members           | string[]     | list of usernames of project members  |
+
+### Milestone
+| name      | type   | description                            |
+| --------- | ------ | -------------------------------------- |
+| id        | string | unique identifier for the milestone    |
+| startDate | number | timestamp for the milestone start date |
+| endDate   | number | timestamp for the milestone end date   |
+| status    | string | status of the milestone                |
+
+### ProjectValue
+| name                    | type   | description                                   |
+| ----------------------- | ------ | --------------------------------------------- |
+| totalRevenue            | number | total revenue of the project                  |
+| totalRevenueGrowthIn30d | number | growth in total revenue over the last 30 days |
+| totalExpense            | number | total expenses of the project                 |
+| netProfit               | number | net profit of the project                     |
+| netProfitGrowthIn30d    | number | growth in net profit over the last 30 days    |
+| netProfitGrowthInYear   | number | growth in net profit over the last year       |
+
+### SalesData
+| name       | type   | description                             |
+| ---------- | ------ | --------------------------------------- |
+| date       | string | date of the sales record                |
+| totalSales | number | total sales amount for the given date   |
+| comparison | number | comparison to previous period or metric |
+
+### WorkerRate
+| name            | type   | description                                      |
+| --------------- | ------ | ------------------------------------------------ |
+| id              | string | unique identifier for the worker rate            |
+| name            | string | name of the worker                               |
+| avatar          | string | url or path to the worker's avatar image         |
+| involvementRate | number | rate of involvement of the worker in the project |
+| hours           | number | number of hours worked by the worker             |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "get a project successfully",
+  "payload": {
+        id: '3',
+        name: 'Project 3',
+        value: {
+          totalRevenue: 1000,
+          totalRevenueGrowthIn30d: 10,
+          totalExpense: 500,
+          netProfit: 500,
+          netProfitGrowthIn30d: 10,
+          netProfitGrowthInYear: 3,
+        },
+        completionPercent: 75,
+        milestones: [
+          {
+            id: '1',
+            status: 'Milestone 1',
+            startDate: new Date().getTime() - 150 * millisecondsPerDay,
+            endDate: new Date().getTime() - 100 * millisecondsPerDay,
+          },
+          {
+            id: '2',
+            status: 'Milestone 2',
+            startDate: new Date().getTime() - 50 * millisecondsPerDay,
+            endDate: new Date().getTime() - 100 * millisecondsPerDay,
+          },
+          {
+            id: '3',
+            status: 'Milestone 3',
+            startDate: new Date().getTime() - 50 * millisecondsPerDay,
+            endDate: new Date().getTime() - 5 * millisecondsPerDay,
+          },
+        ],
+        salesData: [
+          {
+            date: '2024-01-01',
+            totalSales: 1000,
+            comparison: 10,
+          },
+          {
+            date: '2024-02-06',
+            totalSales: 1000,
+            comparison: 10,
+          },
+        ],
+        workerRate: [
+          {
+            id: '1',
+            name: 'Worker 1',
+            avatar: 'avatar1',
+            involvementRate: 50,
+            hours: 10,
+          },
+          {
+            id: '3',
+            name: 'Worker 2',
+            avatar: 'avatar2',
+            involvementRate: 50,
+            hours: 10,
+          },
+        ],
+        members: ['1', '3'],
+      };
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "400",
+  "message": error.message,
+  "payload": {} 
+}
+```
