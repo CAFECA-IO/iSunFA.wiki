@@ -8260,3 +8260,67 @@ GET /company/1/invoice/1
   "payload": {}
 }
 ```
+
+# getAnInvoiceStatus
+
+## Description
+Get an invoice upload status.
+
+## Request
+### Request url
+```
+GET /company/:companyId/invoice/:invoiceId/status
+```
+
+### Param
+| name      | type   | description | require | default |
+| --------- | ------ | ----------- | ------- | ------- |
+| invoiceId | string | invoice id  | true    | -       |
+
+### Request Example
+```
+GET /company/1/invoice/1/status
+```
+
+## Response
+### Response Parameters
+
+| name    | type           | description                           |
+| ------- | -------------- | ------------------------------------- |
+| powerby | string         | iSunFA v0.1.2+50                      |
+| success | boolean        | true or false                         |
+| code    | string         | response code                         |
+| message | string         | description the status of the request |
+| payload | ProgressStatus | the upload status                     |
+
+### ProgressStatus
+| name           | type   | description                                                                                     |
+| -------------- | ------ | ----------------------------------------------------------------------------------------------- |
+| ProgressStatus | string | `inProgress`, `invalidInput`, `alreadyUpload`, `notFound`, `success`, `llmError`, `systemError` |
+
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code": "200",
+    "message": "Success",
+    "payload": "success"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code":  "504",
+  "message": "Gateway timeout",
+  "payload": {}
+}
+```
