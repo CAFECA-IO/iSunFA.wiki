@@ -39,8 +39,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E010003](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
 - [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041`
 - [E010005](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00041`
-- [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
-- [I010002](#createInvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
+
+- [I010001](#createInvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
+- [I011001](#getAnInvoice) - `GET /company/:companyId/invoice/:invoiceId` - `ISFMK00050`
+- [I011002](#getAnInvoiceStatus) - `GET /company/:companyId/invoice/:invoiceId/status`
+- [I011003](#getAnInvoiceImage) - `GET /company/:companyId/invoice/:invoiceId/image` - `ISFMK00015, ISFMK00024`
+
 - ~[J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035`~ 
 - ~[J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/status/:resultId` - `ISFMK00015` `ISFMK00035`~
 - [J010001](#getAllJournals) - `GET /company/:companyId/journal` - `ISFMK00038` 
