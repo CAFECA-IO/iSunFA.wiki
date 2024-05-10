@@ -8324,3 +8324,62 @@ GET /company/1/invoice/1/status
   "payload": {}
 }
 ```
+
+# getAnInvoiceImage
+
+## Description
+Get an invoice upload image.
+
+## Request
+### Request url
+```
+GET /company/:companyId/invoice/:invoiceId/image
+```
+
+### Param
+| name      | type   | description | require | default |
+| --------- | ------ | ----------- | ------- | ------- |
+| invoiceId | string | invoice id  | true    | -       |
+
+### Request Example
+```
+GET /company/1/invoice/1/image
+```
+
+## Response
+### Response Parameters
+
+| name    | type    | description                           |
+| ------- | ------- | ------------------------------------- |
+| powerby | string  | iSunFA v0.1.2+50                      |
+| success | boolean | true or false                         |
+| code    | string  | response code                         |
+| message | string  | description the status of the request |
+| payload | Buffer  | the buffer of the image               |
+
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code": "200",
+    "message": "Success",
+    "payload": Buffer
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code":  "404",
+  "message": "Resource not found",
+  "payload": {}
+}
+```
