@@ -40,7 +40,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041`
 - [E010005](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00041`
 - [I010001](#getInvoice) - `GET /company/:companyId/invoice/:id`
-- [I010002](#createInvoice) - `POST /company/:companyId/invoice`
+- [I010002](#createInvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
 - [J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035` 
 - [J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/status/:resultId` - `ISFMK00015` `ISFMK00035` 
 - [J010003](#getProcessedJournalData) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00035` 
