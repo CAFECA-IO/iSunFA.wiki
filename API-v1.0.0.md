@@ -2223,9 +2223,9 @@ The response will be the image file itself, not a JSON object.
 # createInvoice
 
 - description: 
-	- Get Invoice Images array, will return a list of OCR `resultId` and `status` of OCR analyzed. 
-	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. If `status` is incomplete, Front end user need to renew result from `/ocr/process_statue/:resultId` .
-	- If return result `status` is complete,  Front end user need to get result json from `/ocr/result/:resultId`
+	- Post an invoice image, will return a list of OCR `resultId` and `status` of OCR analyzed. 
+	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. If `status` is inProgress, Front end user need to renew status from `/invoice/:invoiceId/status` .
+	- If return result `status` is alreadyUpload,  Front end user can get result json from `/invoice/:invoiceId`
 
 ## Request
 
@@ -2245,14 +2245,13 @@ formData內包含
 | -------- | -------- | ---------------------------------------- | ------- | ------- |
 | invoices | File\[\] | An array of Invoice To be analyze by ocr | true    | -       |
 ### Request Example
-這邊需要使用像是 `FormData` Post `File`格式的檔案。但是後端的接收image的功能還沒有實作，也沒有先檢測是否有上傳圖片，所以可以先不用上傳圖片就可以用 (20240418 Murky)
 ```ts
   const formData = new FormData()
-  formData.append('invoices', [image]) // 這邊放要上傳的array的image
+  formData.append('image', 圖片) // 這邊放要上傳的array的image
 
   // send the file to your server and return
   // the URL of the uploaded image in the response
-  const response = await fetch('/api/v1/app/ocr/upload', {
+  const response = await fetch('/invoice', {
     method: 'POST',
     body: formData
   })
@@ -2267,14 +2266,14 @@ formData內包含
 | success | boolean          | true \| false                                                                                             |
 | code    | string           | response code                                                                                             |
 | message | string           | description of response data                                                                              |
-| payload | ResultStatus\[\] | Every image upload will return an set of ocrResultData, which contain:<br>1. resultId<br>2. result status |
+| payload | AccountResultStatus\[\] | Every image upload will return a set of id and result status |
 
-ResultStatus`
+AccountResultStatus`
 
 | name    | type                                | description                                                        |
 | ------- | ----------------------------------- | ------------------------------------------------------------------ |
-| reultId | string                              | result Id for getting result from `/ocr/process_statue/:resultId` |
-| status  | "success" \| "inProgress"\| "error" | status of current OCR ResultId                                     |
+| reultId | string                              | result Id |
+| status  | "invalidInput" \| "inProgress"\| "alreadyUpload" | status of current OCR ResultId                                     |
 
 ### Response Example
 
@@ -2282,17 +2281,13 @@ ResultStatus`
 
 ```json
 {
-  "powerby": "ISunFa api 1.0.0",
+  "powerby": "iSunFA v1.0.0",
   "success": true,
   "code":  "200",
-  "message": "upload {numberOfImage} images sucessfully",
+  "message": "Created successfully",
   "payload": [
     {
       "resultId": "20240416-001-001",
-      "status": "success"
-    },
-    {
-      "resultId": "20240416-001-002",
       "status": "inProgress"
     }
   ]
@@ -2303,11 +2298,11 @@ ResultStatus`
 
 ```json
 {
-  "powerby": "ISunFa api 1.0.0",
+  "powerby": "iSunFA v1.0.0",
   "success": false,
-  "code":  "400",
-  "message": "upload images fail",
-  "payload": []
+  "code":  "422",
+  "message": "Invalid input formdata image",
+  "payload": {}
 }
 ```
 
