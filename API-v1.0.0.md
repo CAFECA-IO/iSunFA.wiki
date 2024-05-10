@@ -1937,7 +1937,7 @@ GET /company/:companyId/journals/document/status/:resultId
 
 # getProcessedJournalData
 ## Description
-Retrieve the data processed from the document/image upload, which can be used to create a new income or expense event.
+Retrieve the data processed from the document/image upload, which can be used to create a new income or expense line item.
 
 ## Request
 ### URL
@@ -1946,73 +1946,82 @@ GET /company/:companyId/journal/:journalId
 ```
 
 ### Parameters
-| name     | type   | description                                         | required | default |
-| -------- | ------ | --------------------------------------------------- | -------- | ------- |
-| journalId | string | The unique identifier for the OCR processing result | true     | -       |
+| name      | type   | description                                          | required | default |
+| --------- | ------ | ---------------------------------------------------- | -------- | ------- |
+| journalId | string | The unique identifier for the processed journal data | true     | -       |
 
 ## Response
 ### Response Parameters
+| name    | type        | description                           |
+| ------- | ----------- | ------------------------------------- |
+| powerby | string      | iSunFA v0.1.2+50                      |
+| success | boolean     | true or false                         |
+| code    | string      | response code                         |
+| message | string      | description the status of the request |
+| payload | JournalData | The data processed from the document  |
 
-| name    | type            | description                                      |
-|---------|-----------------|--------------------------------------------------|
-| powerby | string          | The version of the API                           |
-| success | boolean         | Whether the data retrieval was successful        |
-| code    | string          | The response code                                |
-| message | string          | A message about the result data                  |
-| payload | EventData       | The data processed from the document             |
+### JournalData
+| name          | type              | description                                         |
+| ------------- | ----------------- | --------------------------------------------------- |
+| id            | string            | Unique identifier for the journal.                  |
+| tokenContract | string            | The contract address for the token.                 |
+| tokenId       | string            | Identifier for the specific token.                  |
+| voucherIndex  | string            | Index of the voucher within a collection or series. |
+| invoiceIndex  | string            | Index of the invoice associated with the voucher.   |
+| metadatas     | VoucherMetaData[] | Array of metadata associated with the voucher.      |
+| lineItems     | LineItem[]        | Array of line items detailed in the voucher.        |
 
-EventData
+### VoucherMetaData
+| name        | type        | description                                      |
+| ----------- | ----------- | ------------------------------------------------ |
+| date        | number      | The date of the voucher.                         |
+| voucherType | VoucherType | The type of the voucher.                         |
+| companyId   | string      | Identifier for the company.                      |
+| companyName | string      | The name of the vendor or supplier.              |
+| description | string      | A brief description of the voucher.              |
+| reason      | string      | The reason for the payment.                      |
+| projectId   | string      | Identifier for the related project.              |
+| project     | string      | The name or description of the related project.  |
+| contractId  | string      | Identifier for the related contract.             |
+| contract    | string      | The name or description of the related contract. |
+| payment     | Payment     | The payment details of the voucher.              |
 
-| name            | type                | description                                                 |
-|-----------------|---------------------|-------------------------------------------------------------|
-| eventType       | string              | The type of event, e.g., "income" or "expense"              |
-| date            | string (yyyy-mm-dd) | The date the event occurred                                 |
-| reason          | string              | The reason for the event                                    |
-| vendorSupplier  | string              | The vendor or supplier involved                             |
-| description     | string              | Description of the event                                    |
-| totalPrice      | number              | Total price including tax and fees                          |
-| paymentMethod   | string              | Payment method used                                         |
-| paymentPeriod   | string              | Payment period (e.g., "Pay at once")                        |
-| paymentStatus   | string              | Payment status (e.g., "Paid")                               |
-| project         | string              | The associated project name                                 |
-| contract        | string              | Associated contract name or identifier                      |
-| accountVoucher  | AccountVoucher      | Detailed voucher information                                |
 
-AccountVoucher
+### VoucherType
+| name        | type   | description                      |
+| ----------- | ------ | -------------------------------- |
+| VoucherType | string | 'receive', 'expense', 'transfer' |
 
-| name       | type                | description                                                                             |
-| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
-| vouchIndex | string              | index of vouch                                                                          |
-| metaDatas |AccountVoucherMetaData[]
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   
 
-AccountVoucherMetaData
+### Payment
+| name               | type              | description                                                                                    |
+| ------------------ | ----------------- | ---------------------------------------------------------------------------------------------- |
+| isRevenue          | boolean           | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price              | number            | The total amount of money involved in the transaction.                                         |
+| hasTax             | boolean           | Specifies whether the amount includes tax.                                                     |
+| taxPercentage      | number            | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
+| fee                | number            | The amount of the handling fee.                                                                |
+| paymentMethod      | string            | The method by which money is received or paid out.                                             |
+| paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod  | number            | The number of installments for payment.                                                        |
+| paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
+| paymentStatus      | string            | The status of the payment.                                                                     |
+| progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
-| name          | type                | description                                   |
-| ------------- | ------------------- | --------------------------------------------- |
-| date          | string (yyyy-mm-dd) | date of invoice occur                         |
-| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
-| venderOrSupplyer | string | vender or supplyer of the voucher |
-|description| string | description of the voucher |
-|totalPrice | number | total price of one side(credit or debit, because it is the same)|
-|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
-|fee| number | total fee(手續費) of the voucher|
-|paymentMethod | string | How the voucher will be paid|
-|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
-|installmentPeriod| number | 分期付款的期數|
-|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
-|alreadyPaidAmount | number | amount of number that already paid |
+### PaymentPeriodType
+| name              | type   | description             |
+| ----------------- | ------ | ----------------------- |
+| PaymentPeriodType | string | 'atOnce', 'installment' |
 
-AccountLineItem
-
-| name          | type                | description                                   |
-| ------------- | ------------------- | --------------------------------------------- |
-| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
-| account       | string              | account (會計科目) that this lineItem will impact |
-| particular   | string              | description of lineItem                       |
-| debit         | boolean             | - true: is Debit<br>- false: is Credit        |
-| amount        | number              | amounts of money a line item has              |
-
+### LineItem
+| name          | type    | description                                                |
+| ------------- | ------- | ---------------------------------------------------------- |
+| lineItemIndex | string  | The unique index of the line item entry.                   |
+| account       | string  | The account associated with the line item.                 |
+| description   | string  | A detailed description of the line item.                   |
+| debit         | boolean | Indicates if the item is a debit (true) or credit (false). |
+| amount        | number  | The monetary amount of the line item.                      |
 
 ### Response Example
 
@@ -2020,57 +2029,61 @@ AccountLineItem
 
 ```json
 {
-  "powerby": "ISunFa API v1.0.0",
+  "powerby": "iSunFA v0.1.2+50",
   "success": true,
   "code": "200",
-  "message": "OCR result data retrieved successfully.",
+  "message": "Get successfully",
   "payload": {
-    "eventType": "expense",
-    "date": "2024-03-27",
-    "reason": "Equipment",
-    "vendorSupplier": "優質辦公設備有限公司",
-    "description": "Buy a new printer",
-    "totalPrice": 30000,
-    "paymentMethod": "Transfer",
-    "paymentPeriod": "At Once",
-    "paymentStatus": "Paid",
-    "project": "BAIFA",
-    "contract": "Contract123",
-    "accountVoucher":{
-        "voucherIndex": "20240402299",
-        "metadatas": [
-            {
-                "date": 1713139200000,
-                "voucherType": "expense",
-                "venderOrSupplyer": "文中資訊股份有限公司",
-                "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
-                "totalPrice": 109725,
-                "taxPercentage": 5,
-                "fee": 0,
-                "paymentMethod": "transfer",
-                "paymentPeriod": "atOnce",
-                "installmentPeriod": 0,
-                "paymentStatus": "unpaid",
-                "alreadyPaidAmount": 0
-            }
-        ],
-        "lineItems": [
-            {
-                "lineItemIndex": "20240402001",
-                "accounting": "購買軟體",
-                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
-                "debit": true,
-                "amount": 10450
-            },
-            {
-                "lineItemIndex": "20240402002",
-                "accounting": "銀行存款",
-                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
-                "debit": false,
-                "amount": 10450
-            }
-        ]
-    }
+    "id": "1",
+    "tokenContract": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+    "tokenId": "37002036",
+    "voucherIndex": "1",
+    "invoiceIndex": "1",
+    "metadatas": [
+      {
+        "date": 1713139200000,
+        "voucherType": "expense",
+        "companyId": "1",
+        "companyName": "文中資訊股份有限公司",
+        "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
+        "reason": "Equipment",
+        "projectId": "1",
+        "project": "BAIFA",
+        "contractId": "1",
+        "contract": "Contract123",
+        "payment": {
+          "isRevenue": false,
+          "price": 109725,
+          "hasTax": true,
+          "taxPercentage": 5,
+          "hasFee": false,
+          "fee": 0,
+          "paymentMethod": "transfer",
+          "paymentPeriod": "atOnce",
+          "installmentPeriod":0,
+          "paymentAlreadyDone": 0,
+          "paymentStatus": "unpaid",
+          "progress": 0,
+        },
+      }
+    ],
+    "lineItems": [
+      {
+        "lineItemIndex": "20240402001",
+        "account": "購買軟體",
+        "description": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+        "debit": true,
+        "amount": 10450
+      },
+      {
+        "lineItemIndex": "20240402002",
+        "account": "銀行存款",
+        "description": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+        "debit": false,
+        "amount": 10450
+      }
+    ]
+  }
 }
 ```
 
@@ -2078,10 +2091,10 @@ AccountLineItem
 
 ```json
 {
-  "powerby": "ISunFa API v1.0.0",
+  "powerby": "iSunFA v0.1.2+50",
   "success": false,
-  "code": "400",
-  "message": "Unable to retrieve OCR result data."
+  "code": "404",
+  "message": "Resource not found"
 }
 ```
 
