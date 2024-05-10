@@ -5149,7 +5149,7 @@ GET `/company/1/report_financial`?type=Balance Sheet&language=English&start_date
 
 # postReportAnanlysisJson
 
-- description: 用來從AICH產生Audit report的json檔案
+- description: 用來從AICH產生financial report的json檔案
 ## Request
 ### Request url
 ```typescript
