@@ -8147,3 +8147,116 @@ POST /company/:companyId/journal
   "payload": {}
 }
 ```
+
+# getAnInvoice
+
+## Description
+Get an invoice data.
+
+## Request
+### Request url
+```
+GET /company/:companyId/invoice/:invoiceId
+```
+
+### Param
+| name      | type   | description | require | default |
+| --------- | ------ | ----------- | ------- | ------- |
+| invoiceId | string | invoice id  | true    | -       |
+
+### Request Example
+```
+GET /company/1/invoice/1
+```
+
+## Response
+### Response Parameters
+
+| name    | type      | description                           |
+| ------- | --------- | ------------------------------------- |
+| powerby | string    | iSunFA v0.1.2+50                      |
+| success | boolean   | true or false                         |
+| code    | string    | response code                         |
+| message | string    | description the status of the request |
+| payload | Invoice[] | array of invoice data                 |
+
+### Invoice
+| name             | type    | description                                              |
+| ---------------- | ------- | -------------------------------------------------------- |
+| date             | number  | timestamp, date of invoice occur                         |
+| invoiceId        | string  | Invoice file name that store in /tmp                     |
+| eventType        | string  | 'income', 'payment', 'transfer'                          |
+| paymentReason    | string  | which account（會計科目） should this invoice belongs to |
+| venderOrSupplyer | string  | the company that pay money                               |
+| description      | string  | text to describe why invoice is existed                  |
+| projectId        | string  | the id of related project                                |
+| contractId       | string  | the id of related contract                               |
+| payment          | Payment | the payment information                                  |
+
+### Payment
+| name               | type              | description                                                                                    |
+| ------------------ | ----------------- | ---------------------------------------------------------------------------------------------- |
+| isRevenue          | boolean           | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price              | number            | The total amount of money involved in the transaction.                                         |
+| hasTax             | boolean           | Specifies whether the amount includes tax.                                                     |
+| taxPercentage      | number            | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
+| fee                | number            | The amount of the handling fee.                                                                |
+| paymentMethod      | string            | The method by which money is received or paid out.                                             |
+| paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod  | number            | The number of installments for payment.                                                        |
+| paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
+| paymentStatus      | string            | The status of the payment.                                                                     |
+| progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
+
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code": "200",
+    "message": "Success",
+    "payload": [
+        {
+            "date": 1649946244,
+            "invoiceId": "0ab700d1b95466e1e0a7b3504.jpg",
+            "eventType": "payment",
+            "paymentReason": "會員折扣",
+            "description": "(會)會員折扣紅與黑(精裝版)2682444550006$80090%-$80黑貓太郎2682122250006$33090%-$33沒有國家的人(第2版)2681272303006$20090%-$20",
+            "venderOrSupplyer": "誠品股份有限公司中山書街分公司",
+            "projectId": "1",
+            "contractId": "1",
+            "payment": {
+              "isRevenue": false,
+              "price": 109725,
+              "hasTax": true,
+              "taxPercentage": 5,
+              "hasFee": false,
+              "fee": 0,
+              "paymentMethod": "transfer",
+              "paymentPeriod": "atOnce",
+              "installmentPeriod":0,
+              "paymentAlreadyDone": 0,
+              "paymentStatus": "unpaid",
+              "progress": 0,
+            },
+        }
+    ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code":  "502",
+  "message": "Bad gateway data from AICH is invalid type",
+  "payload": {}
+}
+```
