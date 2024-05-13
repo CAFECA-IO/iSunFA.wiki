@@ -7,7 +7,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### BaseUrl: `/api/v1`
 
 - [A010001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
-- [A010002](#getAdminById) - `GET /company/:companyId/admin/:AdminId` - `ISFMK00031`, `ISFMK00040`
+- [A010002](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
 - [A010003](#createAdmin) - `POST /company/:companyId/admin` - `ISFMK00040`
 - [A010004](#updateAdminById) - `PUT /company/:companyId/admin/:AdminId` - `ISFMK00040`
 - [A010005](#deleteAdminById) - `DELETE /company/:companyId/admin/:AdminId` - `ISFMK00040`
@@ -1507,7 +1507,7 @@ GET /company/1/role
 - 成功的回傳
 ```json
 {
-    "powerby": "iSunFA v0.1.2+50  ",
+    "powerby": "iSunFA v0.1.2+50",
     "success": true,
     "code":  "200",
     "message": "List successfully",
@@ -1517,7 +1517,7 @@ GET /company/1/role
           "name": "Bob",
           "companyId":"123",
           "companyName":"Baifa",
-          "permissions":["read", "write"],
+          "permissions":["auditing_viewer", "accounting_editor", "internalControl_editor"],
         },
         {
           "id":"2",
@@ -1532,7 +1532,7 @@ GET /company/1/role
 - 失敗的回傳
 ```json
 {
-    "powerby": "ISunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": false,
     "code":  "405",
     "message": "Method not allowed",
@@ -1540,72 +1540,74 @@ GET /company/1/role
 }
 ```
 
-# getAdminById
-
-- description: get admin by id
-
+# getRoleById
+- description: get role by id
 ## Request
 ### Request url
 ```typescript
-GET /company/:companyId/admin/:id
+GET /company/:companyId/role/:roleId
 ```
-
 ### Request Example
 
 ```typescript
-GET /company/1/admin/1
+GET /company/1/role/1
 ```
+
+### Parameters
+| name   | type   | description | require | default |
+| ------ | ------ | ----------- | ------- | ------- |
+| roleId | string | role id     | true    | -       |
+
 ## Response
 
 ### Response Parameters
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| powerby | string  | ISunFa api 1.0.0             |
+| powerby | string  | iSunFA v0.1.2+50             |
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | admin  | response data                |
+| payload | Role    | response data                |
 
-#### admin
+#### Role
 
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| id | string  | admin's id            |
-| name | string  | admin's name            |
-| email    | string  | admin's code        |
-| startDate | string  | admin's start date        |
-| auditing | string  | auditing permission        |
-| accounting | string  | accounting permission        |
-| internalControl | string  | internal control permission        |
+| name        | type   | description         |
+| ----------- | ------ | ------------------- |
+| id          | string | role's id           |
+| name        | string | role's name         |
+| companyId   | string | id of the company   |
+| companyName | string | name of the company |
+| permissions | string[] | permission of the role |
+
 
 ### Response Example
 - 成功的回傳
 ```json
 {
-    "powerby": "ISunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": true,
     "code":  "200",
-    "message": "get admin by id",
-    "payload": {
+    "message": "Get successfully",
+    "payload": [
+        {
           "id":"1",
-          "name": "bob",
-          "email":"bob@mermer.cc",
-          "startDate":"2021-01-01",
-          "auditing":"editor",
-          "accounting":"editor",
-          "internalControl":"editor", 
-           },
+          "name": "Bob",
+          "companyId":"1",
+          "companyName":"mermer",
+          "permissions":["auditing_viewer", "accounting_editor", "internalControl_editor"],
+        }
+    ],
 }
 ```
 - 失敗的回傳
 ```json
 {
-    "powerby": "ISunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": false,
     "code":  "422",
-    "message": "invalid input parameter",
-    "payload": null
+    "message": "Invalid input parameter",
+    "payload": {}
 }
 ```
 
