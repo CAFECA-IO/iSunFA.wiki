@@ -26,13 +26,13 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C010004](#updateClientById) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C010005](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
-- [C030001](#listcontracts-isfmk00003) - `GET /company/:companyId/contracts` - `ISFMK00003`
-- [C031001](#getcontract-isfmk0008) - `GET /company/:companyId/contracts/:companyId`-`ISFMK0008`
-- [C030002](#createcontract-isfmk00011) - `POST /company/:companyId/contracts` - `ISFMK00011`
-- [C030003](#updatecontract-isfmk00011) - `PUT /company/:companyId/contracts/:contractId` - `ISFMK00011`
-- [C031002](#uploadContractDocumentImage-isfmk00016) - `POST /company/:companyId/contracts/document/upload` - `ISFMK00016`
-- [C031003](#getContractOcrProcessingStatus-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/status/` - `ISFMK00016`
-- [C031004](#getContractOcrProcessedData-isfmk00016) - `GET /company/:companyId/contracts/document/:resultId/result` - `ISFMK00016`
+- [C030001](#getAllContracts) - `GET /company/:companyId/contract` - `ISFMK00003`
+- [C031001](#getAContract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
+- [C030002](#createAContract) - `POST /company/:companyId/contract` - `ISFMK00011`
+- [C030003](#updateAContract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
+- [C031002](#uploadContractDocumentImage) - `POST /company/:companyId/contract/document/upload` - `ISFMK00016`
+- [C031003](#getContractOcrProcessingStatus) - `GET /company/:companyId/contract/document/:resultId/status/` - `ISFMK00016`
+- [C031004](#getContractOcrProcessedData) - `GET /company/:companyId/contract/document/:resultId/result` - `ISFMK00016`
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
 - [E010002](#getAnEmployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041`
@@ -674,7 +674,7 @@ The body of the response will be the binary data of the image.
 ### Response Example
 The response will be the image file itself, not a JSON object.
 
-# listContracts (ISFMK00003)
+# getAllContracts
 
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
@@ -682,7 +682,7 @@ The response will be the image file itself, not a JSON object.
 ### Request URL
 
 ```
-GET /company/:companyId/contracts
+GET /company/:companyId/contract
 ```
 
 ### Query Parameters
@@ -791,7 +791,7 @@ PageMeta
 
 
 
-# getContract (ISFMK0008)
+# getAContract
 
 ## Description
 
@@ -802,7 +802,7 @@ Retrieve detailed information extracted from a contract document after OCR proce
 ### Request URL
 
 ```
-GET /company/:companyId/contracts/:contractId
+GET /company/:companyId/contract/:contractId
 ```
 
 ### Parameters
@@ -814,7 +814,7 @@ GET /company/:companyId/contracts/:contractId
 ### Request Example
 
 ```bash
-GET /company/1/contracts/123456
+GET /company/1/contract/123456
 ```
 
 ## Response
@@ -924,7 +924,7 @@ ContractPaymentType
 
 
 
-# createContract (ISFMK00011)
+# createAContract
 
 ## Description
 
@@ -935,7 +935,7 @@ This API endpoint is for creating a new contract in the system using data that m
 ### Request URL
 
 ```
-POST /company/:companyId/contracts
+POST /company/:companyId/contract
 ```
 
 ### Headers
@@ -993,7 +993,7 @@ StartAndEndDateType
 ### Request Example
 
 ```bash
-POST /company/1/contracts
+POST /company/1/contract
 ```
 
 ### Body Example
@@ -1063,9 +1063,7 @@ POST /company/1/contracts
 }
 ```
 
-# updateContract (ISFMK00011)
-
-# updateContract
+# updateAContract
 
 ## Description
 
@@ -1076,7 +1074,7 @@ Update existing contract details in the system using the unique identifier for a
 ### Request URL
 
 ```
-PUT /company/:companyId/contracts/:contractId
+PUT /company/:companyId/contract/:contractId
 ```
 
 ### URL Parameters
@@ -1140,7 +1138,7 @@ StartAndEndDateType
 ### Request Example
 
 ```bash
-PUT /company/1/contracts/:contractId
+PUT /company/1/contract/:contractId
 ```
 
 ### Body Example
@@ -1208,7 +1206,7 @@ Same as the POST create contract endpoint.
 ```
 
 
-# uploadContractDocumentImage (ISFMK00016)
+# uploadContractDocumentImage
 
 ## Description
 Upload a contract document or image for OCR processing. This process will extract necessary information for contract management. The response will include a `resultId` that can be used to check the status of the processing and later retrieve the processed data.
@@ -1216,7 +1214,7 @@ Upload a contract document or image for OCR processing. This process will extrac
 ## Request
 ### URL
 ```
-POST /company/:companyId/contracts/document/upload
+POST /company/:companyId/contract/document/upload
 ```
 
 ### Headers
@@ -1231,7 +1229,7 @@ POST /company/:companyId/contracts/document/upload
 
 ### Request Example
 ```
-POST /company/1/contracts/document/upload
+POST /company/1/contract/document/upload
 ```
 
 ## Response
@@ -1277,7 +1275,7 @@ OCRResultStatus
 }
 ```
 
-# getContractOcrProcessingStatus (ISFMK00016)
+# getContractOcrProcessingStatus
 
 ## Description
 Retrieve the current processing status of a contract document's OCR analysis using the provided `resultId`.
@@ -1285,7 +1283,7 @@ Retrieve the current processing status of a contract document's OCR analysis usi
 ## Request
 ### URL
 ```
-GET /company/:companyId/contracts/document/:resultId/status/
+GET /company/:companyId/contract/document/:resultId/status/
 ```
 
 ### URL Parameters
@@ -1295,7 +1293,7 @@ GET /company/:companyId/contracts/document/:resultId/status/
 
 ### Request Example
 ```curl
-GET /company/1/contracts/document/status/1234567890abcdef
+GET /company/1/contract/document/status/1234567890abcdef
 ```
 
 ## Response
@@ -1336,7 +1334,7 @@ GET /company/1/contracts/document/status/1234567890abcdef
 ```
 
 
-# getContractOcrProcessedData (ISFMK00016)
+# getContractOcrProcessedData
 
 ## Description
 Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
@@ -1344,7 +1342,7 @@ Retrieve detailed information extracted from a contract document after OCR proce
 ## Request
 ### URL
 ```
-GET /company/:companyId/contracts/document/:resultId/result
+GET /company/:companyId/contract/document/:resultId/result
 ```
 
 ### URL Parameters
@@ -1354,7 +1352,7 @@ GET /company/:companyId/contracts/document/:resultId/result
 
 ### Request Example
 ```bash
-GET /company/1/contracts/document/result/1234567890abcdef
+GET /company/1/contract/document/result/1234567890abcdef
 ```
 
 ## Response
