@@ -8,7 +8,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A010001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
 - [A010002](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
-- [A010003](#createAdmin) - `POST /company/:companyId/admin` - `ISFMK00040`
+- [A010003](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
 - [A010004](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
 - [A010005](#deleteAdminById) - `DELETE /company/:companyId/admin/:AdminId` - `ISFMK00040`
 - [A020001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
@@ -1611,83 +1611,79 @@ GET /company/1/role/1
 }
 ```
 
-# createAdmin
-
-- description: create admin in ISF
-
+# createRole
+- description: create role
 ## Request
 ### Request url
 ```typescript
-POST /company/:companyId/admin/
+POST /company/:companyId/role
 ```
-### body
-| name      | type    | description | required | default |
-| --------  | ------- | ----------- | -------- | ------- |
-| name | string | admmin's name | true | - |
-| email | string | admin's email | true | - |
-
-
 ### Request Example
 
 ```typescript
-POST /company/1/admin/
+POST /company/1/role
 
 const body = {
-        name: 'bob',
-        email: 'bob@mermer.cc',
-        }
+  "name": "Bobie",
+}
 ```
+
+### Body
+| name        | type     | description            |
+| ----------- | -------- | ---------------------- |
+| name        | string   | role's name            |
+
+
 ## Response
 
 ### Response Parameters
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| powerby | string  | ISunFa api 1.0.0             |
+| powerby | string  | iSunFA v0.1.2+50             |
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | admin  | response data                |
+| payload | Role    | response data                |
 
-#### admin
+#### Role
 
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| id | string  | admin's id            |
-| name | string  | admin's name            |
-| email    | string  | admin's code        |
-| startDate | string  | admin's start date        |
-| auditing | string  | auditing permission        |
-| accounting | string  | accounting permission        |
-| internalControl | string  | internal control permission        |
+| name        | type     | description            |
+| ----------- | -------- | ---------------------- |
+| id          | string   | role's id              |
+| name        | string   | role's name            |
+| companyId   | string   | id of the company      |
+| companyName | string   | name of the company    |
+| permissions | string[] | permission of the role |
+
 
 ### Response Example
 - 成功的回傳
 ```json
 {
-    "powerby": "ISunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": true,
-    "code":  "200",
-    "message": "create admin successfully",
-    "payload": {
+    "code":  "201",
+    "message": "Created successfully",
+    "payload": [
+        {
           "id":"1",
-          "name": "bob",
-          "email":"bob@mermer.cc",
-          "startDate":"2021-01-01",
-          "auditing":"editor",
-          "accounting":"editor",
-          "internalControl":"editor", 
-           },
+          "name": "Bobie",
+          "companyId":"1",
+          "companyName":"mermer",
+          "permissions":["auditing_viewer"],
+        }
+    ],
 }
 ```
 - 失敗的回傳
 ```json
 {
-    "powerby": "ISunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": false,
-    "code":  "422",
-    "message": "invalid input parameter",
-    "payload": null
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
