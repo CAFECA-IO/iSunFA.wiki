@@ -5989,7 +5989,7 @@ GET /company/:companyId/report_financial/:reportId
 ```typescript
 GET `/company/:companyId/report_analysis`
 ```
-###Query
+### Query
 | name       | type   | description                                                                                        |required|default|
 | ---------- | ------ | -------------------------------------------------------------------------------------------------- |-|-|
 | type       | string | type of analysis report - Financial Performance / Cost Analysis / HR Utilization / Forecast Report |yes|-|
