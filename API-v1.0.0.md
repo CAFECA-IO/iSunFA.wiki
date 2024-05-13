@@ -10,7 +10,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010002](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
 - [A010003](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
 - [A010004](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
-- [A010005](#deleteAdminById) - `DELETE /company/:companyId/admin/:AdminId` - `ISFMK00040`
+- [A010005](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
 - [A020001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
 - [A040001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=` - `ISFMK00040`
 - [A040002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`
@@ -1773,22 +1773,23 @@ const body = {
 }
 ```
 
-# deleteAdminById
-
-- description: delete admin by id
-
+# deleteRoleById
+- description: delete role
 ## Request
 ### Request url
-
 ```typescript
-DELETE /company/:companyId/admin/:id
+DELETE /company/:companyId/role/:roleId
 ```
-
 ### Request Example
 
 ```typescript
-DELETE /company/1/admin/1
+DELETE /company/1/role/1
 ```
+
+### Parameters
+| name   | type   | description | require | default |
+| ------ | ------ | ----------- | ------- | ------- |
+| roleId | string | role id     | true    | -       |
 
 ## Response
 
@@ -1796,51 +1797,50 @@ DELETE /company/1/admin/1
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| powerby | string  | ISunFa api 1.0.0             |
+| powerby | string  | iSunFA v0.1.2+50             |
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | admin  | response data                |
+| payload | Role    | response data                |
 
-#### admin
+#### Role
 
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| id | string  | admin's id            |
-| name | string  | admin's name            |
-| email    | string  | admin's code        |
-| startDate | string  | admin's start date        |
-| auditing | string  | auditing permission        |
-| accounting | string  | accounting permission        |
-| internalControl | string  | internal control permission        |
+| name        | type     | description            |
+| ----------- | -------- | ---------------------- |
+| id          | string   | role's id              |
+| name        | string   | role's name            |
+| companyId   | string   | id of the company      |
+| companyName | string   | name of the company    |
+| permissions | string[] | permission of the role |
+
 
 ### Response Example
 - 成功的回傳
 ```json
 {
-    "powerby": "ISunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": true,
     "code":  "200",
-    "message": "delete admin {name} sucessfully",
-    "payload": {
+    "message": "Delete successfully",
+    "payload": [
+        {
           "id":"1",
-          "name": "bob",
-          "email":"bob@mermer.cc",
-          "startDate":"2021-01-01",
-          "auditing":"viewer",
-          "accounting":"editor",
-          "internalControl":"editor", 
-           },
+          "name": "Bobie",
+          "companyId":"1",
+          "companyName":"mermer",
+          "permissions":["auditing_viewer"],
+        }
+    ],
 }
 ```
 - 失敗的回傳
 ```json
 {
-    "powerby": "ISunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50",
     "success": false,
-    "code":  "422",
-    "message": "invalid input parameter",
-    "payload": null
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
