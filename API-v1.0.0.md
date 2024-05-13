@@ -88,9 +88,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U010002](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
 - [U010003](#updateAnUser) - `PUT /user/:userId`
 - [U010004](#deleteAnUser) - `DELETE /user/:userId`
-- [V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`
-- [V011001](#voucherGetById) - `GET /company/:companyId/vouchers/:id`
-- [V012001](#vouchergenerate-isfmk00034) - `POST /company/:companyId/voucher` - `ISFMK00034`
+- ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
+- [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
+- [V012001](#createVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [V013001](#vouchergetpreviewcreatingprocessstatebyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
 - [V013002](#vouchergetpreviewvoucherbyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`
 
@@ -4642,120 +4642,154 @@ AccountLineItem
 ```
 
 
-# voucherGetById
-- Description: Get voucher by providing `[id]`
+# getVoucherById
+- Description: Get voucher by providing `[voucherId]`
 
 ## Request
 ### Request url
 ```
-GET /company/:companyId/voucher/:id
+GET /company/:companyId/voucher/:voucherId
 ```
 
 ### Parameters
 
-| name | type   | description | require | default   |
-| ---- | ------ | ----------- | ------- | --------- |
-| id   | string | voucher id  | true    | undefined |
+| name      | type   | description | require | default |
+| --------- | ------ | ----------- | ------- | ------- |
+| voucherId | string | voucher id  | true    | -       |
 
 ### Request Example
 ```
-GET /company/1/app/voucher/1229001
+GET /company/1/voucher/1229001
 ```
 
 ## Response
 ### Response Parameters
 
-| name    | type                | description                                           |
-| ------- | ------------------- | ----------------------------------------------------- |
-| powerby | string              | ISunFa api 1.0.0                                      |
-| success | boolean             | true \| false                                         |
-| code    | string              | response code                                         |
-| message | string              | description of response data                          |
-| payload | AccountVoucher | voucher review               |
+| name    | type    | description                           |
+| ------- | ------- | ------------------------------------- |
+| powerby | string  | iSunFA v0.1.2+50                      |
+| success | boolean | true or false                         |
+| code    | string  | response code                         |
+| message | string  | description the status of the request |
+| payload | Voucher | voucher review                        |
+
+### Voucher
+| name          | type              | description                                         |
+| ------------- | ----------------- | --------------------------------------------------- |
+| voucherIndex  | string            | Index of the voucher within a collection or series. |
+| invoiceIndex  | string            | Index of the invoice associated with the voucher.   |
+| metadatas     | VoucherMetaData[] | Array of metadata associated with the voucher.      |
+| lineItems     | LineItem[]        | Array of line items detailed in the voucher.        |
+
+### VoucherMetaData
+| name        | type        | description                                      |
+| ----------- | ----------- | ------------------------------------------------ |
+| date        | number      | The date of the voucher.                         |
+| voucherType | VoucherType | The type of the voucher.                         |
+| companyId   | string      | Identifier for the company.                      |
+| companyName | string      | The name of the vendor or supplier.              |
+| description | string      | A brief description of the voucher.              |
+| reason      | string      | The reason for the payment.                      |
+| projectId   | string      | Identifier for the related project.              |
+| project     | string      | The name or description of the related project.  |
+| contractId  | string      | Identifier for the related contract.             |
+| contract    | string      | The name or description of the related contract. |
+| payment     | Payment     | The payment details of the voucher.              |
 
 
-AccountVoucher
-
-| name       | type                | description                                                                             |
-| ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
-| vouchIndex | string              | index of vouch                                                                          |
-| metaDatas |AccountVoucherMetaData[]
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher 
+### VoucherType
+| name        | type   | description                      |
+| ----------- | ------ | -------------------------------- |
+| VoucherType | string | 'receive', 'expense', 'transfer' |
 
 
-AccountVoucherMetaData
+### Payment
+| name               | type              | description                                                                                    |
+| ------------------ | ----------------- | ---------------------------------------------------------------------------------------------- |
+| isRevenue          | boolean           | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price              | number            | The total amount of money involved in the transaction.                                         |
+| hasTax             | boolean           | Specifies whether the amount includes tax.                                                     |
+| taxPercentage      | number            | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
+| fee                | number            | The amount of the handling fee.                                                                |
+| paymentMethod      | string            | The method by which money is received or paid out.                                             |
+| paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod  | number            | The number of installments for payment.                                                        |
+| paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
+| paymentStatus      | string            | The status of the payment.                                                                     |
+| progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
-| name          | type                | description                                   |
-| ------------- | ------------------- | --------------------------------------------- |
-| date          | string (yyyy-mm-dd) | date of invoice occur                         |
-| voucherType   | VoucherType         | 'income' | 'payment' | 'transfer'             |
-| venderOrSupplyer | string | vender or supplyer of the voucher |
-|description| string | description of the voucher |
-|totalPrice | number | total price of one side(credit or debit, because it is the same)|
-|taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
-|fee| number | total fee(手續費) of the voucher|
-|paymentMethod | string | How the voucher will be paid|
-|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
-|installmentPeriod| number | 分期付款的期數|
-|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
-|alreadyPaidAmount | number | amount of number that already paid |
+### PaymentPeriodType
+| name              | type   | description             |
+| ----------------- | ------ | ----------------------- |
+| PaymentPeriodType | string | 'atOnce', 'installment' |
 
-AccountLineItem
-
-| name          | type                | description                                   |
-| ------------- | ------------------- | --------------------------------------------- |
-| lineItemIndex | string (yyyy-mm-dd) | index of lineItem                             |
-| account       | string              | account (會計科目) that this lineItem will impact |
-| particular   | string              | description of lineItem                       |
-| debit         | boolean             | - true: is Debit<br>- false: is Credit        |
-| amount        | number              | amounts of money a line item has              |
-
-
+### LineItem
+| name          | type    | description                                                |
+| ------------- | ------- | ---------------------------------------------------------- |
+| lineItemIndex | string  | The unique index of the line item entry.                   |
+| account       | string  | The account associated with the line item.                 |
+| description   | string  | A detailed description of the line item.                   |
+| debit         | boolean | Indicates if the item is a debit (true) or credit (false). |
+| amount        | number  | The monetary amount of the line item.                      |
 
 ### Response Example
 - 成功的回傳
 
 ```json
 {
-  "powerby": "ISunFa api 1.0.0",
+  "powerby": "iSunFA v0.1.2+50",
   "success": true,
   "code":  "200",
-  "message": "List of vouchers return successfully",
+  "message": "Get successfully",
   "payload": {
-        "voucherIndex": "20240402299",
-        "metadatas": [
-            {
-                "date": 1713139200000,
-                "voucherType": "expense",
-                "venderOrSupplyer": "文中資訊股份有限公司",
-                "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
-                "totalPrice": 109725,
-                "taxPercentage": 5,
-                "fee": 0,
-                "paymentMethod": "transfer",
-                "paymentPeriod": "atOnce",
-                "installmentPeriod": 0,
-                "paymentStatus": "unpaid",
-                "alreadyPaidAmount": 0
-            }
-        ],
-        "lineItems": [
-            {
-                "lineItemIndex": "20240402001",
-                "accounting": "購買軟體",
-                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
-                "debit": true,
-                "amount": 10450
-            },
-            {
-                "lineItemIndex": "20240402002",
-                "accounting": "銀行存款",
-                "particular": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
-                "debit": false,
-                "amount": 10450
-            }
-        ]
-    }
+    "voucherIndex": "20240402299",
+    "invoiceIndex": "1",
+    "metadatas": [
+      {
+        "date": 1713139200000,
+        "voucherType": "expense",
+        "companyId": "1",
+        "companyName": "文中資訊股份有限公司",
+        "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
+        "reason": "Equipment",
+        "projectId": "1",
+        "project": "BAIFA",
+        "contractId": "1",
+        "contract": "Contract123",
+        "payment": {
+          "isRevenue": false,
+          "price": 109725,
+          "hasTax": true,
+          "taxPercentage": 5,
+          "hasFee": false,
+          "fee": 0,
+          "paymentMethod": "transfer",
+          "paymentPeriod": "atOnce",
+          "installmentPeriod":0,
+          "paymentAlreadyDone": 0,
+          "paymentStatus": "unpaid",
+          "progress": 0,
+        },
+      }
+    ],
+    "lineItems": [
+      {
+        "lineItemIndex": "20240402001",
+        "account": "購買軟體",
+        "description": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+        "debit": true,
+        "amount": 10450
+      },
+      {
+        "lineItemIndex": "20240402002",
+        "account": "銀行存款",
+        "description": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
+        "debit": false,
+        "amount": 10450
+      }
+    ]
+  },
 }
 ```
 
@@ -4763,10 +4797,11 @@ AccountLineItem
 
 ```json
 {
-  "powerby": "ISunFa api 1.0.0",
+  "powerby": "iSunFA v0.1.2+50",
   "success": false,
-  "code":  "400",
-  "message": "Reason why request has failed",
+  "code":  "502",
+  "message": "Bad gateway data from AICH is invalid type",
+  "payload": {}
 }
 ```
 
