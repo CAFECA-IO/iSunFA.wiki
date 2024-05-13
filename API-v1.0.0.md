@@ -90,7 +90,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U010004](#deleteAnUser) - `DELETE /user/:userId`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
-- [V012001](#createVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
+- [V012001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [V013001](#vouchergetpreviewcreatingprocessstatebyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
 - ~[V013002](#vouchergetpreviewvoucherbyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`~
 
@@ -4803,9 +4803,9 @@ GET /company/1/voucher/1229001
 }
 ```
 
-# voucherGenerate (ISFMK00034)
+# createAVoucher
 
--  Description: Upload Array of invoices data from `GET /ocr/:resultId/result`, need to be  `AccountInvoiceData` Type, return an array of analyzing `status` with `resultId` .
+-  Description: Upload array of invoices data, need to be  `InvoiceWithPaymentMethod` Type, return an array of analyzing `status` with `resultId` .
 
 ## Request
 ### Request url
@@ -4817,35 +4817,38 @@ POST /company/:companyId/voucher
 ### Body
 | name     | type                   | description             |
 | -------- | ---------------------- | ----------------------- |
-| invoices | AccountInvoiceData\[\] | result of ocr analyzing |
+| invoice | InvoiceWithPaymentMethod[] | result of ocr analyzing |
 
-IInvoiceWithPaymentMethod 
+### InvoiceWithPaymentMethod 
+| name             | type      | description                                          |
+| ---------------- | --------- | ---------------------------------------------------- |
+| invoiceId        | string    | The unique identifier for the invoice.               |
+| date             | number    | The timestamp representing the date and time.        |
+| eventType        | EventType | The type of event ('income', 'payment', 'transfer'). |
+| paymentReason    | string    | The reason for the payment.                          |
+| description      | string    | A description of the transaction.                    |
+| venderOrSupplier | string    | The name of the vendor or supplier involved.         |
+| projectId        | string    | The identifier for the project.                      |
+| project          | string    | The name of the project.                             |
+| contractId       | string    | The unique identifier for the contract.              |
+| contract         | string    | The name or title of the contract.                   |
+| payment          | Payment   | A object containing payment details.                 |
 
-| name              | type                  | description                                                                                             |
-| ----------------- | --------------------- | -------------------------------------------------------------------------------------- |
-| invoiceId         |                       | 發票的invoice|
-| date              | number   |     timestamp to millisecond                                        |
-| eventType         | EventType "income" \| "expense" | invoice causing imcome or expense                                   |
-|paymentReason   |string| 會計科目|
-| description       | string                | text to describe why invoice is existed                                                |
-|venderOrSupplyer | string| Who did money come from or pay to |
-|payment|CompletePayment|payment detail of voucher|
-
-
-CompletePayment (這個不是真的type，只是包在payment裡的東西)
-
-| name              | type              | description                                                 |
-| ----------------- | ----------------- | ----------------------------------------------------------- |
-| price             | number            | payment price of the contract                               |
-| hasTax            | boolean           | Is this payment has tax?                                    |
-| taxPercentage     | number            | percentage of tax 0 ~ 100                                   |
-| hasFee            | boolean           | Is this payment has fee?                                    |
-| fee               | number            | price of fee(手續費) that this payment will paid            |
-| paymentMethod     | string            | what method this payment will use to pay project `Transfer` |
-| paymentPeriod     | PaymentPeriodType | "adOnce" \| "installment"                                   |
-| installmentPeriod | number            | 分期付款的次數                                              | 
-| paymentStatus     | PaymentStatusType | 'paid' \| 'unpaid' \| 'partial'                             |
-| alreadyPaidAmount | number            | how many money already paid                                 |
+### Payment
+| name               | type              | description                                                                                    |
+| ------------------ | ----------------- | ---------------------------------------------------------------------------------------------- |
+| isRevenue          | boolean           | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price              | number            | The total amount of money involved in the transaction.                                         |
+| hasTax             | boolean           | Specifies whether the amount includes tax.                                                     |
+| taxPercentage      | number            | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
+| fee                | number            | The amount of the handling fee.                                                                |
+| paymentMethod      | string            | The method by which money is received or paid out.                                             |
+| paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod  | number            | The number of installments for payment.                                                        |
+| paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
+| paymentStatus      | string            | The status of the payment.                                                                     |
+| progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### Request Example
 ```
@@ -4855,39 +4858,55 @@ POST /company/1/voucher
 Body: JSON type
 ```json
 [
-{ 
-  "invoiceId": string
-  "date": timestamp到毫米秒,
-  "eventType": ""income" | "payment" | "transfer"",
-  "paymentReason": "string",
-  "description": "string",
-  "venderOrSupplyer": "string",
-  "payment": {
-    "price": "number",
-    "hasTax": "boolean",
-    "taxPercentage": "number",
-    "hasFee": "boolean",
-    "fee": "number",
-    "paymentMethod": "transfer",
-    "paymentPeriod": "installment",
-    "installmentPeriod": 3,
-    "paymentStatus": "partial",
-    "alreadyPaidAmount": 300
-
+  { 
+    "invoiceId": "1",
+    "date": 1713139200000,
+    "eventType": "payment",
+    "paymentReason": "Equipment",
+    "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
+    "venderOrSupplyer": "文中資訊",
+    "projectId": "1",
+    "project": "BAIFA",
+    "contractId": "1",
+    "contract": "Contract123",
+    "payment": {
+      "isRevenue": false,
+      "price": 109725,
+      "hasTax": true,
+      "taxPercentage": 5,
+      "hasFee": false,
+      "fee": 0,
+      "paymentMethod": "transfer",
+      "paymentPeriod": "atOnce",
+      "installmentPeriod":0,
+      "paymentAlreadyDone": 0,
+      "paymentStatus": "unpaid",
+      "progress": 0,
+    },
   }
-}
 ]
 ```
 ## Response
 ### Response Parameters
+| name    | type                  | description                                   |
+| ------- | --------------------- | --------------------------------------------- |
+| powerby | string                | iSunFA v0.1.2+50                              |
+| success | boolean               | true or false                                 |
+| code    | string                | response code                                 |
+| message | string                | description the status of the request         |
+| payload | AccountResultStatus[] | array of id and progress status of the result |
 
-| name    | type                      | description                                      |
-| ------- | ------------------------- | ------------------------------------------------ |
-| powerby | string                    | ISunFa api 1.0.0                                 |
-| success | boolean                   | true \| false                                    |
-| code    | string                    | response code                                    |
-| message | string                    | description of response data                     |
-| payload | AccountProgressStatus\[\] | An array of: "success" \| "inProgress"\| "error" |
+### AccountResultStatus
+| name     | type           | description                       |
+| -------- | -------------- | --------------------------------- |
+| resultId | string         | the id of the result              |
+| status   | ProgressStatus | the progress status of the result |
+
+### ProgressStatus
+| name           | type   | description                                  |
+| -------------- | ------ | -------------------------------------------- |
+| ProgressStatus | string | 'success', 'inProgress', 'error', 'notFound' |
+
 
 ### Response Example
 
@@ -4895,10 +4914,10 @@ Body: JSON type
 
 ```json
 {
-  "powerby": "ISunFa api 1.0.0",
+  "powerby": "iSunFA v0.1.2+50",
   "success": true,
-  "code":  "200",
-  "message": "Invoices Data uploaded successfully",
+  "code":  "201",
+  "message": "Created successfully",
   "payload": [
     {
       "resultId": "1229001",
@@ -4912,10 +4931,11 @@ Body: JSON type
 
 ```json
 {
-  "powerby": "ISunFa api 1.0.0",
+  "powerby": "iSunFA v0.1.2+50",
   "success": false,
-  "code":  "400",
-  "message": "Reason why request has failed",
+  "code":  "502",
+  "message": "Bad gateway data from AICH is invalid type",
+  "payload": {}
 }
 ```
 # voucherGetPreviewCreatingProcessStateByResultId  (ISFMK00034)
