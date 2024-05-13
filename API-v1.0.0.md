@@ -6,7 +6,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 # API list
 ### BaseUrl: `/api/v1`
 
-- [A010001](#listAdmin) - `GET /company/:companyId/admin` - `ISFMK00031`, `ISFMK00040`
+- [A010001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
 - [A010002](#getAdminById) - `GET /company/:companyId/admin/:AdminId` - `ISFMK00031`, `ISFMK00040`
 - [A010003](#createAdmin) - `POST /company/:companyId/admin` - `ISFMK00040`
 - [A010004](#updateAdminById) - `PUT /company/:companyId/admin/:AdminId` - `ISFMK00040`
@@ -1468,69 +1468,63 @@ StartAndEndDateType
 }
 ```
 
-# listAdmin
-- description: list all admin
+# listRoles
+- description: list all roles
 ## Request
 ### Request url
 ```typescript
-GET /company/:companyId/admin
+GET /company/:companyId/role
 ```
 ### Request Example
 
 ```typescript
-GET /company/1/admin
+GET /company/1/role
 ```
 ## Response
 
 ### Response Parameters
 
-
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| powerby | string  | ISunFa api 1.0.0             |
+| powerby | string  | iSunFA v0.1.2+50             |
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | admin[]| response data                |
+| payload | Role[]  | response data                |
 
-#### admin
+#### Role
 
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| id | string  | admin's id            |
-| name | string  | admin's name            |
-| email    | string  | admin's code        |
-| startDate | string  | admin's start date        |
-| auditing | string  | auditing permission        |
-| accounting | string  | accounting permission        |
-| internalControl | string  | internal control permission        |
+| name        | type   | description         |
+| ----------- | ------ | ------------------- |
+| id          | string | role's id           |
+| name        | string | role's name         |
+| companyId   | string | id of the company   |
+| companyName | string | name of the company |
+| permissions | string[] | permission of the role |
+
 
 ### Response Example
 - 成功的回傳
 ```json
 {
-    "powerby": "ISunFa api 1.0.0",
+    "powerby": "iSunFA v0.1.2+50  ",
     "success": true,
     "code":  "200",
-    "message": "list all admins",
+    "message": "List successfully",
     "payload": [
         {
           "id":"1",
-          "name": "bob",
-          "email":"bob@mermer.cc",
-          "startDate":"2021-01-01",
-          "auditing":"viewer",
-          "accounting":"editor",
-          "internalControl":"editor",  
+          "name": "Bob",
+          "companyId":"123",
+          "companyName":"Baifa",
+          "permissions":["read", "write"],
         },
         {
           "id":"2",
-          "name": "alice",
-          "email":"alice@mermer.cc",
-          "startDate":"2021-01-01",
-          "auditing":"viewer",
-          "accounting":"editor",
-          "internalControl":"editor",  
+          "name": "Alice",
+          "companyId":"168",
+          "companyName":"iSunFA",
+          "permissions":["read"],
         }
     ],
 }
@@ -1540,9 +1534,9 @@ GET /company/1/admin
 {
     "powerby": "ISunFa api 1.0.0",
     "success": false,
-    "code":  "500",
-    "message": "internal server error",
-    "payload": null
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
