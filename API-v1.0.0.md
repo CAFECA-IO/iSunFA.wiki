@@ -69,11 +69,16 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021006](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
-- [R011001](#generateFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
-- [R011002](#postreportananlysisjson) - `POST /company/:companyId/report_financial`
-- [R011003](#getreportananlysisjsonstatus) - `GET /company/:companyId/report_financial/:reportId/status`
-- [R011004](#getreportananlysisjsonresult) - `GET /company/:companyId/report_financial/:reportId`
-- [R012001](#generateAnalysisReport) - `POST /company/:companyId/report_analysis` - `ISFMK00037 `
+- [R011001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
+- [R011002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
+- [R011003](#getFinancialReportJsonStatus) - `GET /company/:companyId/report_financial/:reportId/status`
+- [R011004](#getFinancialReportJsonResult) - `GET /company/:companyId/report_financial/:reportId`
+
+- [R012001](#getAnalysisReport) - `GET /company/:companyId/report_analysis` - `ISFMK00037 `
+- (待實作)[R012002](#createAnalysisReportJson) - `POST /company/:companyId/report_analysis`
+- (待實作)[R012003](#getAnalysisReportJsonStatus) - `GET /company/:companyId/report_analysis/:reportId/status`
+- (待實作)[R012004](#getAnalysisReportJsonResult) - `GET /company/:companyId/report_analysis/:reportId`
+
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
 - [S010003](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
@@ -5144,8 +5149,8 @@ AccountLineItem
 }
 ```
 
-# generateFinancialReport
-- description: This API provides the functionality to create a financial report (Balance Sheet, Income Statement, or Cash Flow Statement).
+# getFinancialReport
+- description: This API provides the functionality to get a financial report (Balance Sheet, Income Statement, or Cash Flow Statement).
 ## Request
 ### Request url
 ```typescript
@@ -5162,7 +5167,7 @@ GET `/company/:companyId/report_financial`
 
 ### Request Example
 ```typescript
-GET `/company/1/report_financial`?type=Balance Sheet&language=English&start_date=2024-03-31&end_date=2024-03-31
+GET `/company/1/report_financial?type=Balance Sheet&language=English&start_date=2024-03-31&end_date=2024-03-31
 ```
 
 ## Response
@@ -5200,7 +5205,7 @@ GET `/company/1/report_financial`?type=Balance Sheet&language=English&start_date
     }
     ```
 
-# postReportAnanlysisJson
+# createFinancialReportJson
 
 - description: 用來從AICH產生financial report的json檔案
 ## Request
@@ -5227,7 +5232,7 @@ Body: 目前從缺，但是傳入的檔案是BAIFA [evidence context](https://gi
 }
 ```
 
-# getReportAnanlysisJsonStatus
+# getFinancialReportJsonStatus
 - description: 用來取得AICH把資料處理好了嗎(處理的速度很慢)
 
 ## Request
@@ -5254,7 +5259,7 @@ GET /company/:companyId/report_financial/:reportId/status
 }
 ```
 
-# getReportAnanlysisJsonResult
+# getFinancialReportJsonResult
 - description: 用來取得AICH把資料處理好了嗎(處理的速度很慢)
 
 ## Request
@@ -5977,14 +5982,14 @@ GET /company/:companyId/report_financial/:reportId
 }
 ```
 
-# generateAnalysisReport
-- description: This API provides the functionality to create an analysis report (Financial Performance / Cost Analysis / HR Utilization / Forecast Report).
+# getAnalysisReport
+- description: This API provides the functionality to get an analysis report (Financial Performance / Cost Analysis / HR Utilization / Forecast Report).
 ## Request
 ### Request url
 ```typescript
-POST `/company/:companyId/report_analysis`
+GET `/company/:companyId/report_analysis`
 ```
-### Body
+###Query
 | name       | type   | description                                                                                        |required|default|
 | ---------- | ------ | -------------------------------------------------------------------------------------------------- |-|-|
 | type       | string | type of analysis report - Financial Performance / Cost Analysis / HR Utilization / Forecast Report |yes|-|
@@ -5995,14 +6000,7 @@ POST `/company/:companyId/report_analysis`
 
 ### Request Example
 ```typescript
-POST `/company/1/report_analysis`
-
-const body = {
-  type: "Financial Performance",
-  language: "English",
-  start_date: "2024-02-01",
-  end_date: "2024-03-31"
-}
+GET `/company/1/report_analysis?type=Financial Performance&language=English&start_date=2024-02-01&end_date=2024-03-31`
 ```
 
 ## Response
@@ -8436,3 +8434,7 @@ GET /company/1/invoice/1/image
   "payload": {}
 }
 ```
+
+# createAnalysisReportJson
+# getAnalysisReportJsonStatus
+# getAnalysisReportJsonResult
