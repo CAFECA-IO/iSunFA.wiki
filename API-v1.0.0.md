@@ -92,7 +92,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
 - [V012001](#createVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [V013001](#vouchergetpreviewcreatingprocessstatebyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
-- [V013002](#vouchergetpreviewvoucherbyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`
+- ~[V013002](#vouchergetpreviewvoucherbyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`~
 
 
 # Format
