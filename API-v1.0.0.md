@@ -97,8 +97,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
 - [V012001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
-- [V013001](#vouchergetpreviewcreatingprocessstatebyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
-- ~[V013002](#vouchergetpreviewvoucherbyresultid--isfmk00034) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`~
+- [V013001](#vouchergetpreviewcreatingprocessstatebyresultid) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
+- ~[V013002](#vouchergetpreviewvoucherbyresultid) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`~
 
 
 # Format
@@ -5001,7 +5001,7 @@ GET /company/1/voucher/1229001/process_statue
 }
 ```
 
-# voucherGetPreviewVoucherByResultId  (ISFMK00034)
+# voucherGetPreviewVoucherByResultId
 
 > (This api need to and will be migrate to microservice)
 - Description Get Preview Voucher by providing `[resultId]`, this preview data need to be checked by user then POST to `/voucher` and create real voucher
