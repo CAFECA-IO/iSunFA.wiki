@@ -15,24 +15,24 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A041001](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [A041002](#updateAssetManagement) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
-- [C010002](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
-- [C010003](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
-- [C010004](#updateClientById) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
-- [C010005](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
+- [C010002](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
+- [C011001](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
+- [C011002](#updateClientById) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
+- [C011003](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
 - [C030001](#getAllContracts) - `GET /company/:companyId/contract` - `ISFMK00003`
 - [C030002](#createAContract) - `POST /company/:companyId/contract` - `ISFMK00011`
-- [C030003](#updateAContract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
 - [C031001](#getAContract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
-- [C031002](#uploadContractDocumentImage) - `POST /company/:companyId/contract/document/upload` - `ISFMK00016`
-- [C031003](#getContractOcrProcessingStatus) - `GET /company/:companyId/contract/document/:resultId/status/` - `ISFMK00016`
-- [C031004](#getContractOcrProcessedData) - `GET /company/:companyId/contract/document/:resultId/result` - `ISFMK00016`
+- [C031002](#updateAContract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
+- [C032001](#uploadContractDocumentImage) - `POST /company/:companyId/contract/document/upload` - `ISFMK00016`
+- [C032002](#getContractOcrProcessingStatus) - `GET /company/:companyId/contract/document/:resultId/status/` - `ISFMK00016`
+- [C032003](#getContractOcrProcessedData) - `GET /company/:companyId/contract/document/:resultId/result` - `ISFMK00016`
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
-- [E010002](#getAnEmployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041`
-- [E010003](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
-- [E010004](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041`
-- [E010005](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00041`
+- [E010002](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
+- [E011001](#getAnEmployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041`
+- [E011002](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041`
+- [E011003](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00041`
 
 - [I010001](#createInvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
 - [I011001](#getAnInvoice) - `GET /company/:companyId/invoice/:invoiceId` - `ISFMK00050`
@@ -48,20 +48,20 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
 - [L020001](#listAllLineItems) - `GET /company/:companyId/line_items`
-- [L020002](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
+- [L021001](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
 - [O011001](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
 - ~[O011002](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
 - [P010001](#listpayment) - `GET /company/:companyId/payment` - `ISFMK00036`
-- [P010002](#getPaymentById) - `GET /company/:companyId/payment/:paymentId` - `ISFMK00036`
-- [P010003](#createpayment) - `POST /company/:companyId/payment` - `ISFMK00036`, `ISFMK00053`
-- [P010004](#deletePaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [P010002](#createpayment) - `POST /company/:companyId/payment` - `ISFMK00036`, `ISFMK00053`
+- [P011001](#getPaymentById) - `GET /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [P011002](#deletePaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
-- [P020003](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
-- [P020004](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061` 
-- [P020005](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
-- [P021001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
-- [P021002](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
+- [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
+- [P021002](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061` 
+- [P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
+- [P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
+- [P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
 
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
@@ -82,22 +82,22 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
-- [S010003](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
-- [S010004](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
-- [S011001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`
+- [S011001](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
+- [S011002](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
+- [S012001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`
 - [S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `
-- [S020002](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `
+- [S021001](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `
 - [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 `
 - [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 `
 - [S050001](#signOut) - `POST /sign-out`
 - [U010001](#getAllUsers) - `GET /user`
-- [U010002](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
-- [U010003](#updateAnUser) - `PUT /user/:userId`
-- [U010004](#deleteAnUser) - `DELETE /user/:userId`
+- [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
+- [U011002](#updateAnUser) - `PUT /user/:userId`
+- [U011003](#deleteAnUser) - `DELETE /user/:userId`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
+- [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
-- [V012001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
-- [V013001](#vouchergetpreviewcreatingprocessstatebyresultid) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
+- [V012001](#vouchergetpreviewcreatingprocessstatebyresultid) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
 - ~[V013002](#vouchergetpreviewvoucherbyresultid) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`~
 
 
