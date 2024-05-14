@@ -52,16 +52,16 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [O011001](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
 - ~[O011002](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
 - [P010001](#listpayment) - `GET /company/:companyId/payment` - `ISFMK00036`
-- [P010002](#gepPaymentbyid) - `GET /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [P010002](#getPaymentById) - `GET /company/:companyId/payment/:paymentId` - `ISFMK00036`
 - [P010003](#createpayment) - `POST /company/:companyId/payment` - `ISFMK00036`, `ISFMK00053`
-- [P010004](#deletepaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [P010004](#deletePaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P020003](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
 - [P020004](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061` 
 - [P020005](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
-- [P021006](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
-- [P021007](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
+- [P021001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
+- [P021002](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
 
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
