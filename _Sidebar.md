@@ -1,6 +1,4 @@
-- [A010001](https://github.com/CAFECA-IO/iSunFA/wiki/API-v1.0.0#listAdmin) - `GET /admin`
-
-- [A010001](https://github.com/CAFECA-IO/iSunFA/wiki/API-v1.0.0#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
+- [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
 - [A020001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=` - `ISFMK00040`
 - [A020002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`
 - [A021001](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`
