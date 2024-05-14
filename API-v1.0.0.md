@@ -7254,6 +7254,7 @@ GET `/user/1`
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
+| imageId      | string | the user's imageId                  |
 
 ### Response Example
   - 成功的回傳
@@ -7378,11 +7379,11 @@ PUT `/user/:userId`
 ### Body
 | name        | type   | description                     |
 | ----------- | ------ | ------------------------------- |
-| name  | string   | name of the user |
-| fullName    | string   | full name of the user   |
-| email | string | email of the user              |
-| phone | string | phone of the user|
-| imageId | string | imageId of the user |
+| name        | string | name of the user                |
+| fullName    | string | full name of the user           |
+| email       | string | email of the user               |
+| phone       | string | phone of the user               |
+| imageId.    | string | imageId of the user             |
 
 ### Request Example
 ```typescript
