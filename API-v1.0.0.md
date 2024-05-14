@@ -4307,7 +4307,7 @@ GET `/company/:companyId/profit`
 ### Request Example
 - example
 ```typescript
-GET `/company/1/profit`
+GET `/company/1/profit?period=week`
 ```
 
 ## Response
