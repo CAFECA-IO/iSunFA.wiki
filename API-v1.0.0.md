@@ -5,21 +5,15 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 # API list
 ### BaseUrl: `/api/v1`
-
-- [A010001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
-- [A010002](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
-- [A010003](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
-- [A010004](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
-- [A010005](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
-- [A020001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
-- [A040001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=` - `ISFMK00040`
-- [A040002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`
-- [A040003](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:id` - `ISFMK00040`
-- [A040004](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:id` - `ISFMK00040`
-- [A050001](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`
-- [A060001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
-- [A060002](#getAssetManagement-isfmk00052) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
-- [A060003](#updateAssetManagement-isfmk00052) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
+- [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
+- [A020001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=` - `ISFMK00040`
+- [A020002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`
+- [A021001](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`
+- [A021002](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`
+- [A030001](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`
+- [A040001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
+- [A041001](#getAssetManagement-isfmk00052) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
+- [A041002](#updateAssetManagement-isfmk00052) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
 - [C010002](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C010003](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
@@ -69,15 +63,22 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021006](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
 - [P021007](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
-- [R011001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
-- [R011002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
-- [R011003](#getFinancialReportJsonStatus) - `GET /company/:companyId/report_financial/:reportId/status`
-- [R011004](#getFinancialReportJsonResult) - `GET /company/:companyId/report_financial/:reportId`
 
-- [R012001](#getAnalysisReport) - `GET /company/:companyId/report_analysis` - `ISFMK00037 `
-- (待實作)[R012002](#createAnalysisReportJson) - `POST /company/:companyId/report_analysis`
-- (待實作)[R012003](#getAnalysisReportJsonStatus) - `GET /company/:companyId/report_analysis/:reportId/status`
-- (待實作)[R012004](#getAnalysisReportJsonResult) - `GET /company/:companyId/report_analysis/:reportId`
+- [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
+- [R010002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
+- [R011001](#getFinancialReportJsonStatus) - `GET /company/:companyId/report_financial/:reportId/status`
+- [R011002](#getFinancialReportJsonResult) - `GET /company/:companyId/report_financial/:reportId`
+
+- [R020001](#getAnalysisReport) - `GET /company/:companyId/report_analysis` - `ISFMK00037 `
+- (待實作)[R020002](#createAnalysisReportJson) - `POST /company/:companyId/report_analysis`
+- (待實作)[R021001](#getAnalysisReportJsonStatus) - `GET /company/:companyId/report_analysis/:reportId/status`
+- (待實作)[R021002](#getAnalysisReportJsonResult) - `GET /company/:companyId/report_analysis/:reportId`
+
+- [R030001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
+- [R030002](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
+- [R031001](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
+- [R031002](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
+- [R031003](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
 
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
