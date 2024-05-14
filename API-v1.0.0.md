@@ -47,8 +47,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/add` - `ISFMK00015` `ISFMK00035`~ 
 - [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
-- [L020001](#listAllLineItems) - `GET /company/:companyId/line_items`
-- [L021001](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
+- [L010001](#listAllLineItems) - `GET /company/:companyId/line_items`
+- [L011001](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
 - [O011001](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
 - ~[O011002](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
 - [P010001](#listpayment) - `GET /company/:companyId/payment` - `ISFMK00036`
