@@ -4292,7 +4292,7 @@ GET `/audit_report?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sear
     ```
 
 # getPeriodProfit
-- description: This API provides the functionality to query total income and expenses within the designed period.
+- description: This API provides the functionality to query total income, expenses and profit within the designed period.
 ## Request
 ### Request url
 ```typescript
@@ -4301,7 +4301,7 @@ GET `/company/:companyId/profit`
 ### Query
 | name   | type   | description          | required | default |
 | ------ | ------ | -------------------- | -------- | ------- |
-| period | string | the period displayed | no       | day     |
+| period | string | the period displayed | no       | week     |
 
 
 ### Request Example
@@ -4325,9 +4325,10 @@ GET `/company/1/profit`
 ### Response data
 | name     | type   | description                  |
 | -------- | ------ | ---------------------------- |
-| period   | string | displayed period             |
-| income   | number | the income within the period   |
-| expenses | number | the expenses within the period |
+| income   | number | the income within the date   |
+| expenses | number | the expenses within the date |
+| date | date | the date within the period |
+| profit | number | the profit within the date |
 
 ### Response Example
 - 成功的回傳
@@ -4336,163 +4337,50 @@ GET `/company/1/profit`
         "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
-        "message": "request successful",
+        "message": "Get successfully",
         "payload": [
             {
-                "period": "2024-03-01",
+                "date": "2024-03-01",
                 "income": 70000,
-                "expenses": 50000
+                "expenses": 50000,
+                "profit": 20000
             },
             {
-                "period": "2024-03-02",
+                "date": "2024-03-02",
                 "income": 200000,
-                "expenses": 130000
+                "expenses": 130000,
+                "profit": 70000
             },
             {
-                "period": "2024-03-03",
+                "date": "2024-03-03",
                 "income": 30000,
-                "expenses": 20000
+                "expenses": 20000,
+                "profit": 10000
             },
             {
-                "period": "2024-03-04",
+                "date": "2024-03-04",
                 "income": 10000,
-                "expenses": 5000
+                "expenses": 5000,
+                "profit": 5000
             },
             {
-                "period": "2024-03-05",
+                "date": "2024-03-05",
                 "income": 5000,
-                "expenses": 3000
+                "expenses": 3000,
+                "profit": 2000
             },
             {
-                "period": "2024-03-06",
+                "date": "2024-03-06",
                 "income": 10000,
-                "expenses": 8000
+                "expenses": 8000,
+                "profit": 2000
             },
             {
-                "period": "2024-03-07",
+                "date": "2024-03-07",
                 "income": 20000,
-                "expenses": 15000
+                "expenses": 15000,
+                "profit": 5000
             },
-            {
-                "period": "2024-03-08",
-                "income": 30000,
-                "expenses": 20000
-            },
-            {
-                "period": "2024-03-09",
-                "income": 40000,
-                "expenses": 30000
-            },
-            {
-                "period": "2024-03-10",
-                "income": 50000,
-                "expenses": 40000
-            },
-            {
-                "period": "2024-03-11",
-                "income": 60000,
-                "expenses": 50000
-            },
-            {
-                "period": "2024-03-12",
-                "income": 70000,
-                "expenses": 60000
-            },
-            {
-                "period": "2024-03-13",
-                "income": 80000,
-                "expenses": 70000
-            },
-            {
-                "period": "2024-03-14",
-                "income": 90000,
-                "expenses": 80000
-            },
-            {
-                "period": "2024-03-15",
-                "income": 100000,
-                "expenses": 90000
-            },
-            {
-                "period": "2024-03-16",
-                "income": 110000,
-                "expenses": 100000
-            },
-            {
-                "period": "2024-03-17",
-                "income": 120000,
-                "expenses": 110000
-            },
-            {
-                "period": "2024-03-18",
-                "income": 130000,
-                "expenses": 120000
-            },
-            {
-                "period": "2024-03-19",
-                "income": 140000,
-                "expenses": 130000
-            },
-            {
-                "period": "2024-03-20",
-                "income": 150000,
-                "expenses": 140000
-            },
-            {
-                "period": "2024-03-21",
-                "income": 160000,
-                "expenses": 150000
-            },
-            {
-                "period": "2024-03-22",
-                "income": 170000,
-                "expenses": 160000
-            },
-            {
-                "period": "2024-03-23",
-                "income": 180000,
-                "expenses": 170000
-            },
-            {
-                "period": "2024-03-24",
-                "income": 190000,
-                "expenses": 180000
-            },
-            {
-                "period": "2024-03-25",
-                "income": 200000,
-                "expenses": 190000
-            },
-            {
-                "period": "2024-03-26",
-                "income": 210000,
-                "expenses": 200000
-            },
-            {
-                "period": "2024-03-27",
-                "income": 220000,
-                "expenses": 210000
-            },
-            {
-                "period": "2024-03-28",
-                "income": 230000,
-                "expenses": 220000
-            },
-            {
-                "period": "2024-03-29",
-                "income": 240000,
-                "expenses": 230000
-            },
-            {
-                "period": "2024-03-30",
-                "income": 250000,
-                "expenses": 240000
-            },
-            {
-                "period": "2024-03-31",
-                "income": 260000,
-                "expenses": 250000
-            }
         ]
     }
     ```
@@ -4502,9 +4390,9 @@ GET `/company/1/profit`
     {
         "powerby": "iSunFA v0.1.2+50",
         "success": false,
-        "code":  "400",
-        "message": "bad request",
-        "payload": null
+        "code":  "422",
+        "message": "Invalid input parameter",
+        "payload": {}
     }
     ```
 
