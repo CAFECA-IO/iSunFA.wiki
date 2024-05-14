@@ -11,9 +11,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A021001](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`
 - [A021002](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`
 - [A030001](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`
-- [A040001](#createassetmanagement-isfmk00052) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
-- [A041001](#getAssetManagement-isfmk00052) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
-- [A041002](#updateAssetManagement-isfmk00052) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
+- [A040001](#createassetmanagement) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
+- [A041001](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
+- [A041002](#updateAssetManagement) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
 - [C010002](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C010003](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
@@ -3339,7 +3339,7 @@ PageMeta
 }
 ```
 
-# createAssetManagement (ISFMK00052)
+# createAssetManagement
 
 ## Description
 Create a new property asset (in asset management Model) that will automatically depreciate over time and generate the appropriate accounting vouchers.
@@ -3446,7 +3446,7 @@ PropertyAsset
 
 Here's the API documentation for updating (PUT) and retrieving (GET) a property asset within your property management system:
 
-# getAssetManagement (ISFMK00052)
+# getAssetManagement
 
 ## Description
 Retrieve the details of a specific property asset for review or editing.
@@ -3510,7 +3510,7 @@ PropertyAsset (as defined in POST)
 }
 ```
 
-# updateAssetManagement  (ISFMK00052)
+# updateAssetManagement
 
 ## Description
 Update the details of an existing property asset.
