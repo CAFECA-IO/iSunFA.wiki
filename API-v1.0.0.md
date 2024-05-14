@@ -92,7 +92,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S050001](#signOut) - `POST /sign-out`
 - [U010001](#getAllUsers) - `GET /user`
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
-- [U011002](#updateAnUser) - `PUT /user/:userId`
+- [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`
 - [U011003](#deleteAnUser) - `DELETE /user/:userId`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
@@ -7375,9 +7375,26 @@ PUT `/user/:userId`
 | ------ | ------ | -------------------- | -------- | ------- |
 | userId | string | specific user number | yes      | -       |
 
+### Body
+| name        | type   | description                     |
+| ----------- | ------ | ------------------------------- |
+| name  | string   | name of the user |
+| fullName    | string   | full name of the user   |
+| email | string | email of the user              |
+| phone | string | phone of the user|
+| imageId | string | imageId of the user |
+
 ### Request Example
 ```typescript
 PUT `/user/1`
+
+const body = {
+      name: 'Jane',
+      email: 'Jane@mermer.cc',
+      fullName: 'Jane Doe',
+      phone: '1234567890',
+      imageId: 'imageId',
+    }
 ```
 
 ## Response
