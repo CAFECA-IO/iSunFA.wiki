@@ -4934,7 +4934,7 @@ Body: JSON type
   "payload": {}
 }
 ```
-# voucherGetPreviewCreatingProcessStateByResultId  (ISFMK00034)
+# voucherGetPreviewCreatingProcessStateByResultId
 
 > (This api need to and will be migrate to microservice)
 
