@@ -2257,11 +2257,18 @@ formData內包含
 | name     | type     | description                              | require | default |
 | -------- | -------- | ---------------------------------------- | ------- | ------- |
 | invoices | File\[\] | An array of Invoice To be analyze by ocr | true    | -       |
+| project  | string   | project的名稱，這個是為了讓IInvoice interface有統一性，可以由前端輸入預設值就好 | true | - |
+| projectId  | string   | project的Id，這個是為了讓IInvoice interface有統一性，可以由前端輸入預設值就好 | true | - |
+| contract  | string   | project的名稱，這個是為了讓IInvoice interface有統一性，可以由前端輸入預設值就好 | true | - |
+| contractId  | string   | project的名稱，這個是為了讓IInvoice interface有統一性，可以由前端輸入預設值就好 | true | - |
 ### Request Example
 ```ts
   const formData = new FormData()
   formData.append('image', 圖片) // 這邊放要上傳的array的image
-
+  formData.append('project', "Project名稱");
+  formData.append('projectId', "projectId");
+  formData.append('contract', "contract名稱");
+  formData.append('contractId', "contractId");
   // send the file to your server and return
   // the URL of the uploaded image in the response
   const response = await fetch('/invoice', {
@@ -2279,14 +2286,14 @@ formData內包含
 | success | boolean          | true \| false                                                                                             |
 | code    | string           | response code                                                                                             |
 | message | string           | description of response data                                                                              |
-| payload | AccountResultStatus\[\] | Every image upload will return a set of id and result status |
+| payload | IAccountResultStatus\[\] | Every image upload will return a set of id and result status |
 
 AccountResultStatus`
 
 | name    | type                                | description                                                        |
 | ------- | ----------------------------------- | ------------------------------------------------------------------ |
 | reultId | string                              | result Id |
-| status  | "invalidInput" \| "inProgress"\| "alreadyUpload" | status of current OCR ResultId                                     |
+| status  | EventType Enum "invalidInput" \| "inProgress"\| "alreadyUpload" | status of current OCR ResultId                                     |
 
 ### Response Example
 
@@ -2300,14 +2307,14 @@ AccountResultStatus`
   "message": "Created successfully",
   "payload": [
     {
-      "resultId": "20240416-001-001",
+      "resultId": "f182420a62",
       "status": "inProgress"
     }
   ]
 }
 ```
 
-- 失敗的回傳
+- 失敗的回傳 (如果ISunFa連不上AICH的話)
 
 ```json
 {
