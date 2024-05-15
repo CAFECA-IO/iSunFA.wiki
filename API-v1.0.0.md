@@ -183,9 +183,8 @@ GET /company/1/line_items?page=1&limit=10
 | code    | string              | response code                                                            |
 | message | string              | description of response data                                             |
 | payload | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher |
-|         |                     |                                                                          |
 
-AccountLineItem
+ILineItem
 
 | name          | type                | description                                       |
 | ------------- | ------------------- | ------------------------------------------------- |
@@ -260,10 +259,10 @@ GET /company/1/line_items/1229001001
 | success | boolean         | true \| false                                                           |
 | code    | string          | response code                                                           |
 | message | string          | description of response data                                            |
-| payload | AccountLineItem | Line item of voucher, each line item represent each line in irl voucher |
+| payload | ILineItem | Line item of voucher, each line item represent each line in irl voucher |
 |         |                 |                                                                         |
 
-AccountLineItem
+ILineItem
 
 | name          | type                | description                                       |
 | ------------- | ------------------- | ------------------------------------------------- |
