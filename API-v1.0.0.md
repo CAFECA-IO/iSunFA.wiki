@@ -8138,14 +8138,16 @@ GET /company/1/invoice/1
 ### Invoice
 | name             | type    | description                                              |
 | ---------------- | ------- | -------------------------------------------------------- |
-| date             | number  | timestamp, date of invoice occur                         |
 | invoiceId        | string  | Invoice file name that store in /tmp                     |
-| eventType        | string  | 'income', 'payment', 'transfer'                          |
-| paymentReason    | string  | which account（會計科目） should this invoice belongs to |
+| date             | number  | timestamp, date of invoice occur                         |
+| eventType        | string(EventType, Enum)  | 'income', 'payment', 'transfer'                          |
+| paymentReason    | string  | which account（會計科目） should this invoice belongs to   |
 | venderOrSupplyer | string  | the company that pay money                               |
 | description      | string  | text to describe why invoice is existed                  |
-| projectId        | string  | the id of related project                                |
-| contractId       | string  | the id of related contract                               |
+| project          | string  | the name of related project (是從前端在post create invoice的值，不是aich自己產的) |
+| projectId        | string  | the id of related project (是從前端在post create invoice的值，不是aich自己產的)   |
+| contract         | string  | the name of related contract  (是從前端在post create invoice的值，不是aich自己產的) |
+| contractId       | string  | the id of related contract  (是從前端在post create invoice的值，不是aich自己產的) |
 | payment          | Payment | the payment information                                  |
 
 ### Payment
@@ -8158,10 +8160,10 @@ GET /company/1/invoice/1
 | hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
 | fee                | number            | The amount of the handling fee.                                                                |
 | paymentMethod      | string            | The method by which money is received or paid out.                                             |
-| paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| paymentPeriod      | PaymentPeriodType(enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
 | installmentPeriod  | number            | The number of installments for payment.                                                        |
 | paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | string            | The status of the payment.                                                                     |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 
@@ -8177,28 +8179,30 @@ GET /company/1/invoice/1
     "message": "Success",
     "payload": [
         {
-            "date": 1649946244,
-            "invoiceId": "0ab700d1b95466e1e0a7b3504.jpg",
-            "eventType": "payment",
-            "paymentReason": "會員折扣",
-            "description": "(會)會員折扣紅與黑(精裝版)2682444550006$80090%-$80黑貓太郎2682122250006$33090%-$33沒有國家的人(第2版)2681272303006$20090%-$20",
+            "invoiceId": "be4a2ecd037f967d2dfc32f01.jpg",
+            "date": 1713052800000,
+            "eventType": "income",
+            "paymentReason": "文書費用",
+            "description": "買受人統編:52414797\n營業人統編:51380003\n格式:25\n誠品股份有限公司中山書街分公司\n地址:台北市大同區南京西路16號\n店號:BA01捷運中山店\n序號:04140107\n機號:BA010007\n系統日:2024-04-14 17:19:04",
             "venderOrSupplyer": "誠品股份有限公司中山書街分公司",
-            "projectId": "1",
-            "contractId": "1",
+            "project": "我的project",
+            "contract": "我的contract",
+            "projectId": "project001",
+            "contractId": "contractId",
             "payment": {
-              "isRevenue": false,
-              "price": 109725,
-              "hasTax": true,
-              "taxPercentage": 5,
-              "hasFee": false,
-              "fee": 0,
-              "paymentMethod": "transfer",
-              "paymentPeriod": "atOnce",
-              "installmentPeriod":0,
-              "paymentAlreadyDone": 0,
-              "paymentStatus": "unpaid",
-              "progress": 0,
-            },
+                "isRevenue": true,
+                "price": 1500,
+                "hasTax": false,
+                "taxPercentage": 5,
+                "hasFee": false,
+                "fee": 0,
+                "paymentMethod": "",
+                "paymentPeriod": "atOnce",
+                "installmentPeriod": 0,
+                "paymentAlreadyDone": 0,
+                "paymentStatus": "paid",
+                "progress": 0
+            }
         }
     ]
 }
