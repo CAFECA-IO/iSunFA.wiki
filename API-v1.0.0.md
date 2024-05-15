@@ -1,4 +1,4 @@
-## API code
+*## API code
 API code example : `A011001 `
 
 The initial letter 'A' indicates that the API is located in a folder whose name begins with 'A'. Following this, the first two digits '01' specify the API's position in a sequence of folders, suggesting that it is the first folder starting with 'A'. The third digit '1' denotes the API's position within a subsequence of folders inside the initial folder starting with 'A', indicating it is in the first subfolder. Lastly, the final three digits '001' represent the API's sequence number within the subfolder, meaning it is the first API listed there. 
@@ -51,10 +51,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [L011001](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
 - [O011001](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
 - ~[O011002](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
-- [P010001](#listpayment) - `GET /company/:companyId/payment` - `ISFMK00036`
-- [P010002](#createpayment) - `POST /company/:companyId/payment` - `ISFMK00036`, `ISFMK00053`
-- [P011001](#getPaymentById) - `GET /company/:companyId/payment/:paymentId` - `ISFMK00036`
-- [P011002](#deletePaymentById) - `DELETE /company/:companyId/payment/:paymentId` - `ISFMK00036`
+- [P010001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`
+- [P010002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`
+- [P011001](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`
+- [P011002](#deleteCardById) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
@@ -1468,6 +1468,206 @@ StartAndEndDateType
 }
 ```
 
+# listCompanies
+- description: list all companies
+- request url
+```typescript
+GET /company
+```
+### Request Example
+
+```typescript
+GET /company
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Company[]  | response data             |
+
+#### Company
+
+| name        | type   | description         |
+| ----------- | ------ | ------------------- |
+| id          | string | company's id        |
+| name        | string | company's name      |
+| code        | string | company's code      |
+| regional    | string | company's regional  |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "List successfully",
+    "payload": [
+        {
+          "id":"1",
+          "name": "Baifa",
+          "code":"123",
+          "regional":"Taiwan",
+        },
+        {
+          "id":"2",
+          "name": "iSunFA",
+          "code":"168",
+          "regional":"Taiwan",
+        }
+    ],
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getCompanyById
+- description: get company by id
+## Request
+### Request url
+```typescript
+GET /company/:companyId
+```
+### Request Example
+
+```typescript
+GET /company/1
+```
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Company  | response data               |
+
+#### Company
+
+| name        | type   | description         |
+| ----------- | ------ | ------------------- |
+| id          | string | company's id        |
+| name        | string | company's name      |
+| code        | string | company's code      |
+| regional    | string | company's regional  |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Get successfully",
+    "payload": {
+        "id":"1",
+        "name": "Baifa",
+        "code":"123",
+        "regional":"Taiwan",
+    },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "422",
+    "message": "Invalid input parameter",
+    "payload": {}
+}
+```
+# createCompany
+- description: create company
+## Request
+### Request url
+```typescript
+POST /company
+```
+### Request Example
+
+```typescript
+POST /company
+
+const body = {
+  "name": "iSunFA",
+  "code": "168",
+  "regional": "Taiwan",
+}
+```
+
+### Body
+| name        | type   | description            |
+| ----------- | ------ | ---------------------- |
+| name        | string | company's name         |
+| code        | string | company's code         |
+| regional    | string | company's regional     |
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Company  | response data                |
+
+#### Company
+
+| name        | type   | description         |
+| ----------- | ------ | ------------------- |
+| id          | string | company's id        |
+| name        | string | company's name      |
+| code        | string | company's code      |
+| regional    | string | company's regional  |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Create successfully",
+    "payload": {
+        "id":"1",
+        "name": "iSunFA",
+        "code":"168",
+        "regional":"Taiwan",
+    },
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "422",
+    "message": "Invalid input parameter",
+    "payload": {}
+}
+```
+
 # listRoles
 - description: list all roles
 ## Request
@@ -2519,17 +2719,17 @@ PaymentType
 ```
 
 
-# listPayment
-- description: list all payment
+# listCard
+- description: list all card
 ## Request
 ### Request url
 ```typescript
-GET /company/:companyId/payment
+GET /company/:companyId/card
 ```
 ### Request Example
 
 ```typescript
-GET /company/1/payment
+GET /company/1/card
 ```
 ## Response
 
@@ -2542,19 +2742,19 @@ GET /company/1/payment
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | payment[]| response data                |
+| payload | card[]| response data                |
 
-#### payment
+#### card
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| id | string  | payment's id           |
-| type | string  | payment's type           |
-| no | string  | payment's number            |
+| id | string  | card's id           |
+| type | string  | card's type           |
+| no | string  | card's number            |
 | expireYear    | string  | expire year        |
 | expireMonth | string  | expire month        |
-| cvc | string  | payment's cvc       |
-| name | string  | payment name        |
+| cvc | string  | card's cvc       |
+| name | string  | card name        |
 
 ### Response Example
 - 成功的回傳
@@ -2563,7 +2763,7 @@ GET /company/1/payment
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "list all payments",
+    "message": "list all cards",
     "payload": [
         {
           "id":"1",
@@ -2597,20 +2797,20 @@ GET /company/1/payment
 }
 ```
 
-# getPaymentById
+# getCardById
 
-- description: get payment by id
+- description: get card by id
 
 ## Request
 ### Request url
 ```typescript
-GET /company/:companyId/payment/:id
+GET /company/:companyId/card/:id
 ```
 
 ### Request Example
 
 ```typescript
-GET /company/1/payment/1
+GET /company/1/card/1
 ```
 ## Response
 
@@ -2622,19 +2822,19 @@ GET /company/1/payment/1
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | payment  | response data                |
+| payload | card  | response data                |
 
-#### payment
+#### card
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| id | string  | payment's id           |
-| type | string  | payment's type           |
-| no | string  | payment's number            |
+| id | string  | card's id           |
+| type | string  | card's type           |
+| no | string  | card's number            |
 | expireYear    | string  | expire year        |
 | expireMonth | string  | expire month        |
-| cvc | string  | payment's cvc       |
-| name | string  | payment name        |
+| cvc | string  | card's cvc       |
+| name | string  | card name        |
 
 ### Response Example
 - 成功的回傳
@@ -2643,7 +2843,7 @@ GET /company/1/payment/1
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "get payment by id",
+    "message": "get card by id",
     "payload": {
           "id":"1",
           "type": "VISA",
@@ -2666,29 +2866,29 @@ GET /company/1/payment/1
 }
 ```
 
-# createPayment
+# createcard
 
-- description: create payment in ISF
+- description: create card in ISF
 
 ## Request
 ### Request url
 ```typescript
-POST /company/:companyId/payment
+POST /company/:companyId/card
 ```
 ### body
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
-| type | string | payment's type | true | - |
-| no | string | payment's number | true | - |
+| type | string | card's type | true | - |
+| no | string | card's number | true | - |
 | expireYear | string | expire year | true | - |
 | expireMonth | string | expire month | true | - |
-| cvc | string | payment's cvc | true | - |
-| name | string | payment name | true | - |
+| cvc | string | card's cvc | true | - |
+| name | string | card name | true | - |
 
 ### Request Example
 
 ```typescript
-POST /company/1/payment
+POST /company/1/card
 
 const body = {
         type: 'VISA',
@@ -2709,19 +2909,19 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | payment  | response data                |
+| payload | card  | response data                |
 
-#### payment
+#### card
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| id | string  | payment's id           |
-| type | string  | payment's type           |
-| no | string  | payment's number            |
+| id | string  | card's id           |
+| type | string  | card's type           |
+| no | string  | card's number            |
 | expireYear    | string  | expire year        |
 | expireMonth | string  | expire month        |
-| cvc | string  | payment's cvc       |
-| name | string  | payment name        |
+| cvc | string  | card's cvc       |
+| name | string  | card name        |
 
 ### Response Example
 - 成功的回傳
@@ -2730,7 +2930,7 @@ const body = {
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "create payment successfully",
+    "message": "create card successfully",
     "payload": {
           "id":"1",
           "type": "VISA",
@@ -2753,21 +2953,21 @@ const body = {
 }
 ```
 
-# deletePaymentById
+# deleteCardById
 
-- description: delete payment by id
+- description: delete card by id
 
 ## Request
 ### Request url
 
 ```typescript
-DELETE /company/:companyId/payment/:id
+DELETE /company/:companyId/card/:id
 ```
 
 ### Request Example
 
 ```typescript
-DELETE /company/1/payment/1
+DELETE /company/1/card/1
 ```
 
 ## Response
@@ -2780,19 +2980,19 @@ DELETE /company/1/payment/1
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | payment  | response data                |
+| payload | card  | response data                |
 
-#### payment
+#### card
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
-| id | string  | payment's id           |
-| type | string  | payment's type           |
-| no | string  | payment's number            |
+| id | string  | card's id           |
+| type | string  | card's type           |
+| no | string  | card's number            |
 | expireYear    | string  | expire year        |
 | expireMonth | string  | expire month        |
-| cvc | string  | payment's cvc       |
-| name | string  | payment name        |
+| cvc | string  | card's cvc       |
+| name | string  | card name        |
 
 ### Response Example
 - 成功的回傳
@@ -2801,7 +3001,7 @@ DELETE /company/1/payment/1
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "delete payment {id} sucessfully",
+    "message": "delete card {id} sucessfully",
     "payload": {
           "id":"1",
           "type": "VISA",
@@ -3671,9 +3871,9 @@ GET /company/1/subscribe
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
 | id | string  | subscription's id           |
-| entity | string  | entity's name           |
+| company | string  | company's name           |
 | plan | string  | subscription's plan           |
-| paymentId | string  | paymentId  for subscription   |
+| cardId | string  | cardId  for subscription   |
 | price | string  | subscription's price          |
 | autoRenew    | boolean  | autoRenew subscription    |
 | expireDate | string  | subscription's expire date        |
@@ -3690,9 +3890,9 @@ GET /company/1/subscribe
     "payload": [
         {
           "id":"1",
-          "entity": "mermer",
+          "company": "mermer",
           "plan": "pro",
-          "paymentId":"1",
+          "cardId":"1",
           "price": "USD 10",
           "autoRenew": true,
           "expireDate": "2024-01-01",
@@ -3725,7 +3925,7 @@ POST /company/:companyId/subscription
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | plan | string | subscription's plan | true | - |
-| paymentId | string | payment's id | true | - |
+| cardId | string | card's id | true | - |
 | autoRenewal | boolean | auto renew subscription | false | true |
 
 ### Request Example
@@ -3735,7 +3935,7 @@ POST /company/1/subscription
 
 const body = {
         plan: 'pro',
-        paymentId: '1',
+        cardId: '1',
         autoRenewal: true,
         }
 ```
@@ -3756,9 +3956,9 @@ const body = {
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
 | id | string  | subscription's id           |
-| entity | string  | entity's name           |
+| company | string  | company's name           |
 | plan | string  | subscription's plan           |
-| paymentId | string  | paymentId  for subscription   |
+| cardId | string  | cardId  for subscription   |
 | price | string  | subscription's price          |
 | autoRenew    | boolean  | autoRenew subscription    |
 | expireDate | string  | subscription's expire date        |
@@ -3774,9 +3974,9 @@ const body = {
     "message": "create subscription",
     "payload": {
           "id":"1",
-          "entity": "mermer",
+          "company": "mermer",
           "plan": "pro",
-          "paymentId":"1",
+          "cardId":"1",
           "price": "USD 10",
           "autoRenew": true,
           "expireDate": "2024-01-01",
@@ -3808,7 +4008,7 @@ PUT /company/:companyId/subscription/:id
 | name      | type    | description | required | default |
 | --------  | ------- | ----------- | -------- | ------- |
 | plan | string | subscription's plan | true | - |
-| paymentId | string | payment's id | true | - |
+| cardId | string | card's id | true | - |
 | autoRenewal | boolean | auto renew subscription | false | true |
 
 ### Request Example
@@ -3818,7 +4018,7 @@ POST /company/1/subscription/1
 
 const body = {
         plan: 'team',
-        paymentId: '1',
+        cardId: '1',
         autoRenewal: true,
         }
 ```
@@ -3839,9 +4039,9 @@ const body = {
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
 | id | string  | subscription's id           |
-| entity | string  | entity's name           |
+| company | string  | company's name           |
 | plan | string  | subscription's plan           |
-| paymentId | string  | paymentId  for subscription   |
+| cardId | string  | cardId  for subscription   |
 | price | string  | subscription's price          |
 | autoRenew    | boolean  | autoRenew subscription    |
 | expireDate | string  | subscription's expire date        |
@@ -3857,9 +4057,9 @@ const body = {
     "message": "update subscription",
     "payload": {
           "id":"1",
-          "entity": "mermer",
+          "company": "mermer",
           "plan": "team",
-          "paymentId":"1",
+          "cardId":"1",
           "price": "USD 10",
           "autoRenew": true,
           "expireDate": "2024-01-01",
@@ -3912,9 +4112,9 @@ DELETE /company/1/subscription/1
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
 | id | string  | subscription's id           |
-| entity | string  | entity's name           |
+| company | string  | company's name           |
 | plan | string  | subscription's plan           |
-| paymentId | string  | paymentId  for subscription   |
+| cardId | string  | cardId  for subscription   |
 | price | string  | subscription's price          |
 | autoRenew    | boolean  | autoRenew subscription    |
 | expireDate | string  | subscription's expire date        |
@@ -3930,9 +4130,9 @@ DELETE /company/1/subscription/1
     "message": "delete subscription",
     "payload": {
           "id":"1",
-          "entity": "mermer",
+          "company": "mermer",
           "plan": "team",
-          "paymentId":"1",
+          "cardId":"1",
           "price": "USD 10",
           "autoRenew": true,
           "expireDate": "2024-01-01",
@@ -8454,4 +8654,4 @@ GET /company/1/invoice/1/image
 
 # createAnalysisReportJson
 # getAnalysisReportJsonStatus
-# getAnalysisReportJsonResult
+# getAnalysisReportJsonResult*
