@@ -975,7 +975,7 @@ CompletePayment
 | paymentMethod     | string            | what method this payment will use to pay project `Transfer` |
 | paymentPeriod     | PaymentPeriodType | "adOnce" \| "installment"                                   |
 | installmentPeriod | number            | 分期付款的次數                                              | 
-| paymentStatus     | PaymentStatusType | 'paid' \| 'unpaid' \| 'partial'                             |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | alreadyPaidAmount | number            | how many money already paid                                 |
 
 time
@@ -1120,7 +1120,7 @@ CompletePayment
 | paymentMethod     | string            | what method this payment will use to pay project `Transfer` |
 | paymentPeriod     | PaymentPeriodType | "adOnce" \| "installment"                                   |
 | installmentPeriod | number            | 分期付款的次數                                              | 
-| paymentStatus     | PaymentStatusType | 'paid' \| 'unpaid' \| 'partial'                             |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | alreadyPaidAmount | number            | how many money already paid                                 |
 
 time
@@ -1396,7 +1396,7 @@ CompletePayment
 | paymentMethod     | string            | what method this payment will use to pay project `Transfer` |
 | paymentPeriod     | PaymentPeriodType | "adOnce" \| "installment"                                   |
 | installmentPeriod | number            | 分期付款的次數                                              | 
-| paymentStatus     | PaymentStatusType | 'paid' \| 'unpaid' \| 'partial'                             |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | alreadyPaidAmount | number            | how many money already paid                                 |
 
 time
@@ -2006,7 +2006,7 @@ GET /company/:companyId/journal/:journalId
 | paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
 | installmentPeriod  | number            | The number of installments for payment.                                                        |
 | paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | string            | The status of the payment.                                                                     |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
@@ -2153,9 +2153,9 @@ AccountVoucherMetaData
 |taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
 |fee| number | total fee(手續費) of the voucher|
 |paymentMethod | string | How the voucher will be paid|
-|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
+|paymentPeriod (enum)| PaymentPeriodType | 'atOnce' \| 'installment'|
 |installmentPeriod| number | 分期付款的期數|
-|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 |alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
@@ -4453,9 +4453,9 @@ AccountVoucherMetaData
 |taxPercentage| number | percentage to be tax, from 0 ~ 100 (float) |
 |fee| number | total fee(手續費) of the voucher|
 |paymentMethod | string | How the voucher will be paid|
-|paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
+|paymentPeriod (enum) | PaymentPeriodType | 'atOnce' \| 'installment'|
 |installmentPeriod| number | 分期付款的期數|
-|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 |alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
@@ -4602,10 +4602,10 @@ GET /company/1/voucher/1229001
 | hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
 | fee                | number            | The amount of the handling fee.                                                                |
 | paymentMethod      | string            | The method by which money is received or paid out.                                             |
-| paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| paymentPeriod      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
 | installmentPeriod  | number            | The number of installments for payment.                                                        |
 | paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | string            | The status of the payment.                                                                     |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
@@ -4735,10 +4735,10 @@ POST /company/:companyId/voucher
 | hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
 | fee                | number            | The amount of the handling fee.                                                                |
 | paymentMethod      | string            | The method by which money is received or paid out.                                             |
-| paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| paymentPeriod      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
 | installmentPeriod  | number            | The number of installments for payment.                                                        |
 | paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | string            | The status of the payment.                                                                     |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### Request Example
@@ -4952,7 +4952,7 @@ AccountVoucherMetaData
 |paymentMethod | string | How the voucher will be paid|
 |paymentPeriod | PaymentPeriodType | 'atOnce' \| 'installment'|
 |installmentPeriod| number | 分期付款的期數|
-|paymentStatus| PaymentStatusType | 'paid' \| 'unpaid' \| 'partial' |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 |alreadyPaidAmount | number | amount of number that already paid |
 
 AccountLineItem
@@ -7734,7 +7734,7 @@ GET /company/:companyId/journal
 | paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
 | installmentPeriod  | number            | The number of installments for payment.                                                        |
 | paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | string            | The status of the payment.                                                                     |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
@@ -8009,7 +8009,7 @@ POST /company/:companyId/journal
 | paymentPeriod      | PaymentPeriodType | The timing of payment, either at once (atOnce) or in installments (installment).               |
 | installmentPeriod  | number            | The number of installments for payment.                                                        |
 | paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | string            | The status of the payment.                                                                     |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
 | progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
