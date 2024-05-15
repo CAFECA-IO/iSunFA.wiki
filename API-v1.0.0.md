@@ -27,6 +27,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C032001](#uploadContractDocumentImage) - `POST /company/:companyId/contract/document/upload` - `ISFMK00016`
 - [C032002](#getContractOcrProcessingStatus) - `GET /company/:companyId/contract/document/:resultId/status/` - `ISFMK00016`
 - [C032003](#getContractOcrProcessedData) - `GET /company/:companyId/contract/document/:resultId/result` - `ISFMK00016`
+- [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
+- [C040002](#getcompanybyid) - `GET /company/:companyId`
+- [C040003](#createcompany) - `POST /company` - `ISFMK00004`
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
 - [E010002](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
