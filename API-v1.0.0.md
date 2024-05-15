@@ -4430,15 +4430,16 @@ GET /company/1/app/vouchers?page=1&limit=10
 | success | boolean             | true \| false                                         |
 | code    | string              | response code                                         |
 | message | string              | description of response data                          |
-| payload | AccountVoucher[] | voucher review               |
+| payload | IVoucher[] | voucher review               |
 
 AccountVoucher
 
 | name       | type                | description                                                                             |
 | ---------- | ------------------- |---------------------------------------------------------------------------------------- |                                                                
 | vouchIndex | string              | index of vouch                                                                          |
-| metaDatas |AccountVoucherMetaData[]
-| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher 
+| invoiceIndex | string | 可以到 invoice/:invoiceId/image取得圖片 |
+| metaDatas |AccountVoucherMetaData[]||
+| lineItem   | AccountLineItem\[\] | Line items of voucher, each line item represent each line in irl voucher  |
 
 
 AccountVoucherMetaData
