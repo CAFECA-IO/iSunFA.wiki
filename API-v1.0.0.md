@@ -67,6 +67,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
 - [P040001](#getProfitComparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
+- [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
 
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
 - [R010002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
@@ -8860,6 +8861,101 @@ GET `/company/1/profit_comparison?startDate=2024-03-01&endDate=2024-03-07`
             ],
           },
         ]
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "422",
+        "message": "Invalid input parameter",
+        "payload": {}
+    }
+    ```
+
+# getProjectProgress
+- description: This API provides the functionality to query projects within each progress status.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/project_progress`
+```
+### Query
+| name | type   | description                | required | default |
+| ---- | ------ | -------------------------- | -------- | ------- |
+| date | string | the date you want to query | yes      | -       |
+
+
+### Request Example
+- example
+```typescript
+GET `/company/1/project_progress?date=2024-03-01`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                  | description                  |
+| ------- | --------------------- | ---------------------------- |
+| powerby | string                | iSunFA v0.1.2+50             |
+| success | boolean               | true or false                |
+| code    | string                | response code                |
+| message | string                | description of response data |
+| payload | ProjectProgress \| {} | response data                |
+
+###  ProjectProgress
+| name     | type       | description                 |
+| -------- | ---------- | --------------------------- |
+| date     | date       | the date you  query         |
+| progress | Progress[] | each progress with projects |
+
+###  Progress
+| name     | type     | description               |
+| -------- | -------- | ------------------------- |
+| progress | string   | the progress status       |
+| project  | string[] | project names in an array |
+
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": true,
+        "code":  "200",
+        "message": "Get successfully",
+        "payload": {
+          "date": "2024-03-01",
+          "progress": [
+            {
+              "progress": "Designing",
+              "project": ["Project1", "Project2"],
+            },
+            {
+              "progress": "Beta Testing",
+              "project": ["Project3", "Project14", "Project5"],
+            },
+            {
+              "progress": "Develop",
+              "project": ["Project6", "Project7"],
+            },
+            {
+              "progress": "Sold",
+              "project": ["Project8", "Project9", "Project10"],
+            },
+            {
+              "progress": "Selling",
+              "project": ["Project11", "Project12"],
+            },
+            {
+              "progress": "Archived",
+              "project": ["Project13"],
+            },
+          ],
+        }
     }
     ```
 - 失敗的回傳
