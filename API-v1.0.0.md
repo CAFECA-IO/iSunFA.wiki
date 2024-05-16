@@ -66,6 +66,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
 - [P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
+- [P040001](#getProfitComparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
 
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
 - [R010002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
@@ -8657,4 +8658,218 @@ GET /company/1/invoice/1/image
 
 # createAnalysisReportJson
 # getAnalysisReportJsonStatus
-# getAnalysisReportJsonResult*
+# getAnalysisReportJsonResult
+
+# getProfitComparison
+- description: This API provides the functionality to query income, expenses and profit of each project within the designed period.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/profit_comparison`
+```
+### Query
+| name      | type   | description                                   | required | default |
+| --------- | ------ | --------------------------------------------- | -------- | ------- |
+| startDate | string | the start date of the period                  | yes      | -       |
+| endDate   | string | the end date of the period                    | yes      | -       |
+| page      | string | which page of projects you want to get        | no       | 1       |
+| limit     | string | how many projects you want to get in one page | no       | 10      |
+
+
+### Request Example
+- example
+```typescript
+GET `/company/1/profit_comparison?startDate=2024-03-01&endDate=2024-03-07`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFA v0.1.2+50 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | ProfitComparison[] \| {}    | array of response data |
+
+###  ProfitComparison
+| name   | type     | description                       |
+| ------ | -------- | --------------------------------- |
+| name   | string   | the name of the project           |
+| profit | Profit[] | the profit info within the period |
+
+###  Profit
+| name     | type   | description                  |
+| -------- | ------ | ---------------------------- |
+| income   | number | the income within the date   |
+| expenses | number | the expenses within the date |
+| date     | date   | the date within the period   |
+| profit   | number | the profit within the date   |
+
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": true,
+        "code":  "200",
+        "message": "Get successfully",
+        "payload": [
+          {
+            "name": "iSunFA",
+            "profit": [
+              {
+                "income": 70000,
+                "expenses": 50000,
+                "date": "2024-03-01",
+                "profit": 20000,
+              },
+              {
+                "income": 200000,
+                "expenses": 130000,
+                "date": "2024-03-02",
+                "profit": 70000,
+              },
+              {
+                "income": 30000,
+                "expenses": 20000,
+                "date": "2024-03-03",
+                "profit": 10000,
+              },
+              {
+                "income": 10000,
+                "expenses": 5000,
+                "date": "2024-03-04",
+                "profit": 5000,
+              },
+              {
+                "income": 5000,
+                "expenses": 3000,
+                "date": "2024-03-05",
+                "profit": 2000,
+              },
+              {
+                "income": 10000,
+                "expenses": 8000,
+                "date": "2024-03-06",
+                "profit": 2000,
+              },
+              {
+                "income": 20000,
+                "expenses": 15000,
+                "date": "2024-03-07",
+                "profit": 5000,
+              },
+            ],
+          },
+          {
+            "name": "BAIFA",
+            "profit": [
+              {
+                "income": 70000,
+                "expenses": 40000,
+                "date": "2024-03-01",
+                "profit": 30000,
+              },
+              {
+                "income": 200000,
+                "expenses": 150000,
+                "date": "2024-03-02",
+                "profit": 50000,
+              },
+              {
+                "income": 30000,
+                "expenses": 10000,
+                "date": "2024-03-03",
+                "profit": 20000,
+              },
+              {
+                "income": 10000,
+                "expenses": 8000,
+                "date": "2024-03-04",
+                "profit": 2000,
+              },
+              {
+                "income": 5000,
+                "expenses": 4000,
+                "date": "2024-03-05",
+                "profit": 1000,
+              },
+              {
+                "income": 10000,
+                "expenses": 7000,
+                "date": "2024-03-06",
+                "profit": 3000,
+              },
+              {
+                "income": 21000,
+                "expenses": 15000,
+                "date": "2024-03-07",
+                "profit": 6000,
+              },
+            ],
+          },
+          {
+            "name": "iSunOne",
+            "profit": [
+              {
+                "income": 71000,
+                "expenses": 50000,
+                "date": "2024-03-01",
+                "profit": 21000,
+              },
+              {
+                "income": 250000,
+                "expenses": 130000,
+                "date": "2024-03-02",
+                "profit": 120000,
+              },
+              {
+                "income": 40000,
+                "expenses": 20000,
+                "date": "2024-03-03",
+                "profit": 20000,
+              },
+              {
+                "income": 20000,
+                "expenses": 5000,
+                "date": "2024-03-04",
+                "profit": 15000,
+              },
+              {
+                "income": 6000,
+                "expenses": 3000,
+                "date": "2024-03-05",
+                "profit": 3000,
+              },
+              {
+                "income": 10000,
+                "expenses": 9000,
+                "date": "2024-03-06",
+                "profit": 1000,
+              },
+              {
+                "income": 30000,
+                "expenses": 15000,
+                "date": "2024-03-07",
+                "profit": 15000,
+              },
+            ],
+          },
+        ]
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "422",
+        "message": "Invalid input parameter",
+        "payload": {}
+    }
+    ```
