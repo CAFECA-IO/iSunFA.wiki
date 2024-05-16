@@ -4994,10 +4994,10 @@ POST /company/:companyId/voucher
 | paymentReason    | string    | The reason for the payment.                          |
 | description      | string    | A description of the transaction.                    |
 | venderOrSupplier | string    | The name of the vendor or supplier involved.         |
-| projectId        | string    | The identifier for the project.                      |
-| project          | string    | The name of the project.                             |
-| contractId       | string    | The unique identifier for the contract.              |
-| contract         | string    | The name or title of the contract.                   |
+| projectId        | string\|不用提供    | The identifier for the project.                      |
+| project          | string\|不用提供    | The name of the project.                             |
+| contractId       | string \|不用提供   | The unique identifier for the contract.              |
+| contract         | string \|不用提供   | The name or title of the contract.                   |
 | payment          | Payment   | A object containing payment details.                 |
 
 ### Payment
