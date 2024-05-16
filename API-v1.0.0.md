@@ -2170,10 +2170,10 @@ GET /company/:companyId/journal/:journalId
 | tokenId       | string            | Identifier for the specific token.                  |
 | voucherIndex  | string            | Index of the voucher within a collection or series. |
 | invoiceIndex  | string            | Index of the invoice associated with the voucher.   |
-| metadatas     | VoucherMetaData[] | Array of metadata associated with the voucher.      |
+| metadatas     | IVoucherMetaData[] | Array of metadata associated with the voucher.      |
 | lineItems     | LineItem[]        | Array of line items detailed in the voucher.        |
 
-### VoucherMetaData
+### IVoucherMetaData
 | name        | type        | description                                      |
 | ----------- | ----------- | ------------------------------------------------ |
 | date        | number      | The date of the voucher.                         |
@@ -8010,10 +8010,10 @@ GET /company/:companyId/journal
 | tokenId       | string            | Identifier for the specific token.                  |
 | voucherIndex  | string            | Index of the voucher within a collection or series. |
 | invoiceIndex  | string            | Index of the invoice associated with the voucher.   |
-| metadatas     | VoucherMetaData[] | Array of metadata associated with the voucher.      |
+| metadatas     | IVoucherMetaData[] | Array of metadata associated with the voucher.      |
 | lineItems     | LineItem[]        | Array of line items detailed in the voucher.        |
 
-### VoucherMetaData
+### IVoucherMetaData
 | name        | type        | description                                      |
 | ----------- | ----------- | ------------------------------------------------ |
 | date        | number      | The date of the voucher.                         |
@@ -8208,7 +8208,7 @@ POST /company/:companyId/journal
 | ------------- | ----------------- | --------------------------------------------------- |
 | voucherIndex  | string            | Index of the voucher within a collection or series. |
 | invoiceIndex  | string            | Index of the invoice associated with the voucher.   |
-| metadatas     | VoucherMetaData[] | Array of metadata associated with the voucher. (ref. response data type)|
+| metadatas     | IVoucherMetaData[] | Array of metadata associated with the voucher. (ref. response data type)|
 | lineItems     | LineItem[]        | Array of line items detailed in the voucher. (ref. response data type)       |
 
 ## Request Example
@@ -8285,10 +8285,10 @@ POST /company/:companyId/journal
 | tokenId       | string            | Identifier for the specific token.                  |
 | voucherIndex  | string            | Index of the voucher within a collection or series. |
 | invoiceIndex  | string            | Index of the invoice associated with the voucher.   |
-| metadatas     | VoucherMetaData[] | Array of metadata associated with the voucher.      |
+| metadatas     | IVoucherMetaData[] | Array of metadata associated with the voucher.      |
 | lineItems     | LineItem[]        | Array of line items detailed in the voucher.        |
 
-### VoucherMetaData
+### IVoucherMetaData
 | name        | type        | description                                      |
 | ----------- | ----------- | ------------------------------------------------ |
 | date        | number      | The date of the voucher.                         |
