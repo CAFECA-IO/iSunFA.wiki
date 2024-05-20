@@ -8723,7 +8723,7 @@ GET `/company/:companyId/profit_comparison`
 ### Request Example
 - example
 ```typescript
-GET `/company/1/profit_comparison?startDate=2024-03-01&endDate=2024-03-07`
+GET `/company/1/profit_comparison?startDate=2024-04-01&endDate=2024-05-01`
 ```
 
 ## Response
@@ -8736,174 +8736,56 @@ GET `/company/1/profit_comparison?startDate=2024-03-01&endDate=2024-03-07`
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | ProfitComparison[] \| {}    | array of response data |
+| payload  | ProfitComparison \| {}    | response data |
 
 ###  ProfitComparison
-| name   | type     | description                       |
-| ------ | -------- | --------------------------------- |
-| name   | string   | the name of the project           |
-| profit | Profit[] | the profit info within the period |
+| name        | type            | description                   |
+| ----------- | --------------- | ----------------------------- |
+| startDate   | date            | the start date of the period  |
+| endDate     | date            | the end date of the period    |
+| comparisons | ProfitProject[] | each project info in an array |
 
-###  Profit
-| name     | type   | description                  |
-| -------- | ------ | ---------------------------- |
-| income   | number | the income within the date   |
-| expenses | number | the expenses within the date |
-| date     | date   | the date within the period   |
-| profit   | number | the profit within the date   |
+###  ProfitProject
+| name        | type   | description                  |
+| projectName | string | project name                 |
+| ----------- | ------ | ---------------------------- |
+| income      | number | the income within the date   |
+| expenses    | number | the expenses within the date |
+| profit      | number | the profit within the date   |
 
 
 ### Response Example
 - 成功的回傳
     ```json
     {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "Get successfully",
-        "payload": [
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Get successfully",
+      "payload": {
+        "startDate": "2024-04-01",
+        "endDate": "2024-05-01",
+        "comparisons": [
           {
-            "name": "iSunFA",
-            "profit": [
-              {
-                "income": 70000,
-                "expenses": 50000,
-                "date": "2024-03-01",
-                "profit": 20000,
-              },
-              {
-                "income": 200000,
-                "expenses": 130000,
-                "date": "2024-03-02",
-                "profit": 70000,
-              },
-              {
-                "income": 30000,
-                "expenses": 20000,
-                "date": "2024-03-03",
-                "profit": 10000,
-              },
-              {
-                "income": 10000,
-                "expenses": 5000,
-                "date": "2024-03-04",
-                "profit": 5000,
-              },
-              {
-                "income": 5000,
-                "expenses": 3000,
-                "date": "2024-03-05",
-                "profit": 2000,
-              },
-              {
-                "income": 10000,
-                "expenses": 8000,
-                "date": "2024-03-06",
-                "profit": 2000,
-              },
-              {
-                "income": 20000,
-                "expenses": 15000,
-                "date": "2024-03-07",
-                "profit": 5000,
-              },
-            ],
+            "projectName": "iSunFA",
+            "income": 170000,
+            "expenses": 150000,
+            "profit": 20000,
           },
           {
-            "name": "BAIFA",
-            "profit": [
-              {
-                "income": 70000,
-                "expenses": 40000,
-                "date": "2024-03-01",
-                "profit": 30000,
-              },
-              {
-                "income": 200000,
-                "expenses": 150000,
-                "date": "2024-03-02",
-                "profit": 50000,
-              },
-              {
-                "income": 30000,
-                "expenses": 10000,
-                "date": "2024-03-03",
-                "profit": 20000,
-              },
-              {
-                "income": 10000,
-                "expenses": 8000,
-                "date": "2024-03-04",
-                "profit": 2000,
-              },
-              {
-                "income": 5000,
-                "expenses": 4000,
-                "date": "2024-03-05",
-                "profit": 1000,
-              },
-              {
-                "income": 10000,
-                "expenses": 7000,
-                "date": "2024-03-06",
-                "profit": 3000,
-              },
-              {
-                "income": 21000,
-                "expenses": 15000,
-                "date": "2024-03-07",
-                "profit": 6000,
-              },
-            ],
+            "projectName": "BAIFA",
+            "income": 2000000,
+            "expenses": 1500000,
+            "profit": 500000,
           },
           {
-            "name": "iSunOne",
-            "profit": [
-              {
-                "income": 71000,
-                "expenses": 50000,
-                "date": "2024-03-01",
-                "profit": 21000,
-              },
-              {
-                "income": 250000,
-                "expenses": 130000,
-                "date": "2024-03-02",
-                "profit": 120000,
-              },
-              {
-                "income": 40000,
-                "expenses": 20000,
-                "date": "2024-03-03",
-                "profit": 20000,
-              },
-              {
-                "income": 20000,
-                "expenses": 5000,
-                "date": "2024-03-04",
-                "profit": 15000,
-              },
-              {
-                "income": 6000,
-                "expenses": 3000,
-                "date": "2024-03-05",
-                "profit": 3000,
-              },
-              {
-                "income": 10000,
-                "expenses": 9000,
-                "date": "2024-03-06",
-                "profit": 1000,
-              },
-              {
-                "income": 30000,
-                "expenses": 15000,
-                "date": "2024-03-07",
-                "profit": 15000,
-              },
-            ],
+            "projectName": "iSunOne",
+            "income": 250000,
+            "expenses": 80000,
+            "profit": 170000,
           },
-        ]
+        ],
+      };
     }
     ```
 - 失敗的回傳
