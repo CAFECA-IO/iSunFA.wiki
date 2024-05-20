@@ -68,7 +68,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P030001](#getPeriodProfitTrend) - `GET /company/:companyId/profit_trend` - `ISFMK00006 左下角`
 - [P040001](#getProfitComparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
-- [P030001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`
+- [P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
 - [R010002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
 - [R011001](#getFinancialReportJsonStatus) - `GET /company/:companyId/report_financial/:reportId/status`
@@ -4572,10 +4572,10 @@ GET `/company/1/profit_trend?period=week`
 ### ProfitPercent
 | name     | type   | description                  |
 | -------- | ------ | ---------------------------- |
-| income   | number | the income within the date   |
-| expenses | number | the expenses within the date |
+| income   | number | % of the income within the date   |
+| expenses | number | % of the expenses within the date |
 | date | date | the date within the period |
-| profit | number | the profit within the date |
+| profit | number | % of the profit within the date |
 
 ### Response Example
 - 成功的回傳
@@ -8956,6 +8956,111 @@ GET `/company/1/project_progress?date=2024-03-01`
             },
           ],
         }
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "422",
+        "message": "Invalid input parameter",
+        "payload": {}
+    }
+    ```
+
+# getPeriodProfitValue
+- description: This API provides the functionality to query total income, expenses and profit within the designed period.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/profit_value`
+```
+### Query
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| period | string | the period displayed | no       | week     |
+
+
+### Request Example
+- example
+```typescript
+GET `/company/1/profit_value?period=week`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFA v0.1.2+50 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | ProfitValue[] \| null    | array of response data |
+
+### ProfitValue
+| name     | type   | description                  |
+| -------- | ------ | ---------------------------- |
+| income   | number | the income within the date   |
+| expenses | number | the expenses within the date |
+| date | date | the date within the period |
+| profit | number | the profit within the date |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": true,
+        "code":  "200",
+        "message": "Get successfully",
+        "payload": [
+            {
+                "date": "2024-03-01",
+                "income": 70000,
+                "expenses": 50000,
+                "profit": 20000
+            },
+            {
+                "date": "2024-03-02",
+                "income": 200000,
+                "expenses": 130000,
+                "profit": 70000
+            },
+            {
+                "date": "2024-03-03",
+                "income": 30000,
+                "expenses": 20000,
+                "profit": 10000
+            },
+            {
+                "date": "2024-03-04",
+                "income": 10000,
+                "expenses": 5000,
+                "profit": 5000
+            },
+            {
+                "date": "2024-03-05",
+                "income": 5000,
+                "expenses": 3000,
+                "profit": 2000
+            },
+            {
+                "date": "2024-03-06",
+                "income": 10000,
+                "expenses": 8000,
+                "profit": 2000
+            },
+            {
+                "date": "2024-03-07",
+                "income": 20000,
+                "expenses": 15000,
+                "profit": 5000
+            },
+        ]
     }
     ```
 - 失敗的回傳
