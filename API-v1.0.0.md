@@ -8747,8 +8747,8 @@ GET `/company/1/profit_comparison?startDate=2024-04-01&endDate=2024-05-01`
 
 ###  ProfitProject
 | name        | type   | description                  |
-| projectName | string | project name                 |
 | ----------- | ------ | ---------------------------- |
+| projectName | string | project name                 |
 | income      | number | the income within the date   |
 | expenses    | number | the expenses within the date |
 | profit      | number | the profit within the date   |
@@ -8785,7 +8785,7 @@ GET `/company/1/profit_comparison?startDate=2024-04-01&endDate=2024-05-01`
             "profit": 170000,
           },
         ],
-      };
+      },
     }
     ```
 - 失敗的回傳
