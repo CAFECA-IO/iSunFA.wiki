@@ -65,10 +65,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
 - [P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
 - [P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
-- [P030001](#getPeriodProfit) - `GET /company/:companyId/profit` - `ISFMK00006`
+- [P030001](#getPeriodProfitTrend) - `GET /company/:companyId/profit_trend` - `ISFMK00006 左下角`
 - [P040001](#getProfitComparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
-
+- [P030001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
 - [R010002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
 - [R011001](#getFinancialReportJsonStatus) - `GET /company/:companyId/report_financial/:reportId/status`
@@ -4538,12 +4538,12 @@ GET `/audit_report?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sear
     }
     ```
 
-# getPeriodProfit
-- description: This API provides the functionality to query total income, expenses and profit within the designed period.
+# getPeriodProfitTrend
+- description: This API provides the functionality to query % of total income, expenses and profit within the designed period.
 ## Request
 ### Request url
 ```typescript
-GET `/company/:companyId/profit`
+GET `/company/:companyId/profit_trend`
 ```
 ### Query
 | name   | type   | description          | required | default |
@@ -4554,7 +4554,7 @@ GET `/company/:companyId/profit`
 ### Request Example
 - example
 ```typescript
-GET `/company/1/profit?period=week`
+GET `/company/1/profit_trend?period=week`
 ```
 
 ## Response
@@ -4567,9 +4567,9 @@ GET `/company/1/profit?period=week`
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | response data[] \| null    | array of response data |
+| payload  | ProfitPercent[] \| null    | array of response data |
 
-### Response data
+### ProfitPercent
 | name     | type   | description                  |
 | -------- | ------ | ---------------------------- |
 | income   | number | the income within the date   |
@@ -4588,45 +4588,45 @@ GET `/company/1/profit?period=week`
         "payload": [
             {
                 "date": "2024-03-01",
-                "income": 70000,
-                "expenses": 50000,
-                "profit": 20000
+                "income": 0.7000,
+                "expenses": 0.5000,
+                "profit": 0.2000
             },
             {
                 "date": "2024-03-02",
-                "income": 200000,
-                "expenses": 130000,
-                "profit": 70000
+                "income": 0.2000,
+                "expenses": 0.1300,
+                "profit": 0.0700
             },
             {
                 "date": "2024-03-03",
-                "income": 30000,
-                "expenses": 20000,
-                "profit": 10000
+                "income": 0.3000,
+                "expenses": 0.2000,
+                "profit": 0.1000
             },
             {
                 "date": "2024-03-04",
-                "income": 10000,
-                "expenses": 5000,
-                "profit": 5000
+                "income": 0.1000,
+                "expenses": 0.0500,
+                "profit": 0.0500
             },
             {
                 "date": "2024-03-05",
-                "income": 5000,
-                "expenses": 3000,
-                "profit": 2000
+                "income": 0.0500,
+                "expenses": 0.0300,
+                "profit": 0.0200
             },
             {
                 "date": "2024-03-06",
-                "income": 10000,
-                "expenses": 8000,
-                "profit": 2000
+                "income": 0.1000,
+                "expenses": 0.0800,
+                "profit": 0.0200
             },
             {
                 "date": "2024-03-07",
-                "income": 20000,
-                "expenses": 15000,
-                "profit": 5000
+                "income": 0.2000,
+                "expenses": 0.1500,
+                "profit": 0.0500
             },
         ]
     }
