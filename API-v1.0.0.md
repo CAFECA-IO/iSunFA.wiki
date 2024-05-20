@@ -7306,15 +7306,46 @@ const body = {
 
 ### Response Parameters
 
-| name    | type   | description                                                            |
-| ------- | ------ | ---------------------------------------------------------------------- |
-| payload | string | Returns 'Success!' if sign-in is successful, otherwise returns 'error' |
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | user || {}         | response data or {}          |
+
+### user
+| name         | type   | description                         |
+| ------------ | ------ | ----------------------------------- |
+| id           | string | the unique identifier for the user  |
+| name         | string | the user's name                     |
+| fullName     | string | the user's full name (optional)     |
+| email        | string | the user's email address (optional) |
+| phone        | string | the user's phone number (optional)  |
+| credentialId | string | the credential ID                   |
+| publicKey    | string | the public key                      |
+| algorithm    | string | the encryption algorithm used       |
+| imageId      | string | avatar of the user                  |
 
 ### Response Example
-- Successful Response
+  - 成功的回傳
     ```json
     {
-        "payload": "Success!"
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Get User sucessfully",
+      "payload": 
+        {
+          "id": "1",
+          "name": "John",
+          "fullName": "John Doe",
+          "email": "john@mermer.cc",
+          "phone": "12345678",
+          "credentialId": "1",
+          "publicKey": "public-key",
+          "algorithm": "ES256"
+        },
     }
     ```
 - Unsuccessful Response
@@ -7357,30 +7388,46 @@ const body = {
 
 ### Response Parameters
 
-| name    | type          | description                                                                    |
-| ------- | ------------- | ------------------------------------------------------------------------------ |
-| payload | object / null | user authentication information on successful registration, or null on failure |
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | user || {}         | response data or {}          |
+
+### user
+| name         | type   | description                         |
+| ------------ | ------ | ----------------------------------- |
+| id           | string | the unique identifier for the user  |
+| name         | string | the user's name                     |
+| fullName     | string | the user's full name (optional)     |
+| email        | string | the user's email address (optional) |
+| phone        | string | the user's phone number (optional)  |
+| credentialId | string | the credential ID                   |
+| publicKey    | string | the public key                      |
+| algorithm    | string | the encryption algorithm used       |
+| imageId      | string | avatar of the user                  |
 
 ### Response Example
-- Successful Response
+  - 成功的回傳
     ```json
     {
-        "payload": {
-          "username": "Arnaud",
-          "credential": {
-              "id": "3924HhJdJMy_svnUowT8eoXrOOO6NLP8SK85q2RPxdU",
-              "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEgyYqQmUAmDn9J7dR5xl-HlyAA0R2XV5sgQRnSGXbLt_xCrEdD1IVvvkyTmRD16y9p3C2O4PTZ0OF_ZYD2JgTVA==",
-              "algorithm": "ES256"
-          },
-          "authenticator": {
-              ...
-              "name": "Windows Hello",
-              "icon_dark": "https://webauthn.passwordless.id/authenticators/08987058-cadc-4b81-b6e1-30de50dcbe96-dark.png",
-              "icon_light": "https://webauthn.passwordless.id/authenticators/08987058-cadc-4b81-b6e1-30de50dcbe96-light.png",
-              "synced": true
-          },
-          ...
-        }
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Get User sucessfully",
+      "payload": 
+        {
+          "id": "1",
+          "name": "John",
+          "fullName": "John Doe",
+          "email": "john@mermer.cc",
+          "phone": "12345678",
+          "credentialId": "1",
+          "publicKey": "public-key",
+          "algorithm": "ES256"
+        },
     }
     ```
 - Unsuccessful Response
@@ -7443,15 +7490,15 @@ GET `/user/1`
 
 ### Response Parameters
 
-| name     | type      | description |
-| -------- | --------- | ----------- |
-| powerby  | string    | iSunFA v0.1.2+50 |
-| success  | boolean   | true or false |
-| code     | string    | response code |
-| message  | string    | description of response data |
-| payload  | response data \| {}    | response data or {} |
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | user || {}         | response data or {}          |
 
-### Response data
+### user
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
 | id           | string | the unique identifier for the user  |
@@ -7459,11 +7506,10 @@ GET `/user/1`
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
 | phone        | string | the user's phone number (optional)  |
-| kycStatus    | string | the user's KYC status (optional)    |
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
-| imageId      | string | the user's imageId                  |
+| imageId      | string | avatar of the user                  |
 
 ### Response Example
   - 成功的回傳
@@ -7480,7 +7526,6 @@ GET `/user/1`
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
-          "kycStatus": "verified",
           "credentialId": "1",
           "publicKey": "public-key",
           "algorithm": "ES256"
@@ -7525,9 +7570,9 @@ DELETE `/user/1`
 | success | boolean             | true or false                |
 | code    | string              | response code                |
 | message | string              | description of response data |
-| payload | response data \| {} | response data or {}          |
+| payload | user || {}         | response data or {}          |
 
-### Response data
+### user
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
 | id           | string | the unique identifier for the user  |
@@ -7535,10 +7580,10 @@ DELETE `/user/1`
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
 | phone        | string | the user's phone number (optional)  |
-| kycStatus    | string | the user's KYC status (optional)    |
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
+| imageId      | string | avatar of the user                  |
 
 ### Response Example
   - 成功的回傳
@@ -7555,7 +7600,6 @@ DELETE `/user/1`
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
-          "kycStatus": "verified",
           "credentialId": "1",
           "publicKey": "public-key",
           "algorithm": "ES256"
@@ -7592,7 +7636,7 @@ PUT `/user/:userId`
 | fullName    | string | full name of the user           |
 | email       | string | email of the user               |
 | phone       | string | phone of the user               |
-| imageId.    | string | imageId of the user             |
+| imageId     | string | imageId of the user             |
 
 ### Request Example
 ```typescript
@@ -7617,9 +7661,9 @@ const body = {
 | success | boolean             | true or false                |
 | code    | string              | response code                |
 | message | string              | description of response data |
-| payload | response data \| {} | response data or {}          |
+| payload | user || {}         | response data or {}          |
 
-### Response data
+### user
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
 | id           | string | the unique identifier for the user  |
@@ -7627,10 +7671,10 @@ const body = {
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
 | phone        | string | the user's phone number (optional)  |
-| kycStatus    | string | the user's KYC status (optional)    |
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
+| imageId      | string | avatar of the user                  |
 
 ### Response Example
   - 成功的回傳
@@ -7647,7 +7691,6 @@ const body = {
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
-          "kycStatus": "verified",
           "credentialId": "1",
           "publicKey": "public-key",
           "algorithm": "ES256"
