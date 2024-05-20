@@ -69,6 +69,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P040001](#getProfitComparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
 - [P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`
+- [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
 - [R010002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
 - [R011001](#getFinancialReportJsonStatus) - `GET /company/:companyId/report_financial/:reportId/status`
@@ -8996,6 +8997,66 @@ GET `/company/1/profit_value?period=week`
         "success": false,
         "code":  "422",
         "message": "Invalid input parameter",
+        "payload": {}
+    }
+    ```
+
+# getProfitInsight
+- description: This API provides the functionality to query overview of total profit growth rate, ROI of top project, numbers of projects which are going to be online.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/profit_insight`
+```
+
+### Request Example
+- example
+```typescript
+GET `/company/1/profit_insight`
+```
+
+## Response
+
+### Response Parameters
+
+| name     | type      | description |
+| -------- | --------- | ----------- |
+| powerby  | string    | iSunFA v0.1.2+50 |
+| success  | boolean   | true or false |
+| code     | string    | response code |
+| message  | string    | description of response data |
+| payload  | ProfitInsight \| {}    | response data |
+
+###  ProfitInsight
+| name             | type   | description                                                          |
+| ---------------- | ------ | -------------------------------------------------------------------- |
+| profitGrowthRate | number | total profit growth rate of all projects compared to previous day    |
+| topProjectRoi    | number | highest ROI among all the projects                                   |
+| preLaunchProject | number | numbers of projects which are going to be online(progress: develope) |
+
+### Response Example
+- 成功的回傳
+    ```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Get successfully",
+      "payload": {
+        "profitGrowthRate": -0.1000,
+        "topProjectRoi": 0.3000,
+        "preLaunchProject": 5,
+      },
+    }
+    ```
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "405",
+        "message": "Method not allowed",
         "payload": {}
     }
     ```
