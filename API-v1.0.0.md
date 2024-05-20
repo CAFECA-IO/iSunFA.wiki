@@ -8876,7 +8876,7 @@ GET `/company/1/profit_comparison?startDate=2024-03-01&endDate=2024-03-07`
     ```
 
 # getProjectProgress
-- description: This API provides the functionality to query projects within each progress status.
+- description: This API provides the functionality to query numbers of how many projects within each progress status.
 ## Request
 ### Request url
 ```typescript
@@ -8910,13 +8910,13 @@ GET `/company/1/project_progress?date=2024-03-01`
 | name     | type       | description                 |
 | -------- | ---------- | --------------------------- |
 | date     | date       | the date you  query         |
-| progress | Progress[] | each progress with projects |
+| progress | Progress[] | each progress with numbers of how many projects |
 
 ###  Progress
 | name     | type     | description               |
 | -------- | -------- | ------------------------- |
 | progress | string   | the progress status       |
-| project  | string[] | project names in an array |
+| projectNum  | number | numbers of how many projects |
 
 
 ### Response Example
@@ -8932,27 +8932,27 @@ GET `/company/1/project_progress?date=2024-03-01`
           "progress": [
             {
               "progress": "Designing",
-              "project": ["Project1", "Project2"],
+              "projectNum": 2,
             },
             {
               "progress": "Beta Testing",
-              "project": ["Project3", "Project14", "Project5"],
+              "projectNum": 3,
             },
             {
               "progress": "Develop",
-              "project": ["Project6", "Project7"],
+              "projectNum": 2,
             },
             {
               "progress": "Sold",
-              "project": ["Project8", "Project9", "Project10"],
+              "projectNum": 3,
             },
             {
               "progress": "Selling",
-              "project": ["Project11", "Project12"],
+              "projectNum": 2,
             },
             {
               "progress": "Archived",
-              "project": ["Project13"],
+              "projectNum": 1,
             },
           ],
         }
