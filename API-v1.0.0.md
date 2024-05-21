@@ -8706,7 +8706,7 @@ GET /company/1/invoice/1/image
 # getAnalysisReportJsonResult
 
 # getProfitComparison
-- description: This API provides the functionality to query income, expenses and profit of each project within the designed period.
+- description: This API provides the functionality to query income, expenses of each project within the designed period.
 ## Request
 ### Request url
 ```typescript
@@ -8737,23 +8737,17 @@ GET `/company/1/profit_comparison?startDate=2024-04-01&endDate=2024-05-01`
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | ProfitComparison \| {}    | response data |
+| payload  | ProjectROIComparisonChartDataWithPaginationAndDate \| {}    | response data |
 
-###  ProfitComparison
-| name        | type            | description                   |
-| ----------- | --------------- | ----------------------------- |
-| startDate   | date            | the start date of the period  |
-| endDate     | date            | the end date of the period    |
-| comparisons | ProfitProject[] | each project info in an array |
-
-###  ProfitProject
-| name        | type   | description                  |
-| ----------- | ------ | ---------------------------- |
-| projectName | string | project name                 |
-| income      | number | the income within the date   |
-| expenses    | number | the expenses within the date |
-| profit      | number | the profit within the date   |
-
+###  ProjectROIComparisonChartDataWithPaginationAndDate
+| name        | type            | description                                     |
+| ----------- | --------------- | ----------------------------------------------- |
+| startDate   | date            | the start date of the period                    |
+| endDate     | date            | the end date of the period                      |
+| currentPage | number          | current page                                    |
+| totalPages  | number          | total pages                                     |
+| categories  | string[]        | all names of the projects                       |
+| series      | number[][]      | income, expenses of each project in two array   |
 
 ### Response Example
 - 成功的回傳
@@ -8766,25 +8760,18 @@ GET `/company/1/profit_comparison?startDate=2024-04-01&endDate=2024-05-01`
       "payload": {
         "startDate": "2024-04-01",
         "endDate": "2024-05-01",
-        "comparisons": [
-          {
-            "projectName": "iSunFA",
-            "income": 170000,
-            "expenses": 150000,
-            "profit": 20000,
-          },
-          {
-            "projectName": "BAIFA",
-            "income": 2000000,
-            "expenses": 1500000,
-            "profit": 500000,
-          },
-          {
-            "projectName": "iSunOne",
-            "income": 250000,
-            "expenses": 80000,
-            "profit": 170000,
-          },
+        "currentPage": 1,
+        "totalPages": 5,
+        "categories": [
+          "iSunFA", "BAIFA", "iSunOne", "TideBit", "ProjectE", "ProjectF", "ProjectG", "ProjectH", "ProjectI", "ProjectJ"
+         ],
+        "series": [
+          [
+           170000, 2000000, 250000, 170000, 2000000, 250000, 170000, 2000000, 250000, 170000
+          ],
+          [
+           150000, 1500000, 80000, 150000, 1500000, 80000, 150000, 1500000, 80000, 150000
+          ],
         ],
       },
     }
