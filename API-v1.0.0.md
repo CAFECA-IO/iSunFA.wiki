@@ -8850,20 +8850,14 @@ GET `/company/1/project_progress?date=2024-03-01`
 | success | boolean               | true or false                |
 | code    | string                | response code                |
 | message | string                | description of response data |
-| payload | ProjectProgress \| {} | response data                |
+| payload | ProjectProgressChartData \| {} | response data                |
 
-###  ProjectProgress
+###  ProjectProgressChartData
 | name     | type       | description                 |
 | -------- | ---------- | --------------------------- |
-| date     | date       | the date you  query         |
-| progress | Progress[] | each progress with numbers of how many projects |
-
-###  Progress
-| name     | type     | description               |
-| -------- | -------- | ------------------------- |
-| progress | string   | the progress status       |
-| projectNum  | number | numbers of how many projects |
-
+| date     | number       | timestamp, the date you  query         |
+| categories | string[] | progress status array |
+| series | object[] | contain name and array data of how many projects corresponding to each progress  |
 
 ### Response Example
 - 成功的回傳
@@ -8874,33 +8868,14 @@ GET `/company/1/project_progress?date=2024-03-01`
         "code":  "200",
         "message": "Get successfully",
         "payload": {
-          "date": "2024-03-01",
-          "progress": [
+          "date": 1711929600,
+          "categories": [ "Designing", "Beta Testing", "Develop", "Sold", "Selling", "Archived" ],
+          "series": [
             {
-              "progress": "Designing",
-              "projectNum": 2,
-            },
-            {
-              "progress": "Beta Testing",
-              "projectNum": 3,
-            },
-            {
-              "progress": "Develop",
-              "projectNum": 2,
-            },
-            {
-              "progress": "Sold",
-              "projectNum": 3,
-            },
-            {
-              "progress": "Selling",
-              "projectNum": 2,
-            },
-            {
-              "progress": "Archived",
-              "projectNum": 1,
-            },
-          ],
+              "name": "Projects",
+              "data": [ 2, 3, 2, 3, 2, 1 ]
+            }
+          ]
         }
     }
     ```
