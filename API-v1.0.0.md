@@ -9030,7 +9030,7 @@ GET `/company/1/profit_insight`
 ###  ProfitInsight
 | name             | type   | description                                                          |
 | ---------------- | ------ | -------------------------------------------------------------------- |
-| profitGrowthRate | number | total profit growth rate of all projects compared to previous day    |
+| profitChange | number | total profit growth rate of all projects compared to previous day    |
 | topProjectRoi    | number | highest ROI among all the projects                                   |
 | preLaunchProject | number | numbers of projects which are going to be online(progress: develope) |
 
@@ -9043,7 +9043,7 @@ GET `/company/1/profit_insight`
       "code":  "200",
       "message": "Get successfully",
       "payload": {
-        "profitGrowthRate": -0.1000,
+        "profitChange": -0.1000,
         "topProjectRoi": 0.3000,
         "preLaunchProject": 5,
       },
