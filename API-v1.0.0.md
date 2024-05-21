@@ -8713,12 +8713,12 @@ GET /company/1/invoice/1/image
 GET `/company/:companyId/profit_comparison`
 ```
 ### Query
-| name      | type   | description                                   | required | default |
-| --------- | ------ | --------------------------------------------- | -------- | ------- |
-| startDate | string | the start date of the period                  | yes      | -       |
-| endDate   | string | the end date of the period                    | yes      | -       |
-| page      | string | which page of projects you want to get        | no       | 1       |
-| limit     | string | how many projects you want to get in one page | no       | 10      |
+| name             | type   | description                                   | required | default |
+| -----------------| ------ | --------------------------------------------- | -------- | ------- |
+| startDate        | string | the start date of the period                  | yes      | -       |
+| endDate          | string | the end date of the period                    | yes      | -       |
+| currentPage      | string | which page of projects you want to get        | no       | 1       |
+| itemsPerPage     | string | how many projects you want to get in one page | no       | 10      |
 
 
 ### Request Example
@@ -8737,13 +8737,13 @@ GET `/company/1/profit_comparison?startDate=2024-04-01&endDate=2024-05-01`
 | success  | boolean   | true or false |
 | code     | string    | response code |
 | message  | string    | description of response data |
-| payload  | ProjectROIComparisonChartDataWithPaginationAndDate \| {}    | response data |
+| payload  | ProjectROIComparisonChartDataWithPagination \| {}    | response data |
 
 ###  ProjectROIComparisonChartDataWithPaginationAndDate
 | name        | type            | description                                     |
 | ----------- | --------------- | ----------------------------------------------- |
-| startDate   | date            | the start date of the period                    |
-| endDate     | date            | the end date of the period                      |
+| startDate   | number            | timestamp, the start date of the period                    |
+| endDate     | number            | timestamp, the end date of the period                      |
 | currentPage | number          | current page                                    |
 | totalPages  | number          | total pages                                     |
 | categories  | string[]        | all names of the projects                       |
@@ -8758,10 +8758,10 @@ GET `/company/1/profit_comparison?startDate=2024-04-01&endDate=2024-05-01`
       "code":  "200",
       "message": "Get successfully",
       "payload": {
-        "startDate": "2024-04-01",
-        "endDate": "2024-05-01",
+        "startDate": 1711929600,
+        "endDate": 1714521600,
         "currentPage": 1,
-        "totalPages": 5,
+        "totalPages": 1,
         "categories": [
           "iSunFA", "BAIFA", "iSunOne", "TideBit", "ProjectE", "ProjectF", "ProjectG", "ProjectH", "ProjectI", "ProjectJ"
          ],
