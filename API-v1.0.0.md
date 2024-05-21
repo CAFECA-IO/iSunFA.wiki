@@ -52,8 +52,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
 - [L010001](#listAllLineItems) - `GET /company/:companyId/line_items`
 - [L011001](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
-- [O011001](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
-- ~[O011002](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
+- [O011001](#createOCRAnalyzingProcess) - `GET /company/:companyId/ocr`
+- [O011002](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
+- ~[O011003](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
 - [P010001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`
 - [P010002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`
 - [P011001](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`
@@ -2474,18 +2475,22 @@ The body of the response will be the binary data of the image.
 ### Response Example
 The response will be the image file itself, not a JSON object.
 
-# createInvoice
+# createOCRAnalyzingProcess
 
 - description: 
-	- Post an invoice image, will return a list of OCR `resultId` and `status` of OCR analyzed. 
-	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. If `status` is inProgress, Front end user need to renew status from `/invoice/:invoiceId/status` .
-	- If return result `status` is alreadyUpload,  Front end user can get result json from `/invoice/:invoiceId`
+	- Post an image or muitiple images in formData (all image need to use the key "image" and append to formData), will return a list of OCR `resultId` and `status` of OCR analyzed. 
+	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. Neet to check process status in `/ocr/:resultId/status`, and get result from `/ocr/:resultId`
+	- If return result `status` is alreadyUpload,  Front end user can get result json from `/ocr/:resultId`
+        - by calling this api, db will generate an row of "ocr", it contain imageUrl that can retrive uploaded image
+        - by calling this api, journal will be created in database
+        - for now, this api only work for "invoice", can't be used on contract
+
 
 ## Request
 
 ### Request url
 ```
-POST /company/:companyId/invoice
+POST /company/:companyId/ocr
 ```
 ### Body
 
@@ -2497,20 +2502,13 @@ formData內包含
 
 | name     | type     | description                              | require | default |
 | -------- | -------- | ---------------------------------------- | ------- | ------- |
-| invoices | File\[\] | An array of Invoice To be analyze by ocr | true    | -       |
-| project  | string   | project的名稱，這個是為了讓IInvoice interface有統一性，可以由前端輸入預設值就好 | true | - |
-| projectId  | string   | project的Id，這個是為了讓IInvoice interface有統一性，可以由前端輸入預設值就好 | true | - |
-| contract  | string   | project的名稱，這個是為了讓IInvoice interface有統一性，可以由前端輸入預設值就好 | true | - |
-| contractId  | string   | project的名稱，這個是為了讓IInvoice interface有統一性，可以由前端輸入預設值就好 | true | - |
+| image | File\[\] | An array of Image To be analyze by ocr (請所有的image在formData的key都是"image", 或著直接上傳一個array) | true    | -       |
+
 ### Request Example
 ```ts
   const formData = new FormData()
-  formData.append('image', 圖片) // 這邊放要上傳的array的image
-  formData.append('project', "Project名稱");
-  formData.append('projectId', "projectId");
-  formData.append('contract', "contract名稱");
-  formData.append('contractId', "contractId");
-  // send the file to your server and return
+  formData.append('image', [圖片1, 圖片2])
+
   // the URL of the uploaded image in the response
   const response = await fetch('/invoice', {
     method: 'POST',
@@ -2542,16 +2540,40 @@ AccountResultStatus`
 
 ```json
 {
-  "powerby": "iSunFA v1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "Created successfully",
-  "payload": [
-    {
-      "resultId": "f182420a62",
-      "status": "inProgress"
-    }
-  ]
+    "powerby": "iSunFA v0.1.4+4",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": [
+        {
+            "resultId": "b6e8a6c6e7",
+            "status": "inProgress"
+        },
+        {
+            "resultId": "81d677209c",
+            "status": "inProgress"
+        }
+    ]
+}
+```
+
+如果上傳的invoice還存在AICH 則是alreadyUploaded
+```json
+{
+    "powerby": "iSunFA v0.1.4+4",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": [
+        {
+            "resultId": "b6e8a6c6e7",
+            "status": "alreadyUpload"
+        },
+        {
+            "resultId": "81d677209c",
+            "status": "alreadyUpload"
+        }
+    ]
 }
 ```
 
@@ -2561,8 +2583,19 @@ AccountResultStatus`
 {
   "powerby": "iSunFA v1.0.0",
   "success": false,
-  "code":  "422",
+  "code":  "422ISF0000",
   "message": "Invalid input formdata image",
+  "payload": {}
+}
+```
+
+如果出現像是下面的 **Bad gateway** 的話則是AICH的問題
+```json
+{
+  "powerby": "iSunFA v1.0.0",
+  "success": false,
+  "code":  "502ISF0001",
+  "message": "Bad gateway connect AICH failed",
   "payload": {}
 }
 ```
