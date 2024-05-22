@@ -97,6 +97,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 `
 - [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 `
 - [S050001](#signOut) - `POST /sign-out`
+- [S060001](#selectCompany) - `PUT /company/:companyId/select` - `ISFMK00004`
 - [U010001](#getAllUsers) - `GET /user`
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`
@@ -7503,6 +7504,57 @@ POST `/sign-out`
     }
     ```
 
+# selectCompany
+- description: This API provides the functionality to select a company.
+## Request
+### Request URL
+```typescript
+PUT `/company/:companyId/select`
+```
+### Query
+| name      | type   | description              | required | default |
+| --------- | ------ | ------------------------ | -------- | ------- |
+| companyId | string | specific company number  | yes      | -       |
+
+### Request Example
+```typescript
+PUT `/company/1/select`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | companyId           | response data or {}          |
+
+### Response Example
+  - 成功的回傳
+    ```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Select Company sucessfully",
+      "payload": "1"
+    }
+    ```
+- 失敗的回傳
+    ```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+    }
+    ```
+
 # getAnUser
 - description: This API provides the functionality to get an user.
 ## Request
@@ -7570,10 +7622,10 @@ GET `/user/1`
   ```json
   {
     "powerby": "iSunFA v0.1.2+50",
-    "success": false,
-    "code":  "500",
-    "message": error.message,
-    "payload": {}
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
   }
   ```
 
@@ -7644,10 +7696,10 @@ DELETE `/user/1`
   ```json
   {
     "powerby": "iSunFA v0.1.2+50",
-    "success": false,
-    "code":  "500",
-    "message": error.message,
-    "payload": {}
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
   }
   ```
 
@@ -7735,10 +7787,10 @@ const body = {
   ```json
   {
     "powerby": "iSunFA v0.1.2+50",
-    "success": false,
-    "code":  "500",
-    "message": error.message,
-    "payload": {}
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
   }
   ```
 
@@ -7902,8 +7954,8 @@ GET /company/1/project/3
 {
   "powerby": "iSunFA v0.1.2+50",
   "success": false,
-  "code": "400",
-  "message": error.message,
+  "code": "404",
+  "message": "Resource not found",
   "payload": {} 
 }
 ```
@@ -7987,8 +8039,8 @@ const body = {
 {
   "powerby": "iSunFA v0.1.2+50",
   "success": false,
-  "code": "400",
-  "message": error.message,
+  "code": "404",
+  "message": "Resource not found",
   "payload": {} 
 }
 ```
@@ -8053,8 +8105,8 @@ DELETE /company/1/project/3
 {
   "powerby": "iSunFA v0.1.2+50",
   "success": false,
-  "code": "400",
-  "message": error.message,
+  "code": "404",
+  "message": "Resource not found",
   "payload": {} 
 }
 ```
