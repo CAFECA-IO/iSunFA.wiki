@@ -87,6 +87,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R031002](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
 - [R031003](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
 
+- [R040001](#getReportGenerated) - `GET /company/:companyId/report_generated` - `ISFMK00066`
+
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
 - [S011001](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
@@ -9193,6 +9195,130 @@ GET `/company/1/profit_insight`
     }
     ```
 - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "405",
+        "message": "Method not allowed",
+        "payload": {}
+    }
+    ```
+
+# getReportGenerated
+- description: This API provides the functionality to get all generated reports.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/report_generated`
+```
+
+### Request Example
+```typescript
+GET `/company/1/report_generated`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                        | description                           |
+| ------- | --------------------------- | ------------------------------------- |
+| powerby | string                      | iSunFA v0.1.2+50                      |
+| success | boolean                     | true or false                         |
+| code    | string                      | response code                         |
+| message | string                      | description of the request            |
+| payload | GeneratedReportItem[] \| {} | array of generated reports info or {} |
+
+### GeneratedReportItem
+| name                   | type                                                | description                                                                                       |
+| ---------------------- | --------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| id                     | string                                              | Unique identifier for the report item.                                                            |
+| name                   | string                                              | Name of the report.                                                                               |
+| createdTimestamp       | number                                              | Timestamp of when the report was created.                                                         |
+| period                 | { startTimestamp: number; endTimestamp: number; }   | Time period that the report covers.                                                               |
+| reportType             | string                                              | Type of the financial report.(balance_sheet, comprehensive_income_statement, cash_flow_statement) |
+| project                | { id: string; name: string; code: string; } \| null | Information about the project associated with the report, if applicable.                          |
+| reportLinkId           | string                                              | Identifier for the report link.                                                                   |
+| downloadLink           | string                                              | URL to download the report.                                                                       |
+| blockchainExplorerLink | string                                              | Link to the blockchain explorer for the report evidence.                                          |
+| evidenceId             | string                                              | Identifier for the evidence associated with the report.                                           |
+
+### Response Example
+  - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": 
+        [
+          {
+            "id": "olszjd",
+            "name": "Balance Sheet-20240423-1",
+            "createdTimestamp": 1713815673,
+            "period": { "startTimestamp": 1715616000, "endTimestamp": 1718208000 },
+            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+            "project": null,
+            "downloadLink": "https://BFample.com/download/report.pdf",
+            "reportType": "balance_sheet",
+            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+          },
+          {
+            "id": "y11ggs",
+            "name": "Cash Flow Statement-20240420-1",
+            "createdTimestamp": 1713543101,
+            "period": { "startTimestamp": 1715529600, "endTimestamp": 1718121600 },
+            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+            "project": { "id": "hnhirr", "name": "TideBit", "code": "TB" },
+            "downloadLink": "https://BFample.com/download/report.pdf",
+            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+            "reportType": "cash_flow_statement",
+            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+          },
+          {
+            "id": "uiz7oa",
+            "name": "Balance Sheet-20240427-1",
+            "createdTimestamp": 1714220640,
+            "period": { "startTimestamp": 1715443200, "endTimestamp": 1718035200 },
+            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+            "project": { "id": "25ptrg", "name": "iSunFA", "code": "IS" },
+            "downloadLink": "https://BFample.com/download/report.pdf",
+            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+            "reportType": "balance_sheet",
+            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+          },
+          {
+            "id": "6pa0sq",
+            "name": "Comprehensive Income Statement-20240422-1",
+            "createdTimestamp": 1713755682,
+            "period": { "startTimestamp": 1715356800, "endTimestamp": 1717948800 },
+            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+            "project": null,
+            "downloadLink": "https://BFample.com/download/report.pdf",
+            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000011111111111111111111111117",
+            "reportType": "comprehensive_income_statement",
+            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
+          },
+          {
+            "id": "c353qc",
+            "name": "Balance Sheet-20240429-1",
+            "createdTimestamp": 1714331987,
+            "period": { "startTimestamp": 1715270400, "endTimestamp": 1717862400 },
+            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
+            "project": { "id": "3xza6b", "name": "BAIFA", "code": "BF" },
+            "downloadLink": "https://BFample.com/download/report.pdf",
+            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
+            "reportType": "balance_sheet",
+            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
+          }
+        ]
+    }
+    ```
+  - 失敗的回傳
 
     ```json
     {
