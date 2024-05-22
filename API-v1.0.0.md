@@ -102,7 +102,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`
 - [U011003](#deleteAnUser) - `DELETE /user/:userId`
-- [U020001] (#getUnprocessJournal) - `GET /unprocess_journal`
+- [U020001](#getUnprocessJournal) - `GET /unprocess_journal`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
