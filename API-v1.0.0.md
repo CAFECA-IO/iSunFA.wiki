@@ -56,6 +56,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
 - [L010001](#listAllLineItems) - `GET /company/:companyId/line_items`
 - [L011001](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`
+
+- [L020001](#getLaborCostChart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
+
 - [O011001](#createOCRAnalyzingProcess) - `GET /company/:companyId/ocr`
 - [O011002](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
 - ~[O011003](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
@@ -9432,6 +9435,80 @@ GET `/company/1/report_pending`
             "reportType": "balance_sheet"
           }
         ]
+    }
+    ```
+  - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "405",
+        "message": "Method not allowed",
+        "payload": {}
+    }
+    ```
+
+# getLaborCostChart
+- description: This API provides the functionality to get data about labor cost chart.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/labor_cost_chart`
+```
+
+### Request Example
+```typescript
+GET `/company/1/labor_cost_chart`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                     | description                           |
+| ------- | ------------------------ | ------------------------------------- |
+| powerby | string                   | iSunFA v0.1.2+50                      |
+| success | boolean                  | true or false                         |
+| code    | string                   | response code                         |
+| message | string                   | description of the request            |
+| payload | LaborCostChartData \| {} | object of labor cost chart data or {} |
+
+### LaborCostChartData
+| Name       | Type     | Description                                                                                                               |
+| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| date       | number   | The date for the labor cost data, typically represented as a timestamp.                                                   |
+| categories | string[] | An array of categories for all onboarding projects.                                                                       |
+| series     | number[] | An array of numerical values, each representing the percentage of labor costs for each project among all active projects. |
+
+
+### Response Example
+  - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": {
+          "date": 1716357605,
+          "categories": [
+            "Project A",
+            "Project B",
+            "Project C",
+            "Project D",
+            "Project E",
+            "Project F"
+          ],
+          "series": [
+            10,
+            20,
+            30,
+            5,
+            15,
+            20
+          ]
+        }
     }
     ```
   - 失敗的回傳
