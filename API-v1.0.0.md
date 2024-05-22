@@ -30,6 +30,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
 - [C040002](#getcompanybyid) - `GET /company/:companyId`
 - [C040003](#createcompany) - `POST /company` - `ISFMK00004`
+- [C050001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`
+- [C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`
+- [C050003](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`
+- [C060001](#deleteCardById) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
 - [E010002](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
@@ -55,10 +59,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [O011001](#createOCRAnalyzingProcess) - `GET /company/:companyId/ocr`
 - [O011002](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
 - ~[O011003](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
-- [P010001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`
-- [P010002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`
-- [P011001](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`
-- [P011002](#deleteCardById) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
