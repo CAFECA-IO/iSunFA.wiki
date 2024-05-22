@@ -9477,7 +9477,8 @@ GET `/company/1/labor_cost_chart`
 ### LaborCostChartData
 | Name       | Type     | Description                                                                                                               |
 | ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| date       | number   | The date for the labor cost data, typically represented as a timestamp.                                                   |
+| startDate  | number   | The start date for the labor cost data, typically represented as a timestamp.                                             |
+| endDate    | number   | The end date for the labor cost data, typically represented as a timestamp.                                               |
 | categories | string[] | An array of categories for all onboarding projects.                                                                       |
 | series     | number[] | An array of numerical values, each representing the percentage of labor costs for each project among all active projects. |
 
@@ -9491,7 +9492,8 @@ GET `/company/1/labor_cost_chart`
         "code":  "200",
         "message": "request successful",
         "payload": {
-          "date": 1716357605,
+          "startDate": 1711929600,
+          "endDate": 1714521600,
           "categories": [
             "Project A",
             "Project B",
