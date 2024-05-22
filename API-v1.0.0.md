@@ -7834,21 +7834,25 @@ GET `/company/1/unprocess_journal`
 ### IUnprocessedJournal
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the **journal** |
+| id           | number | the unique identifier for the **journal** |
+| aichResultId | string | for asking result |
 | imageName   | string | the  name  of image (contain File extension)     |
 | imageUrl     | string | the url for frontend to show image    |
 | imageSize   | number | the size of image, which is base on **kilibytes** |
 | progress.  | number | 0~100 Interger, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success|
 |status| ProgressStatus |the status of OCR anlyzing| 
+|createdAt| int | timestamp in second  |
 
 ```ts
 export interface IUnprocessedJournal {
-  id: string;
+  id: number;
+  aichResultId: string;
   imageName: string;
   imageUrl: string;
   imageSize: number;
-  progress: number; // 0 ~ 100
+  progress: number; // 0 ~ 100 Int
   status: ProgressStatus;
+  createdAt: number;
 }
 ```
 
@@ -7857,26 +7861,30 @@ export interface IUnprocessedJournal {
   - 成功的回傳
 ```json
 {
-    "powerby": "iSunFA v0.1.4+5",
+    "powerby": "iSunFA v0.1.4+9",
     "success": true,
     "code": "200ISF0002",
     "message": "Get successfully",
     "payload": [
         {
             "id": 10,
+            "aichResultId": "b6e8a6c6e7",
             "imageName": "fe5777f95525b34467b76dc06.jpg",
             "imageUrl": "/api/v1/company/invoice/fe5777f95525b34467b76dc06.jpg/image",
             "imageSize": 487.0341796875,
-            "progress": 1,
-            "status": "inProgress"
+            "progress": 99,
+            "status": "systemError",
+            "createdAt": 1716344188
         },
         {
             "id": 11,
+            "aichResultId": "81d677209c",
             "imageName": "fe5777f95525b34467b76dc07.jpg",
             "imageUrl": "/api/v1/company/invoice/fe5777f95525b34467b76dc07.jpg/image",
             "imageSize": 289.8408203125,
-            "progress": 1,
-            "status": "inProgress"
+            "progress": 99,
+            "status": "llmError",
+            "createdAt": 1716344188
         }
     ]
 }
