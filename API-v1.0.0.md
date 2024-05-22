@@ -46,6 +46,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [I011002](#getAnInvoiceStatus) - `GET /company/:companyId/invoice/:invoiceId/status`
 - [I011003](#getAnInvoiceImage) - `GET /company/:companyId/invoice/:invoiceId/image` - `ISFMK00015, ISFMK00024`
 
+- [I020001](#getIncomeExpenseTrendChart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
+
 - ~[J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035`~ 
 - ~[J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/status/:resultId` - `ISFMK00015` `ISFMK00035`~
 - [J010001](#getAllJournals) - `GET /company/:companyId/journal` - `ISFMK00038` 
@@ -69,10 +71,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
 - [P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
 - [P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
-- [P030001](#getPeriodProfitTrend) - `GET /company/:companyId/profit_trend` - `ISFMK00006 左下角`
+- ~[P030001](#getPeriodProfitTrend) - `GET /company/:companyId/profit_trend` - `ISFMK00006 左下角`~
 - [P040001](#getProfitComparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
-- [P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`
+- ~[P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
 - [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
 - [R010002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
@@ -9509,6 +9511,210 @@ GET `/company/1/labor_cost_chart`
             5,
             15,
             20
+          ]
+        }
+    }
+    ```
+  - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "405",
+        "message": "Method not allowed",
+        "payload": {}
+    }
+    ```
+
+# getIncomeExpenseTrendChart
+- description: This API provides the functionality to query % and value of total income, expenses and profit within the designated period.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/income_expense_trend`
+```
+### Query
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| period | string | the period displayed | no       | week    |
+
+### Request Example
+```typescript
+GET `/company/1/income_expense_trend?period=week`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                              | description                                     |
+| ------- | --------------------------------- | ----------------------------------------------- |
+| powerby | string                            | iSunFA v0.1.2+50                                |
+| success | boolean                           | true or false                                   |
+| code    | string                            | response code                                   |
+| message | string                            | description of the request                      |
+| payload | IncomeExpenseTrendChartData \| {} | object of income expense trend chart data or {} |
+
+### IncomeExpenseTrendChartData
+| name        | type                                                                   | description                                                                                                                                                                                    |
+| ----------- | ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| categories  | string[]                                                               | An array of date in designated period used in the chart.                                                                                                                                       |
+| series      | { name: string; data: number[]; }[]                                    | An array of objects, with percentage data related to designated period separately in income, expense, and profit                                                                               |
+| annotations | { name: string; data: { percentage: number; absolute: number; }[]; }[] | An array of objects for annotations, each with a name(income, expense, and profit) and a data array containing objects that provide both percentage and absolute values for designated period. |
+
+### Response Example
+  - 成功的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": true,
+        "code":  "200",
+        "message": "request successful",
+        "payload": {
+          "categories": [
+            "4/1",
+            "4/2",
+            "4/3",
+            "4/4",
+            "4/5",
+            "4/6",
+            "4/7"
+          ],
+          "series": [
+            {
+              "name": "Income",
+              "data": [
+                -10,
+                -5,
+                40,
+                35,
+                0,
+                49,
+                60
+              ]
+            },
+            {
+              "name": "Expense",
+              "data": [
+                20,
+                15,
+                30,
+                25,
+                10,
+                35,
+                50
+              ]
+            },
+            {
+              "name": "Profit Status",
+              "data": [
+                10,
+                55,
+                66,
+                2,
+                33,
+                31,
+                9
+              ]
+            }
+          ],
+          "annotations": [
+            {
+              "name": "Income",
+              "data": [
+                {
+                  "percentage": -10,
+                  "absolute": -1012
+                },
+                {
+                  "percentage": -5,
+                  "absolute": -523
+                },
+                {
+                  "percentage": 40,
+                  "absolute": 4078
+                },
+                {
+                  "percentage": 35,
+                  "absolute": 3523
+                },
+                {
+                  "percentage": 1,
+                  "absolute": 23
+                },
+                {
+                  "percentage": 49,
+                  "absolute": 4901
+                },
+                {
+                  "percentage": 60,
+                  "absolute": 6004
+                }
+              ]
+            },
+            {
+              "name": "Expense",
+              "data": [
+                {
+                  "percentage": 20,
+                  "absolute": 2045
+                },
+                {
+                  "percentage": 15,
+                  "absolute": 1523
+                },
+                {
+                  "percentage": 50,
+                  "absolute": 13098
+                },
+                {
+                  "percentage": 25,
+                  "absolute": 2502
+                },
+                {
+                  "percentage": 10,
+                  "absolute": 1034
+                },
+                {
+                  "percentage": 35,
+                  "absolute": 3512
+                },
+                {
+                  "percentage": 50,
+                  "absolute": 5001
+                }
+              ]
+            },
+            {
+              "name": "Profit Status",
+              "data": [
+                {
+                  "percentage": 10,
+                  "absolute": 1012
+                },
+                {
+                  "percentage": 55,
+                  "absolute": 5501
+                },
+                {
+                  "percentage": 66,
+                  "absolute": 6612
+                },
+                {
+                  "percentage": 2,
+                  "absolute": 245
+                },
+                {
+                  "percentage": 33,
+                  "absolute": 3312
+                },
+                {
+                  "percentage": 31,
+                  "absolute": 3123
+                }
+              ]
+            }
           ]
         }
     }
