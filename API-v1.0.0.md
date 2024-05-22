@@ -102,6 +102,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`
 - [U011003](#deleteAnUser) - `DELETE /user/:userId`
+- [U020001] (#getUnprocessJournal) - `GET /unprocess_journal`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
@@ -7793,6 +7794,101 @@ const body = {
   "payload": {} 
   }
   ```
+
+# getUnprocessJournal
+## description:
+- This API can return all Journal process that are not yet bond to certain invoice, which means it will return the journal that contain aichResultId, but have null value on "invoiceId" and "voucherId"
+- need to provide "companyId"
+
+- 
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/unprocess_journal`
+```
+### Query
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| companyId | string | specific company number, will be used on query to db | yes      | -       |
+
+### Request Example
+```typescript
+GET `/company/1/unprocess_journal`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | IUnprocessedJournal\[\]  | response data or \[\]          |
+
+### IUnprocessedJournal
+| name         | type   | description                         |
+| ------------ | ------ | ----------------------------------- |
+| id           | string | the unique identifier for the **journal** |
+| imageName   | string | the  name  of image (contain File extension)     |
+| imageUrl     | string | the url for frontend to show image    |
+| imageSize   | number | the size of image, which is base on **kilibytes** |
+| progress.  | number | 0~100 Interger, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success|
+|status| ProgressStatus |the status of OCR anlyzing| 
+
+```ts
+export interface IUnprocessedJournal {
+  id: string;
+  imageName: string;
+  imageUrl: string;
+  imageSize: number;
+  progress: number; // 0 ~ 100
+  status: ProgressStatus;
+}
+```
+
+
+### Response Example
+  - 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.4+5",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": [
+        {
+            "id": 10,
+            "imageName": "fe5777f95525b34467b76dc06.jpg",
+            "imageUrl": "/api/v1/company/invoice/fe5777f95525b34467b76dc06.jpg/image",
+            "imageSize": 487.0341796875,
+            "progress": 1,
+            "status": "inProgress"
+        },
+        {
+            "id": 11,
+            "imageName": "fe5777f95525b34467b76dc07.jpg",
+            "imageUrl": "/api/v1/company/invoice/fe5777f95525b34467b76dc07.jpg/image",
+            "imageSize": 289.8408203125,
+            "progress": 1,
+            "status": "inProgress"
+        }
+    ]
+}
+```
+- 失敗的回傳
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code": "500ISF0002",
+    "message": "Database create failed",
+    "payload": []
+  }
+  ```
+
 
 # getAProject
 - Description: Retrieve a project with the specified details including the project name, stage, and team members...
