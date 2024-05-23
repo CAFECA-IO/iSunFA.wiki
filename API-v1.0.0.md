@@ -62,8 +62,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [L020001](#getLaborCostChart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
 
 - [O011001](#createOCRAnalyzingProcess) - `GET /company/:companyId/ocr`
-- [O011002](#ocrcheckcurrentanalyzingprogressstatus) - `GET /company/:companyId/ocr/:resultId/process_statue`
-- ~[O011003](#ocrgetanalyzedresult) - `GET /company/:companyId/ocr/:resultId/result`~
+- [O011003](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
@@ -2610,67 +2609,7 @@ AccountResultStatus`
 }
 ```
 
-# ocrCheckCurrentAnalyzingProgressStatus
-
-> (This api need to and will be  migrate to microservice)
--  Description: Get current analyzing status of current result by giving `resultId` .
-
-## Request
-### Request url
-
-```
-GET /company/:companyId/ocr/:resultId/process_statue
-```
-
-### Param
-
-| name     | type   | description | require | default   |
-| -------- | ------ | ----------- | ------- | --------- |
-| resultId | string | resultId    | true    | undefined |
-
-### Request Example
-```
-GET /company/1/ocr/20240101-001-001/process_statue
-```
-
-## Response
-### Response Parameters
-
-| name    | type                  | description                         |
-| ------- | --------------------- | ----------------------------------- |
-| powerby | string                | ISunFa api 1.0.0                    |
-| success | boolean               | true \| false                       |
-| code    | string                | response code                       |
-| message | string                | description of response data        |
-| payload | ProgressStatus (enum) | "success" \| "inProgress"\| "notFound" \| "alreadyUpload" \| "invalidInput" \| "llmError" \| "systemError"|
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "OCR analyzing progress status of id:${resultId} return successfully",
-  "payload": "inProgress"
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": false,
-  "code":  "400",
-  "message": "Reason why request has failed",
-}
-```
-
-
-# ocrGetAnalyzedResult
+# getOCRResult
 
 >  (This api need to migrate to microservice)
 - Description Get Result of Invoice data processed by OCR recognition.
@@ -2678,7 +2617,7 @@ GET /company/1/ocr/20240101-001-001/process_statue
 ## Request
 ### Request url
 ```
-GET /company/:companyId/ocr/:resultId/result
+GET /company/:companyId/ocr/:resultId
 ```
 
 ### Param
