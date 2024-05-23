@@ -2536,7 +2536,7 @@ formData內包含
 | message | string           | description of response data                                                                              |
 | payload | IAccountResultStatus\[\] | Every image upload will return a set of id and result status |
 
-AccountResultStatus`
+AccountResultStatus
 
 | name    | type                                | description                                                        |
 | ------- | ----------------------------------- | ------------------------------------------------------------------ |
@@ -5088,7 +5088,7 @@ Body: JSON type
 ### ProgressStatus
 | name           | type   | description                                  |
 | -------------- | ------ | -------------------------------------------- |
-| ProgressStatus(enum) | string | 'success', 'inProgress', 'error', 'notFound' |
+| ProgressStatus(enum) | string | 'success', 'inProgress', 'notFound', 'alreadyUpload', 'invalidInput', 'llmError', 'systemError' |
 
 
 ### Response Example
@@ -8630,9 +8630,139 @@ POST /company/:companyId/journal
   "payload": {}
 }
 ```
+# createInvoice
+- description: Upload Invoice Data in `ISFMK00052`，body need to match `IInvoiceDataForSavingToDB` when POSTing. If journalId provided is null, which means User skip the invoice image upload, a new journal will be created, otherwise update the journal that was created when invoice image upload.
 
-# getAnInvoice
+## Request
+### Request url
+```
+POST /company/:companyId/invoice
+```
 
+### Body
+- just a single `IInvoiceDataForSavingToDB`
+
+#### IInvoiceDataForSavingToDB
+| name             | type      | description                                          |
+| ---------------- | --------- | ---------------------------------------------------- |
+| journalId        | number \| null   | The unique identifier for the journal that invoice belongs to, if "null", it will be consider as user skip OCR process and upload new journal by user input|
+| date             | number    | The timestamp representing the date and time. (second)    |
+| eventType        | EventType | The type of event ('income', 'payment', 'transfer'). |
+| paymentReason    | string    | The reason for the payment.                          |
+| description      | string    | A description of the transaction.                    |
+| vendorOrSupplier | string    | The name of the vendor or supplier involved.         |
+| projectId        | string \|null    | The identifier for the project.   (can be null )         |
+| project          | string  \|null    | The name of the project.   (can be null )         |
+| contractId       | string  \|null   | The unique identifier for the contract.   (can be null )          |
+| contract         | string  \|null   | The name or title of the contract.   (can be null )           |
+| payment          | Payment   | A object containing payment details.                 |
+
+#### Payment
+| name               | type              | description                                                                                    |
+| ------------------ | ----------------- | ---------------------------------------------------------------------------------------------- |
+| isRevenue          | boolean           | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price              | number            | The total amount of money involved in the transaction.                                         |
+| hasTax             | boolean           | Specifies whether the amount includes tax.                                                     |
+| taxPercentage      | number            | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
+| fee                | number            | The amount of the handling fee.                                                                |
+| paymentMethod      | string            | The method by which money is received or paid out.                                             |
+| paymentPeriod      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod  | number            | The number of installments for payment.                                                        |
+| paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
+| progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
+
+```ts
+export interface IInvoiceDataForSavingToDB {
+  journalId: number | null;
+  date: number; // timestamp, second
+  eventType: EventType;
+  paymentReason: string;
+  description: string;
+  vendorOrSupplier: string;
+  projectId: string | null;
+  project: string | null;
+  contractId: string | null;
+  contract: string | null;
+  payment: IPayment;
+}
+```
+
+### Body example
+```json
+{
+    "journalId": null,
+    "date": 1716365312079,
+    "eventType": "payment",
+    "paymentReason": "",
+    "description": "",
+    "vendorOrSupplier": "台灣陽光雲有限公司",
+    "payment": {
+        "isRevenue": true,
+        "price": 469920,
+        "hasTax": false,
+        "taxPercentage": 5,
+        "hasFee": true,
+        "fee": 235,
+        "paymentMethod": "",
+        "paymentPeriod": "atOnce",
+        "installmentPeriod": 0,
+        "paymentAlreadyDone": 469920,
+        "paymentStatus": "paid",
+        "progress": 1
+    }
+}
+
+### Response
+### Response Parameters
+
+| name    | type      | description                           |
+| ------- | --------- | ------------------------------------- |
+| powerby | string    | iSunFA v0.1.2+50                      |
+| success | boolean   | true or false                         |
+| code    | string    | response code                         |
+| message | string    | description the status of the request |
+| payload | IAccountResultStatus | a single   IAccountResultStatus       |
+
+
+### IAccountResultStatus
+| name     | type           | description                       |
+| -------- | -------------- | --------------------------------- |
+| resultId | string         | the id of the result              |
+| status   | ProgressStatus | the progress status of the result |
+
+### ProgressStatus
+| name           | type   | description                                  |
+| -------------- | ------ | -------------------------------------------- |
+| ProgressStatus(enum) | string | 'inProgress','alreadyUpload', 'invalidInput' |
+
+- 成功的回傳：
+```json
+{
+    "powerby": "iSunFA v0.1.4+9",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": {
+        "resultId": "3c0953f6ab",
+        "status": "inProgress"
+    }
+}
+```
+
+- 失敗的回傳：
+Due to the fact that aichResultId has `@unique` constrain, if same aichResultId was return from AICH, it will cause "Database create failed", and no data be created
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+10",
+    "success": false,
+    "code": "500ISF0002",
+    "message": "Database create failed",
+    "payload": {}
+}
+```
 ## Description
 Get an invoice data.
 
