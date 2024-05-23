@@ -3864,7 +3864,7 @@ Same as the POST response parameters.
 ```
 
 # askAiStatus
-- description: `GET voucher/status` now has been integrated into this api, by providing query of `aiApi=vouchers`, it will return IVoucherDataForSavingToDB
+- description: `GET voucher/status` now has been integrated into this api, by providing query of `aiApi=vouchers`, it will return ProgressStatus of voucher
 
 ## Request
 ### Request url
@@ -3926,11 +3926,114 @@ GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
     "payload": {}
 }
 ```
+# askAiResult
+- description: integrate `/voucher/:voucherId` into this api, by providing query of `aiApi=vouchers`, it will return IVoucherDataForSavingToDB
+
+## Request
+### Request url
+```typescript
+GET /company/:companyId/ask_ai/:resultId?aiApi=
+```
+
+### Params
+| name    | type    | description                  | required |
+| ------- | ------- | ---------------------------- | -------- |
+| resultId| string  | the id of the result         | true     |
+
+### Query 
+| name    | type    | description                  | required |
+| ------- | ------- | ---------------------------- | -------- |
+| aiApi. | string  | the api that will call AICH, use `vouchers` for voucher    | true     |
+
+### Request Example
+```
+GET /api/v1/company/:companyId/ask_ai/:resultId?aiApi=vouchers
+```
+
+### Response
+| name    | type                  | description                                   |
+| ------- | --------------------- | --------------------------------------------- |
+| powerby | string                | iSunFA v0.1.2+50                              |
+| success | boolean               | true or false                                 |
+| code    | string                | response code                                 |
+| message | string                | description the status of the request         |
+| payload | any | Depend on which `aiApi` you provide, return IVoucherDataForSavingToDB if "vouchers" |
+
+### IVoucherDataForSavingToDB
+
+
+| name       | type                | description                                                                             |
+| ---------- | ------------------- |---------------------------------------------------------------------------------------- |
+| journalId| null | this value will be return in this api, since `IVoucherDataForSavingToDB` is both using in POST and get voucher, journalId will only be used when POSTing voucher |
+| lineItem   | ILineItem\[\] | Line items of voucher, each line item represent each line in irl voucher   |
+
+### ILineItem
+| name          | type    | description                                                |
+| ------------- | ------- | ---------------------------------------------------------- |
+| lineItemIndex | string  | The unique index of the line item entry. But this has no actual meaning, just random response from aich, real id will be number and store in db      |
+| account       | string  | The account associated with the line item.                 |
+| description   | string  | A detailed description of the line item.                   |
+| debit         | boolean | Indicates if the item is a debit (true) or credit (false). |
+| amount        | number  | The monetary amount of the line item.                      |
+
+### Response Example
+
+- 成功的回傳 
+If providing `aiApi=voucher`:
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+10",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "lineItems": [
+            {
+                "lineItemIndex": "'20240426001'",
+                "account": "'電信費'",
+                "description": "'光世代電路月租費： 593, HiNet企業專案服務費: 1607'",
+                "debit": true,
+                "amount": 2210
+            },
+            {
+                "lineItemIndex": "'20240325002'",
+                "account": "'進項稅額'",
+                "description": "'WSTP會計師工作輔助幡: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300'",
+                "debit": true,
+                "amount": 110
+            },
+            {
+                "lineItemIndex": "'20240426003'",
+                "account": "'銀行存款'",
+                "description": "'合庫銀行'",
+                "debit": false,
+                "amount": 2310
+            }
+        ]
+    }
+}
+```
+
+- 失敗的回傳
+如果 `aiApi` 填入的值 aich沒有相對應的api就會出現下面的樣子
+```json
+{
+    "powerby": "iSunFA v0.1.4+10",
+    "success": false,
+    "code": "404ISF0002",
+    "message": "AICH API not found",
+    "payload": {}
+}
+```
+
 
 # listSubscription
 - description: list subscription
 ## Request
 ### Request url
+
+
 ```typescript
 GET /company/:companyId/subscription
 ```
