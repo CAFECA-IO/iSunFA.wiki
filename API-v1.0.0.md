@@ -14,6 +14,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040001](#createassetmanagement) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
 - [A041001](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [A041002](#updateAssetManagement) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
+- [A050001](#askAiStatus) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
+- [A050002](#askAiResult) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
 - [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
 - [C010002](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
 - [C011001](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
