@@ -3863,7 +3863,69 @@ Same as the POST response parameters.
 }
 ```
 
+# askAiStatus
+- description: `GET voucher/status` now has been integrated into this api, by providing query of `aiApi=vouchers`, it will return IVoucherDataForSavingToDB
 
+## Request
+### Request url
+```typescript
+GET /company/:companyId/ask_ai/:resultId/status?aiApi=
+```
+
+### Params
+| name    | type    | description                  | required |
+| ------- | ------- | ---------------------------- | -------- |
+| resultId| string  | the id of the result         | true     |
+
+### Query 
+| name    | type    | description                  | required |
+| ------- | ------- | ---------------------------- | -------- |
+| aiApi. | string  | the api that will call AICH, use `vouchers` for voucher    | true     |
+
+### Request Example
+```
+GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
+```
+
+### Response
+| name    | type                  | description                                   |
+| ------- | --------------------- | --------------------------------------------- |
+| powerby | string                | iSunFA v0.1.2+50                              |
+| success | boolean               | true or false                                 |
+| code    | string                | response code                                 |
+| message | string                | description the status of the request         |
+| payload | ProgressStatus | array of id and progress status of the result |
+
+### ProgressStatus
+| name           | type   | description                                  |
+| -------------- | ------ | -------------------------------------------- |
+| ProgressStatus(enum) | string | 'success', 'inProgress', 'notFound', 'alreadyUpload', 'invalidInput', 'llmError', 'systemError' |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+10",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": "success"
+}
+```
+
+- 失敗的回傳
+如果 `aiApi` 填入的值 aich沒有相對應的api就會出現下面的樣子
+```json
+{
+    "powerby": "iSunFA v0.1.4+10",
+    "success": false,
+    "code": "404ISF0002",
+    "message": "AICH API not found",
+    "payload": {}
+}
+```
 
 # listSubscription
 - description: list subscription
