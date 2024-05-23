@@ -62,7 +62,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [L020001](#getLaborCostChart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
 
 - [O011001](#createOCRAnalyzingProcess) - `GET /company/:companyId/ocr`
-- [O011003](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`
+- [O011002](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
@@ -2612,7 +2612,7 @@ AccountResultStatus`
 # getOCRResult
 
 >  (This api need to migrate to microservice)
-- Description Get Result of Invoice data processed by OCR recognition.
+- Description Get Result of Invoice data processed by OCR recognition. Return single IInvoiceDataForSavingToDB
 
 ## Request
 ### Request url
@@ -2625,9 +2625,10 @@ GET /company/:companyId/ocr/:resultId
 | name     | type   | description | require | default   |
 | -------- | ------ | ----------- | ------- | --------- |
 | resultId | string | resultId    | true    | undedined |
+
 ### Request Example
 ```
-GET /company/1/ocr/20240101-001-001/result
+GET /company/1/ocr/b6e8a6c6e7
 ```
 
 ## Response
@@ -2639,30 +2640,54 @@ GET /company/1/ocr/20240101-001-001/result
 | success | boolean                | true \| false                |
 | code    | string                 | response code                |
 | message | string                 | description of response data |
-| payload | AccountInvoiceData\[\] | result of ocr analyzing      |
+| payload | IInvoiceDataForSavingToDB\[\] | result of ocr analyzing      |
 
- AccountInvoiceData
+### IInvoiceDataForSavingToDB
+| name             | type      | description                                          |
+| ---------------- | --------- | ---------------------------------------------------- |
+| journalId        | null   | The unique identifier for the journal that invoice belongs to. (But when ocr return, it doesn't know which journal it belong, so is null)|
+| date             | number    | The timestamp representing the date and time. (second)    |
+| eventType        | EventType | The type of event ('income', 'payment', 'transfer'). |
+| paymentReason    | string    | The reason for the payment.                          |
+| description      | string    | A description of the transaction.                    |
+| venderOrSupplier | string    | The name of the vendor or supplier involved.         |
+| projectId        | string (always be "None")    | The identifier for the project.   (return "None" due to the fact that aich hasn't fix yet )         |
+| project          | string (always be "None")    | The name of the project.   (return "None" due to the fact that aich hasn't fix yet )         |
+| contractId       | string (always be "None")   | The unique identifier for the contract.   (return "None" due to the fact that aich hasn't fix yet )          |
+| contract         | string (always be "None")   | The name or title of the contract.   (return "None" due to the fact that aich hasn't fix yet )           |
+| payment          | Payment   | A object containing payment details.                 |
 
-| name              | type                  | description                                                                                             |
-| ----------------- | --------------------- | ------------------------------------------------------------------------------------------------------- |
-| date              | string (yyyy-mm-dd)   | date of invoice occur                                                                                   |
-|invoiceId          | string                | Invoice file name that store in /tmp|
-| eventType         | "income" \| "expense" | invoice causing imcome or expense                        |
-| paymentReason      | string                | which account（會計科目） should this invoice belongs to        |
-| venderOrSupplyer  | string                | the company that pay money                       |
-| description       | string                | text to describe why invoice is existed                            |
+### Payment
+| name               | type              | description                                                                                    |
+| ------------------ | ----------------- | ---------------------------------------------------------------------------------------------- |
+| isRevenue          | boolean           | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price              | number            | The total amount of money involved in the transaction.                                         |
+| hasTax             | boolean           | Specifies whether the amount includes tax.                                                     |
+| taxPercentage      | number            | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee             | boolean           | Indicates whether there is a handling fee included.                                            |
+| fee                | number            | The amount of the handling fee.                                                                |
+| paymentMethod      | string            | The method by which money is received or paid out.                                             |
+| paymentPeriod      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod  | number            | The number of installments for payment.                                                        |
+| paymentAlreadyDone | number            | The amount of money that has already been paid or collected.                                   |
+| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                  |
+| progress           | number            | The actual work completion percentage for a contract, not referring to payment progress.       |
 
-
-
-PaymentType
-
-| name              | type        | description                                  |
-| ----------------- | ----------- | -------------------------------------------- |
-| price     | string      | invoice的價格                           |
-| hasTax   | number      | 是否有tax                |
-| taxPercentage     | number      | Percentage of tax 0~100                      |
-| hasFee          | number      | 是否有fee |
-| fee               | PriceData   | Price of total fee                           |
+```ts
+export interface IInvoiceDataForSavingToDB {
+  journalId: number | null;
+  date: number; // timestamp, second
+  eventType: EventType;
+  paymentReason: string;
+  description: string;
+  vendorOrSupplier: string;
+  projectId: string | null;
+  project: string | null;
+  contractId: string | null;
+  contract: string | null;
+  payment: IPayment;
+}
+```
 
 
 ### Response Example
@@ -2671,27 +2696,36 @@ PaymentType
 
 ```json
 {
-    "powerby": "ISunFa api 0.1.3+23",
+    "powerby": "iSunFA v0.1.4+10",
     "success": true,
-    "code": "200",
-    "message": "OCR analyzing result of id:f182420a62 return successfully",
-    "payload": [
-        {
-            "date": 1649946244,
-            "invoiceId": "0ab700d1b95466e1e0a7b3504.jpg",
-            "eventType": "payment",
-            "paymentReason": "會員折扣",
-            "description": "(會)會員折扣紅與黑(精裝版)2682444550006$80090%-$80黑貓太郎2682122250006$33090%-$33沒有國家的人(第2版)2681272303006$20090%-$20",
-            "venderOrSupplyer": "誠品股份有限公司中山書街分公司",
-            "payment": {
-                "price": 1595,
-                "hasTax": false,
-                "taxPercentage": 5,
-                "hasFee": true,
-                "fee": 45
-            }
-        }
-    ]
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "date": 1713052800,
+        "eventType": "payment",
+        "paymentReason": "購買商品相關作業",
+        "description": "",
+        "vendorOrSupplier": "誠品股份有限公司中山書街分公司",
+        "project": "None",
+        "contract": "None",
+        "projectId": "None",
+        "contractId": "None",
+        "payment": {
+            "isRevenue": false,
+            "price": 1500,
+            "hasTax": false,
+            "taxPercentage": 5,
+            "hasFee": true,
+            "fee": 45,
+            "paymentMethod": "LinePay",
+            "paymentPeriod": "atOnce",
+            "installmentPeriod": 0,
+            "paymentAlreadyDone": 1500,
+            "paymentStatus": "paid",
+            "progress": 0
+        },
+        "journalId": null
+    }
 }
 ```
 
