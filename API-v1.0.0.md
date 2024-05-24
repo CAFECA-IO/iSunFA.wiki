@@ -2642,7 +2642,7 @@ GET /company/1/ocr/b6e8a6c6e7
 | success | boolean                | true \| false                |
 | code    | string                 | response code                |
 | message | string                 | description of response data |
-| payload | IInvoiceDataForSavingToDB\[\] | result of ocr analyzing      |
+| payload | IInvoiceDataForSavingToDB | result of ocr analyzing      |
 
 ### IInvoiceDataForSavingToDB
 | name             | type      | description                                          |
