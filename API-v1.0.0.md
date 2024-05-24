@@ -7983,7 +7983,7 @@ GET `/company/1/unprocess_journal`
 | aichResultId | string | for asking result |
 | imageName   | string | the  name  of image (contain File extension)     |
 | imageUrl     | string | the url for frontend to show image    |
-| imageSize   | number | the size of image, which is base on **kilibytes** |
+| imageSize   | string | the size of image, ex: "10 KB" or "10 MB", round to 2 below decimal point |
 | progress.  | number | 0~100 Interger, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success|
 |status| ProgressStatus |the status of OCR anlyzing| 
 |createdAt| int | timestamp in second  |
@@ -8016,7 +8016,7 @@ export interface IUnprocessedJournal {
             "aichResultId": "b6e8a6c6e7",
             "imageName": "fe5777f95525b34467b76dc06.jpg",
             "imageUrl": "/api/v1/company/invoice/fe5777f95525b34467b76dc06.jpg/image",
-            "imageSize": 487.0341796875,
+            "imageSize": "487.03 KB",
             "progress": 99,
             "status": "systemError",
             "createdAt": 1716344188
