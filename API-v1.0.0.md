@@ -49,6 +49,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [I011003](#getAnInvoiceImage) - `GET /company/:companyId/invoice/:invoiceId/image` - `ISFMK00015, ISFMK00024`
 
 - [I020001](#getIncomeExpenseTrendChart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
+- [I030001](#createInvitation) - `POST /company/:companyId/invitation` 
 
 - ~[J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035`~ 
 - ~[J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/status/:resultId` - `ISFMK00015` `ISFMK00035`~
@@ -112,6 +113,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`
 - [U011003](#deleteAnUser) - `DELETE /user/:userId`
 - [U020001](#getUnprocessJournal) - `GET /unprocess_journal`
+- [U030001](#updateInvitation) - `PUT /user/:userid/invitation`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
@@ -1511,12 +1513,15 @@ GET /company
 
 #### Company
 
-| name        | type   | description         |
-| ----------- | ------ | ------------------- |
-| id          | string | company's id        |
-| name        | string | company's name      |
-| code        | string | company's code      |
-| regional    | string | company's regional  |
+| name      | type   | description |
+| --------- | ------ | ----------- |
+| id     | number | id of company       |
+| name      | string | name of company        |
+| code  | string | code of company |
+| regional | string  | regional of company |
+| startDate | number | start date of the company |
+| createAt | number | create timestamp of the company |
+| updateAt | number | update timestamp of the company |
 
 ### Response Example
 - 成功的回傳
@@ -1579,12 +1584,15 @@ GET /company/1
 
 #### Company
 
-| name        | type   | description         |
-| ----------- | ------ | ------------------- |
-| id          | string | company's id        |
-| name        | string | company's name      |
-| code        | string | company's code      |
-| regional    | string | company's regional  |
+| name      | type   | description |
+| --------- | ------ | ----------- |
+| id     | number | id of company       |
+| name      | string | name of company        |
+| code  | string | code of company |
+| regional | string  | regional of company |
+| startDate | number | start date of the company |
+| createAt | number | create timestamp of the company |
+| updateAt | number | update timestamp of the company |
 
 ### Response Example
 - 成功的回傳
@@ -1652,12 +1660,15 @@ const body = {
 
 #### Company
 
-| name        | type   | description         |
-| ----------- | ------ | ------------------- |
-| id          | string | company's id        |
-| name        | string | company's name      |
-| code        | string | company's code      |
-| regional    | string | company's regional  |
+| name      | type   | description |
+| --------- | ------ | ----------- |
+| id     | number | id of company       |
+| name      | string | name of company        |
+| code  | string | code of company |
+| regional | string  | regional of company |
+| startDate | number | start date of the company |
+| createAt | number | create timestamp of the company |
+| updateAt | number | update timestamp of the company |
 
 ### Response Example
 - 成功的回傳
@@ -7680,7 +7691,34 @@ PUT `/company/1/select`
 | success | boolean             | true or false                |
 | code    | string              | response code                |
 | message | string              | description of response data |
-| payload | companyId           | response data or {}          |
+| payload | company & user           | response data or {}          |
+
+#### company
+
+| name      | type   | description |
+| --------- | ------ | ----------- |
+| id     | number | id of company       |
+| name      | string | name of company        |
+| code  | string | code of company |
+| regional | string  | regional of company |
+| startDate | number | start date of the company |
+| createAt | number | create timestamp of the company |
+| updateAt | number | update timestamp of the company |
+
+#### user
+
+| name         | type   | description                         |
+| ------------ | ------ | ----------------------------------- |
+| id           | string | the unique identifier for the user  |
+| name         | string | the user's name                     |
+| fullName     | string | the user's full name (optional)     |
+| email        | string | the user's email address (optional) |
+| phone        | string | the user's phone number (optional)  |
+| credentialId | string | the credential ID                   |
+| publicKey    | string | the public key                      |
+| algorithm    | string | the encryption algorithm used       |
+| imageId      | string | avatar of the user                  |
+
 
 ### Response Example
   - 成功的回傳
@@ -10000,3 +10038,173 @@ GET `/company/1/income_expense_trend?period=week`
         "payload": {}
     }
     ```
+
+### createInvitation
+
+- description: This API provides the functionality to create an invitation.
+
+## Request
+
+### Request url
+
+```typescript
+POST `/company/:companyId/invitation`
+```
+
+### Request Body
+
+| name      | type   | description | require | default |
+| --------- | ------ | ----------- | ------- | ------- |
+| email     | string | email       | true    | -       |
+| role      | string | role        | true    | -       |
+
+### Request Example
+
+```typescript
+POST /company/1/invitation
+const body = {
+    "email": "test",
+    "role": "admin"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type   | description                           |
+| ------- | ------ | ------------------------------------- |
+| powerby | string | iSunFA v0.1.2+50                      |
+| success | boolean | true or false                         |
+| code    | string | response code                         |
+| message | string | description the status of the request |
+| payload | invitation     | invitation content           |
+
+### invitation
+
+| name      | type   | description |
+| --------- | ------ | ----------- |
+| id     | number | id of invitation       |
+| roleId      | number | id of role        |
+| companyId  | nummber | id of company |
+| code  | string | code of invitation |
+| hasUsed | boolean  | whether the invitaion has been used or not |
+| expireAt | number | expire timestamp of the invitation |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code": "200",
+    "message": "Success",
+    "payload": {
+        "id": 1,
+        "roleId": 1,
+        "companyId": 1,
+        "code": "123456",
+        "hasUsed": false,
+        "expireAt": 1711929600
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code":  "422",
+  "message": "Invalid input parameter",
+  "payload": {}
+}
+```
+
+### updateInvitation
+
+- description: This API provides the functionality to update an invitation for inviting a user.
+
+## Request
+
+### Request url
+
+```typescript
+PUT `/user/:userId/invitation`
+```
+
+### Request Body
+
+| name      | type   | description | require | default |
+| --------- | ------ | ----------- | ------- | ------- |
+| invitationCode   | string | code of invitation       | true    | -       |
+
+### Request Example
+
+```typescript
+PUT /user/1/invitation
+const body = {
+    "invitationCode": "123456"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type   | description                           |
+| ------- | ------ | ------------------------------------- |
+| powerby | string | iSunFA v0.1.2+50                      |
+| success | boolean | true or false                         |
+| code    | string | response code                         |
+| message | string | description the status of the request |
+| payload | company     | company create invitation          |
+
+### company
+
+| name      | type   | description |
+| --------- | ------ | ----------- |
+| id     | number | id of company       |
+| name      | string | name of company        |
+| code  | string | code of company |
+| regional | string  | regional of company |
+| startDate | number | start date of the company |
+| createAt | number | create timestamp of the company |
+| updateAt | number | update timestamp of the company |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code": "200",
+    "message": "Success",
+    "payload": {
+        "id": 1,
+        "name": "iSunFA",
+        "code": "IS",
+        "regional": "Taiwan",
+        "startDate": 1711929600,
+        "createAt": 1711929600,
+        "updateAt": 1711929600
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code":  "422",
+  "message": "Invalid input parameter",
+  "payload": {}
+}
+```
