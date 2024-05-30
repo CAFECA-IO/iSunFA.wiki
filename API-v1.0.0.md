@@ -9691,62 +9691,81 @@ GET `/company/1/report_pending`
 
 ### Response Example
   - 成功的回傳
-    ```json
+```json
+{
+  "powerby": "iSunFA v0.1.4+46",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": [
     {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": 
-        [
-          {
-            "id": "7034v4",
-            "name": "Cash Flow Statement-20240420-1",
-            "createdTimestamp": 1713611226,
-            "period": { "startTimestamp": 1683043200, "endTimestamp": 1704067200 }, 
-            "remainingSeconds": 10,
-            "paused": false,
-            "reportType": "cash_flow_statement"
-          },
-          {
-            "id": "sclika",
-            "name": "Cash Flow Statement-20240505-1",
-            "createdTimestamp": 1714897574,
-            "period": { "startTimestamp": 1695609600, "endTimestamp": 1698106883 }, 
-            "remainingSeconds": 250,
-            "paused": true,
-            "reportType": "cash_flow_statement"
-          },
-          {
-            "id": "qxh66j",
-            "name": "Comprehensive Income Statement-20240412-1",
-            "createdTimestamp": 1712863312,
-            "period": { "startTimestamp": 1685721600, "endTimestamp": 1704076800 }, 
-            "remainingSeconds": 1615,
-            "paused": false,
-            "reportType": "comprehensive_income_statement"
-          },
-          {
-            "id": "4ruh5k",
-            "name": "Balance Sheet-20240423-1",
-            "createdTimestamp": 1713846643,
-            "period": { "startTimestamp": 1693113600, "endTimestamp": 1704096000 }, 
-            "remainingSeconds": 3680,
-            "paused": false,
-            "reportType": "balance_sheet"
-          },
-          {
-            "id": "wyt0mi",
-            "name": "Balance Sheet-20240501-1",
-            "createdTimestamp": 1714508675,
-            "period": { "startTimestamp": 1698374400, "endTimestamp": 1714022400 }, 
-            "remainingSeconds": 30,
-            "paused": false,
-            "reportType": "balance_sheet"
-          }
-        ]
+      "id": "1",
+      "name": "Cash Flow Statement-20240420-1",
+      "createdTimestamp": 1713611226,
+      "period": {
+        "startTimestamp": 1683043200,
+        "endTimestamp": 1704067200
+      },
+      "type": "financial",
+      "reportType": "cash_flow_statement",
+      "paused": false,
+      "remainingSeconds": 10
+    },
+    {
+      "id": "2",
+      "name": "Cash Flow Statement-20240505-1",
+      "createdTimestamp": 1714897574,
+      "period": {
+        "startTimestamp": 1695609600,
+        "endTimestamp": 1698106883
+      },
+      "type": "financial",
+      "reportType": "cash_flow_statement",
+      "paused": true,
+      "remainingSeconds": 250
+    },
+    {
+      "id": "3",
+      "name": "Comprehensive Income Statement-20240412-1",
+      "createdTimestamp": 1712863312,
+      "period": {
+        "startTimestamp": 1685721600,
+        "endTimestamp": 1704076800
+      },
+      "type": "financial",
+      "reportType": "comprehensive_income_statement",
+      "paused": false,
+      "remainingSeconds": 1615
+    },
+    {
+      "id": "4",
+      "name": "Balance Sheet-20240423-1",
+      "createdTimestamp": 1713846643,
+      "period": {
+        "startTimestamp": 1693113600,
+        "endTimestamp": 1704096000
+      },
+      "type": "financial",
+      "reportType": "balance_sheet",
+      "paused": false,
+      "remainingSeconds": 3680
+    },
+    {
+      "id": "5",
+      "name": "Balance Sheet-20240501-1",
+      "createdTimestamp": 1714508675,
+      "period": {
+        "startTimestamp": 1698374400,
+        "endTimestamp": 1714022400
+      },
+      "type": "financial",
+      "reportType": "balance_sheet",
+      "paused": false,
+      "remainingSeconds": 30
     }
-    ```
+  ]
+}
+```
   - 失敗的回傳
 
     ```json
