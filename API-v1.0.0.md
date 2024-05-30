@@ -9560,7 +9560,8 @@ GET `/company/1/report_generated`
 | name                   | string                                              | Name of the report.                                                                               |
 | createdTimestamp       | number                                              | Timestamp of when the report was created.                                                         |
 | period                 | { startTimestamp: number; endTimestamp: number; }   | Time period that the report covers.                                                               |
-| reportType             | string                                              | Type of the financial report.(balance_sheet, comprehensive_income_statement, cash_flow_statement) |
+| type             | string                                            | analysis / financial                                                                                                                      |
+| reportType       | string                                            | balance_sheet, comprehensive_income_statement, cash_flow_statement / financial_performance, cost_analysis, hr_utilization forecast_report |
 | project                | { id: string; name: string; code: string; } \| null | Information about the project associated with the report, if applicable.                          |
 | reportLinkId           | string                                              | Identifier for the report link.                                                                   |
 | downloadLink           | string                                              | URL to download the report.                                                                       |
@@ -9569,77 +9570,108 @@ GET `/company/1/report_generated`
 
 ### Response Example
   - 成功的回傳
-    ```json
+```json
     {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": 
-        [
-          {
-            "id": "olszjd",
-            "name": "Balance Sheet-20240423-1",
-            "createdTimestamp": 1713815673,
-            "period": { "startTimestamp": 1715616000, "endTimestamp": 1718208000 },
-            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-            "project": null,
-            "downloadLink": "https://BFample.com/download/report.pdf",
-            "reportType": "balance_sheet",
-            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
-          },
-          {
-            "id": "y11ggs",
-            "name": "Cash Flow Statement-20240420-1",
-            "createdTimestamp": 1713543101,
-            "period": { "startTimestamp": 1715529600, "endTimestamp": 1718121600 },
-            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-            "project": { "id": "hnhirr", "name": "TideBit", "code": "TB" },
-            "downloadLink": "https://BFample.com/download/report.pdf",
-            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-            "reportType": "cash_flow_statement",
-            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
-          },
-          {
-            "id": "uiz7oa",
-            "name": "Balance Sheet-20240427-1",
-            "createdTimestamp": 1714220640,
-            "period": { "startTimestamp": 1715443200, "endTimestamp": 1718035200 },
-            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-            "project": { "id": "25ptrg", "name": "iSunFA", "code": "IS" },
-            "downloadLink": "https://BFample.com/download/report.pdf",
-            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-            "reportType": "balance_sheet",
-            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
-          },
-          {
-            "id": "6pa0sq",
-            "name": "Comprehensive Income Statement-20240422-1",
-            "createdTimestamp": 1713755682,
-            "period": { "startTimestamp": 1715356800, "endTimestamp": 1717948800 },
-            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-            "project": null,
-            "downloadLink": "https://BFample.com/download/report.pdf",
-            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000011111111111111111111111117",
-            "reportType": "comprehensive_income_statement",
-            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
-          },
-          {
-            "id": "c353qc",
-            "name": "Balance Sheet-20240429-1",
-            "createdTimestamp": 1714331987,
-            "period": { "startTimestamp": 1715270400, "endTimestamp": 1717862400 },
-            "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
-            "project": { "id": "3xza6b", "name": "BAIFA", "code": "BF" },
-            "downloadLink": "https://BFample.com/download/report.pdf",
-            "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
-            "reportType": "balance_sheet",
-            "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
-          }
-        ]
+  "powerby": "iSunFA v0.1.4+46",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": [
+    {
+      "id": "9",
+      "name": "Balance Sheet-20240423-1",
+      "createdTimestamp": 1713815673,
+      "period": {
+        "startTimestamp": 1715616000,
+        "endTimestamp": 1718208000
+      },
+      "type": "financial",
+      "reportType": "balance_sheet",
+      "project": null,
+      "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+      "downloadLink": "https://BFample.com/download/report.pdf",
+      "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+      "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+    },
+    {
+      "id": "10",
+      "name": "Cash Flow Statement-20240420-1",
+      "createdTimestamp": 1713543101,
+      "period": {
+        "startTimestamp": 1715529600,
+        "endTimestamp": 1718121600
+      },
+      "type": "financial",
+      "reportType": "cash_flow_statement",
+      "project": {
+        "id": "4",
+        "name": "TideBit",
+        "code": "TB"
+      },
+      "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+      "downloadLink": "https://BFample.com/download/report.pdf",
+      "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+      "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+    },
+    {
+      "id": "11",
+      "name": "Balance Sheet-20240427-1",
+      "createdTimestamp": 1714220640,
+      "period": {
+        "startTimestamp": 1715443200,
+        "endTimestamp": 1718035200
+      },
+      "type": "financial",
+      "reportType": "balance_sheet",
+      "project": {
+        "id": "1",
+        "name": "iSunFA",
+        "code": "ISF"
+      },
+      "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+      "downloadLink": "https://BFample.com/download/report.pdf",
+      "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+      "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+    },
+    {
+      "id": "12",
+      "name": "Comprehensive Income Statement-20240422-1",
+      "createdTimestamp": 1713755682,
+      "period": {
+        "startTimestamp": 1715356800,
+        "endTimestamp": 1717948800
+      },
+      "type": "financial",
+      "reportType": "comprehensive_income_statement",
+      "project": null,
+      "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000011111111111111111111111117",
+      "downloadLink": "https://BFample.com/download/report.pdf",
+      "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+      "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
+    },
+    {
+      "id": "13",
+      "name": "Balance Sheet-20240429-1",
+      "createdTimestamp": 1714331987,
+      "period": {
+        "startTimestamp": 1715270400,
+        "endTimestamp": 1717862400
+      },
+      "type": "financial",
+      "reportType": "balance_sheet",
+      "project": {
+        "id": "2",
+        "name": "BAIFA",
+        "code": "BF"
+      },
+      "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
+      "downloadLink": "https://BFample.com/download/report.pdf",
+      "blockchainExplorerLink": "https://baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
+      "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
     }
-    ```
+  ]
+}
+```
   - 失敗的回傳
 
     ```json
@@ -9678,15 +9710,16 @@ GET `/company/1/report_pending`
 | payload | PendingReportItem[] \| {} | array of pending reports info or {} |
 
 ### PendingReportItem
-| Name             | Type                                              | Description                                                                                           |
-| ---------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| id               | string                                            | The unique identifier for the report item.                                                            |
-| name             | string                                            | The name of the report.                                                                               |
-| createdTimestamp | number                                            | The timestamp when the report was created.                                                            |
-| period           | { startTimestamp: number; endTimestamp: number; } | The time period that the report covers.                                                               |
-| reportType       | string                                            | The type of the financial report.(balance_sheet, comprehensive_income_statement, cash_flow_statement) |
-| paused           | boolean                                           | Indicates if the report generation is paused.                                                         |
-| remainingSeconds | number                                            | The number of seconds until report generated.                                                         |
+| Name             | Type                                              | Description                                                                                                                               |
+| ---------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| id               | string                                            | The unique identifier for the report item.                                                                                                |
+| name             | string                                            | The name of the report.                                                                                                                   |
+| createdTimestamp | number                                            | The timestamp when the report was created.                                                                                                |
+| period           | { startTimestamp: number; endTimestamp: number; } | The time period that the report covers.                                                                                                   |
+| type             | string                                            | analysis / financial                                                                                                                      |
+| reportType       | string                                            | balance_sheet, comprehensive_income_statement, cash_flow_statement / financial_performance, cost_analysis, hr_utilization forecast_report |
+| paused           | boolean                                           | Indicates if the report generation is paused.                                                                                             |
+| remainingSeconds | number                                            | The number of seconds until report generated.                                                                                             |
 
 
 ### Response Example
