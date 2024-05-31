@@ -97,6 +97,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R040001](#getReportGenerated) - `GET /company/:companyId/report_generated` - `ISFMK00066`
 - [R050001](#getReportPending) - `GET /company/:companyId/report_pending` - `ISFMK00066`
 
+- [R060001](#getReportById) - `GET /company/:companyId/report/:reportId` - `ISFMK00022`
+
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
 - [S011001](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
@@ -10307,3 +10309,73 @@ const body = {
   "payload": {}
 }
 ```
+
+# getReportById
+- description: This API provides the functionality to get a report by id.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/report/:reportId`
+```
+
+### Request Example
+```typescript
+GET `/company/1/report/10`
+```
+## Param
+| name     | type   | description          | required | default |
+| -------- | ------ | -------------------- | -------- | ------- |
+| reportId | string | the id of the report | yes      | -       |
+
+## Response
+
+### Response Parameters
+
+| name    | type         | description                |
+| ------- | ------------ | -------------------------- |
+| powerby | string       | iSunFA v0.1.2+50           |
+| success | boolean      | true or false              |
+| code    | string       | response code              |
+| message | string       | description of the request |
+| payload | Report \| {} | report info or {}          |
+
+### Report
+| Name            | Type                                                                     | Description                                                                                                                            |
+| --------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| reportTypesName | { id: report type; name: string; } | An object containing the report type and name. Report type can be balance_sheet, comprehensive_income_statement, cash_flow_statement, financial_performance, cost_analysis, hr_utilization, forecast_report |
+| tokenContract   | string                                                                   | The address of the token contract.                                                                                                     |
+| tokenId         | string                                                                   | The unique identifier of the token.                                                                                                    |
+| reportLink      | string                                                                   | The link to the report.                                                                                                                |
+
+### Response Example
+  - 成功的回傳
+```json
+{
+  "powerby": "iSunFA v0.1.4+46",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": 
+    {
+      "reportTypesName": {
+        "id": "cash_flow_statement",
+        "name": "Cash Flow Statement-20240420-1",
+      },
+      "tokenContract": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
+      "tokenId": "37002036",
+      "reportLink": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+    },
+}
+```
+  - 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "405",
+        "message": "Method not allowed",
+        "payload": {}
+    }
+    ```
+
