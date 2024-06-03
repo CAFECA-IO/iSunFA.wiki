@@ -31,7 +31,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C032002](#getContractOcrProcessingStatus) - `GET /company/:companyId/contract/document/:resultId/status/` - `ISFMK00016`
 - [C032003](#getContractOcrProcessedData) - `GET /company/:companyId/contract/document/:resultId/result` - `ISFMK00016`
 - [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
-- [C040002](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00062`
+- [C040002](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069`
 - [C040003](#createcompany) - `POST /company` - `ISFMK00004`
 - [C050001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`
 - [C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`
@@ -112,7 +112,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S050001](#signOut) - `POST /sign-out`
 - [S060001](#selectCompany) - `PUT /company/:companyId/select` - `ISFMK00004`
 - [U010001](#getAllUsers) - `GET /user`
-- [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
+- [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
 - [U011003](#deleteAnUser) - `DELETE /user/:userId`
 - [U020001](#getUnprocessJournal) - `GET /unprocess_journal`
