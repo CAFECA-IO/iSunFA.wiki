@@ -6,10 +6,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 # API list
 ### BaseUrl: `/api/v1`
 - [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
-- [A020001](#getOwnAccounts) - `GET /company/:companyId/account?type=&liquidity=` - `ISFMK00040`
-- [A020002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`
-- [A021001](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`
-- [A021002](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`
+- [A020001](#getAccounts) - `GET /company/:companyId/account` - `ISFMK00040`
+~- [A020002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`~
+~- [A021001](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`~
+~- [A021002](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`~
+- [A021003](#getAccount) - `GET /company/:companyId/account/:accountId` - `ISFMK00040`
 - [A030001](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`
 - [A040001](#createassetmanagement) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
 - [A041001](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
@@ -6552,25 +6553,28 @@ GET `/account_public?code=1103&account="銀行存款"`
     }
     ```
 
-# getOwnAccounts
+# getAccounts
 - description: This API provides the functionality to get all already owned accounting accounts in designated type and liquidity.
 ## Request
 ### Request url
 ```typescript
 GET `/company/:companyId/account?type=&liquidity=`
 ```
+
 ### Query
 | name   | type   | description                | required | default |
 | ------ | ------ | -------------------------- | -------- | ------- |
-| type   | string | asset / liability / equity | yes      | -       |
-| liquidity | string | current / non-current / na     | yes      | -       |
+| type   | string | asset / liability / equity / expense/ income /otherComprehensiveIncome/ | no      | undefined |
+| liquidity | boolean | current / non-current / na     |No      | undefined      |
+| page | number | which page of data you want to get, default is 1 if not provided    |No      | 1      |
+|limit | number | how many raws in one page of data you want to get, default is 10 if not provided    |No      | 10      |
 
-- only asset / liability has to choose liquidity as current or non-current
 
 ### Request Example
 ```typescript
-GET `/company/1/account?type="asset"&liquidity="current"`
+GET `/account?page=2&limit=5&type=asset&liquidity=false`
 ```
+
 
 ## Response
 
@@ -6582,47 +6586,82 @@ GET `/company/1/account?type="asset"&liquidity="current"`
 | success | boolean         | true or false                         |
 | code    | string          | response code                         |
 | message | string          | description the status of the request |
-| payload | response data[] | array of response data                |
+| payload | IAccount[] | array of response data                |
 
 ### Response Data
 | name    | type   | description                          |
 | ------- | ------ | ------------------------------------ |
 |id	|number|	the auto generated id of the created account|
-| code    | number | the number code of the account       |
+| type   | string | asset / liability / equity / expense/ income /otherComprehensiveIncome/ |
 | account | string | the name of the accounting account   |
-| amount  | number | the amount of the accounting account |
-
+| code  | string | the code number of the accounting account |
+| name | string | the name that can present to frontend |
+| createdAt | number | the number in second |
+| updateAt | number | the number in second |
 
 ### Response Example
 - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": [
-          {
-            "id": 1,
-            "code": 1100,
-            "account": "現金及約當現金",
-            "amount": 30000,
-          },
-          {
-            "id": 2,
-            "code": 1310,
-            "account": "存貨",
-            "amount": 2200000,
-          }, 
-          {
-            "id": 3,
-            "code": 1180,
-            "account": "應收款項",
-            "amount": 530000,
-          },
-        ]
-    }
-    ```
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": [
+        {
+            "id": 88,
+            "type": "asset",
+            "liquidity": false,
+            "account": "非流動資產",
+            "code": "0201200",
+            "name": "非流動資產",
+            "createdAt": 1717380210,
+            "updatedAt": 1717380210
+        },
+        {
+            "id": 90,
+            "type": "asset",
+            "liquidity": false,
+            "account": "減：累計減損-無形資產",
+            "code": "0201512",
+            "name": "減：累計減損-無形資產",
+            "createdAt": 1717380210,
+            "updatedAt": 1717380210
+        },
+        {
+            "id": 92,
+            "type": "asset",
+            "liquidity": false,
+            "account": "長期性之投資",
+            "code": "0201300",
+            "name": "長期性之投資",
+            "createdAt": 1717380210,
+            "updatedAt": 1717380210
+        },
+        {
+            "id": 93,
+            "type": "asset",
+            "liquidity": false,
+            "account": "減：累計減損-長期性之投資",
+            "code": "0201302",
+            "name": "減：累計減損-長期性之投資",
+            "createdAt": 1717380210,
+            "updatedAt": 1717380210
+        },
+        {
+            "id": 95,
+            "type": "asset",
+            "liquidity": false,
+            "account": "使用權資產",
+            "code": "0201710",
+            "name": "使用權資產",
+            "createdAt": 1717380210,
+            "updatedAt": 1717380210
+        }
+    ]
+}
+```
+
 - 失敗的回傳
     ```json
     {
