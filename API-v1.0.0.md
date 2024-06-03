@@ -6,7 +6,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 # API list
 ### BaseUrl: `/api/v1`
 - [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
-- [A020001](#getAccounts) - `GET /company/:companyId/account` - `ISFMK00040`
+- [A020001](#getAccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
 ~- [A020002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`~
 ~- [A021001](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`~
 ~- [A021002](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`~
@@ -31,7 +31,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C032002](#getContractOcrProcessingStatus) - `GET /company/:companyId/contract/document/:resultId/status/` - `ISFMK00016`
 - [C032003](#getContractOcrProcessedData) - `GET /company/:companyId/contract/document/:resultId/result` - `ISFMK00016`
 - [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
-- [C040002](#getcompanybyid) - `GET /company/:companyId`
+- [C040002](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00062`
 - [C040003](#createcompany) - `POST /company` - `ISFMK00004`
 - [C050001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`
 - [C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`
@@ -113,7 +113,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S060001](#selectCompany) - `PUT /company/:companyId/select` - `ISFMK00004`
 - [U010001](#getAllUsers) - `GET /user`
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`
-- [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`
+- [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
 - [U011003](#deleteAnUser) - `DELETE /user/:userId`
 - [U020001](#getUnprocessJournal) - `GET /unprocess_journal`
 - [U030001](#updateInvitation) - `PUT /user/:userid/invitation`
