@@ -50,7 +50,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [I010001](#createInvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
 - [I011001](#getAnInvoice) - `GET /company/:companyId/invoice/:invoiceId` - `ISFMK00050`
-- [I011002](#getAnInvoiceStatus) - `GET /company/:companyId/invoice/:invoiceId/status`
+- ~[I011002](#getAnInvoiceStatus) - `GET /company/:companyId/invoice/:invoiceId/status`~
 - [I011003](#getAnInvoiceImage) - `GET /company/:companyId/invoice/:invoiceId/image` - `ISFMK00015, ISFMK00024`
 
 - [I020001](#getIncomeExpenseTrendChart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
