@@ -11,7 +11,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[A021001](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`~
 - ~[A021002](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`~
 - ~[A021003](#getAccount) - `GET /company/:companyId/account/:accountId` - `ISFMK00040`~
-- [A030001](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`
+- ~[A030001](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`~
 - [A040001](#createassetmanagement) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
 - [A041001](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [A041002](#updateAssetManagement) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
