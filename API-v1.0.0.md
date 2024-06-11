@@ -74,8 +74,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
-- [P021002](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061` 
-- [P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
+- ~[P021002](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`~
+- ~[P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`~
 - [P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
 - [P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
 - ~[P030001](#getPeriodProfitTrend) - `GET /company/:companyId/profit_trend` - `ISFMK00006 左下角`~
