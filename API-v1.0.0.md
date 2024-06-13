@@ -9265,8 +9265,8 @@ GET `/company/:companyId/profit_comparison`
 ### Query
 | name         | type   | description                                   | required | default |
 | ------------ | ------ | --------------------------------------------- | -------- | ------- |
-| startDate    | string | the start date of the period                  | yes      | -       |
-| endDate      | string | the end date of the period                    | yes      | -       |
+| startDate    | string | the start date of the period, timestamp       | yes      | -       |
+| endDate      | string | the end date of the period, timestamp         | yes      | -       |
 | currentPage  | string | which page of projects you want to get        | no       | 1       |
 | itemsPerPage | string | how many projects you want to get in one page | no       | 10      |
 
@@ -9274,7 +9274,7 @@ GET `/company/:companyId/profit_comparison`
 ### Request Example
 - example
 ```typescript
-GET `/company/1/profit_comparison?startDate=2024-04-01&endDate=2024-05-01`
+GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
 ```
 
 ## Response
