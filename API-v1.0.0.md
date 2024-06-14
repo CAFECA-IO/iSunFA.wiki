@@ -35,12 +35,15 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C032002](#getContractOcrProcessingStatus) - `GET /company/:companyId/contract/document/:resultId/status/` - `ISFMK00016`
 - [C032003](#getContractOcrProcessedData) - `GET /company/:companyId/contract/document/:resultId/result` - `ISFMK00016`
 - [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
-- [C040002](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069`
-- [C040003](#createcompany) - `POST /company` - `ISFMK00004`
-- [C050001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`
-- [C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`
-- [C050003](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`
-- [C060001](#deleteCardById) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`
+- [C040002](#createcompany) - `POST /company` - `ISFMK00004`
+- [C041001](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069`
+- [C041002](#updatecompany) - `PUT /company/:companyId` - `ISFMK00069`
+- [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
+- [C042001](#selectCompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- ~[C050001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`~
+- ~[C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`~
+- ~[C050003](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`~
+- ~[C060001](#deleteCardById) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`~
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
 - [E010002](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
@@ -71,13 +74,19 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [O011001](#createOCRAnalyzingProcess) - `GET /company/:companyId/ocr`
 - [O011002](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`
-- [P020001](#getAllProjects) - `GET /company/:companyId/project` - `ISFMK00017`
+- [P020001](#listProject) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
-- ~[P021002](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`~
-- ~[P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`~
-- [P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`
-- [P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`
+- [P021002](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`
+- [P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
+- ~[P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`~
+- ~[P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`~
+- [P024001](#getMilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
+- [P024002](#updateMilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, ``ISFMK00061`
+- [P025001](#getProgress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
+- [P026001](#getSale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
+- [P027001](#getvalue) - `GET /company/:companyId/project/:projectId/value` - `ISFMK00033`
+- [P028001](#getWorkRate) - `GET /company/:companyId/project/:projectId/work_rate` - `ISFMK00033`
 - ~[P030001](#getPeriodProfitTrend) - `GET /company/:companyId/profit_trend` - `ISFMK00006 左下角`~
 - [P040001](#getProfitComparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
@@ -114,7 +123,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 `
 - [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 `
 - [S050001](#signOut) - `POST /sign-out`
-- [S060001](#selectCompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- [S060001](#getSession) - `GET /session` - `ISFMK00001`
 - [U010001](#getAllUsers) - `GET /user`
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
@@ -361,12 +370,15 @@ GET /company/1/client?favorite=false
 
 #### client
 
-| name     | type    | description     |
-| -------- | ------- | --------------- |
-| id       | string  | client's id     |
-| name     | string  | client's name   |
-| code     | string  | client's code   |
-| favorite | boolean | favorite client |
+| name      | type    | description                                   |
+| --------- | ------- | --------------------------------------------- |
+| id        | string  | client's id                                   |
+| companyId | string  | id of the company associated with this client |
+| name      | string  | client's name                                 |
+| taxId     | string  | client's tax id                               |
+| favorite  | boolean | favorite client                               |
+| createdAt | number  | create time                                   |
+| updatedAt | number  | update time                                   |
 
 ### Response Example
 - 成功的回傳
@@ -380,14 +392,18 @@ GET /company/1/client?favorite=false
        {
           "id": "1",
           "name": "cafeca",
-          "code": "1234",
-          "favorite": false, 
+          "taxId": "1234",
+          "favorite": false,
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
        },
        {
           "id": "2",
           "name": "isunfa",
-          "code": "3333",
-          "favorite": false, 
+          "taxId": "3333",
+          "favorite": false,
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
        }
      ],
 }
@@ -432,11 +448,15 @@ GET /company/1/client/1
 
 #### client
 
-| name | type   | description   |
-| ---- | ------ | ------------- |
-| id   | string | client's id   |
-| name | string | client's name |
-| code | string | client's code |
+| name      | type    | description                                   |
+| --------- | ------- | --------------------------------------------- |
+| id        | string  | client's id                                   |
+| companyId | string  | id of the company associated with this client |
+| name      | string  | client's name                                 |
+| taxId     | string  | client's tax id                               |
+| favorite  | boolean | favorite client                               |
+| createdAt | number  | create time                                   |
+| updatedAt | number  | update time                                   |
 
 ### Response Example
 - 成功的回傳
@@ -449,8 +469,10 @@ GET /company/1/client/1
     "payload": {
           "id": "1",
           "name": "cafeca",
-          "code": "1234",
-          "favorite": false, 
+          "taxId": "1234",
+          "favorite": false,
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
        },
 }
 ```
@@ -478,7 +500,7 @@ POST /company/:companyId/client/
 | name     | type    | description     | required | default |
 | -------- | ------- | --------------- | -------- | ------- |
 | name     | string  | client's name   | true     | -       |
-| code     | string  | client's code   | true     | -       |
+| taxId    | string  | client's tax id | true     | -       |
 | favorite | boolean | favorite client | false    | false   |
 
 ### Request Example
@@ -488,8 +510,8 @@ POST /company/1/client
 
 const body = {
           "name": "cafeca",
-          "code": "1234",
-          "favorite": false, 
+          "taxId": "1234",
+          "favorite": false,
        }
 ```
 ## Response
@@ -506,12 +528,15 @@ const body = {
 
 #### client
 
-| name     | type    | description     |
-| -------- | ------- | --------------- |
-| id       | string  | client's id     |
-| name     | string  | client's name   |
-| code     | string  | client's code   |
-| favorite | boolean | favorite client |
+| name      | type    | description                                   |
+| --------- | ------- | --------------------------------------------- |
+| id        | string  | client's id                                   |
+| companyId | string  | id of the company associated with this client |
+| name      | string  | client's name                                 |
+| taxId     | string  | client's tax id                               |
+| favorite  | boolean | favorite client                               |
+| createdAt | number  | create time                                   |
+| updatedAt | number  | update time                                   |
 
 ### Response Example
 - 成功的回傳
@@ -524,8 +549,8 @@ const body = {
     "payload": {
           "id": "1",
           "name": "cafeca",
-          "code": "1234",
-          "favorite": false, 
+          "taxId": "1234",
+          "favorite": false,
        },
 }
 ```
@@ -551,7 +576,7 @@ PUT /company/:companyId/client/:id
 | name     | type    | description     | required | default |
 | -------- | ------- | --------------- | -------- | ------- |
 | name     | string  | client's name   | true     | -       |
-| code     | string  | client's code   | true     | -       |
+| taxId    | string  | client's tax id | true     | -       |
 | favorite | boolean | favorite client | false    | false   |
 
 ### Request Example
@@ -561,7 +586,8 @@ PUT /company/1/client/1234
 
 const body = {
         name: 'cafeca',
-        code: '5678',
+        taxId: '5678',
+        favorite: false,
 }
 ```
 ## Response
@@ -579,12 +605,15 @@ const body = {
 
 #### client
 
-| name     | type    | description     |
-| -------- | ------- | --------------- |
-| id       | string  | client's id     |
-| name     | string  | client's name   |
-| code     | string  | client's code   |
-| favorite | boolean | favorite client |
+| name      | type    | description                                   |
+| --------- | ------- | --------------------------------------------- |
+| id        | string  | client's id                                   |
+| companyId | string  | id of the company associated with this client |
+| name      | string  | client's name                                 |
+| taxId     | string  | client's tax id                               |
+| favorite  | boolean | favorite client                               |
+| createdAt | number  | create time                                   |
+| updatedAt | number  | update time                                   |
 
 ### Response Example
 - 成功的回傳
@@ -595,10 +624,12 @@ const body = {
     "code":  "200",
     "message": "update client successfully",
     "payload": {
-          "id": "1"
+          "id": "1",
           "name": "cafeca",
-          "code": "5678",
-          "favorite": false, 
+          "taxId": "1234",
+          "favorite": false,
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
        },
 }
 ```
@@ -640,12 +671,15 @@ DELETE /company/1/client/2
 
 #### client
 
-| name     | type    | description     |
-| -------- | ------- | --------------- |
-| id       | string  | client's id     |
-| name     | string  | client's name   |
-| code     | string  | client's code   |
-| favorite | boolean | favorite client |
+| name      | type    | description                                   |
+| --------- | ------- | --------------------------------------------- |
+| id        | string  | client's id                                   |
+| companyId | string  | id of the company associated with this client |
+| name      | string  | client's name                                 |
+| taxId     | string  | client's tax id                               |
+| favorite  | boolean | favorite client                               |
+| createdAt | number  | create time                                   |
+| updatedAt | number  | update time                                   |
 
 ### Response Example
 - 成功的回傳
@@ -656,10 +690,12 @@ DELETE /company/1/client/2
     "code":  "200",
     "message": "delete client successfully",
     "payload": {
-          "id": "2"
+          "id": "2",
           "name": "isunfa",
-          "code": "3333",
-          "favorite": false, 
+          "taxId": "3333",
+          "favorite": false,
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
        },
 }
 ```
@@ -1627,6 +1663,7 @@ GET /company/1
     "payload": {}
 }
 ```
+
 # createCompany
 - description: create company
 ## Request
@@ -1693,6 +1730,142 @@ const body = {
     },
 }
 ```
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "422",
+    "message": "Invalid input parameter",
+    "payload": {}
+}
+```
+
+# updateCompany
+- description: update company
+## Request
+### Request url
+```typescript
+PUT /company/:companyId
+```
+
+### Request Example
+
+```typescript
+PUT /company/1
+```
+
+### Body
+
+| name     | type   | description        |
+| -------- | ------ | ------------------ |
+| name     | string | company's name     |
+| code     | string | company's code     |
+| regional | string | company's regional |
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Company | response data                |
+
+#### Company
+
+| name      | type   | description                     |
+| --------- | ------ | ------------------------------- |
+| id        | number | id of company                   |
+| name      | string | name of company                 |
+| code      | string | code of company                 |
+| regional  | string | regional of company             |
+
+### Response Example
+
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Update successfully",
+    "payload": {
+        "id":"1",
+        "name": "iSunFA",
+        "code":"168",
+        "regional":"Taiwan",
+    },
+}
+```
+
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "422",
+    "message": "Invalid input parameter",
+    "payload": {}
+}
+```
+
+# deleteCompany
+- description: delete company
+## Request
+### Request url
+```typescript
+DELETE /company/:companyId
+```
+
+### Request Example
+
+```typescript
+DELETE /company/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Company | response data                |
+
+#### Company
+
+| name      | type   | description                     |
+| --------- | ------ | ------------------------------- |
+| id        | number | id of company                   |
+| name      | string | name of company                 |
+| code      | string | code of company                 |
+| regional  | string | regional of company             |
+
+### Response Example
+
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Update successfully",
+    "payload": {
+        "id":"1",
+        "name": "iSunFA",
+        "code":"168",
+        "regional":"Taiwan",
+    },
+}
+```
+
 - 失敗的回傳
 ```json
 {
@@ -3066,241 +3239,6 @@ DELETE /company/1/card/1
 }
 ```
 
-# getAllProjects
-
-- Description: Retrieve a list of all projects with details about income, expenses, and profit for each.
-
-## Request
-### Request URL
-
-```
-GET /company/:companyId/project
-```
-
-### Query
-
-| name   | type   | description                                     | required | default |
-| ------ | ------ | ----------------------------------------------- | -------- | ------- |
-| page   | number | Page number of the projects list                | false    | 1       |
-| limit  | number | Number of projects to retrieve per page         | false    | 10      |
-| search | string | Optional search term to filter projects by name | false    | -       |
-
-### Request Example
-
-```
-GET /company/1/project?page=1&limit=10&search=BaiFa
-```
-
-## Response
-### Response Parameters
-
-| name    | type            | description                              |
-| ------- | --------------- | ---------------------------------------- |
-| powerby | string          | iSunFA v0.1.2+50                         |
-| success | boolean         | Indicates if the API call was successful |
-| code    | string          | HTTP response code                       |
-| message | string          | Description of the response              |
-| payload | Project[] \| {} | An array of project objects or {}        |
-
-### Project
-| name              | type         | description                           |
-| ----------------- | ------------ | ------------------------------------- |
-| id                | string       | unique identifier for the project     |
-| name              | string       | name of the project                   |
-| value             | ProjectValue | data related to the project's value   |
-| completionPercent | number       | percentage of project completion      |
-| milestones        | Milestone[]  | list of milestones within the project |
-| salesData         | SalesData[]  | list of sales data records            |
-| workerRate        | WorkerRate[] | list of worker rates                  |
-| members           | string[]     | list of usernames of project members  |
-
-### Milestone
-| name      | type   | description                            |
-| --------- | ------ | -------------------------------------- |
-| id        | string | unique identifier for the milestone    |
-| startDate | number | timestamp for the milestone start date |
-| endDate   | number | timestamp for the milestone end date   |
-| status    | string | status of the milestone                |
-
-### ProjectValue
-| name                    | type   | description                                   |
-| ----------------------- | ------ | --------------------------------------------- |
-| totalRevenue            | number | total revenue of the project                  |
-| totalRevenueGrowthIn30d | number | growth in total revenue over the last 30 days |
-| totalExpense            | number | total expenses of the project                 |
-| netProfit               | number | net profit of the project                     |
-| netProfitGrowthIn30d    | number | growth in net profit over the last 30 days    |
-| netProfitGrowthInYear   | number | growth in net profit over the last year       |
-
-### SalesData
-| name       | type   | description                             |
-| ---------- | ------ | --------------------------------------- |
-| date       | string | date of the sales record                |
-| totalSales | number | total sales amount for the given date   |
-| comparison | number | comparison to previous period or metric |
-
-### WorkerRate
-| name            | type   | description                                      |
-| --------------- | ------ | ------------------------------------------------ |
-| id              | string | unique identifier for the worker rate            |
-| name            | string | name of the worker                               |
-| avatar          | string | url or path to the worker's avatar image         |
-| involvementRate | number | rate of involvement of the worker in the project |
-| hours           | number | number of hours worked by the worker             |
-
-### Response Example
-
-- Success Response
-
-```json
-{
-  "powerby": "iSunFA v0.1.2+50",
-  "success": true,
-  "code": "200",
-  "message": "list all projects",
-  "payload": [
-  {
-    "id": "1",
-    "name": "Project 1",
-    "value": {
-      "totalRevenue": 1000,
-      "totalRevenueGrowthIn30d": 10,
-      "totalExpense": 500,
-      "netProfit": 500,
-      "netProfitGrowthIn30d": 10,
-      "netProfitGrowthInYear": 3
-    },
-    "completionPercent": 50,
-    "milestones": [
-      {
-        "id": "1",
-        "status": "Milestone 1",
-        "startDate": new Date().getTime() - 150 * millisecondsPerDay,
-        "endDate": new Date().getTime() - 100 * millisecondsPerDay
-      },
-      {
-        "id": "2",
-        "status": "Milestone 2",
-        "startDate": new Date().getTime() - 50 * millisecondsPerDay,
-        "endDate": new Date().getTime() - 100 * millisecondsPerDay
-      },
-      {
-        "id": "3",
-        "status": "Milestone 3",
-        "startDate": new Date().getTime() - 50 * millisecondsPerDay,
-        "endDate": new Date().getTime() - 5 * millisecondsPerDay
-      }
-    ],
-    "salesData": [
-      {
-        "date": "2024-01-01",
-        "totalSales": 1000,
-        "comparison": 10
-      },
-      {
-        "date": "2024-02-06",
-        "totalSales": 1000,
-        "comparison": 10
-      }
-    ],
-    "workerRate": [
-      {
-        "id": "1",
-        "name": "Worker 1",
-        "avatar": "avatar1",
-        "involvementRate": 50,
-        "hours": 10
-      },
-      {
-        "id": "2",
-        "name": "Worker 2",
-        "avatar": "avatar2",
-        "involvementRate": 50,
-        "hours": 10
-      }
-    ],
-    "members": ["1", "2"]
-  },
-  {
-    "id": "2",
-    "name": "Project 2",
-    "value": {
-      "totalRevenue": 1000,
-      "totalRevenueGrowthIn30d": 10,
-      "totalExpense": 500,
-      "netProfit": 500,
-      "netProfitGrowthIn30d": 10,
-      "netProfitGrowthInYear": 3
-    },
-    "completionPercent": 75,
-    "milestones": [
-      {
-        "id": "1",
-        "status": "Milestone 1",
-        "startDate": new Date().getTime() - 150 * millisecondsPerDay,
-        "endDate": new Date().getTime() - 100 * millisecondsPerDay
-      },
-      {
-        "id": "2",
-        "status": "Milestone 2",
-        "startDate": new Date().getTime() - 50 * millisecondsPerDay,
-        "endDate": new Date().getTime() - 100 * millisecondsPerDay
-      },
-      {
-        "id": "3",
-        "status": "Milestone 3",
-        "startDate": new Date().getTime() - 50 * millisecondsPerDay,
-        "endDate": new Date().getTime() - 5 * millisecondsPerDay
-      }
-    ],
-    "salesData": [
-      {
-        "date": "2024-01-01",
-        "totalSales": 1000,
-        "comparison": 10
-      },
-      {
-        "date": "2024-02-06",
-        "totalSales": 1000,
-        "comparison": 10
-      }
-    ],
-    "workerRate": [
-      {
-        "id": "1",
-        "name": "Worker 1",
-        "avatar": "avatar1",
-        "involvementRate": 50,
-        "hours": 10
-      },
-      {
-        "id": "3",
-        "name": "Worker 3",
-        "avatar": "avatar3",
-        "involvementRate": 50,
-        "hours": 10
-      }
-    ],
-    "members": ["1", "3"]
-  }
-]
-
-}
-```
-
-- Failure Response
-
-```json
-{
-  "powerby": "iSunFA v0.1.2+50",
-  "success": false,
-  "code": "400",
-  "message": error.message,
-  "payload": {}
-
-}
-```
-
 # createNewProject
 
 - Description: Create a new project with the specified details including the project name, stage, and team members.
@@ -4418,99 +4356,14 @@ GET /company/1/subscription/1/receipt
 }
 ```
 
-# authorityKYC
-
-- description: KYC for authority
-
-## Request
-### Request url
-```typescript
-POST /company/:companyId/kyc/authority
-```
-### body
-| name     | type     | description          | required | default |
-| -------- | -------- | -------------------- | -------- | ------- |
-| formData | FormData | FormData of kyc info | true     | -       |
-
-### formData
-| name                  | type   | description             | required | default |
-| --------------------- | ------ | ----------------------- | -------- | ------- |
-| country               | string | id issued country       | true     | -       |
-| idType                | string | id type                 | true     | -       |
-| idImage               | file   | id image                | true     | -       |
-| occupation            | string | occupation              | true     | -       |
-| certificateFrontImage | file   | certificate front image | true     | -       |
-| certificateBackImage  | file   | certificate back image  | true     | -       |
-| selfieImage           | file   | selfie with id image    | true     | -       |
-| facialIdentifyFile    | file   | facial identify file    | true     | -       |
-
-
-
-### Request Example
-
-```typescript
-POST /company/1/kyc/authority
-
-const formData = new FormData();
-formData.append('country', 'Taiwan');
-formData.append('idType', 'passport');
-formData.append('idImage', file);
-formData.append('occupation', 'engineer');
-formData.append('certificateFrontImage', file);
-formData.append('certificateBackImage', file);
-formData.append('selfieImage', file);
-formData.append('facialIdentifyFile', file);
-
-const body = formData
-```
-## Response
-
-### Response Parameters
-
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | ISunFa api 1.0.0             |
-| success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | status  | response data                |
-
-### status
-| name    | type    | description                  |
-| status | string | status of authority KYC |
-
-### Response Example
-- 成功的回傳
-```json
-{
-    "powerby": "ISunFa api 1.0.0",
-    "success": true,
-    "code":  "200",
-    "message": "create Authority KYC",
-    "payload": {
-        "status": "Authority KYC is under review"
-    },
-}
-```
-- 失敗的回傳
-```json
-{
-    "powerby": "ISunFa api 1.0.0",
-    "success": false,
-    "code":  "500",
-    "message": "internal server error",
-    "payload": null
-}
-```
-
-# entityKYC
+# companyKYC
 
 - description: KYC for entity
 
 ## Request
 ### Request url
 ```typescript
-POST /company/:companyId/kyc/entity
+POST /company/:companyId/kyc
 ```
 ### body
 | name     | type     | description          | required | default |
@@ -4520,14 +4373,17 @@ POST /company/:companyId/kyc/entity
 ### formData
 | name                    | type   | description              | required | default |
 | ----------------------- | ------ | ------------------------ | -------- | ------- |
-| entityName              | string | entity's name            | true     | -       |
-| address                 | string | entity's address         | true     | -       |
-| representativeName      | string | representative's name    | true     | -       |
+| legalName              | string | entity's name            | true     | -       |
 | country                 | string | country                  | true     | -       |
-| legalForm               | string | legal form               | true     | -       |
+| city                    | string | city                     | true     | -       |
+| address                 | string | entity's address         | true     | -       |
+| zipCode                 | string | zip code                 | true     | -       |
+| representativeName      | string | representative's name    | true     | -       |
+| registerCountry         | string | register country         | true     | -       |
+| structure               | string | structure                | true     | -       |
 | registrationNumber      | string | registration number      | true     | -       |
 | registrationDate        | string | registration date        | true     | -       |
-| registrationIndustry    | string | registration industry    | true     | -       |
+| industry                | string | registration industry    | true     | -       |
 | contactPerson           | string | contact person name      | true     | -       |
 | contactPhone            | string | contact phone            | true     | -       |
 | contactEmail            | string | contact email            | true     | -       |
@@ -4535,22 +4391,26 @@ POST /company/:companyId/kyc/entity
 | registrationCertificate | file   | registration certificate | true     | -       |
 | taxCertificate          | file   | tax certificate          | true     | -       |
 | representativeIdType    | string | representative id type   | true     | -       |
-| representativeId        | file   | representative id        | true     | -       |
+| representativeIdCard    | file   | representative id        | true     | -       |
+
 
 ### Request Example
 
 ```typescript
-POST /company/1/kyc/entity
+POST /company/1/kyc
 
 const formData = new FormData();
-formData.append('entityName', 'mermer');
-formData.append('address', '106-Taipei-xinyi road');
-formData.append('representativeName', 'bob');
+formData.append('legalName', 'mermer');
 formData.append('country', 'Taiwan');
-formData.append('legalForm', 'limited');
+formData.append('city', 'Taipei');
+formData.append('address', '106-Taipei-xinyi road');
+formData.append('zipCode', '106');
+formData.append('representativeName', 'bob');
+formData.append('registerCountry', 'Taiwan');
+formData.append('structure', 'company');
 formData.append('registrationNumber', '123456');
 formData.append('registrationDate', '2021-01-01');
-formData.append('registrationIndustry', 'IT');
+formData.append('industry', 'IT');
 formData.append('contactPerson', 'bob');
 formData.append('contactPhone', '0912345678');
 formData.append('contactEmail', 'bob@mermer.cc');
@@ -4558,7 +4418,7 @@ formData.append('website', 'www.mermer.cc');
 formData.append('registrationCertificate', file);
 formData.append('taxCertificate', file);
 formData.append('representativeIdType', 'passport');
-formData.append('representativeId', file);
+formData.append('representativeIdCard', file);
 
 const body = formData
 ```
@@ -4572,34 +4432,82 @@ const body = formData
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
+| payload | companyKYC  | response data            |
 
-### status
-| name    | type    | description                  |
-| status | string | status of entity KYC |
+### companyKYC
+
+| name    | type | description            |
+| ------- | ---- | ---------------------- |
+| id      | string | companyKYC's id      |
+| companyId | string | company's id        |
+| legalName | string | entity's name       |
+| country | string | country              |
+| city | string | city                  |
+| address | string | entity's address     |
+| zipCode | string | zip code             |
+| representativeName | string | representative's name |
+| structure | string | structure            |
+| registrationNumber | string | registration number |
+| registrationDate | string | registration date  |
+| industry | string | registration industry |
+| contactPerson | string | contact person name |
+| contactPhone | string | contact phone       |
+| contactEmail | string | contact email       |
+| website | string | website              |
+| representativeIdType | string | representative id type |
+| registrationCertificateId | string | registration certificate id |
+| taxCertificateId | string | tax certificate id |
+| representativeIdCardId | string | representative id card id |
+| createdAt | number | create time          |
+| updatedAt | number | update time          |
 
 ### Response Example
+
 - 成功的回傳
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
     "success": true,
     "code":  "200",
-    "message": "create entity KYC",
+    "message": "KYC for entity",
     "payload": {
-        "status": "Entity KYC is under review"
+          "id":"1",
+          "companyId": "1",
+          "legalName": "mermer",
+          "country": "Taiwan",
+          "city": "Taipei",
+          "address": "106-Taipei-xinyi road",
+          "zipCode": "106",
+          "representativeName": "bob",
+          "structure": "company",
+          "registrationNumber": "123456",
+          "registrationDate": "2021-01-01",
+          "industry": "IT",
+          "contactPerson": "bob",
+          "contactPhone": "0912345678",
+          "contactEmail": "bob@mermer.cc",
+          "website": "www.mermer.cc",
+          "representativeIdType": "passport",
+          "registrationCertificateId": "1",
+          "taxCertificateId": "2",
+          "representativeIdCardId": "3",
+          "createdAt": 123456,
+          "updatedAt": 123456,
     }
 }
 ```
+
 - 失敗的回傳
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
     "success": false,
-    "code":  "500",
-    "message": "internal server error",
-    "payload": null
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": {}
 }
 ```
+
 
 # getAuditReports
 - description: This API provides the functionality to query financial reports information of various companies.
@@ -7708,6 +7616,64 @@ POST `/sign-out`
       "message": "Successfully signed out"
     }
     ```
+- Unsuccessful Response
+    ```json
+    {
+      "success": false,
+      "message": "Failed to sign out"
+    }
+    ```
+
+# getSession
+- description: This API provides the functionality to get the session information.
+## Request
+### Request URL
+```typescript
+GET `/session`
+```
+
+### Request Example
+```typescript
+GET `/session`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                  |
+| ------- | -------------- | ---------------------------- |
+| powerby | string         | iSunFA v0.1.2+50             |
+| success | boolean        | true or false                |
+| code    | string         | response code                |
+| message | string         | description of response data |
+| payload | company & user | response data or {}          |
+
+#### company
+
+| name      | type   | description                     |
+| --------- | ------ | ------------------------------- |
+| id        | number | id of company                   |
+| name      | string | name of company                 |
+| code      | string | code of company                 |
+| regional  | string | regional of company             |
+| startDate | number | start date of the company       |
+| createAt  | number | create timestamp of the company |
+| updateAt  | number | update timestamp of the company |
+
+#### user
+
+| name         | type   | description                         |
+| ------------ | ------ | ----------------------------------- |
+| id           | string | the unique identifier for the user  |
+| name         | string | the user's name                     |
+| fullName     | string | the user's full name (optional)     |
+| email        | string | the user's email address (optional) |
+| phone        | string | the user's phone number (optional)  |
+| credentialId | string | the credential ID                   |
+| publicKey    | string | the public key                      |
+| algorithm    | string | the encryption algorithm used       |
+| imageId      | string | avatar of the user                  |
 
 # selectCompany
 - description: This API provides the functionality to select a company.
@@ -8128,6 +8094,118 @@ export interface IUnprocessedJournal {
   }
   ```
 
+# listProject
+- description: This API provides the functionality to list all projects.
+
+## Request
+### Request URL
+```typescript
+GET `/company/:companyId/project`
+```
+
+### Request Example
+```typescript
+GET `/company/1/project`
+```
+
+## Response
+### Response Parameters
+
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | Project[] \| {} | project object or {}                     |
+
+### Project
+| name           | type     | description                           |
+| -------------- | -------- | ------------------------------------- |
+| id             | string   | unique identifier for the project     |
+| companyId      | string   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the project     |
+| name           | string   | name of the project                   |
+| income         | number   | total income of the project           |
+| expense        | number   | total expenses of the project         |
+| profit         | number   | total profit of the project           |
+| contractAmount | number   | total contract amount of the project  |
+| stage          | string   | current stage of the project          |
+| members        | Member[] | list of usernames of project members  |
+| createdAt      | number   | timestamp for the project creation    |
+| updatedAt      | number   | timestamp for the project last update |
+
+### Member
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| name    | string | name of the member        |
+| imageId | string | id for the member's image |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "List projects successfully",
+  "payload": [
+    {
+      id: "1",
+      companyId: "1",
+      imageId: "1",
+      name: "Project 1",
+      income: 1000,
+      expense: 500,
+      profit: 500,
+      contractAmount: 2000,
+      stage: "Selling",
+      members: [
+        {
+          name: "John",
+          imageId: "1"
+        }
+      ],
+      createdAt: 1630000000,
+      updatedAt: 1630000000
+    },
+    {
+      id: "2",
+      companyId: "1",
+      imageId: "2",
+      name: "Project 2",
+      income: 2000,
+      expense: 1000,
+      profit: 1000,
+      contractAmount: 3000,
+      stage: "Designing",
+      members: [
+        {
+          name: "Jane",
+          imageId: "2"
+        }
+      ],
+      createdAt: 1630000000,
+      updatedAt: 1630000000
+    }
+  ]
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+}
+```
+
 
 # getAProject
 - Description: Retrieve a project with the specified details including the project name, stage, and team members...
@@ -8163,50 +8241,26 @@ GET /company/1/project/3
 | payload | Project \| {} | project object or {}                     |
 
 ### Project
-| name              | type         | description                           |
-| ----------------- | ------------ | ------------------------------------- |
-| id                | string       | unique identifier for the project     |
-| name              | string       | name of the project                   |
-| value             | ProjectValue | data related to the project's value   |
-| completionPercent | number       | percentage of project completion      |
-| milestones        | Milestone[]  | list of milestones within the project |
-| salesData         | SalesData[]  | list of sales data records            |
-| workerRate        | WorkerRate[] | list of worker rates                  |
-| members           | string[]     | list of usernames of project members  |
+| name           | type     | description                           |
+| -------------- | -------- | ------------------------------------- |
+| id             | string   | unique identifier for the project     |
+| companyId      | string   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the project     |
+| name           | string   | name of the project                   |
+| income         | number   | total income of the project           |
+| expense        | number   | total expenses of the project         |
+| profit         | number   | total profit of the project           |
+| contractAmount | number   | total contract amount of the project  |
+| stage          | string   | current stage of the project          |
+| members        | Member[] | list of usernames of project members  |
+| createdAt      | number   | timestamp for the project creation    |
+| updatedAt      | number   | timestamp for the project last update |
 
-### Milestone
-| name      | type   | description                            |
-| --------- | ------ | -------------------------------------- |
-| id        | string | unique identifier for the milestone    |
-| startDate | number | timestamp for the milestone start date |
-| endDate   | number | timestamp for the milestone end date   |
-| status    | string | status of the milestone                |
-
-### ProjectValue
-| name                    | type   | description                                   |
-| ----------------------- | ------ | --------------------------------------------- |
-| totalRevenue            | number | total revenue of the project                  |
-| totalRevenueGrowthIn30d | number | growth in total revenue over the last 30 days |
-| totalExpense            | number | total expenses of the project                 |
-| netProfit               | number | net profit of the project                     |
-| netProfitGrowthIn30d    | number | growth in net profit over the last 30 days    |
-| netProfitGrowthInYear   | number | growth in net profit over the last year       |
-
-### SalesData
-| name       | type   | description                             |
-| ---------- | ------ | --------------------------------------- |
-| date       | string | date of the sales record                |
-| totalSales | number | total sales amount for the given date   |
-| comparison | number | comparison to previous period or metric |
-
-### WorkerRate
-| name            | type   | description                                      |
-| --------------- | ------ | ------------------------------------------------ |
-| id              | string | unique identifier for the worker rate            |
-| name            | string | name of the worker                               |
-| avatar          | string | url or path to the worker's avatar image         |
-| involvementRate | number | rate of involvement of the worker in the project |
-| hours           | number | number of hours worked by the worker             |
+### Member
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| name    | string | name of the member        |
+| imageId | string | id for the member's image |
 
 ### Response Example
 
@@ -8219,67 +8273,24 @@ GET /company/1/project/3
   "code": "200",
   "message": "get a project successfully",
   "payload": {
-        id: '3',
-        name: 'Project 3',
-        value: {
-          totalRevenue: 1000,
-          totalRevenueGrowthIn30d: 10,
-          totalExpense: 500,
-          netProfit: 500,
-          netProfitGrowthIn30d: 10,
-          netProfitGrowthInYear: 3,
-        },
-        completionPercent: 75,
-        milestones: [
-          {
-            id: '1',
-            status: 'Milestone 1',
-            startDate: new Date().getTime() - 150 * millisecondsPerDay,
-            endDate: new Date().getTime() - 100 * millisecondsPerDay,
-          },
-          {
-            id: '2',
-            status: 'Milestone 2',
-            startDate: new Date().getTime() - 50 * millisecondsPerDay,
-            endDate: new Date().getTime() - 100 * millisecondsPerDay,
-          },
-          {
-            id: '3',
-            status: 'Milestone 3',
-            startDate: new Date().getTime() - 50 * millisecondsPerDay,
-            endDate: new Date().getTime() - 5 * millisecondsPerDay,
-          },
-        ],
-        salesData: [
-          {
-            date: '2024-01-01',
-            totalSales: 1000,
-            comparison: 10,
-          },
-          {
-            date: '2024-02-06',
-            totalSales: 1000,
-            comparison: 10,
-          },
-        ],
-        workerRate: [
-          {
-            id: '1',
-            name: 'Worker 1',
-            avatar: 'avatar1',
-            involvementRate: 50,
-            hours: 10,
-          },
-          {
-            id: '3',
-            name: 'Worker 2',
-            avatar: 'avatar2',
-            involvementRate: 50,
-            hours: 10,
-          },
-        ],
-        members: ['1', '3'],
-      };
+    id: "3",
+    companyId: "1",
+    imageId: "3",
+    name: "Project 3",
+    income: 1000,
+    expense: 500,
+    profit: 500,
+    contractAmount: 2000,
+    stage: "Selling",
+    members: [
+      {
+        name: "Eva",
+        imageId: "3"
+      }
+    ],
+    createdAt: 1630000000,
+    updatedAt: 1630000000
+  };
 }
 ```
 
@@ -8335,20 +8346,35 @@ const body = {
 ## Response
 ### Response Parameters
 
-| name    | type                | description                              |
-| ------- | ------------------- | ---------------------------------------- |
-| powerby | string              | iSunFA v0.1.2+50                         |
-| success | boolean             | Indicates if the API call was successful |
-| code    | string              | HTTP response code                       |
-| message | string              | Description of the response              |
-| payload | updateProject \| {} | project object or {}                     |
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | Project \| {} | project object or {}                     |
 
-### updateProject
-| name    | type     | description                          |
-| ------- | -------- | ------------------------------------ |
-| name    | string   | name of the project                  |
-| stage   | string   | current stage of the  project        |
-| members | string[] | list of usernames of project members |
+### Project
+| name           | type     | description                           |
+| -------------- | -------- | ------------------------------------- |
+| id             | string   | unique identifier for the project     |
+| companyId      | string   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the project     |
+| name           | string   | name of the project                   |
+| income         | number   | total income of the project           |
+| expense        | number   | total expenses of the project         |
+| profit         | number   | total profit of the project           |
+| contractAmount | number   | total contract amount of the project  |
+| stage          | string   | current stage of the project          |
+| members        | Member[] | list of usernames of project members  |
+| createdAt      | number   | timestamp for the project creation    |
+| updatedAt      | number   | timestamp for the project last update |
+
+### Member
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| name    | string | name of the member        |
+| imageId | string | id for the member's image |
 
 ### Response Example
 
@@ -8361,10 +8387,24 @@ const body = {
   "code": "200",
   "message": "update project",
   "payload": {
+    id: "3",
+    companyId: "1",
+    imageId: "3",
     name: "Project 3A",
+    income: 1000,
+    expense: 500,
+    profit: 500,
+    contractAmount: 2000,
     stage: "Selling",
-    members: ["Eva"]
-  }
+    members: [
+      {
+        name: "Eva",
+        imageId: "3"
+      }
+    ],
+    createdAt: 1630000000,
+    updatedAt: 1630000000
+  };
 }
 ```
 
@@ -8404,18 +8444,35 @@ DELETE /company/1/project/3
 ## Response
 ### Response Parameters
 
-| name    | type                | description                              |
-| ------- | ------------------- | ---------------------------------------- |
-| powerby | string              | iSunFA v0.1.2+50                         |
-| success | boolean             | Indicates if the API call was successful |
-| code    | string              | HTTP response code                       |
-| message | string              | Description of the response              |
-| payload | deleteProject \| {} | project object or {}                     |
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | Project \| {} | project object or {}                     |
 
-### deleteProject
-| name | type   | description         |
-| ---- | ------ | ------------------- |
-| name | string | name of the project |
+### Project
+| name           | type     | description                           |
+| -------------- | -------- | ------------------------------------- |
+| id             | string   | unique identifier for the project     |
+| companyId      | string   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the project     |
+| name           | string   | name of the project                   |
+| income         | number   | total income of the project           |
+| expense        | number   | total expenses of the project         |
+| profit         | number   | total profit of the project           |
+| contractAmount | number   | total contract amount of the project  |
+| stage          | string   | current stage of the project          |
+| members        | Member[] | list of usernames of project members  |
+| createdAt      | number   | timestamp for the project creation    |
+| updatedAt      | number   | timestamp for the project last update |
+
+### Member
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| name    | string | name of the member        |
+| imageId | string | id for the member's image |
 
 
 ### Response Example
@@ -8429,7 +8486,476 @@ DELETE /company/1/project/3
   "code": "200",
   "message": "delete project",
   "payload": {
+    id: "3",
+    companyId: "1",
+    imageId: "3",
     name: "Project 3A",
+    income: 1000,
+    expense: 500,
+    profit: 500,
+    contractAmount: 2000,
+    stage: "Selling",
+    members: [
+      {
+        name: "Eva",
+        imageId: "3"
+      }
+    ],
+    createdAt: 1630000000,
+    updatedAt: 1630000000
+  };
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+}
+```
+
+# getMilestone
+- description: This API provides the functionality to get the milestone information.
+
+## Request
+### Request URL
+```typescript
+GET `/company/:companyId/project/:projectId/milestone`
+```
+
+### Request Example
+```typescript
+GET `/company/1/project/1/milestone`
+```
+
+## Response
+### Response Parameters
+
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | Milestone[] \| {} | milestone object or {}                     |
+
+### Milestone
+
+| name      | type   | description                           |
+| --------- | ------ | ------------------------------------- |
+| id        | string | unique identifier for the milestone    |
+| projectId | string | unique identifier for the project     |
+| startDate | number | start date of the milestone            |
+| endDate   | number | end date of the milestone              |
+| status    | string | status of the milestone                |
+| createdAt | number | timestamp for the milestone creation   |
+| updatedAt | number | timestamp for the milestone last update |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Get milestone successfully",
+  "payload": [
+    {
+      id: "1",
+      projectId: "1",
+      startDate: 1630000000,
+      endDate: 1630000000,
+      status: "In Progress",
+      createdAt: 1630000000,
+      updatedAt: 1630000000
+    },
+    {
+      id: "2",
+      projectId: "1",
+      startDate: 1630000000,
+      endDate: 1630000000,
+      status: "Completed",
+      createdAt: 1630000000,
+      updatedAt: 1630000000
+    }
+  ]
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+}
+```
+
+# updateMilestone
+- description: This API provides the functionality to update the milestone information.
+
+## Request
+### Request URL
+```typescript
+PUT `/company/:companyId/project/:projectId/milestone/:milestoneId`
+```
+
+### Body
+
+| name      | type   | description                           |
+| --------- | ------ | ------------------------------------- |
+| startDate | number | start date of the milestone            |
+| endDate   | number | end date of the milestone              |
+| status    | string | status of the milestone                |
+
+### Request Example
+```typescript
+PUT `/company/1/project/1/milestone/1`
+
+const body = {
+  startDate: 1630000000,
+  endDate: 1630000000,
+  status: "In Progress"
+}
+```
+
+## Response
+### Response Parameters
+
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | Milestone \| {} | milestone object or {}                     |
+
+### Milestone
+
+| name      | type   | description                           |
+| --------- | ------ | ------------------------------------- |
+| id        | string | unique identifier for the milestone    |
+| projectId | string | unique identifier for the project     |
+| startDate | number | start date of the milestone            |
+| endDate   | number | end date of the milestone              |
+| status    | string | status of the milestone                |
+| createdAt | number | timestamp for the milestone creation   |
+| updatedAt | number | timestamp for the milestone last update |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Update milestone successfully",
+  "payload": {
+    id: "1",
+    projectId: "1",
+    startDate: 1630000000,
+    endDate: 1630000000,
+    status: "In Progress",
+    createdAt: 1630000000,
+    updatedAt: 1630000000
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+}
+```
+
+# getProgress
+- description: This API provides the functionality to get the progress information.
+
+## Request
+### Request URL
+```typescript
+GET `/company/:companyId/project/:projectId/progress`
+```
+
+### Request Example
+```typescript
+GET `/company/1/project/1/progress`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | number \| {} | progress object or {}                     |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Get progress successfully",
+  "payload": 50
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+}
+```
+
+
+# getSale
+- description: This API provides the functionality to get the sale information.
+
+## Request
+### Request URL
+```typescript
+GET `/company/:companyId/project/:projectId/sale`
+```
+
+### Request Example
+```typescript
+GET `/company/1/project/1/sale`
+```
+
+## Response
+### Response Parameters
+
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | sale   \| {} | sale object or {}                     |
+
+### Sale
+
+| name         | type   | description                           |
+| ------------ | ------ | ------------------------------------- |
+| id           | string | unique identifier for the sale        |
+| projectId    | string | unique identifier for the project     |
+| date         | number | date of the sale                      |
+| totalSales   | number | total sales of the project            |
+| comparison   | number | comparison of the project             |
+| createdAt    | number | timestamp for the sale creation       |
+| updatedAt    | number | timestamp for the sale last update    |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Get sale successfully",
+  "payload": {
+    id: "1",
+    projectId: "1",
+    date: 1630000000,
+    totalSales: 1000,
+    comparison: 500,
+    createdAt: 1630000000,
+    updatedAt: 1630000000
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+}
+```
+
+
+# getValue
+- description: This API provides the functionality to get the value information.
+
+## Request
+
+### Request URL
+```typescript
+GET `/company/:companyId/project/:projectId/value`
+```
+
+### Request Example
+```typescript
+GET `/company/1/project/1/value`
+```
+
+## Response
+### Response Parameters
+
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | Value \| {} | value object or {}                     |
+
+### Value
+
+| name                   | type   | description                           |
+| ---------------------- | ------ | ------------------------------------- |
+| id                     | string | unique identifier for the value       |
+| projectId              | string | unique identifier for the project     |
+| totalRevenue           | number | total revenue of the project          |
+| totalRevenueGrowthIn30d| number | total revenue growth in 30 days       |
+| totalExpense           | number | total expenses of the project         |
+| netProfit              | number | net profit of the project             |
+| netProfitGrowthIn30d   | number | net profit growth in 30 days          |
+| netProfitGrowthInYear  | number | net profit growth in a year           |
+| createdAt              | number | timestamp for the value creation      |
+| updatedAt              | number | timestamp for the value last update   |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Get value successfully",
+  "payload": {
+    id: "1",
+    projectId: "1",
+    totalRevenue: 1000,
+    totalRevenueGrowthIn30d: 500,
+    totalExpense: 500,
+    netProfit: 500,
+    netProfitGrowthIn30d: 250,
+    netProfitGrowthInYear: 1000,
+    createdAt: 1630000000,
+    updatedAt: 1630000000
+  }
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+}
+```
+
+# getWorkRate
+- description: This API provides the functionality to get the work rate information.
+
+## Request
+### Request URL
+```typescript
+GET `/company/:companyId/project/:projectId/workrate`
+```
+
+### Request Example
+```typescript
+GET `/company/1/project/1/workrate`
+```
+
+## Response
+### Response Parameters
+
+| name    | type          | description                              |
+| ------- | ------------- | ---------------------------------------- |
+| powerby | string        | iSunFA v0.1.2+50                         |
+| success | boolean       | Indicates if the API call was successful |
+| code    | string        | HTTP response code                       |
+| message | string        | Description of the response              |
+| payload | WorkRate \| {} | work rate object or {}                     |
+
+### WorkRate
+
+| name         | type   | description                           |
+| ------------ | ------ | ------------------------------------- |
+| id           | string | unique identifier for the work rate    |
+| employeeProjectId | string | unique identifier for the employee project     |
+| member       | Member | member object                         |
+| involvementRate | number | involvement rate of the project       |
+| expectedHours | number | expected hours of the project         |
+| actualHours  | number | actual hours of the project           |
+| createdAt    | number | timestamp for the work rate creation   |
+| updatedAt    | number | timestamp for the work rate last update|
+
+### Member
+
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| name    | string | name of the member        |
+| imageId | string | id for the member's image |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Get work rate successfully",
+  "payload": {
+    id: "1",
+    employeeProjectId: "1",
+    member: {
+      name: "John",
+      imageId: "1"
+    },
+    involvementRate: 50,
+    expectedHours: 100,
+    actualHours: 50,
+    createdAt: 1630000000,
+    updatedAt: 1630000000
   }
 }
 ```
@@ -9298,7 +9824,6 @@ GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
 | totalPages  | number     | total pages                                   |
 | categories  | string[]   | all names of the projects                     |
 | series      | number[][] | income, expenses of each project in two array |
-| empty       | boolean    | check if categories is empty                  |
 
 ### Response Example
 - 成功的回傳
@@ -9324,7 +9849,6 @@ GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
            150000, 1500000, 80000, 150000, 1500000, 80000, 150000, 1500000, 80000, 150000
           ],
         ],
-        "empty": false
       },
     }
     ```
@@ -9377,7 +9901,6 @@ GET `/company/1/project_progress?date=2024-03-01`
 | date       | number   | timestamp, the date you  query                                                  |
 | categories | string[] | progress status array                                                           |
 | series     | object[] | contain name and array data of how many projects corresponding to each progress |
-| empty      | boolean  | check if series number is empty                  |
 
 ### Response Example
 - 成功的回傳
@@ -9396,7 +9919,6 @@ GET `/company/1/project_progress?date=2024-03-01`
               "data": [ 2, 3, 2, 3, 2, 1 ]
             }
           ]
-          "empty": false
         }
     }
     ```
