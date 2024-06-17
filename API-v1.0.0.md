@@ -9824,6 +9824,7 @@ GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
 | totalPages  | number     | total pages                                   |
 | categories  | string[]   | all names of the projects                     |
 | series      | number[][] | income, expenses of each project in two array |
+| empty       | boolean    | check if categories is empty                  |
 
 ### Response Example
 - 成功的回傳
@@ -9849,6 +9850,7 @@ GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
            150000, 1500000, 80000, 150000, 1500000, 80000, 150000, 1500000, 80000, 150000
           ],
         ],
+        "empty": false
       },
     }
     ```
@@ -9901,6 +9903,7 @@ GET `/company/1/project_progress?date=2024-03-01`
 | date       | number   | timestamp, the date you  query                                                  |
 | categories | string[] | progress status array                                                           |
 | series     | object[] | contain name and array data of how many projects corresponding to each progress |
+| empty      | boolean  | check if series number is empty                  |
 
 ### Response Example
 - 成功的回傳
@@ -9919,6 +9922,7 @@ GET `/company/1/project_progress?date=2024-03-01`
               "data": [ 2, 3, 2, 3, 2, 1 ]
             }
           ]
+        "empty": false
         }
     }
     ```
@@ -10493,6 +10497,7 @@ GET `/company/1/income_expense_trend?period=month`
 | categories  | string[]                                           | An array of months or years used in the chart.                                                                                                                             |
 | series      | { name: string; data: number[]; }[]                | An array of objects, with value related to designated period separately in income, expense, and profit                                                                     |
 | annotations | { name: string; data: { absolute: number; }[]; }[] | An array of objects for annotations, each with a name(income, expense, and profit) and a data array containing objects that provide absolute values for designated period. |
+| empty       | boolean    | check if series or categories is empty                  |
 
 ### Response Example
   - 成功的回傳
@@ -10695,6 +10700,7 @@ GET `/company/1/income_expense_trend?period=month`
         ]
       }
     ]
+    "empty": false
  }
 ```
   - 失敗的回傳
