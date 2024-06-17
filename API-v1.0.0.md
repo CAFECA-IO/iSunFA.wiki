@@ -10187,7 +10187,10 @@ GET `/company/1/profit_insight`
 | ---------------- | ------ | -------------------------------------------------------------------- |
 | profitChange     | number | total profit growth rate of all projects compared to previous day    |
 | topProjectRoi    | number | highest ROI among all the projects                                   |
-| preLaunchProject | number | numbers of projects which are going to be online(progress: develope) |
+| preLaunchProject | number | numbers of projects which are going to be online(progress: beta testing) |
+| emptyProfitChange         | boolean    | check if today and yesterday profit is empty                  |
+| emptyTopProjectRoi        | boolean    | check if project is empty                  |
+| emptyPreLaunchProject     | boolean    | check if pre launch project is empty                  |
 
 ### Response Example
 - 成功的回傳
@@ -10201,6 +10204,9 @@ GET `/company/1/profit_insight`
         "profitChange": -0.1000,
         "topProjectRoi": 0.3000,
         "preLaunchProject": 5,
+        "emptyProfitChange": false,
+        "emptyTopProjectRoi": false, 
+        "emptyPreLaunchProject": false
       },
     }
     ```
