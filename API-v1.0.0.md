@@ -9518,8 +9518,17 @@ POST /company/:companyId/journal
 }
 ```
 # createInvoice
-- description: Upload Invoice Data in `ISFMK00052`，body need to match `IInvoiceDataForSavingToDB` when POSTing. If journalId provided is null, which means User skip the invoice image upload, a new journal will be created, otherwise update the journal that was created when invoice image upload.
-
+- description: 
+    - Upload Invoice Data in `ISFMK00052`，body need to match `IInvoice` when POSTing. If journalId provided is null, which means User want to create a new invoice, a new invoice and a new journal will be created, otherwise update the journal that was created when invoice image upload.
+    - If ocrId is provided, meaning that the invoice data is coming from AICH, and ocr data already exist in database, by providing ocrId, the ocr data woll be connect to Journal.
+    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
+    - logic flow:
+        - 1. Check companyId from cookie is valid
+        - 2. Format Body to IInvoice
+        - 3. Format ocrId, it can be rather null or **numeric string** (need to provided in body)
+        - 4. upload IInvoice to AICH
+        - 5. If journalId is null, create a new journal than create a new invoice, connect journalId to invoice, otherwise update the invoice that has certain journalId
+        - 6. Return the resultId and status of the invoice (IAccountResultStatus)
 ## Request
 ### Request url
 ```
@@ -9527,9 +9536,31 @@ POST /company/:companyId/invoice
 ```
 
 ### Body
-- just a single `IInvoiceDataForSavingToDB`
+- Body should include `invoice: IInvoice` interface
+- `ocrId` is optional, if provided, it need to be a string of number
 
-#### IInvoiceDataForSavingToDB
+| name             | type           | description            |
+| ---------------- | -------------- | -------------------------------------------------------------------------------------------------- |
+| ocrId  (optional)  | string \| null | The index of ocr in Database, need to be **numaric string**, it can be retrieve from `IUnprocessedOCR`, which can be fetch by `GET /OCR`, if "null", it will be consider as user skip OCR process and upload new journal by user input |
+| invoice          | IInvoice       | The invoice data that need to be upload to AICH, and create a new journal in database.             |
+
+ex:
+```
+{
+    "invoice": IInvoice
+}
+```
+
+or
+```
+{
+    "ocrId": "123456"
+    "invoice": IInvoice,
+}
+```
+
+
+#### IInvoiceData
 | name             | type           | description                                                                                                                                                 |
 | ---------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | journalId        | number \| null | The unique identifier for the journal that invoice belongs to, if "null", it will be consider as user skip OCR process and upload new journal by user input |
@@ -9553,24 +9584,24 @@ POST /company/:companyId/invoice
 | taxPercentage      | number                   | The tax rate, for example, 0 or 5, etc.                                                        |
 | hasFee             | boolean                  | Indicates whether there is a handling fee included.                                            |
 | fee                | number                   | The amount of the handling fee.                                                                |
-| paymentMethod      | string                   | The method by which money is received or paid out.                                             |
-| paymentPeriod      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| method      | string                   | The method by which money is received or paid out.                                             |
+| period      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
 | installmentPeriod  | number                   | The number of installments for payment.                                                        |
-| paymentAlreadyDone | number                   | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
+| alreadyPaid | number                   | The amount of money that has already been paid or collected.                                   |
+| status      | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
 | progress           | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ```ts
-export interface IInvoiceDataForSavingToDB {
+export interface IInvoice {
   journalId: number | null;
-  date: number; // timestamp, second
+  date: number; // timestamp
   eventType: EventType;
   paymentReason: string;
   description: string;
   vendorOrSupplier: string;
-  projectId: string | null;
+  projectId: number | null;
   project: string | null;
-  contractId: string | null;
+  contractId: number | null;
   contract: string | null;
   payment: IPayment;
 }
@@ -9579,27 +9610,70 @@ export interface IInvoiceDataForSavingToDB {
 ### Body example
 ```json
 {
-    "journalId": null,
-    "date": 1716365312079,
-    "eventType": "payment",
-    "paymentReason": "",
-    "description": "",
-    "vendorOrSupplier": "台灣陽光雲有限公司",
-    "payment": {
-        "isRevenue": true,
-        "price": 469920,
-        "hasTax": false,
-        "taxPercentage": 5,
-        "hasFee": true,
-        "fee": 235,
-        "paymentMethod": "",
-        "paymentPeriod": "atOnce",
-        "installmentPeriod": 0,
-        "paymentAlreadyDone": 469920,
-        "paymentStatus": "paid",
-        "progress": 1
+    "ocrId": "2",
+    "invoice": {
+        "journalId": null,
+        "date": 1715356800,
+        "eventType": "income",
+        "paymentReason": "Buy a cup of coffee",
+        "description": "CCC",
+        "vendorOrSupplier": "Carrefour",
+        "project": "None",
+        "projectId": null,
+        "contract": "None",
+        "contractId": null,
+        "payment": {
+            "isRevenue": true,
+            "price": 2320,
+            "hasTax": true,
+            "taxPercentage": 0,
+            "hasFee": false,
+            "fee": 0,
+            "period": "atOnce",
+            "method": "Cash",
+            "installmentPeriod": 0,
+            "alreadyPaid": 0,
+            "status": "unpaid",
+            "progress": 57
+
+        }
     }
 }
+```
+
+or
+```json
+{
+    "invoice": {
+        "journalId": null,
+        "date": 1715356800,
+        "eventType": "income",
+        "paymentReason": "Buy a cup of coffee",
+        "description": "CCC",
+        "vendorOrSupplier": "Carrefour",
+        "project": "None",
+        "projectId": null,
+        "contract": "None",
+        "contractId": null,
+        "payment": {
+            "isRevenue": true,
+            "price": 2320,
+            "hasTax": true,
+            "taxPercentage": 0,
+            "hasFee": false,
+            "fee": 0,
+            "period": "atOnce",
+            "method": "Cash",
+            "installmentPeriod": 0,
+            "alreadyPaid": 0,
+            "status": "unpaid",
+            "progress": 57
+
+        }
+    }
+}
+```
+
 
 ### Response
 ### Response Parameters
@@ -9610,8 +9684,13 @@ export interface IInvoiceDataForSavingToDB {
 | success | boolean              | true or false                         |
 | code    | string               | response code                         |
 | message | string               | description the status of the request |
-| payload | IAccountResultStatus | a single   IAccountResultStatus       |
+| payload | payload(check below) | -       |
 
+### payload
+| name       | type                 | description                           |
+| ---------- | -------------------- | ------------------------------------- |
+| journalId  | number               | the unique index for the journal in database,  it's the journal that been updated of created|
+| resultStatus| IAccountResultStatus | the result status of AICH of the invoice |
 
 ### IAccountResultStatus
 | name     | type           | description                       |
@@ -9627,13 +9706,16 @@ export interface IInvoiceDataForSavingToDB {
 - 成功的回傳：
 ```json
 {
-    "powerby": "iSunFA v0.1.4+9",
+    "powerby": "iSunFA v0.1.4+78",
     "success": true,
     "code": "201ISF0000",
     "message": "Created successfully",
     "payload": {
-        "resultId": "3c0953f6ab",
-        "status": "inProgress"
+        "journalId": 2,
+        "resultStatus": {
+            "resultId": "717316182a",
+            "status": "alreadyUpload"
+        }
     }
 }
 ```
