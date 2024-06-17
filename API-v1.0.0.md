@@ -72,8 +72,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [L020001](#getLaborCostChart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
 
-- [O011001](#createOCRAnalyzingProcess) - `GET /company/:companyId/ocr`
-- [O011002](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`
+- [O011001](#createOCRAnalyzingProcess) - `POST /company/:companyId/ocr`
+- ~[O011002](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`~
+- [O011003](#getUnprocessedOCR) - `GET /company/:companyId/ocr`
 - [P020001](#listProject) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
@@ -2680,20 +2681,29 @@ The response will be the image file itself, not a JSON object.
 # createOCRAnalyzingProcess
 
 - description: 
-	- Post an image or muitiple images in formData (all image need to use the key "image" and append to formData), will return a list of OCR `resultId` and `status` of OCR analyzed. 
-	- Since OCR analyzing process will require lots of time. This api only return `resultId` and `status`. Neet to check process status in `/ocr/:resultId/status`, and get result from `/ocr/:resultId`
-	- If return result `status` is alreadyUpload,  Front end user can get result json from `/ocr/:resultId`
-        - by calling this api, db will generate an row of "ocr", it contain imageUrl that can retrive uploaded image
-        - by calling this api, journal will be created in database
-        - for now, this api only work for "invoice", can't be used on contract
+	- Post an image or multiples images in formData (all image need to use the key "image" and append to formData), will return a list of OCR `resultId` and `status` of OCR analyzed. 
+    - If you want to get all status of the uploaded image of certain company, you need to get from `GET /OCR` API.
+    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead 
 
-
+- logic flow:
+    - 1. Check companyId from cookie is valid
+    - 2. Post image to AICH for OCR analyzing
+    - 3. Retrieve the resultId and status of OCR analyzed from AICH
+    - 4. Create a row in `OCR` table in database to store the resultId, status of OCR analyzed and image related information
+    - 5. Return a list of `resultId` and `status` of OCR analyzed
+    - 6. **Warning**: this api won't create journal
 ## Request
 
 ### Request url
 ```
 POST /company/:companyId/ocr
 ```
+
+### Cookies
+| name | type | description | require | default |
+| ---- | ---- | ----------- | ------- | ------- |
+| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+
 ### Body
 
 | name     | type     | description                                                                | require | default |
@@ -2748,11 +2758,11 @@ AccountResultStatus
     "message": "Created successfully",
     "payload": [
         {
-            "resultId": "b6e8a6c6e7",
+            "resultId": "b6e8a6c6e70eb1c92bbd",
             "status": "inProgress"
         },
         {
-            "resultId": "81d677209c",
+            "resultId": "81d677209caaabbbccc",
             "status": "inProgress"
         }
     ]
@@ -2768,11 +2778,11 @@ AccountResultStatus
     "message": "Created successfully",
     "payload": [
         {
-            "resultId": "b6e8a6c6e7",
+            "resultId": "b6e8a6c6e70eb1c92bbd",
             "status": "alreadyUpload"
         },
         {
-            "resultId": "81d677209c",
+            "resultId": "81d677209caaabbbccc",
             "status": "alreadyUpload"
         }
     ]
@@ -2801,6 +2811,107 @@ AccountResultStatus
   "payload": {}
 }
 ```
+
+# getUnprocessedOCR
+## description:
+- This API is mean to replace `/unprocess_journal`, it has same shape of response, but the Interface changed to `IUnprocessedOCR[]`
+- This API can return all OCR process that are not yet bond to certain invoice, which means it will return the OCR that contain aichResultId, but have null value on `journalId` in database
+- `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead 
+
+- 
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/ocr`
+```
+
+### Cookies
+| name | type | description | require | default |
+| ---- | ---- | ----------- | ------- | ------- |
+| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+
+
+### Query
+| name      | type   | description                                          | required | default |
+| --------- | ------ | ---------------------------------------------------- | -------- | ------- |
+| companyId | string | specific company number, will be used on query to db | yes      | -       |
+
+### Request Example
+```typescript
+GET `/company/1/ocr`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                    | description                  |
+| ------- | ----------------------- | ---------------------------- |
+| powerby | string                  | iSunFA v0.1.2+50             |
+| success | boolean                 | true or false                |
+| code    | string                  | response code                |
+| message | string                  | description of response data |
+| payload | IUnprocessedOCR\[\] | response data or \[\]        |
+
+### IUnprocessedJournal
+| name         | type           | description                                                                                                                     |
+| ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| id           | number         | the unique identifier for the **journal**                                                                                       |
+| aichResultId | string         | for asking result                                                                                                               |
+| imageName    | string         | the  name  of image (contain File extension)                                                                                    |
+| imageUrl     | string         | the url for frontend to show image                                                                                              |
+| imageSize    | string         | the size of image, ex: "10 KB" or "10 MB", round to 2 below decimal point                                                       |
+| progress.    | number         | 0~100 Integer, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success |
+| status       | ProgressStatus | the status of OCR analyzing                                                                                                      |
+| createdAt    | int            | timestamp in second                                                                                                             |
+
+
+```ts
+export interface IUnprocessedJournal {
+  id: number;
+  aichResultId: string;
+  imageName: string;
+  imageUrl: string;
+  imageSize: number;
+  progress: number; // 0 ~ 100 Int
+  status: ProgressStatus;
+  createdAt: number;
+}
+```
+
+
+### Response Example
+  - 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.4+78",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": [
+        {
+            "id": 3,
+            "aichResultId": "b6e8a6c6e70eb1c92bbd",
+            "imageUrl": "/api/v1/company/0/invoice/621d30213185179d76ffa7e00.jpg/image",
+            "imageName": "621d30213185179d76ffa7e00.jpg",
+            "imageSize": "487.03 KB",
+            "status": "systemError",
+            "progress": 0,
+            "createdAt": 1718594724
+        }
+    ]
+}
+```
+- 失敗的回傳
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code": "500ISF0002",
+    "message": "Database create failed",
+    "payload": []
+  }
+  ```
 
 # getOCRResult
 
