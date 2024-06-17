@@ -9650,6 +9650,8 @@ Due to the fact that aichResultId has `@unique` constrain, if same aichResultId 
     "payload": {}
 }
 ```
+
+# getInvoice
 ## Description
 Get an invoice data.
 
