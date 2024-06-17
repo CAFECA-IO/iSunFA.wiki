@@ -5192,7 +5192,16 @@ GET /company/1/voucher/1229001
 
 # createAVoucher
 
--  Description: Upload array of invoices data, need to be  `InvoiceWithPaymentMethod` Type, return an array of analyzing `status` with `resultId` .
+-  Description:
+    - **Warning**: The lineItem that post to voucher is using it's "account" to connect to the account in database, means that api will search the account by the "account" name that match the "account" in lineItem, if not found, it will use "其他費用".
+    - Save voucher data into database, POST body need to be  `IVoucherDataForSavingToDB` Type, It will create voucher and related line items in database, and return the created result.
+    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
+    - logic flow:
+        - 1. Check companyId from cookie
+        - 2. Check and Format Body to IVoucherDataForSavingToDB
+        - 3. Create a new voucher
+        - 4. Create a new line item for the voucher, and connect to the voucher
+        - 5. Return voucher (type will be Prisma.voucher)
 
 ## Request
 ### Request url
@@ -5201,41 +5210,26 @@ GET /company/1/voucher/1229001
 POST /company/:companyId/voucher
 ```
 
+
+
+### Cookies
+| name | type | description | require | default |
+| ---- | ---- | ----------- | ------- | ------- |
+| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+
 ### Body
-| name    | type     | description             |
-| ------- | -------- | ----------------------- |
-| invoice | IInvoice | result of ocr analyzing |
+| name    | type                      | description                                                     | require |
+| ------- | ------------------------- | --------------------------------------------------------------- | ------- |
+| voucher | IVoucherDataForSavingToDB | read down below, this combine two data, journalId and lineItems |  true  |
 
-### IInvoice 
-| name             | type              | description                                          |
-| ---------------- | ----------------- | ---------------------------------------------------- |
-| invoiceId        | string            | The unique identifier for the invoice.               |
-| date             | number            | The timestamp representing the date and time.        |
-| eventType        | EventType         | The type of event ('income', 'payment', 'transfer'). |
-| paymentReason    | string            | The reason for the payment.                          |
-| description      | string            | A description of the transaction.                    |
-| venderOrSupplier | string            | The name of the vendor or supplier involved.         |
-| projectId        | string\|不用提供  | The identifier for the project.                      |
-| project          | string\|不用提供  | The name of the project.                             |
-| contractId       | string \|不用提供 | The unique identifier for the contract.              |
-| contract         | string \|不用提供 | The name or title of the contract.                   |
-| payment          | Payment           | A object containing payment details.                 |
+#### IVoucherDataForSavingToDB
+| name    | type           | description                      | require |
+| ------- | -------------- | -------------------------------- | ------  |
+| journalId | number | the index of journal that will be connect to new voucher | **true** |
+| lineItems | ILineItem[] | the line items of the voucher | true |
 
-### Payment
-| name               | type                     | description                                                                                    |
-| ------------------ | ------------------------ | ---------------------------------------------------------------------------------------------- |
-| isRevenue          | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
-| price              | number                   | The total amount of money involved in the transaction.                                         |
-| hasTax             | boolean                  | Specifies whether the amount includes tax.                                                     |
-| taxPercentage      | number                   | The tax rate, for example, 0 or 5, etc.                                                        |
-| hasFee             | boolean                  | Indicates whether there is a handling fee included.                                            |
-| fee                | number                   | The amount of the handling fee.                                                                |
-| paymentMethod      | string                   | The method by which money is received or paid out.                                             |
-| paymentPeriod      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
-| installmentPeriod  | number                   | The number of installments for payment.                                                        |
-| paymentAlreadyDone | number                   | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
-| progress           | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
+
+
 
 ### Request Example
 ```
@@ -5244,35 +5238,36 @@ POST /company/1/voucher
 
 Body: JSON type
 ```json
-[
-  { 
-    "invoiceId": "1",
-    "date": 1713139200000,
-    "eventType": "payment",
-    "paymentReason": "Equipment",
-    "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
-    "venderOrSupplyer": "文中資訊",
-    "projectId": "1",
-    "project": "BAIFA",
-    "contractId": "1",
-    "contract": "Contract123",
-    "payment": {
-      "isRevenue": false,
-      "price": 109725,
-      "hasTax": true,
-      "taxPercentage": 5,
-      "hasFee": false,
-      "fee": 0,
-      "paymentMethod": "transfer",
-      "paymentPeriod": "atOnce",
-      "installmentPeriod":0,
-      "paymentAlreadyDone": 0,
-      "paymentStatus": "unpaid",
-      "progress": 0,
-    },
-  }
-]
+{
+    "voucher": {
+        "journalId": 1,
+        "lineItems": [
+            {
+                "lineItemIndex": "'20240426001'",
+                "account": "'電信費'",
+                "description": "'光世代電路月租費： 593, HiNet企業專案服務費: 1607'",
+                "debit": true,
+                "amount": 2210
+            },
+            {
+                "lineItemIndex": "'20240325002'",
+                "account": "'進項稅額'",
+                "description": "'WSTP會計師工作輔助幡: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300'",
+                "debit": true,
+                "amount": 110
+            },
+            {
+                "lineItemIndex": "'20240426003'",
+                "account": "'銀行存款'",
+                "description": "'合庫銀行'",
+                "debit": false,
+                "amount": 2310
+            }
+        ]
+    }
+}
 ```
+
 ## Response
 ### Response Parameters
 | name    | type                   | description                                   |
@@ -5281,19 +5276,29 @@ Body: JSON type
 | success | boolean                | true or false                                 |
 | code    | string                 | response code                                 |
 | message | string                 | description the status of the request         |
-| payload | IAccountResultStatus[] | array of id and progress status of the result |
+| payload | Custom type \| null | the shape of data has no interface, but it follow Prisma.voucher |
 
-### IAccountResultStatus
+#### payload custom type
 | name     | type           | description                       |
 | -------- | -------------- | --------------------------------- |
-| resultId | string         | the id of the result              |
-| status   | ProgressStatus | the progress status of the result |
+| id | string         | the id of the **voucher** that was created     |
+| journalId | number | the journal that the voucher connect to |
+| no | string | the voucher serial number, it will increase base on company, format is `YYYYMMDD001` |
+|createdAt | number | the timestamp of the voucher created (timestamp in second) |
+|updatedAt | number | the timestamp of the voucher updated (timestamp in second) |
+| lineItems  | Prisma.LineItem[] \| null | the lineItems that was created |
 
-### ProgressStatus
-| name                 | type   | description                                                                                     |
-| -------------------- | ------ | ----------------------------------------------------------------------------------------------- |
-| ProgressStatus(enum) | string | 'success', 'inProgress', 'notFound', 'alreadyUpload', 'invalidInput', 'llmError', 'systemError' |
-
+#### Prisma.LineItem
+| name         | type   | description                                 |
+| ------------ | ------ | ------------------------------------------- |
+| id           | number | the id of the lineItem                      |
+| amount       | number | the amount of the lineItem                  |
+| description  | string | the description of the lineItem             |
+| debit        | boolean| is debit or credit             |
+| accountId    | number | the account that the lineItem connect to   |
+| voucherId    | number | the voucher that the lineItem connect to   |
+| createdAt    | number | the timestamp of the lineItem created (timestamp in second) |
+| updatedAt    | number | the timestamp of the lineItem updated (timestamp in second) |
 
 ### Response Example
 
@@ -5301,16 +5306,49 @@ Body: JSON type
 
 ```json
 {
-  "powerby": "iSunFA v0.1.2+50",
-  "success": true,
-  "code":  "201",
-  "message": "Created successfully",
-  "payload": [
-    {
-      "resultId": "1229001",
-      "status": "success",
+    "powerby": "iSunFA v0.1.4+78",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": {
+        "id": 1,
+        "journalId": 1,
+        "no": "2024617001",
+        "createdAt": 1718612861,
+        "updatedAt": 1718612861,
+        "lineItems": [
+            {
+                "id": 2,
+                "amount": 110,
+                "description": "'WSTP會計師工作輔助幡: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300'",
+                "debit": true,
+                "accountId": 61,
+                "voucherId": 1,
+                "createdAt": 1718612861,
+                "updatedAt": 1718612861
+            },
+            {
+                "id": 1,
+                "amount": 2210,
+                "description": "'光世代電路月租費： 593, HiNet企業專案服務費: 1607'",
+                "debit": true,
+                "accountId": 61,
+                "voucherId": 1,
+                "createdAt": 1718612861,
+                "updatedAt": 1718612861
+            },
+            {
+                "id": 3,
+                "amount": 2310,
+                "description": "'合庫銀行'",
+                "debit": false,
+                "accountId": 61,
+                "voucherId": 1,
+                "createdAt": 1718612861,
+                "updatedAt": 1718612861
+            }
+        ]
     }
-  ]
 }
 ```
 
@@ -5325,6 +5363,7 @@ Body: JSON type
   "payload": {}
 }
 ```
+
 # voucherGetPreviewCreatingProcessStateByResultId
 
 > (This api need to and will be migrate to microservice)
