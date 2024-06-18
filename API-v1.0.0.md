@@ -9580,7 +9580,7 @@ POST /company/:companyId/invoice
 
 | name             | type           | description            |
 | ---------------- | -------------- | -------------------------------------------------------------------------------------------------- |
-| ocrId  (optional)  | string \| null | The index of ocr in Database, need to be **numaric string**, it can be retrieve from `IUnprocessedOCR`, which can be fetch by `GET /OCR`, if "null", it will be consider as user skip OCR process and upload new journal by user input |
+| ocrId  (optional)  | number \| null | The index of ocr in Database, need to be **numaric string**, it can be retrieve from `IUnprocessedOCR`, which can be fetch by `GET /OCR`, if "null", it will be consider as user skip OCR process and upload new journal by user input |
 | invoice          | IInvoice       | The invoice data that need to be upload to AICH, and create a new journal in database.             |
 
 ex:
