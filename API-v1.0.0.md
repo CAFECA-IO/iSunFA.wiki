@@ -9564,7 +9564,7 @@ POST /company/:companyId/journal
     - logic flow:
         - 1. Check companyId from cookie is valid
         - 2. Format Body to IInvoice
-        - 3. Format ocrId, it can be rather null or **numeric string** (need to provided in body)
+        - 3. Format ocrId, it can be rather null or **number** (need to provided in body)
         - 4. upload IInvoice to AICH
         - 5. If journalId is null, create a new journal than create a new invoice, connect journalId to invoice, otherwise update the invoice that has certain journalId
         - 6. Return the resultId and status of the invoice (IAccountResultStatus)
@@ -9593,7 +9593,7 @@ ex:
 or
 ```
 {
-    "ocrId": "123456"
+    "ocrId": 123456
     "invoice": IInvoice,
 }
 ```
@@ -9649,7 +9649,7 @@ export interface IInvoice {
 ### Body example
 ```json
 {
-    "ocrId": "2",
+    "ocrId": 2,
     "invoice": {
         "journalId": null,
         "date": 1715356800,
