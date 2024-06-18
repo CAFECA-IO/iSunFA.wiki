@@ -7,11 +7,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### BaseUrl: `/api/v1`
 - [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
 - [A020001](#getAccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
-- ~[A020002](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`~
-- ~[A021001](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`~
-- ~[A021002](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`~
-- ~[A021003](#getAccount) - `GET /company/:companyId/account/:accountId` - `ISFMK00040`~
-- ~[A030001](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`~
+- [A020002](#getAccountsById) - `GET /company/:companyId/account/:accountId`
+- ~[A020003](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`~
+- ~[A020004](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`~
+- ~[A021005](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`~
+- ~[A030006](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`~
 - [A040001](#createassetmanagement) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
 - [A041001](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
 - [A041002](#updateAssetManagement) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
@@ -6616,124 +6616,179 @@ GET `/account_public?code=1103&account="銀行存款"`
     ```
 
 # getAccounts
-- description: This API provides the functionality to get all already owned accounting accounts in designated type and liquidity.
+- description: 
+    - Get all accounts (會計科目) of certain company and all accounts that is regulated by government (which companyId is 1), and return the account data in the response
+    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
+
 ## Request
 ### Request url
-```typescript
-GET `/company/:companyId/account?type=&liquidity=`
+```
+POST /company/:companyId/account
 ```
 
-### Query
-| name      | type    | description                                                                      | required | default   |
-| --------- | ------- | -------------------------------------------------------------------------------- | -------- | --------- |
-| type      | string  | asset / liability / equity / expense/ income /otherComprehensiveIncome/          | no       | undefined |
-| liquidity | boolean | current / non-current / na                                                       | No       | undefined |
-| page      | number  | which page of data you want to get, default is 1 if not provided                 | No       | 1         |
-| limit     | number  | how many raws in one page of data you want to get, default is 10 if not provided | No       | 10        |
+#### Cookies
+| name | type | description | require | default |
+| ---- | ---- | ----------- | ------- | ------- |
+| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
 
+#### query
+| name | type | description | require | default |
+| ---- | ---- | ----------- | ------- | ------- |
+| type | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome", will get all accounts if not provided| false | undefined |
+| liquidity | string | the liquidity of account, "true" or "false", if string is neither of these, will be consider as "false", will get all accounts if not provided | false | undefined |
+| page | number | the page number of the response, 1 if not provided | false | 1 |
+| limit | number | the limit of accounts per response, 10 if not provided | false | 10 |
 
 ### Request Example
-```typescript
-GET `/account?page=2&limit=5&type=asset&liquidity=false`
 ```
-
+GET /company/1/account?type=asset&liquidity=true&page=1&limit=10
+```
 
 ## Response
 
 ### Response Parameters
+| name    | type                   | description                                   |
+| ------- | ---------------------- | --------------------------------------------- |
+| powerby | string                 | iSunFA v0.1.2+50                              |
+| success | boolean                | true or false                                 |
+| code    | string                 | response code                                 |
+| message | string                 | description the status of the request         |
+| payload | IAccount\[\] | check below |
 
-| name    | type       | description                           |
-| ------- | ---------- | ------------------------------------- |
-| powerby | string     | iSunFA v0.1.2+50                      |
-| success | boolean    | true or false                         |
-| code    | string     | response code                         |
-| message | string     | description the status of the request |
-| payload | IAccount[] | array of response data                |
+#### IAccount
+| name    | type                   | description                                   |
+| ------- | ---------------------- | --------------------------------------------- |
+| id | number | the id of the account |
+| companyId | number | the company that the account belong to |
+| system | string | the system that the account belong to |
+| type | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome" |
+| liquidity | boolean | the liquidity of account (current or not current) |
+| debit | boolean | the debit of account (debit or credit) |
+| code | string | the code of account, can use this code to mapping in18 multi-language json file |
+| name | string | the name of account,  this value is custom by user, it should be empty string if this account is regulated by government |
+|createdAt | number | the timestamp of the account created (timestamp in second) |
+|updatedAt | number | the timestamp of the account updated (timestamp in second) |
 
-### Response Data
-| name      | type   | description                                                             |
-| --------- | ------ | ----------------------------------------------------------------------- |
-| id        | number | the auto generated id of the created account                            |
-| type      | string | asset / liability / equity / expense/ income /otherComprehensiveIncome/ |
-| account   | string | the name of the accounting account                                      |
-| code      | string | the code number of the accounting account                               |
-| name      | string | the name that can present to frontend                                   |
-| createdAt | number | the number in second                                                    |
-| updateAt  | number | the number in second                                                    |
-
-### Response Example
+### Response example
 - 成功的回傳
 ```json
 {
-    "powerby": "iSunFA v0.1.4+55",
+    "powerby": "iSunFA v0.1.5+1",
     "success": true,
     "code": "200ISF0002",
     "message": "Get successfully",
     "payload": [
         {
-            "id": 88,
+            "id": 29,
+            "companyId": 1,
+            "system": "IFRS",
             "type": "asset",
             "liquidity": false,
-            "account": "非流動資產",
-            "code": "0201200",
-            "name": "非流動資產",
-            "createdAt": 1717380210,
-            "updatedAt": 1717380210
-        },
-        {
-            "id": 90,
-            "type": "asset",
-            "liquidity": false,
-            "account": "減：累計減損-無形資產",
-            "code": "0201512",
-            "name": "減：累計減損-無形資產",
-            "createdAt": 1717380210,
-            "updatedAt": 1717380210
-        },
-        {
-            "id": 92,
-            "type": "asset",
-            "liquidity": false,
-            "account": "長期性之投資",
-            "code": "0201300",
-            "name": "長期性之投資",
-            "createdAt": 1717380210,
-            "updatedAt": 1717380210
-        },
-        {
-            "id": 93,
-            "type": "asset",
-            "liquidity": false,
-            "account": "減：累計減損-長期性之投資",
-            "code": "0201302",
-            "name": "減：累計減損-長期性之投資",
-            "createdAt": 1717380210,
-            "updatedAt": 1717380210
-        },
-        {
-            "id": 95,
-            "type": "asset",
-            "liquidity": false,
-            "account": "使用權資產",
-            "code": "0201710",
-            "name": "使用權資產",
-            "createdAt": 1717380210,
-            "updatedAt": 1717380210
+            "debit": false,
+            "code": "0201422",
+            "name": "減：累計折耗-礦產資源 (this is for demo, real data will be empty string)",
+            "createdAt": 1718681566,
+            "updatedAt": 1718681566
         }
     ]
 }
 ```
 
 - 失敗的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": false,
-        "code":  "400",
-        "message": "bad request",
-        "payload": null
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "422ISF0000",
+    "message": "Invalid input parameters",
+    "payload": {}
+}
+```
+
+# getAccountsById
+
+- description: 
+    - Get one accounts (會計科目) of certain companyId or that is regulated by government (which companyId is 1), and return the account data in the response, can not get the account that is customized by other company
+    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
+
+## Request
+### Request url
+```
+POST /company/:companyId/account/:accountId
+```
+
+#### Cookies
+| name | type | description | require | default |
+| ---- | ---- | ----------- | ------- | ------- |
+| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+
+#### params
+| name | type | description | require | default |
+| ---- | ---- | ----------- | ------- | ------- |
+|accountId | string | the id of the account | true | - |
+
+### Request Example
+```
+GET /company/1/account/1
+```
+
+## Response
+### Response Parameters
+| name    | type                   | description                                   |
+| ------- | ---------------------- | --------------------------------------------- |
+| powerby | string                 | iSunFA v0.1.2+50                              |
+| success | boolean                | true or false                                 |
+| code    | string                 | response code                                 |
+| message | string                 | description the status of the request         |
+| payload | IAccount| check below |
+
+#### IAccount
+| name    | type                   | description                                   |
+| ------- | ---------------------- | --------------------------------------------- |
+| id | number | the id of the account |
+| companyId | number | the company that the account belong to |
+| system | string | the system that the account belong to |
+| type | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome" |
+| liquidity | boolean | the liquidity of account (current or not current) |
+| debit | boolean | the debit of account (debit or credit) |
+| code | string | the code of account, can use this code to mapping in18 multi-language json file |
+| name | string | the name of account,  this value is custom by user, it should be empty string if this account is regulated by government |
+|createdAt | number | the timestamp of the account created (timestamp in second) |
+|updatedAt | number | the timestamp of the account updated (timestamp in second) |
+
+### Response example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.5+1",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "id": 1,
+        "companyId": 1,
+        "system": "IFRS",
+        "type": "Expense",
+        "liquidity": true,
+        "debit": true,
+        "code": "0100005",
+        "name": "營業成本",
+        "createdAt": 1718681566,
+        "updatedAt": 1718681566
     }
-    ```
+}
+```
+
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "422ISF0000",
+    "message": "Invalid input parameters",
+    "payload": {}
+}
+```
 
 # createNewAccountingAccount
 - description: This API provides the functionality to create a new accounting account.
