@@ -10692,9 +10692,14 @@ GET `/company/1/report_pending`
 GET `/company/:companyId/labor_cost_chart`
 ```
 
+### Query
+| name | type   | description                | required | default |
+| ---- | ------ | -------------------------- | -------- | ------- |
+| date | string | the date you want to query | yes      | -       |
+
 ### Request Example
 ```typescript
-GET `/company/1/labor_cost_chart`
+GET `/company/1/labor_cost_chart?date=2024-06-19`
 ```
 
 ## Response
@@ -10712,42 +10717,34 @@ GET `/company/1/labor_cost_chart`
 ### LaborCostChartData
 | Name       | Type     | Description                                                                                                               |
 | ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| startDate  | number   | The start date for the labor cost data, typically represented as a timestamp.                                             |
-| endDate    | number   | The end date for the labor cost data, typically represented as a timestamp.                                               |
-| categories | string[] | An array of categories for all onboarding projects.                                                                       |
-| series     | number[] | An array of numerical values, each representing the percentage of labor costs for each project among all active projects. |
+| date  | number   | The date you request, typically represented as a timestamp.                                             |
+| categories | string[] | An array of categories for all active projects.                                                                       |
+| series     | number[] | An array of numerical values, each representing the labor costs for each project. |
+| empty      | boolean  | check if any cost happened                  |
 
 
 ### Response Example
   - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": {
-          "startDate": 1711929600,
-          "endDate": 1714521600,
-          "categories": [
-            "Project A",
-            "Project B",
-            "Project C",
-            "Project D",
-            "Project E",
-            "Project F"
-          ],
-          "series": [
-            10,
-            20,
-            30,
-            5,
-            15,
-            20
-          ]
-        }
+   ```json
+   {
+    "powerby": "iSunFA v0.1.5+7",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "date": 1718755200,
+        "categories": [
+            "iSunFA",
+            "BAIFA"
+        ],
+        "series": [
+            90300,
+            63700
+        ],
+        "empty": false
     }
-    ```
+   }
+   ```
   - 失敗的回傳
 
     ```json
