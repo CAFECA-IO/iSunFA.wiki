@@ -4631,10 +4631,10 @@ GET /audit_report
 | name   | type   | description                                         | required | default |
 | ------ | ------ | --------------------------------------------------- | -------- | ------- |
 | region | string | only return results for a specific region           | no       | -       |
-| page   | int    | specify the page number of results to return        | no       | 1       |
-| limit  | int    | the maximum number of results to return per page    | no       | 10      |
-| begin  | string | only return results after this date                 | no       | -       |
-| end    | string | only return results before this date                | no       | -       |
+| page   | string | specify the page number of results to return        | no       | 1       |
+| limit  | string | the maximum number of results to return per page    | no       | 10      |
+| begin  | string | only return results after this date(timestamp)      | no       | -       |
+| end    | string | only return results before this date(timestamp)     | no       | -       |
 | search | string | only return results that include a specific keyword | no       | -       |
 
 ### Request Example
@@ -4644,7 +4644,7 @@ GET `/audit_report`
 ```
 - example 2
 ```typescript
-GET `/audit_report?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&search=TSMC`
+GET `/audit_report?&begin=1713755682&search=DA 1175`
 ```
 ## Response
 
@@ -4656,97 +4656,96 @@ GET `/audit_report?region=TW&page=2&limit=5&begin=2024-01-01&end=2024-12-31&sear
 | success | boolean                 | true or false                |
 | code    | string                  | response code                |
 | message | string                  | description of response data |
-| payload | response data[] \| null | array of response data       |
+| payload | AuditReports[] \| null | array of response data       |
 
-### Response data
+### AuditReports
 | name                | type   | description                    |
 | ------------------- | ------ | ------------------------------ |
-| code                | string | stock code                     |
+| id                  | number | unique id of the report        |
+| code                | string | company code                   |
 | regional            | string | region of the company          |
 | company             | string | company name                   |
+| companyId           | number | unique id of the company       |
 | informationYear     | string | financial report year          |
 | detailedInformation | string | detailed financial report name |
 | creditRating        | string | credit rating                  |
 | dateOfUpload        | string | date of upload                 |
 | link                | string | URL link                       |
 
+
 ### Response Example
-- example 1
-    - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": [
-            {
-                "code": "2330",
-                "regional": "TW",
-                "company": "SM",
-                "informationYear": "2024 Q1",
-                "detailedInformation": "IFRSs Consolidated Financial Report",
-                "creditRating": "AAA",
-                "dateOfUpload": "2024-04-08",
-                "link": "http://www.google.com.br"
-            },
-            {
-                "code": "2234",
-                "regional": "TW",
-                "company": "iSunFa",
-                "informationYear": "2024 Q2",
-                "detailedInformation": "IFRSs Consolidated Financial Report",
-                "creditRating": "AA",
-                "dateOfUpload": "2024-04-08",
-                "link": "http://www.google.com.br"
-            }
-        ]
-    }
-    ```
-    - 失敗的回傳
-
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": false,
-        "code":  "400",
-        "message": "bad request",
-        "payload": null
-    }
-    ```
-
 - example 2
     - 成功的回傳
-    ```json
+```json
+  {
+  "powerby": "iSunFA v0.1.5+19",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": [
     {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": [
-            {
-                "code": "2330",
-                "regional": "TW",
-                "company": "TSMC",
-                "informationYear": "2024 Q1",
-                "detailedInformation": "IFRSs Consolidated Financial Report",
-                "creditRating": "AAA",
-                "dateOfUpload": "2024-04-08",
-                "link": "http://www.google.com.br"
-            },
-            {
-                "code": "2330",
-                "regional": "TW",
-                "company": "TSMC",
-                "informationYear": "2024 Q2",
-                "detailedInformation": "IFRSs Consolidated Financial Report",
-                "creditRating": "AAA",
-                "dateOfUpload": "2024-07-08",
-                "link": "http://www.google.com.br"
-            }
-        ]
+      "id": 1,
+      "companyId": 8867,
+      "code": "20206111752",
+      "regional": "Taiwan",
+      "company": "CNN",
+      "informationYear": "2024 Q1",
+      "detailedInformation": "Cash Flow Balance Sheet-20240423-1-20240420-1",
+      "creditRating": "AA",
+      "dateOfUpload": "1713815673",
+      "link": "https: //BFample.com/download/report.pdf"
+    },
+    {
+      "id": 3,
+      "companyId": 8867,
+      "code": "20206111752",
+      "regional": "Taiwan",
+      "company": "CNN",
+      "informationYear": "2024 Q3",
+      "detailedInformation": "Balance Sheet-20240427-1",
+      "creditRating": "AAA",
+      "dateOfUpload": "1714220640",
+      "link": "https: //BFample.com/download/report.pdf"
+    },
+    {
+      "id": 4,
+      "companyId": 8867,
+      "code": "20206111752",
+      "regional": "Taiwan",
+      "company": "CNN",
+      "informationYear": "2024 Q4",
+      "detailedInformation": "Comprehensive Income Statement-20240422-1",
+      "creditRating": "C",
+      "dateOfUpload": "1713755682",
+      "link": "https: //BFample.com/download/report.pdf"
+    },
+    {
+      "id": 5,
+      "companyId": 8867,
+      "code": "20206111752",
+      "regional": "Taiwan",
+      "company": "CNN",
+      "informationYear": "DAILY",
+      "detailedInformation": "Balance Sheet-20240429-1",
+      "creditRating": "BB",
+      "dateOfUpload": "1714331987",
+      "link": "https: //BFample.com/download/report.pdf"
+    },
+    {
+      "id": 6,
+      "companyId": 6146,
+      "code": "國立政治大學",
+      "regional": "Taiwan",
+      "company": "國立政治大學",
+      "informationYear": "DAILY",
+      "detailedInformation": "Balance Sheet-20240429-1",
+      "creditRating": "BB",
+      "dateOfUpload": "1714331987",
+      "link": "https: //BFample.com/download/report.pdf"
     }
-    ```
+   ]
+  }
+```
     - 失敗的回傳
 
     ```json
