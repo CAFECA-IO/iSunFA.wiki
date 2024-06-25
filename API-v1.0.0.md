@@ -7414,7 +7414,7 @@ const body = {
     ```
 
 # getEmployeesNamesByDepartments
-- description: This API provides the functionality to get all employees' names by departments.
+- description: This API provides the functionality to get all employees' names and ids by departments.
 ## Request
 ### Request url
 ```typescript
@@ -7436,13 +7436,13 @@ GET `/company/1/salary`
 | success | boolean                 | true or false                |
 | code    | string                  | response code                |
 | message | string                  | description of response data |
-| payload | response data[] \| null | array of response data       |
+| payload | Salary[] \| {} | array of response data       |
 
-### Response data
+### Salary
 | name       | type          | description                             |
 | ---------- | ------------- | --------------------------------------- |
 | department | string        | the department the employees belongs to |
-| names_ids  | employ data[] | the employees' names  and ids           |
+| names_ids  | { name: string; id: number }[] | the employees' names  and ids           |
 
 ### Response Example
 - 成功的回傳
@@ -7487,7 +7487,7 @@ GET `/company/1/salary`
         "success": false,
         "code":  "400",
         "message": "bad request",
-        "payload": null
+        "payload": {}
     }
     ```
 
