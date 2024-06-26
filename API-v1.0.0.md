@@ -47,9 +47,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
 - [E010002](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
-- [E011001](#getAnEmployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041`
-- [E011002](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041`
-- [E011003](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00041`
+- [E011001](#getAnEmployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
+- [E011002](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
+- [E011003](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
 
 - [I010001](#createInvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
 - [I011001](#getAnInvoice) - `GET /company/:companyId/invoice/:invoiceId` - `ISFMK00050`
