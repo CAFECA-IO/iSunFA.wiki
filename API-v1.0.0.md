@@ -7121,23 +7121,22 @@ GET `/company/1/employee/3`
 | success | boolean                 | true or false                |
 | code    | string                  | response code                |
 | message | string                  | description of response data |
-| payload | response data[] \| null | array of response data       |
+| payload | EmployeeData \| {} | response data       |
 
-### Response data
+### EmployeeData
 | name                | type     | description                                                 |
 | ------------------- | -------- | ----------------------------------------------------------- |
 | id                  | number   | the employee's id                                           |
 | name                | string   | the employee's name                                         |
 | salary              | number   | the employee's base salary                                  |
 | department          | string   | the department the employee belongs to                      |
-| email               | string   | the employee's email address                                |
-| start_date          | date     | the date the employee started working                       |
+| start_date          | number   | the date the employee started working                       |
 | bonus               | number   | bonus received by the employee                              |
 | salary_payment_mode | string   | method of salary payment                                    |
 | pay_frequency       | string   | frequency of salary payment                                 |
 | projects            | string[] | list of projects the employee is involved in                |
 | insurance_payments  | number   | total insurance paid by the employer (eg, labor and health) |
-| additional_of_total | number   | salary + bonus - insurance_payments                         |
+
 
 ### Response Example
  - 成功的回傳
@@ -7147,22 +7146,20 @@ GET `/company/1/employee/3`
         "success": true,
         "code":  "200",
         "message": "request successful",
-        "payload": [
-          { 
+        "payload": 
+         { 
             "id": 3,
             "name": "Bob Brown",
             "salary": 60000,
             "department": "Marketing",
-            "email": "bobbrown@example.org",
-            "start_date": "2021-08-10",
+            "start_date": 1718807894,
             "bonus": 7500,
             "salary_payment_mode": "Bank Transfer",
             "pay_frequency": "Hourly",
             "projects": ["Project A", "Project B", "Project C"],
             "insurance_payments": 5500,
-            "additional_of_total": 62000
-          }
-        ]
+         }
+        
     }
     ```
   - 失敗的回傳
@@ -7173,7 +7170,7 @@ GET `/company/1/employee/3`
         "success": false,
         "code":  "400",
         "message": "bad request",
-        "payload": null
+        "payload": {}
     }
     ```
 
@@ -7293,7 +7290,7 @@ const body = {
     ```
 
 # DeleteAnEmployee
-- description: This API provides the functionality to delete an employee information.
+- description: This API provides the functionality to mark an resigned employee by updating end date.
 ## Request
 ### Request url
 ```typescript
@@ -7320,6 +7317,7 @@ DELETE `/company/1/employee/3`
 | success | boolean | true or false                        |
 | code    | string  | response code                        |
 | message | string  | description the status of the delete |
+| payload | {}      | -                                    |
 
 ### Response Example
 - 成功的回傳
@@ -7328,7 +7326,8 @@ DELETE `/company/1/employee/3`
         "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
-        "message": "delete employee successful",
+        "message": "delete successfully",
+        "payload": {}
     }
     ```
 - 失敗的回傳
@@ -7339,6 +7338,7 @@ DELETE `/company/1/employee/3`
         "success": false,
         "code":  "400",
         "message": "delete employee failed",
+        "payload": {}
     }
     ```
 
@@ -7357,13 +7357,11 @@ PUT `/company/:companyId/employee/:employeeId`
 ### Body
 | name                | type   | description                            |
 | ------------------- | ------ | -------------------------------------- |
-| name                | string | the employee's name                    |
 | salary              | number | the employee's base salary             |
-| department          | string | the department the employee belongs to |
-| start_date          | date   | the date the employee started working  |
 | bonus               | number | bonus received by the employee         |
 | salary_payment_mode | string | method of salary payment               |
 | pay_frequency       | string | frequency of salary payment            |
+| insurance_payment   | number | insurance paid by employer, should calculating automatically              |
 
 
 ### Request Example
@@ -7371,13 +7369,11 @@ PUT `/company/:companyId/employee/:employeeId`
 PUT `/company/1/employee/3`
 
 const body = {
-  name: "Tiger",
   salary: 75000,
-  department: "Engineering",
-  start_date: "2021-08-10",
   bonus: 5100,
   salary_payment_mode: "Cash",
-  pay_frequency: "Monthly"
+  pay_frequency: "Monthly",
+  insurance_payment: 5000
 }
 
 ```
@@ -7392,6 +7388,21 @@ const body = {
 | success | boolean | true or false                 |
 | code    | string  | response code                 |
 | message | string  | description the update status |
+| payload | EmployeeData \| {} | response data       |
+
+### EmployeeData
+| name                | type     | description                                                 |
+| ------------------- | -------- | ----------------------------------------------------------- |
+| id                  | number   | the employee's id                                           |
+| name                | string   | the employee's name                                         |
+| salary              | number   | the employee's base salary                                  |
+| department          | string   | the department the employee belongs to                      |
+| start_date          | number   | the date the employee started working                       |
+| bonus               | number   | bonus received by the employee                              |
+| salary_payment_mode | string   | method of salary payment                                    |
+| pay_frequency       | string   | frequency of salary payment                                 |
+| projects            | string[] | list of projects the employee is involved in                |
+| insurance_payments  | number   | total insurance paid by the employer (eg, labor and health) |
 
 ### Response Example
 - 成功的回傳
@@ -7400,7 +7411,21 @@ const body = {
         "powerby": "iSunFA v0.1.2+50",
         "success": true,
         "code":  "200",
-        "message": "update employee information successful",
+        "message": "update successfully",
+        "payload": 
+         { 
+            "id": 3,
+            "name": "Bob Brown",
+            "salary": 75000,
+            "department": "Marketing",
+            "start_date": 1718807894,
+            "bonus": 5100,
+            "salary_payment_mode": "Cash",
+            "pay_frequency": "Monthly",
+            "projects": ["Project A", "Project B", "Project C"],
+            "insurance_payments": 5000,
+         }
+
     }
     ```
 - 失敗的回傳
@@ -7410,6 +7435,7 @@ const body = {
         "success": false,
         "code":  "400",
         "message": "update employee information failed",
+        "payload": {}
     }
     ```
 
