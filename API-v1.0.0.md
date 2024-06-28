@@ -9855,7 +9855,7 @@ Due to the fact that aichResultId has `@unique` constrain, if same aichResultId 
 }
 ```
 
-# getInvoice
+# getAnInvoice
 ## Description
 Get an invoice data.
 
