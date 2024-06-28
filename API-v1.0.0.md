@@ -9884,22 +9884,23 @@ GET /company/1/invoice/1
 | success | boolean   | true or false                         |
 | code    | string    | response code                         |
 | message | string    | description the status of the request |
-| payload | Invoice[] | array of invoice data                 |
+| payload | Invoice   |  invoice data                 |
 
 ### Invoice
 | name             | type                    | description                                                                         |
 | ---------------- | ----------------------- | ----------------------------------------------------------------------------------- |
-| invoiceId        | string                  | Invoice file name that store in /tmp                                                |
+| journalId        | number                  | the unique id of the journal                                                |
 | date             | number                  | timestamp, date of invoice occur                                                    |
-| eventType        | string(EventType, Enum) | 'income', 'payment', 'transfer'                                                     |
+| eventType        | EventType               | 'income', 'payment', 'transfer'                                                     |
 | paymentReason    | string                  | which account（會計科目） should this invoice belongs to                            |
-| venderOrSupplyer | string                  | the company that pay money                                                          |
+| venderOrSupplier | string                  | the company that pay money                                                          |
 | description      | string                  | text to describe why invoice is existed                                             |
-| project          | string                  | the name of related project (是從前端在post create invoice的值，不是aich自己產的)   |
-| projectId        | string                  | the id of related project (是從前端在post create invoice的值，不是aich自己產的)     |
-| contract         | string                  | the name of related contract  (是從前端在post create invoice的值，不是aich自己產的) |
-| contractId       | string                  | the id of related contract  (是從前端在post create invoice的值，不是aich自己產的)   |
+| project          | string                  | the name of related project   |
+| projectId        | number                  | the id of related project      |
+| contract         | string                  | the name of related contract   |
+| contractId       | number                  | the id of related contract     |
 | payment          | Payment                 | the payment information                                                             |
+
 
 ### Payment
 | name               | type                    | description                                                                                    |
@@ -9910,52 +9911,47 @@ GET /company/1/invoice/1
 | taxPercentage      | number                  | The tax rate, for example, 0 or 5, etc.                                                        |
 | hasFee             | boolean                 | Indicates whether there is a handling fee included.                                            |
 | fee                | number                  | The amount of the handling fee.                                                                |
-| paymentMethod      | string                  | The method by which money is received or paid out.                                             |
-| paymentPeriod      | PaymentPeriodType(enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| method      | string                  | The method by which money is received or paid out.                                             |
+| period      | PaymentPeriodType(enum) | The timing of payment, either at once ('atOnce') or in installments ('installment').               |
 | installmentPeriod  | number                  | The number of installments for payment.                                                        |
-| paymentAlreadyDone | number                  | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial                                     |
+| alreadyPaid | number                  | The amount of money that has already been paid or collected.                                   |
+| status      | PaymentStatusType(enum) | The status of the payment.  'paid' or 'unpaid' or 'partial'                                     |
 | progress           | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 
 ### Response Example
 
 - 成功的回傳
-
 ```json
 {
-    "powerby": "iSunFA v0.1.2+50",
-    "success": true,
-    "code": "200",
-    "message": "Success",
-    "payload": [
-        {
-            "invoiceId": "be4a2ecd037f967d2dfc32f01.jpg",
-            "date": 1713052800000,
-            "eventType": "income",
-            "paymentReason": "文書費用",
-            "description": "買受人統編:52414797\n營業人統編:51380003\n格式:25\n誠品股份有限公司中山書街分公司\n地址:台北市大同區南京西路16號\n店號:BA01捷運中山店\n序號:04140107\n機號:BA010007\n系統日:2024-04-14 17:19:04",
-            "venderOrSupplyer": "誠品股份有限公司中山書街分公司",
-            "project": "我的project",
-            "contract": "我的contract",
-            "projectId": "project001",
-            "contractId": "contractId",
-            "payment": {
-                "isRevenue": true,
-                "price": 1500,
-                "hasTax": false,
-                "taxPercentage": 5,
-                "hasFee": false,
-                "fee": 0,
-                "paymentMethod": "",
-                "paymentPeriod": "atOnce",
-                "installmentPeriod": 0,
-                "paymentAlreadyDone": 0,
-                "paymentStatus": "paid",
-                "progress": 0
-            }
-        }
-    ]
+  "powerby": "iSunFA v0.1.5+28",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": {
+    "journalId": 2,
+    "date": 1717430400,
+    "eventType": "income",
+    "paymentReason": "文書費用",
+    "description": "買受人統編:52414797\n營業人統編:51380003\n格式:25\n誠品股份有限公司中山書街分公司\n地址:台北市大同區南京西路16號\n店號:BA01捷運中山店\n序號:04140107\n機號:BA010007\n系統日:2024-04-14 17:19:04",
+    "vendorOrSupplier": "誠品股份有限公司中山書街分公司",
+    "projectId": null,
+    "contractId": null,
+    "payment": {
+      "isRevenue": true,
+      "price": 1223,
+      "hasTax": false,
+      "taxPercentage": 0,
+      "hasFee": false,
+      "fee": 0,
+      "method": "Cash",
+      "period": "atOnce",
+      "installmentPeriod": 0,
+      "alreadyPaid": 0,
+      "status": "unpaid",
+      "progress": 0
+    }
+  }
 }
 ```
 
@@ -9966,7 +9962,7 @@ GET /company/1/invoice/1
   "powerby": "iSunFA v0.1.2+50",
   "success": false,
   "code":  "502",
-  "message": "Bad gateway data from AICH is invalid type",
+  "message": "Bad Request",
   "payload": {}
 }
 ```
