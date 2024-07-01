@@ -12,9 +12,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[A020004](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`~
 - ~[A021005](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`~
 - ~[A030006](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`~
-- [A040001](#createassetmanagement) - `POST /company/:companyId/projects/asset_management` - `ISFMK00052`
-- [A041001](#getAssetManagement) - `GET /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
-- [A041002](#updateAssetManagement) - `PUT /company/:companyId/projects/asset_management/:id` - `ISFMK00052`
+- [A040001](#createAsset) - `POST /company/:companyId/asset` - `ISFMK00052`
+- [A040002](#listAsset) - `GET /company/:companyId/asset` - `ISFMK00052`
+- [A041001](#getAsset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
+- [A041002](#updateAsset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
 - [A050001](#askAiStatus) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
 - [A050002](#askAiResult) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
 - [A060001](#listAdmin) - `GET /company/:companyId/admin` - `ISFMK00005`
@@ -27,13 +28,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C011002](#updateClientById) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C011003](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
-- [C030001](#getAllContracts) - `GET /company/:companyId/contract` - `ISFMK00003`
+- [C030001](#listContract) - `GET /company/:companyId/contract` - `ISFMK00003`
 - [C030002](#createAContract) - `POST /company/:companyId/contract` - `ISFMK00011`
 - [C031001](#getAContract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
 - [C031002](#updateAContract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
-- [C032001](#uploadContractDocumentImage) - `POST /company/:companyId/contract/document/upload` - `ISFMK00016`
-- [C032002](#getContractOcrProcessingStatus) - `GET /company/:companyId/contract/document/:resultId/status/` - `ISFMK00016`
-- [C032003](#getContractOcrProcessedData) - `GET /company/:companyId/contract/document/:resultId/result` - `ISFMK00016`
 - [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
 - [C040002](#createcompany) - `POST /company` - `ISFMK00004`
 - [C041001](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069`
@@ -743,7 +741,7 @@ The body of the response will be the binary data of the image.
 ### Response Example
 The response will be the image file itself, not a JSON object.
 
-# getAllContracts
+# listContract
 
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
@@ -772,36 +770,58 @@ GET /company/1/contracts?page=2&limit=5&status=designing&sort=asc
 ## Response
 ### Response Parameters
 
-| name    | type               | description                                                   |
-| ------- | ------------------ | ------------------------------------------------------------- |
-| powerby | string             | Version of the API powering the request                       |
-| success | boolean            | Indicates if the API call was successful                      |
-| code    | string             | HTTP response code                                            |
-| message | string             | Description of the response                                   |
-| payload | contractGetAllType | Object containing the list of contracts and meta of page info |
-
-
-contractGetAllType
-
-| name      | type         | description               |
-| --------- | ------------ | ------------------------- |
-| contracts | Contract\[\] | Array of contract objects |
-| pageMeta  | PageMeta     | Pagination metadata       |
+| name    | type     | description                                                   |
+| ------- | -------- | ------------------------------------------------------------- |
+| powerby | string   | Version of the API powering the request                       |
+| success | boolean  | Indicates if the API call was successful                      |
+| code    | string   | HTTP response code                                            |
+| message | string   | Description of the response                                   |
+| payload | Contract[] | Object containing the list of contracts and meta of page info |
 
 Contract
 
-| name              | type   | description                                                                          |
-| ----------------- | ------ | ------------------------------------------------------------------------------------ |
-| contractId        | string | the id of  contract                                                                  |
-| contractName      | string | Name of the contract                                                                 |
-| projectName       | string | Name of the associated project                                                       |
-| signatory         | string | Name of the signatory of the contract                                                |
-| status            | string | Current status of the contract (e.g., 'valid \| inWarrenty \|inProgress \| expired') |
-| paymentReceivable | number | Payment of total Receivable                                                          |
-| paymentReceived   | number | Payment of actually received                                                         |
-| startDate         | string | Start date of the contract (yyyy-mm-dd)                                              |
-| endDate           | string | End date of the contract (yyyy-mm-dd)                                                |
-| progress          | number | Progress percentage of the contract 0~100                                            |
+| name              | type     | description                                                          |
+| ----------------- | -------- | -------------------------------------------------------------------- |
+| id                | number   | Unique identifier of the contract                                    |
+| projectId         | number   | Unique identifier of the project associated with the contract        |
+| projectName       | string   | Name of the associated project                                       |
+| companyId         | number   | Unique identifier of the company associated with the contract        |
+| companyName       | string   | Name of the associated company                                       |
+| status            | string   | Status of the contract (valid \| invalid \| pending \| terminated)   |
+| progress          | number   | Progress percentage of the contract 0~100                            |
+| name              | string   | Name of the contract                                                 |
+| signatory         | string   | Name of the signatory                                                |
+| signatoryDate     | number   | Date of the signatory                                                |
+| payment           | IPayment | Payment information of the contract                                  |
+| hasContractDate   | boolean  | Whether the contract has a contract date                             |
+| contractStartDate | number   | Start date of the contract                                           |
+| contractEndDate   | number   | End date of the contract                                             |
+| hasDeadlineDate   | boolean  | Whether the contract has a deadline date                             |
+| deadlineDate      | number   | Deadline date of the contract                                        |
+| hasWarrantyDate   | boolean  | Whether the contract has a warranty date                             |
+| warrantyStartDate | number   | Start date of the warranty period                                    |
+| warrantyEndDate   | number   | End date of the warranty period                                      |
+| serviceType       | string   | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| estimatedCost     | number   | Estimated cost of the contract                                       |
+| createdAt         | number   | Date of creation of the contract                                     |
+| updatedAt         | number   | Date of the last update of the contract                              |
+
+IPayment
+
+| name              | type   | description                          |
+| ----------------- | ------ | ------------------------------------ |
+| isRevenue         | boolean| Whether the payment is revenue       |
+| price             | number | Total price of the payment          |
+| hasTax            | boolean| Whether the payment has tax         |
+| taxPercentage     | number | Tax percentage of the payment       |
+| hasFee            | boolean| Whether the payment has fee         |
+| fee               | number | Fee of the payment                  |
+| method            | string | Payment method                      |
+| period            | string | Payment period (atOnce \| installment) |
+| installmentPeriod | number | Number of installments              |
+| alreadyPaid       | number | Amount already paid                 |
+| status            | string | Payment status (pending \| paid \| overdue) |
+| progress          | number | Progress percentage of the payment  |
 
 PageMeta
 
@@ -824,16 +844,42 @@ PageMeta
   "payload": {
     "contracts": [
       {
-        "contractId": "123456",
-        "contractName": "Contract Name",
-        "projectName": "BAIFA",
-        "signatory": "Predovic - Beahan",
+        "id": 1,
+        "projectId": 1,
+        "projectName": "Project 1",
+        "companyId": 1,
+        "companyName": "Company 1",
         "status": "valid",
-        "paymentReceivable": 5600,
-        "paymentReceived": 10000,
-        "startDate": "2024-03-27",
-        "endDate": "2025-03-26",
-        "progress": 25
+        "progress": 50,
+        "name": "Contract 1",
+        "signatory": "Signatory 1",
+        "signatoryDate": 1630000000,
+        "payment": {
+          "isRevenue": true,
+          "price": 1000000,
+          "hasTax": true,
+          "taxPercentage": 5,
+          "hasFee": true,
+          "fee": 50000,
+          "method": "creditCard",
+          "period": "installment",
+          "installmentPeriod": 3,
+          "alreadyPaid": 300000,
+          "status": "paid",
+          "progress": 30
+        },
+        "hasContractDate": true,
+        "contractStartDate": 1630000000,
+        "contractEndDate": 1630000000,
+        "hasDeadlineDate": true,
+        "deadlineDate": 1630000000,
+        "hasWarrantyDate": true,
+        "warrantyStartDate": 1630000000,
+        "warrantyEndDate": 1630000000,
+        "serviceType": "subscription",
+        "estimatedCost": 785000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
       },
       // ... additional contracts
     ]
@@ -856,9 +902,6 @@ PageMeta
   "message": "Project not found or you do not have permission to view the contracts",
 }
 ```
-
-
-
 
 # getAContract
 
@@ -900,45 +943,48 @@ GET /company/1/contract/123456
 
 Contract
 
-| name          | type                | description                                                          |
-| ------------- | ------------------- | -------------------------------------------------------------------- |
-| contractId    | string              | Id of contract                                                       |
-| contractName  | string              | Name of contract                                                     |
-| projectName   | string              | Name of project this contract belongs to                             |
-| serviceType   | ServiceType         | Type of service (buyout \| usage \| subscription\| technicalSupport) |
-| period        | ContractPeriodType  | time interval of contract                                            |
-| payment       | ContractPaymentType | Detail of payment                                                    |
-| signatory     | string              | Who issued this contract                                             |
-| signingDate   | string              | Signing date of contract YYYY-MM-DD                                  |
-| estimatedCost | number              | The estimate cost of this contract                                   |
+| name              | type     | description                                                          |
+| ----------------- | -------- | -------------------------------------------------------------------- |
+| id                | number   | Unique identifier of the contract                                    |
+| projectId         | number   | Unique identifier of the project associated with the contract        |
+| projectName       | string   | Name of the associated project                                       |
+| companyId         | number   | Unique identifier of the company associated with the contract        |
+| companyName       | string   | Name of the associated company                                       |
+| status            | string   | Status of the contract (valid \| invalid \| pending \| terminated)   |
+| progress          | number   | Progress percentage of the contract 0~100                            |
+| name              | string   | Name of the contract                                                 |
+| signatory         | string   | Name of the signatory                                                |
+| signatoryDate     | number   | Date of the signatory                                                |
+| payment           | IPayment | Payment information of the contract                                  |
+| hasContractDate   | boolean  | Whether the contract has a contract date                             |
+| contractStartDate | number   | Start date of the contract                                           |
+| contractEndDate   | number   | End date of the contract                                             |
+| hasDeadlineDate   | boolean  | Whether the contract has a deadline date                             |
+| deadlineDate      | number   | Deadline date of the contract                                        |
+| hasWarrantyDate   | boolean  | Whether the contract has a warranty date                             |
+| warrantyStartDate | number   | Start date of the warranty period                                    |
+| warrantyEndDate   | number   | End date of the warranty period                                      |
+| serviceType       | string   | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| estimatedCost     | number   | Estimated cost of the contract                                       |
+| createdAt         | number   | Date of creation of the contract                                     |
+| updatedAt         | number   | Date of the last update of the contract                              |
 
-ContractPeriodType
+IPayment
 
-| name             | type                | description                   |
-| ---------------- | ------------------- | ----------------------------- |
-| contractDuration | StartAndEndDateType | start and end day of contract |
-| deadLine         | string              | YYYY-MM-DD                    |
-| warrantyDuration | StartAndEndDateType | start and end day of contract |
-
-StartAndEndDateType
-
-| name  | type   | description           |
-| ----- | ------ | --------------------- |
-| start | string | Start day  YYYY-MM-DD |
-| end   | string | End day  YYYY-MM-DD   |
-
-ContractPaymentType
-
-| name              | type        | description                                  |
-| ----------------- | ----------- | -------------------------------------------- |
-| paymentMethod     | string      | Detail of payment                            |
-| installment       | number(int) | 分期付款的次數                               |
-| totalPrice        | number      | Price of total price                         |
-| paymentReceivable | number      | Payment of total Receivable                  |
-| paymentReceived   | number      | Payment of actually received                 |
-| taxPercentage     | number      | Percentage of tax 0~100                      |
-| fee               | PriceData   | Price of total fee                           |
-| progress          | number      | Percentage of <br>progress of contract 0~100 |
+| name              | type   | description                          |
+| ----------------- | ------ | ------------------------------------ |
+| isRevenue         | boolean| Whether the payment is revenue       |
+| price             | number | Total price of the payment          |
+| hasTax            | boolean| Whether the payment has tax         |
+| taxPercentage     | number | Tax percentage of the payment       |
+| hasFee            | boolean| Whether the payment has fee         |
+| fee               | number | Fee of the payment                  |
+| method            | string | Payment method                      |
+| period            | string | Payment period (atOnce \| installment) |
+| installmentPeriod | number | Number of installments              |
+| alreadyPaid       | number | Amount already paid                 |
+| status            | string | Payment status (pending \| paid \| overdue) |
+| progress          | number | Progress percentage of the payment  |
 
 ### Response Example
 - Success Response
@@ -949,34 +995,44 @@ ContractPaymentType
   "code": "200",
   "message": "Contract data retrieved successfully.",
   "payload": {
-    "contractId": "1234566"
-    "contractName": "Contract Name",
-    "projectName": "BAIFA",
-    "serviceType": "subscription",
-    "period": {
-       "contractDuration": {
-	     "start": "2024-01-01",
-	     "end": "2024-02-01"
-       },
-       "deadline": "2025-03-28",
-       "warrantyDuration": {
-         "start": "2025-03-28",
-         "end": "2026-03-28"
-       },
-    },
-    "payment": {
-	    "paymentMethod": "Payment Detail",
-	    "installment": "3",
-	    "totalPrice": 50000,
-	    "paymentReceivable": 50000,
-	    "paymentReceived": 18000,
-	    "taxPercentage": 5,
-	    "fee": 1000,
-	    "progress": 36
-    }
-    "signatory": "華碩雲端股份有限公司"
-    "signingDate": "2024-03-28",
-	"estimatedCost": "amout": 785000,
+    {
+        "id": 1,
+        "projectId": 1,
+        "projectName": "Project 1",
+        "companyId": 1,
+        "companyName": "Company 1",
+        "status": "valid",
+        "progress": 50,
+        "name": "Contract 1",
+        "signatory": "Signatory 1",
+        "signatoryDate": 1630000000,
+        "payment": {
+          "isRevenue": true,
+          "price": 1000000,
+          "hasTax": true,
+          "taxPercentage": 5,
+          "hasFee": true,
+          "fee": 50000,
+          "method": "creditCard",
+          "period": "installment",
+          "installmentPeriod": 3,
+          "alreadyPaid": 300000,
+          "status": "paid",
+          "progress": 30
+        },
+        "hasContractDate": true,
+        "contractStartDate": 1630000000,
+        "contractEndDate": 1630000000,
+        "hasDeadlineDate": true,
+        "deadlineDate": 1630000000,
+        "hasWarrantyDate": true,
+        "warrantyStartDate": 1630000000,
+        "warrantyEndDate": 1630000000,
+        "serviceType": "subscription",
+        "estimatedCost": 785000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
+      }
   }
 }
 ```
@@ -990,8 +1046,6 @@ ContractPaymentType
   "message": "Contract OCR result data not found for the provided resultId.",
 }
 ```
-
-
 
 # createAContract
 
@@ -1015,49 +1069,45 @@ POST /company/:companyId/contract
 
 ### Body
 
-| name          | type             | description                                                          |
-| ------------- | ---------------- | -------------------------------------------------------------------- |
-| contractName  | string           | Name of the contract                                                 |
-| signatory     | string           | Name of the signatory of the contract                                |
-| serviceType   | ServiceType      | Type of service (buyout \| usage \| subscription\| technicalSupport) |
-| projectId     | string           | Id of the associated project                                         |
-| signingDate   | string           | YYYY-MM-DD                                                           |
-| payment       | CompletePayment  | Payment Data of contract                                             |
-| time          | ContractDuration | Time data of contract                                                |
-| estimatedCost | number           | estimated total cost                                                 |
+| projectId         | number   | Unique identifier of the project associated with the contract        |
+| projectName       | string   | Name of the associated project                                       |
+| companyId         | number   | Unique identifier of the company associated with the contract        |
+| companyName       | string   | Name of the associated company                                       |
+| status            | string   | Status of the contract (valid \| invalid \| pending \| terminated)   |
+| progress          | number   | Progress percentage of the contract 0~100                            |
+| name              | string   | Name of the contract                                                 |
+| signatory         | string   | Name of the signatory                                                |
+| signatoryDate     | number   | Date of the signatory                                                |
+| payment           | IPayment | Payment information of the contract                                  |
+| hasContractDate   | boolean  | Whether the contract has a contract date                             |
+| contractStartDate | number   | Start date of the contract                                           |
+| contractEndDate   | number   | End date of the contract                                             |
+| hasDeadlineDate   | boolean  | Whether the contract has a deadline date                             |
+| deadlineDate      | number   | Deadline date of the contract                                        |
+| hasWarrantyDate   | boolean  | Whether the contract has a warranty date                             |
+| warrantyStartDate | number   | Start date of the warranty period                                    |
+| warrantyEndDate   | number   | End date of the warranty period                                      |
+| serviceType       | string   | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| estimatedCost     | number   | Estimated cost of the contract                                       |
+| createdAt         | number   | Date of creation of the contract                                     |
+| updatedAt         | number   | Date of the last update of the contract                              |
 
-CompletePayment
+IPayment
 
-| name              | type                    | description                                                 |
-| ----------------- | ----------------------- | ----------------------------------------------------------- |
-| price             | number                  | payment price of the contract                               |
-| hasTax            | boolean                 | Is this payment has tax?                                    |
-| taxPercentage     | number                  | percentage of tax 0 ~ 100                                   |
-| hasFee            | boolean                 | Is this payment has fee?                                    |
-| fee               | number                  | price of fee(手續費) that this payment will paid            |
-| paymentMethod     | string                  | what method this payment will use to pay project `Transfer` |
-| paymentPeriod     | PaymentPeriodType       | "adOnce" \| "installment"                                   |
-| installmentPeriod | number                  | 分期付款的次數                                              |
-| paymentStatus     | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial  |
-| alreadyPaidAmount | number                  | how many money already paid                                 |
-
-time
-
-| name                | type                | description                   |
-| ------------------- | ------------------- | ----------------------------- |
-| hasContractDuration | boolean             | use contractDuration          |
-| contractDuration    | StartAndEndDateType | start and end day of contract |
-| hasDeadline         | boolean             | use deadline                  |
-| deadline            | string              | YYYY-MM-DD                    |
-| hasWarranty         | boolean             | use warranty                  |
-| warrantyDuration    | StartAndEndDateType | start and end day of contract |
-
-StartAndEndDateType
-
-| name  | type   | description           |
-| ----- | ------ | --------------------- |
-| start | string | Start day  YYYY-MM-DD |
-| end   | string | End day  YYYY-MM-DD   |
+| name              | type   | description                          |
+| ----------------- | ------ | ------------------------------------ |
+| isRevenue         | boolean| Whether the payment is revenue       |
+| price             | number | Total price of the payment          |
+| hasTax            | boolean| Whether the payment has tax         |
+| taxPercentage     | number | Tax percentage of the payment       |
+| hasFee            | boolean| Whether the payment has fee         |
+| fee               | number | Fee of the payment                  |
+| method            | string | Payment method                      |
+| period            | string | Payment period (atOnce \| installment) |
+| installmentPeriod | number | Number of installments              |
+| alreadyPaid       | number | Amount already paid                 |
+| status            | string | Payment status (pending \| paid \| overdue) |
+| progress          | number | Progress percentage of the payment  |
 
 ### Request Example
 
@@ -1069,34 +1119,41 @@ POST /company/1/contract
 
 ```json
 {
-  "contractName": "Contract Name",
-  "serviceType": "Subscription-based model",
-  "signatory": "華碩雲端股份有限公司",
-  "projectId": "string",
+  "projectId": 1,
+  "projectName": "Project 1",
+  "companyId": 1,
+  "companyName": "Company 1",
+  "status": "valid",
+  "progress": 50,
+  "name": "Contract 1",
+  "signatory": "Signatory 1",
+  "signatoryDate": 1630000000,
   "payment": {
-	  "price":50000,
-	  "hasTax": true,
-	  "taxPercentage": 5,
-	  "hasFee": true,
-	  "fee": 1000,
-	  "paymentMethod": "transfer",
-	  "paymentPeriod": "installment",
-	  "installmentPeriod": 3,
-	  "paymentStatus": "partial",
-	  "alreadyPaidAmount": 300
+    "isRevenue": true,
+    "price": 1000000,
+    "hasTax": true,
+    "taxPercentage": 5,
+    "hasFee": true,
+    "fee": 50000,
+    "method": "creditCard",
+    "period": "installment",
+    "installmentPeriod": 3,
+    "alreadyPaid": 300000,
+    "status": "paid",
+    "progress": 30
   },
-  "signingDate": "2024-01-01",
-   "time": {
-       "contractDuration": {
-	     "start": "2024-01-01",
-	     "end": "2024-02-01"
-       },
-       "deadline": "2025-03-28",
-       "warrantyDuration": {
-         "start": "2025-03-28",
-         "end": "2026-03-28"
-       },
-    },
+  "hasContractDate": true,
+  "contractStartDate": 1630000000,
+  "contractEndDate": 1630000000,
+  "hasDeadlineDate": true,
+  "deadlineDate": 1630000000,
+  "hasWarrantyDate": true,
+  "warrantyStartDate": 1630000000,
+  "warrantyEndDate": 1630000000,
+  "serviceType": "subscription",
+  "estimatedCost": 785000,
+  "createdAt": 1630000000,
+  "updatedAt": 1630000000
 }
 ```
 
@@ -1104,31 +1161,117 @@ POST /company/1/contract
 
 ### Response Parameters
 
-| Name    | Type    | Description                                   |
-| ------- | ------- | --------------------------------------------- |
-| powerby | string  | The version of the API                        |
-| success | boolean | Whether the data retrieval was successful     |
-| code    | string  | The response code                             |
-| message | string  | A message detailing the result of the request |
+| name    | type     | description                                     |
+| ------- | -------- | ----------------------------------------------- |
+| powerby | string   | The version of the API                          |
+| success | boolean  | Whether the data retrieval was successful       |
+| code    | string   | The response code                               |
+| message | string   | A message detailing the result of the request   |
+| payload | Contract | The structured data extracted from the document |
 
-- 成功的回傳
+Contract
 
+| name              | type     | description                                                          |
+| ----------------- | -------- | -------------------------------------------------------------------- |
+| id                | number   | Unique identifier of the contract                                    |
+| projectId         | number   | Unique identifier of the project associated with the contract        |
+| projectName       | string   | Name of the associated project                                       |
+| companyId         | number   | Unique identifier of the company associated with the contract        |
+| companyName       | string   | Name of the associated company                                       |
+| status            | string   | Status of the contract (valid \| invalid \| pending \| terminated)   |
+| progress          | number   | Progress percentage of the contract 0~100                            |
+| name              | string   | Name of the contract                                                 |
+| signatory         | string   | Name of the signatory                                                |
+| signatoryDate     | number   | Date of the signatory                                                |
+| payment           | IPayment | Payment information of the contract                                  |
+| hasContractDate   | boolean  | Whether the contract has a contract date                             |
+| contractStartDate | number   | Start date of the contract                                           |
+| contractEndDate   | number   | End date of the contract                                             |
+| hasDeadlineDate   | boolean  | Whether the contract has a deadline date                             |
+| deadlineDate      | number   | Deadline date of the contract                                        |
+| hasWarrantyDate   | boolean  | Whether the contract has a warranty date                             |
+| warrantyStartDate | number   | Start date of the warranty period                                    |
+| warrantyEndDate   | number   | End date of the warranty period                                      |
+| serviceType       | string   | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| estimatedCost     | number   | Estimated cost of the contract                                       |
+| createdAt         | number   | Date of creation of the contract                                     |
+| updatedAt         | number   | Date of the last update of the contract                              |
+
+IPayment
+
+| name              | type   | description                          |
+| ----------------- | ------ | ------------------------------------ |
+| isRevenue         | boolean| Whether the payment is revenue       |
+| price             | number | Total price of the payment          |
+| hasTax            | boolean| Whether the payment has tax         |
+| taxPercentage     | number | Tax percentage of the payment       |
+| hasFee            | boolean| Whether the payment has fee         |
+| fee               | number | Fee of the payment                  |
+| method            | string | Payment method                      |
+| period            | string | Payment period (atOnce \| installment) |
+| installmentPeriod | number | Number of installments              |
+| alreadyPaid       | number | Amount already paid                 |
+| status            | string | Payment status (pending \| paid \| overdue) |
+| progress          | number | Progress percentage of the payment  |
+
+### Response Example
+- Success Response
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
   "success": true,
   "code": "201",
-  "message": "Contract created successfully."
+  "message": "Contract data retrieved successfully.",
+  "payload": {
+    {
+        "id": 1,
+        "projectId": 1,
+        "projectName": "Project 1",
+        "companyId": 1,
+        "companyName": "Company 1",
+        "status": "valid",
+        "progress": 50,
+        "name": "Contract 1",
+        "signatory": "Signatory 1",
+        "signatoryDate": 1630000000,
+        "payment": {
+          "isRevenue": true,
+          "price": 1000000,
+          "hasTax": true,
+          "taxPercentage": 5,
+          "hasFee": true,
+          "fee": 50000,
+          "method": "creditCard",
+          "period": "installment",
+          "installmentPeriod": 3,
+          "alreadyPaid": 300000,
+          "status": "paid",
+          "progress": 30
+        },
+        "hasContractDate": true,
+        "contractStartDate": 1630000000,
+        "contractEndDate": 1630000000,
+        "hasDeadlineDate": true,
+        "deadlineDate": 1630000000,
+        "hasWarrantyDate": true,
+        "warrantyStartDate": 1630000000,
+        "warrantyEndDate": 1630000000,
+        "serviceType": "subscription",
+        "estimatedCost": 785000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
+      }
+  }
 }
 ```
 
-- 失敗的回傳
+- Failure Response
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "201",
-  "message": "Contract created failed"
+  "success": false,
+  "code": "404",
+  "message": "Contract OCR result data not found for the provided resultId.",
 }
 ```
 
@@ -1160,49 +1303,45 @@ PUT /company/:companyId/contract/:contractId
 
 ### Body
 
-| name          | type             | description                                                          |
-| ------------- | ---------------- | -------------------------------------------------------------------- |
-| contractName  | string           | Name of the contract                                                 |
-| signatory     | string           | Name of the signatory of the contract                                |
-| serviceType   | ServiceType      | Type of service (buyout \| usage \| subscription\| technicalSupport) |
-| projectId     | string           | Id of the associated project                                         |
-| signingDate   | string           | YYYY-MM-DD                                                           |
-| payment       | CompletePayment  | Payment Data of contract                                             |
-| time          | ContractDuration | Time data of contract                                                |
-| estimatedCost | number           | estimated total cost                                                 |
+| projectId         | number   | Unique identifier of the project associated with the contract        |
+| projectName       | string   | Name of the associated project                                       |
+| companyId         | number   | Unique identifier of the company associated with the contract        |
+| companyName       | string   | Name of the associated company                                       |
+| status            | string   | Status of the contract (valid \| invalid \| pending \| terminated)   |
+| progress          | number   | Progress percentage of the contract 0~100                            |
+| name              | string   | Name of the contract                                                 |
+| signatory         | string   | Name of the signatory                                                |
+| signatoryDate     | number   | Date of the signatory                                                |
+| payment           | IPayment | Payment information of the contract                                  |
+| hasContractDate   | boolean  | Whether the contract has a contract date                             |
+| contractStartDate | number   | Start date of the contract                                           |
+| contractEndDate   | number   | End date of the contract                                             |
+| hasDeadlineDate   | boolean  | Whether the contract has a deadline date                             |
+| deadlineDate      | number   | Deadline date of the contract                                        |
+| hasWarrantyDate   | boolean  | Whether the contract has a warranty date                             |
+| warrantyStartDate | number   | Start date of the warranty period                                    |
+| warrantyEndDate   | number   | End date of the warranty period                                      |
+| serviceType       | string   | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| estimatedCost     | number   | Estimated cost of the contract                                       |
+| createdAt         | number   | Date of creation of the contract                                     |
+| updatedAt         | number   | Date of the last update of the contract                              |
 
-CompletePayment
+IPayment
 
-| name              | type                    | description                                                 |
-| ----------------- | ----------------------- | ----------------------------------------------------------- |
-| price             | number                  | payment price of the contract                               |
-| hasTax            | boolean                 | Is this payment has tax?                                    |
-| taxPercentage     | number                  | percentage of tax 0 ~ 100                                   |
-| hasFee            | boolean                 | Is this payment has fee?                                    |
-| fee               | number                  | price of fee(手續費) that this payment will paid            |
-| paymentMethod     | string                  | what method this payment will use to pay project `Transfer` |
-| paymentPeriod     | PaymentPeriodType       | "adOnce" \| "installment"                                   |
-| installmentPeriod | number                  | 分期付款的次數                                              |
-| paymentStatus     | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial  |
-| alreadyPaidAmount | number                  | how many money already paid                                 |
-
-time
-
-| name                | type                | description                   |
-| ------------------- | ------------------- | ----------------------------- |
-| hasContractDuration | boolean             | use contractDuration          |
-| contractDuration    | StartAndEndDateType | start and end day of contract |
-| hasDeadline         | boolean             | use deadline                  |
-| deadline            | string              | YYYY-MM-DD                    |
-| hasWarranty         | boolean             | use warranty                  |
-| warrantyDuration    | StartAndEndDateType | start and end day of contract |
-
-StartAndEndDateType
-
-| name  | type   | description           |
-| ----- | ------ | --------------------- |
-| start | string | Start day  YYYY-MM-DD |
-| end   | string | End day  YYYY-MM-DD   |  |
+| name              | type   | description                          |
+| ----------------- | ------ | ------------------------------------ |
+| isRevenue         | boolean| Whether the payment is revenue       |
+| price             | number | Total price of the payment          |
+| hasTax            | boolean| Whether the payment has tax         |
+| taxPercentage     | number | Tax percentage of the payment       |
+| hasFee            | boolean| Whether the payment has fee         |
+| fee               | number | Fee of the payment                  |
+| method            | string | Payment method                      |
+| period            | string | Payment period (atOnce \| installment) |
+| installmentPeriod | number | Number of installments              |
+| alreadyPaid       | number | Amount already paid                 |
+| status            | string | Payment status (pending \| paid \| overdue) |
+| progress          | number | Progress percentage of the payment  |
 
 ### Request Example
 
@@ -1214,218 +1353,48 @@ PUT /company/1/contract/:contractId
 
 ```json
 {
-  "contractName": "Contract Name",
-  "serviceType": "Subscription-based model",
-  "signatory": "華碩雲端股份有限公司",
-  "projectId": "string",
+  "projectId": 1,
+  "projectName": "Project 1",
+  "companyId": 1,
+  "companyName": "Company 1",
+  "status": "valid",
+  "progress": 50,
+  "name": "Contract 1",
+  "signatory": "Signatory 1",
+  "signatoryDate": 1630000000,
   "payment": {
-	  "price": 50000,
-	  "hasTax": true,
-	  "taxPercentage": 5,
-	  "hasFee": true,
-	  "fee": 1000,
-	  "paymentMethod": "transfer",
-	  "paymentPeriod": "installment",
-	  "installmentPeriod": 3,
-	  "paymentStatus": "partial",
-	  "alreadyPaidAmount": 300
+    "isRevenue": true,
+    "price": 1000000,
+    "hasTax": true,
+    "taxPercentage": 5,
+    "hasFee": true,
+    "fee": 50000,
+    "method": "creditCard",
+    "period": "installment",
+    "installmentPeriod": 3,
+    "alreadyPaid": 300000,
+    "status": "paid",
+    "progress": 30
   },
-  "signingDate": "2024-01-01",
-   "time": {
-       "contractDuration": {
-	     "start": "2024-01-01",
-	     "end": "2024-02-01"
-       },
-       "deadline": "2025-03-28",
-       "warrantyDuration": {
-         "start": "2025-03-28",
-         "end": "2026-03-28"
-       },
-    },
+  "hasContractDate": true,
+  "contractStartDate": 1630000000,
+  "contractEndDate": 1630000000,
+  "hasDeadlineDate": true,
+  "deadlineDate": 1630000000,
+  "hasWarrantyDate": true,
+  "warrantyStartDate": 1630000000,
+  "warrantyEndDate": 1630000000,
+  "serviceType": "subscription",
+  "estimatedCost": 785000,
+  "createdAt": 1630000000,
+  "updatedAt": 1630000000
 }
 ```
-
-
 
 ## Response
 
 ### Response Parameters
 
-Same as the POST create contract endpoint.
-
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "200",
-  "message": "Contract updated successfully."
-}
-```
-
-- 失敗的回傳
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "201",
-  "message": "Contract created failed"
-}
-```
-
-
-# uploadContractDocumentImage
-
-## Description
-Upload a contract document or image for OCR processing. This process will extract necessary information for contract management. The response will include a `resultId` that can be used to check the status of the processing and later retrieve the processed data.
-
-## Request
-### URL
-```
-POST /company/:companyId/contract/document/upload
-```
-
-### Headers
-| name         | type   | description                          | required |
-| ------------ | ------ | ------------------------------------ | -------- |
-| Content-Type | string | Must be set to `multipart/form-data` | true     |
-
-### Body
-| name     | type | description                         | required |
-| -------- | ---- | ----------------------------------- | -------- |
-| document | file | The contract document or image file | true     |
-
-### Request Example
-```
-POST /company/1/contract/document/upload
-```
-
-## Response
-### Response Parameters
-| name    | type            | description                              |
-| ------- | --------------- | ---------------------------------------- |
-| powerby | string          | The version of the API                   |
-| success | boolean         | Indicates if the upload was successful   |
-| code    | string          | The HTTP status code                     |
-| message | string          | Descriptive message of the operation     |
-| payload | OCRResultStatus | Contains the `resultId` and the `status` |
-
-OCRResultStatus
-
-| name     | type   | description                                    |
-| -------- | ------ | ---------------------------------------------- |
-| resultId | string | Unique identifier for the OCR processing task  |
-| status   | string | "success", "error", "inProgress" or "notFound" |
-
-### Response Example
-- Success Response
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": true,
-  "code": "200",
-  "message": "Contract document uploaded successfully, OCR processing started.",
-  "payload": {
-    "resultId": "1234567890abcdef",
-    "status": "inProgress"
-  }
-}
-```
-
-- Failure Response
-```json
-{
-  "powerby": "ISunFa API v1.0.0",
-  "success": false,
-  "code": "400",
-  "message": "Failed to upload contract document.",
-  "payload": {}
-}
-```
-
-# getContractOcrProcessingStatus
-
-## Description
-Retrieve the current processing status of a contract document's OCR analysis using the provided `resultId`.
-
-## Request
-### URL
-```
-GET /company/:companyId/contract/document/:resultId/status/
-```
-
-### URL Parameters
-| name     | type   | description                                   | required |
-| -------- | ------ | --------------------------------------------- | -------- |
-| resultId | string | Unique identifier for the OCR processing task | true     |
-
-### Request Example
-```curl
-GET /company/1/contract/document/status/1234567890abcdef
-```
-
-## Response
-### Response Parameters
-
-| name    | type                  | description                                                                                                |
-| ------- | --------------------- | ---------------------------------------------------------------------------------------------------------- |
-| powerby | string                | ISunFa api 1.0.0                                                                                           |
-| success | boolean               | true \| false                                                                                              |
-| code    | string                | response code                                                                                              |
-| message | string                | description of response data                                                                               |
-| payload | ProgressStatus (enum) | "success" \| "inProgress"\| "notFound" \| "alreadyUpload" \| "invalidInput" \| "llmError" \| "systemError" |
-
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": true,
-  "code":  "200",
-  "message": "Contract preview creating process of id:${resultId} return successfully",
-  "payload": "inProgress"
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-  "powerby": "ISunFa api 1.0.0",
-  "success": false,
-  "code":  "400",
-  "message": "Reason why request has failed",
-}
-```
-
-
-# getContractOcrProcessedData
-
-## Description
-Retrieve detailed information extracted from a contract document after OCR processing has completed. This data is useful for contract creation and verification.
-
-## Request
-### URL
-```
-GET /company/:companyId/contract/document/:resultId/result
-```
-
-### URL Parameters
-| name     | type   | description                                         | required |
-| -------- | ------ | --------------------------------------------------- | -------- |
-| resultId | string | The unique identifier for the OCR processing result | true     |
-
-### Request Example
-```bash
-GET /company/1/contract/document/result/1234567890abcdef
-```
-
-## Response
-### Response Parameters
 | name    | type     | description                                     |
 | ------- | -------- | ----------------------------------------------- |
 | powerby | string   | The version of the API                          |
@@ -1436,49 +1405,48 @@ GET /company/1/contract/document/result/1234567890abcdef
 
 Contract
 
-| name          | type             | description                                                          |
-| ------------- | ---------------- | -------------------------------------------------------------------- |
-| contractName  | string           | Name of the contract                                                 |
-| signatory     | string           | Name of the signatory of the contract                                |
-| serviceType   | ServiceType      | Type of service (buyout \| usage \| subscription\| technicalSupport) |
-| projectId     | string           | Id of the associated project                                         |
-| signingDate   | string           | YYYY-MM-DD                                                           |
-| payment       | CompletePayment  | Payment Data of contract                                             |
-| time          | ContractDuration | Time data of contract                                                |
-| estimatedCost | number           | estimated total cost                                                 |
+| name              | type     | description                                                          |
+| ----------------- | -------- | -------------------------------------------------------------------- |
+| id                | number   | Unique identifier of the contract                                    |
+| projectId         | number   | Unique identifier of the project associated with the contract        |
+| projectName       | string   | Name of the associated project                                       |
+| companyId         | number   | Unique identifier of the company associated with the contract        |
+| companyName       | string   | Name of the associated company                                       |
+| status            | string   | Status of the contract (valid \| invalid \| pending \| terminated)   |
+| progress          | number   | Progress percentage of the contract 0~100                            |
+| name              | string   | Name of the contract                                                 |
+| signatory         | string   | Name of the signatory                                                |
+| signatoryDate     | number   | Date of the signatory                                                |
+| payment           | IPayment | Payment information of the contract                                  |
+| hasContractDate   | boolean  | Whether the contract has a contract date                             |
+| contractStartDate | number   | Start date of the contract                                           |
+| contractEndDate   | number   | End date of the contract                                             |
+| hasDeadlineDate   | boolean  | Whether the contract has a deadline date                             |
+| deadlineDate      | number   | Deadline date of the contract                                        |
+| hasWarrantyDate   | boolean  | Whether the contract has a warranty date                             |
+| warrantyStartDate | number   | Start date of the warranty period                                    |
+| warrantyEndDate   | number   | End date of the warranty period                                      |
+| serviceType       | string   | Type of service (buyout \| usage \| subscription\| technicalSupport) |
+| estimatedCost     | number   | Estimated cost of the contract                                       |
+| createdAt         | number   | Date of creation of the contract                                     |
+| updatedAt         | number   | Date of the last update of the contract                              |
 
-CompletePayment
+IPayment
 
-| name              | type                    | description                                                 |
-| ----------------- | ----------------------- | ----------------------------------------------------------- |
-| price             | number                  | payment price of the contract                               |
-| hasTax            | boolean                 | Is this payment has tax?                                    |
-| taxPercentage     | number                  | percentage of tax 0 ~ 100                                   |
-| hasFee            | boolean                 | Is this payment has fee?                                    |
-| fee               | number                  | price of fee(手續費) that this payment will paid            |
-| paymentMethod     | string                  | what method this payment will use to pay project `Transfer` |
-| paymentPeriod     | PaymentPeriodType       | "adOnce" \| "installment"                                   |
-| installmentPeriod | number                  | 分期付款的次數                                              |
-| paymentStatus     | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial  |
-| alreadyPaidAmount | number                  | how many money already paid                                 |
-
-time
-
-| name                | type                | description                   |
-| ------------------- | ------------------- | ----------------------------- |
-| hasContractDuration | boolean             | use contractDuration          |
-| contractDuration    | StartAndEndDateType | start and end day of contract |
-| hasDeadline         | boolean             | use deadline                  |
-| deadline            | string              | YYYY-MM-DD                    |
-| hasWarranty         | boolean             | use warranty                  |
-| warrantyDuration    | StartAndEndDateType | start and end day of contract |
-
-StartAndEndDateType
-
-| name  | type   | description           |
-| ----- | ------ | --------------------- |
-| start | string | Start day  YYYY-MM-DD |
-| end   | string | End day  YYYY-MM-DD   |
+| name              | type   | description                          |
+| ----------------- | ------ | ------------------------------------ |
+| isRevenue         | boolean| Whether the payment is revenue       |
+| price             | number | Total price of the payment          |
+| hasTax            | boolean| Whether the payment has tax         |
+| taxPercentage     | number | Tax percentage of the payment       |
+| hasFee            | boolean| Whether the payment has fee         |
+| fee               | number | Fee of the payment                  |
+| method            | string | Payment method                      |
+| period            | string | Payment period (atOnce \| installment) |
+| installmentPeriod | number | Number of installments              |
+| alreadyPaid       | number | Amount already paid                 |
+| status            | string | Payment status (pending \| paid \| overdue) |
+| progress          | number | Progress percentage of the payment  |
 
 ### Response Example
 - Success Response
@@ -1489,35 +1457,44 @@ StartAndEndDateType
   "code": "200",
   "message": "Contract data retrieved successfully.",
   "payload": {
-  "contractName": "Contract Name",
-  "serviceType": "Subscription-based model",
-  "signatory": "華碩雲端股份有限公司",
-  "projectId": "string",
-  "payment": {
-     {
-	  "price": 50000,
-	  "hasTax": true,
-	  "taxPercentage": 5,
-	  "hasFee": true,
-	  "fee": 1000,
-	  "paymentMethod": "transfer",
-	  "paymentPeriod": "installment",
-	  "installmentPeriod": 3,
-	  "paymentStatus": "partial",
-	  "alreadyPaidAmount": 300
- . },
-  "signingDate": "2024-01-01",
-   "time": {
-       "contractDuration": {
-	     "start": "2024-01-01",
-	     "end": "2024-02-01"
-       },
-       "deadline": "2025-03-28",
-       "warrantyDuration": {
-         "start": "2025-03-28",
-         "end": "2026-03-28"
-       },
-    },
+    {
+        "id": 1,
+        "projectId": 1,
+        "projectName": "Project 1",
+        "companyId": 1,
+        "companyName": "Company 1",
+        "status": "valid",
+        "progress": 50,
+        "name": "Contract 1",
+        "signatory": "Signatory 1",
+        "signatoryDate": 1630000000,
+        "payment": {
+          "isRevenue": true,
+          "price": 1000000,
+          "hasTax": true,
+          "taxPercentage": 5,
+          "hasFee": true,
+          "fee": 50000,
+          "method": "creditCard",
+          "period": "installment",
+          "installmentPeriod": 3,
+          "alreadyPaid": 300000,
+          "status": "paid",
+          "progress": 30
+        },
+        "hasContractDate": true,
+        "contractStartDate": 1630000000,
+        "contractEndDate": 1630000000,
+        "hasDeadlineDate": true,
+        "deadlineDate": 1630000000,
+        "hasWarrantyDate": true,
+        "warrantyStartDate": 1630000000,
+        "warrantyEndDate": 1630000000,
+        "serviceType": "subscription",
+        "estimatedCost": 785000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
+      }
   }
 }
 ```
@@ -1778,12 +1755,12 @@ PUT /company/1
 
 #### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
+| name     | type   | description         |
+| -------- | ------ | ------------------- |
+| id       | number | id of company       |
+| name     | string | name of company     |
+| code     | string | code of company     |
+| regional | string | regional of company |
 
 ### Response Example
 
@@ -1842,12 +1819,12 @@ DELETE /company/1
 
 #### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
+| name     | type   | description         |
+| -------- | ------ | ------------------- |
+| id       | number | id of company       |
+| name     | string | name of company     |
+| code     | string | code of company     |
+| regional | string | regional of company |
 
 ### Response Example
 
@@ -2700,9 +2677,9 @@ POST /company/:companyId/ocr
 ```
 
 ### Cookies
-| name | type | description | require | default |
-| ---- | ---- | ----------- | ------- | ------- |
-| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+| name | type   | description                                                                                   | require | default |
+| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
+| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
 
 ### Body
 
@@ -2826,9 +2803,9 @@ GET `/company/:companyId/ocr`
 ```
 
 ### Cookies
-| name | type | description | require | default |
-| ---- | ---- | ----------- | ------- | ------- |
-| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+| name | type   | description                                                                                   | require | default |
+| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
+| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
 
 
 ### Query
@@ -2845,25 +2822,25 @@ GET `/company/1/ocr`
 
 ### Response Parameters
 
-| name    | type                    | description                  |
-| ------- | ----------------------- | ---------------------------- |
-| powerby | string                  | iSunFA v0.1.2+50             |
-| success | boolean                 | true or false                |
-| code    | string                  | response code                |
-| message | string                  | description of response data |
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
 | payload | IUnprocessedOCR\[\] | response data or \[\]        |
 
 ### IUnprocessedJournal
-| name         | type           | description                                                                                                                     |
-| ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| id           | number         | the unique identifier for the **journal**                                                                                       |
-| aichResultId | string         | for asking result                                                                                                               |
-| imageName    | string         | the  name  of image (contain File extension)                                                                                    |
-| imageUrl     | string         | the url for frontend to show image                                                                                              |
-| imageSize    | string         | the size of image, ex: "10 KB" or "10 MB", round to 2 below decimal point                                                       |
+| name         | type           | description                                                                                                                    |
+| ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| id           | number         | the unique identifier for the **journal**                                                                                      |
+| aichResultId | string         | for asking result                                                                                                              |
+| imageName    | string         | the  name  of image (contain File extension)                                                                                   |
+| imageUrl     | string         | the url for frontend to show image                                                                                             |
+| imageSize    | string         | the size of image, ex: "10 KB" or "10 MB", round to 2 below decimal point                                                      |
 | progress.    | number         | 0~100 Integer, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success |
-| status       | ProgressStatus | the status of OCR analyzing                                                                                                      |
-| createdAt    | int            | timestamp in second                                                                                                             |
+| status       | ProgressStatus | the status of OCR analyzing                                                                                                    |
+| createdAt    | int            | timestamp in second                                                                                                            |
 
 
 ```ts
@@ -3672,15 +3649,15 @@ PageMeta
 }
 ```
 
-# createAssetManagement
+# createAsset
 
 ## Description
-Create a new property asset (in asset management Model) that will automatically depreciate over time and generate the appropriate accounting vouchers.
+Create a new property asset that will automatically depreciate over time and generate the appropriate accounting vouchers.
 
 ## Request
 ### URL
 ```
-POST /company/:companyId/projects/asset_management
+POST /company/:companyId/asset
 ```
 
 ### Headers
@@ -3690,57 +3667,72 @@ POST /company/:companyId/projects/asset_management
 
 ### Body
 
-| name                | type   | description                                              | required | default |
-| ------------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| assetName           | string | The name of the property                                 | true     | -       |
-| description         | string | A description of the property                            | true     | -       |
-| purchaseStartDate   | string | The start date the property was purchased, (YYYY-MM-DD)  | true     | -       |
-| purchaseEndingDate  | string | The end date the property was purchased, (YYYY-MM-DD)    | true     | -       |
-| purchasePrice       | number | The purchase price of the property                       | true     | -       |
-| purchaseAmount      | number | How many same id will be purchased                       | true     | -       |
-| totalPrice          | number | the accural price that spend on all asset being purchase | true     | -       |
-| depreciationMethod  | string | The method of depreciation                               | true     | -       |
-| estimatedUsefulLife | number | The estimated useful life in months                      | true     | -       |
+| name                | type   | description                                             | required | default |
+| ------------------- | ------ | ------------------------------------------------------- | -------- | ------- |
+| voucherId           | number | The voucher id that the asset is associated with        | true     | -       |
+| projectId           | number | The project id that the asset is associated with        | true     | -       |
+| contractId          | number | The contract id that the asset is associated with       | true     | -       |
+| name                | string | The name of the property                                | true     | -       |
+| tag                 | string | The tag of the property                                 | true     | -       |
+| type                | string | The type of the property                                | true     | -       |
+| description         | string | A description of the property                           | true     | -       |
+| startDate           | string | The start date the property was purchased, (YYYY-MM-DD) | true     | -       |
+| endDate             | string | The end date the property was purchased, (YYYY-MM-DD)   | true     | -       |
+| price               | string | The purchase price of the property                      | true     | -       |
+| residualValue       | string | The residual value of the property                      | true     | -       |
+| depreciationMethod  | string | The method of depreciation                              | true     | -       |
+| estimatedUsefulLife | number | The estimated useful life in months                     | true     | -       |
+
 
 ### Request Example
 ```json
 {
-    "assetName": "Mac"
-    "description":"Mac for develop",
-    "purchaseStartDate": "2024-01-01",
-    "purchaseEndDate": "2024-01-01",
-    "purchasePrice": "20",
-    "purchaseAmount": "2",
-    "totalPrice": "40"
-    "depreciationMethod": "straight",
+    "voucherId": 123456,
+    "projectId": 123456,
+    "contractId": 123456,
+    "name": "mac",
+    "tag": "computer",
+    "type": "liquid",
+    "description": "property discription",
+    "startDate": "2024-01-01",
+    "endDate": "2024-11-01",
+    "price": 20,
+    "residualValue": 15,
+    "depreciationMethod": "stright",
     "estimatedUsefulLife": 36
   }
 ```
 ## Response
 ### Response Parameters
-| name    | type          | description                               |
-| ------- | ------------- | ----------------------------------------- |
-| powerby | string        | The version of the API                    |
-| success | boolean       | Whether the asset creation was successful |
-| code    | string        | The response code                         |
-| message | string        | A message about the asset creation        |
-| payload | PropertyAsset | The details of the created property asset |
+| name    | type    | description                               |
+| ------- | ------- | ----------------------------------------- |
+| powerby | string  | The version of the API                    |
+| success | boolean | Whether the asset creation was successful |
+| code    | string  | The response code                         |
+| message | string  | A message about the asset creation        |
+| payload | Asset   | The details of the created property asset |
 
-PropertyAsset
+Asset
 
-| name                  | type   | description                                              |
-| --------------------- | ------ | -------------------------------------------------------- |
-| id                    | string | property id                                              |
-| assetName             | string | The name of the property                                 | true | - |
-| description           | string | A description of the property                            | true | - |
-| purchaseStartDate     | string | The start date the property was purchased, (YYYY-MM-DD)  | true | - |
-| purchaseEndingDate    | string | The end date the property was purchased, (YYYY-MM-DD)    | true | - |
-| purchasePrice         | number | The purchase price of the property                       | true | - |
-| purchaseAmount        | number | How many same id will be purchased                       | true | - |
-| totalPrice            | number | the accural price that spend on all asset being purchase | true | - |
-| depreciationMethod    | string | The method of depreciation                               | true | - |
-| totalDepreciatedValue | number | The amount of depreciated value that ha                  |
-| estimatedUsefulLife   | number | The estimated useful life in months                      | true | - |
+| name                | type   | description                                                             |
+| ------------------- | ------ | ----------------------------------------------------------------------- |
+| id                  | number | property id                                                             |
+| voucherId           | number | The voucher id that the asset is associated with                        |
+| projectId           | number | The project id that the asset is associated with                        |
+| contractId          | number | The contract id that the asset is associated with                       |
+| name                | string | The name of the property                                                |
+| tag                 | string | The tag of the property                                                 |
+| type                | string | The type of the property                                                |
+| description         | string | A description of the property                                           |
+| startDate           | number | The start date the property was purchased, (YYYY-MM-DD)                 |
+| endDate             | number | The end date the property was purchased, (YYYY-MM-DD)                   |
+| price               | number | The purchase price of the property                                      |
+| residualValue       | number | The residual value of the property                                      |
+| depreciationMethod  | string | The method of depreciation                                              |
+| estimatedUsefulLife | number | The estimated useful life in months                                     |
+| createdAt           | number | The timestamp representing the date and time the asset was created      |
+| updatedAt           | number | The timestamp representing the date and time the asset was last updated |
+
 
 
 ### Response Example
@@ -3752,17 +3744,106 @@ PropertyAsset
   "code": "201",
   "message": "Property asset created successfully.",
   "payload": {
-    "id": "123456",
-    "assetName": "mac",
-    "description":"property discription",
-    "purchaseStartDate": "2024-01-01",
-    "purchaseEndDate": "2024-01-01",
-    "purchasePrice": 20,
-    "purchaseAmount": 2,
-    "totalPrice": 40,
-    "totalDepreciatedValue": 0,
+    "id": 123456,
+    "voucherId": 123456,
+    "projectId": 123456,
+    "contractId": 123456,
+    "name": "mac",
+    "tag": "computer",
+    "type": "liquid",
+    "description": "property description",
+    "startDate": "2024-01-01",
+    "endDate": "2024-11-01",
+    "price": 20,
+    "residualValue": 15,
     "depreciationMethod": "stright",
-    "estimatedUsefulLife": 36
+    "estimatedUsefulLife": 36,
+    "createdAt": 1713052800,
+    "updatedAt": 1713052800
+  }
+}
+```
+
+- Failure Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": false,
+  "code": "400",
+  "message": "Failed to create property asset. Invalid data provided.",
+}
+```
+# listAsset
+
+- Description: Retrieve a list of property assets associated with a specific project, with pagination support.
+
+## Request
+### URL
+```
+GET /company/:companyId/asset
+```
+
+### Headers
+| name         | type   | description                     | required |
+| ------------ | ------ | ------------------------------- | -------- |
+| Content-Type | string | Must be set to application/json | true     |
+
+## Response
+### Response Parameters
+| name    | type    | description                               |
+| ------- | ------- | ----------------------------------------- |
+| powerby | string  | The version of the API                    |
+| success | boolean | Whether the asset creation was successful |
+| code    | string  | The response code                         |
+| message | string  | A message about the asset creation        |
+| payload | Asset   | The details of the created property asset |
+
+Asset
+
+| name                | type   | description                                                             |
+| ------------------- | ------ | ----------------------------------------------------------------------- |
+| id                  | number | property id                                                             |
+| voucherId           | number | The voucher id that the asset is associated with                        |
+| projectId           | number | The project id that the asset is associated with                        |
+| contractId          | number | The contract id that the asset is associated with                       |
+| name                | string | The name of the property                                                |
+| tag                 | string | The tag of the property                                                 |
+| type                | string | The type of the property                                                |
+| description         | string | A description of the property                                           |
+| startDate           | number | The start date the property was purchased, (YYYY-MM-DD)                 |
+| endDate             | number | The end date the property was purchased, (YYYY-MM-DD)                   |
+| price               | number | The purchase price of the property                                      |
+| residualValue       | number | The residual value of the property                                      |
+| depreciationMethod  | string | The method of depreciation                                              |
+| estimatedUsefulLife | number | The estimated useful life in months                                     |
+| createdAt           | number | The timestamp representing the date and time the asset was created      |
+| updatedAt           | number | The timestamp representing the date and time the asset was last updated |
+
+### Response Example
+- Success Response
+```json
+{
+  "powerby": "ISunFa API v1.0.0",
+  "success": true,
+  "code": "200",
+  "message": "Property asset created successfully.",
+  "payload": {
+    "id": 123456,
+    "voucherId": 123456,
+    "projectId": 123456,
+    "contractId": 123456,
+    "name": "mac",
+    "tag": "computer",
+    "type": "liquid",
+    "description": "property description",
+    "startDate": "2024-01-01",
+    "endDate": "2024-11-01",
+    "price": 20,
+    "residualValue": 15,
+    "depreciationMethod": "stright",
+    "estimatedUsefulLife": 36,
+    "createdAt": 1713052800,
+    "updatedAt": 1713052800
   }
 }
 ```
@@ -3777,9 +3858,7 @@ PropertyAsset
 }
 ```
 
-Here's the API documentation for updating (PUT) and retrieving (GET) a property asset within your property management system:
-
-# getAssetManagement
+# getAsset
 
 ## Description
 Retrieve the details of a specific property asset for review or editing.
@@ -3787,7 +3866,7 @@ Retrieve the details of a specific property asset for review or editing.
 ## Request
 ### URL
 ```
-GET /company/:companyId/projects/asset_management/:assetId
+GET /company/:companyId/asset/:assetId
 ```
 
 ### URL Parameters
@@ -3799,15 +3878,15 @@ GET /company/:companyId/projects/asset_management/:assetId
 ## Response
 ### Response Parameters
 
-| name    | type          | description                                 |
-| ------- | ------------- | ------------------------------------------- |
-| powerby | string        | The version of the API                      |
-| success | boolean       | Whether the retrieval was successful        |
-| code    | string        | The response code                           |
-| message | string        | A message about the retrieval               |
-| payload | PropertyAsset | The details of the requested property asset |
+| name    | type    | description                                 |
+| ------- | ------- | ------------------------------------------- |
+| powerby | string  | The version of the API                      |
+| success | boolean | Whether the retrieval was successful        |
+| code    | string  | The response code                           |
+| message | string  | A message about the retrieval               |
+| payload | Asset   | The details of the requested property asset |
 
-PropertyAsset (as defined in POST)
+Asset (as defined in POST)
 
 ## Response Example
 - Success Response
@@ -3818,17 +3897,22 @@ PropertyAsset (as defined in POST)
   "code": "200",
   "message": "Property asset details retrieved successfully.",
   "payload": {
-    "id": "123456",
-    "assetName": "mac",
-    "description":"property discription",
-    "purchaseStartDate": "2024-01-01",
-    "purchaseEndDate": "2024-01-01",
-    "purchasePrice": 20,
-    "purchaseAmount": 2,
-    "totalPrice": 40,
-    "totalDepreciatedValue": 0,
+    "id": 123456,
+    "voucherId": 123456,
+    "projectId": 123456,
+    "contractId": 123456,
+    "name": "mac",
+    "tag": "computer",
+    "type": "liquid",
+    "description": "property description",
+    "startDate": "2024-01-01",
+    "endDate": "2024-11-01",
+    "price": 20,
+    "residualValue": 15,
     "depreciationMethod": "stright",
-    "estimatedUsefulLife": 36
+    "estimatedUsefulLife": 36,
+    "createdAt": 1713052800,
+    "updatedAt": 1713052800
   }
 }
 ```
@@ -3843,7 +3927,7 @@ PropertyAsset (as defined in POST)
 }
 ```
 
-# updateAssetManagement
+# updateAsset
 
 ## Description
 Update the details of an existing property asset.
@@ -3851,7 +3935,7 @@ Update the details of an existing property asset.
 ## Request
 ### URL
 ```
-PUT /company/:companyId/projects/asset_management/:id
+PUT /company/:companyId/asset/:id
 ```
 
 ### URL Parameters
@@ -3862,30 +3946,38 @@ PUT /company/:companyId/projects/asset_management/:id
 
 ### Body Parameters
 
-| name                  | type   | description                                              | required | default |
-| --------------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| assetName             | string | The name of the property                                 | true     | -       |
-| description           | string | A description of the property                            | true     | -       |
-| purchaseStartDate     | string | The start date the property was purchased, (YYYY-MM-DD)  | true     | -       |
-| purchaseEndingDate    | string | The end date the property was purchased, (YYYY-MM-DD)    | true     | -       |
-| purchasePrice         | number | The purchase price of the property                       | true     | -       |
-| purchaseAmount        | number | How many same id will be purchased                       | true     | -       |
-| totalPrice            | number | the accural price that spend on all asset being purchase | true     | -       |
-| depreciationMethod    | string | The method of depreciation                               | true     | -       |
-| totalDepreciatedValue | number | The amount of depreciated value that ha                  |
-| estimatedUsefulLife   | number | The estimated useful life in months                      | true     | -       |
+### Body
+
+| name                | type   | description                                             | required | default |
+| ------------------- | ------ | ------------------------------------------------------- | -------- | ------- |
+| voucherId           | number | The voucher id that the asset is associated with        | true     | -       |
+| projectId           | number | The project id that the asset is associated with        | true     | -       |
+| contractId          | number | The contract id that the asset is associated with       | true     | -       |
+| name                | string | The name of the property                                | true     | -       |
+| tag                 | string | The tag of the property                                 | true     | -       |
+| type                | string | The type of the property                                | true     | -       |
+| description         | string | A description of the property                           | true     | -       |
+| startDate           | string | The start date the property was purchased, (YYYY-MM-DD) | true     | -       |
+| endDate             | string | The end date the property was purchased, (YYYY-MM-DD)   | true     | -       |
+| price               | string | The purchase price of the property                      | true     | -       |
+| residualValue       | string | The residual value of the property                      | true     | -       |
+| depreciationMethod  | string | The method of depreciation                              | true     | -       |
+| estimatedUsefulLife | number | The estimated useful life in months                     | true     | -       |
 
 ### Request Example
 ```json
 {
-    "assetName": "mac",
-    "description":"property discription",
-    "purchaseStartDate": "2024-01-01",
-    "purchaseEndDate": "2024-01-01",
-    "purchasePrice": 20,
-    "purchaseAmount": 2,
-    "totalPrice": 40,
-    "totalDepreciatedValue": 0,
+    "voucherId": 123456,
+    "projectId": 123456,
+    "contractId": 123456,
+    "name": "mac",
+    "tag": "computer",
+    "type": "liquid",
+    "description": "property discription",
+    "startDate": "2024-01-01",
+    "endDate": "2024-11-01",
+    "price": 20,
+    "residualValue": 15,
     "depreciationMethod": "stright",
     "estimatedUsefulLife": 36
 }
@@ -3905,17 +3997,22 @@ Same as the POST response parameters.
   "code": "200",
   "message": "Property asset updated successfully.",
   "payload": {
-    "id": "123456",
-    "assetName": "mac",
-    "description":"property discription",
-    "purchaseStartDate": "2024-01-01",
-    "purchaseEndDate": "2024-01-01",
-    "purchasePrice": 20,
-    "purchaseAmount": 2,
-    "totalPrice": 40,
-    "totalDepreciatedValue": 0,
+    "id": 123456,
+    "voucherId": 123456,
+    "projectId": 123456,
+    "contractId": 123456,
+    "name": "mac",
+    "tag": "computer",
+    "type": "liquid",
+    "description": "property description",
+    "startDate": "2024-01-01",
+    "endDate": "2024-11-01",
+    "price": 20,
+    "residualValue": 15,
     "depreciationMethod": "stright",
-    "estimatedUsefulLife": 36
+    "estimatedUsefulLife": 36,
+    "createdAt": 1713052800,
+    "updatedAt": 1713052800
   }
 }
 ```
@@ -4484,7 +4581,7 @@ POST /company/:companyId/kyc
 ### formData
 | name                    | type   | description              | required | default |
 | ----------------------- | ------ | ------------------------ | -------- | ------- |
-| legalName              | string | entity's name            | true     | -       |
+| legalName               | string | entity's name            | true     | -       |
 | country                 | string | country                  | true     | -       |
 | city                    | string | city                     | true     | -       |
 | address                 | string | entity's address         | true     | -       |
@@ -4537,40 +4634,40 @@ const body = formData
 
 ### Response Parameters
 
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | ISunFa api 1.0.0             |
-| success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | companyKYC  | response data            |
+| name    | type       | description                  |
+| ------- | ---------- | ---------------------------- |
+| powerby | string     | ISunFa api 1.0.0             |
+| success | boolean    | true or false                |
+| code    | string     | response code                |
+| message | string     | description of response data |
+| payload | companyKYC | response data                |
 
 ### companyKYC
 
-| name    | type | description            |
-| ------- | ---- | ---------------------- |
-| id      | string | companyKYC's id      |
-| companyId | string | company's id        |
-| legalName | string | entity's name       |
-| country | string | country              |
-| city | string | city                  |
-| address | string | entity's address     |
-| zipCode | string | zip code             |
-| representativeName | string | representative's name |
-| structure | string | structure            |
-| registrationNumber | string | registration number |
-| registrationDate | string | registration date  |
-| industry | string | registration industry |
-| contactPerson | string | contact person name |
-| contactPhone | string | contact phone       |
-| contactEmail | string | contact email       |
-| website | string | website              |
-| representativeIdType | string | representative id type |
+| name                      | type   | description                 |
+| ------------------------- | ------ | --------------------------- |
+| id                        | string | companyKYC's id             |
+| companyId                 | string | company's id                |
+| legalName                 | string | entity's name               |
+| country                   | string | country                     |
+| city                      | string | city                        |
+| address                   | string | entity's address            |
+| zipCode                   | string | zip code                    |
+| representativeName        | string | representative's name       |
+| structure                 | string | structure                   |
+| registrationNumber        | string | registration number         |
+| registrationDate          | string | registration date           |
+| industry                  | string | registration industry       |
+| contactPerson             | string | contact person name         |
+| contactPhone              | string | contact phone               |
+| contactEmail              | string | contact email               |
+| website                   | string | website                     |
+| representativeIdType      | string | representative id type      |
 | registrationCertificateId | string | registration certificate id |
-| taxCertificateId | string | tax certificate id |
-| representativeIdCardId | string | representative id card id |
-| createdAt | number | create time          |
-| updatedAt | number | update time          |
+| taxCertificateId          | string | tax certificate id          |
+| representativeIdCardId    | string | representative id card id   |
+| createdAt                 | number | create time                 |
+| updatedAt                 | number | update time                 |
 
 ### Response Example
 
@@ -4650,12 +4747,12 @@ GET `/audit_report?&begin=1713755682&search=DA 1175`
 
 ### Response Parameters
 
-| name    | type                    | description                  |
-| ------- | ----------------------- | ---------------------------- |
-| powerby | string                  | iSunFA v0.1.2+50             |
-| success | boolean                 | true or false                |
-| code    | string                  | response code                |
-| message | string                  | description of response data |
+| name    | type                   | description                  |
+| ------- | ---------------------- | ---------------------------- |
+| powerby | string                 | iSunFA v0.1.2+50             |
+| success | boolean                | true or false                |
+| code    | string                 | response code                |
+| message | string                 | description of response data |
 | payload | AuditReports[] \| null | array of response data       |
 
 ### AuditReports
@@ -5212,20 +5309,20 @@ POST /company/:companyId/voucher
 
 
 ### Cookies
-| name | type | description | require | default |
-| ---- | ---- | ----------- | ------- | ------- |
-| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+| name | type   | description                                                                                   | require | default |
+| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
+| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
 
 ### Body
 | name    | type                      | description                                                     | require |
 | ------- | ------------------------- | --------------------------------------------------------------- | ------- |
-| voucher | IVoucherDataForSavingToDB | read down below, this combine two data, journalId and lineItems |  true  |
+| voucher | IVoucherDataForSavingToDB | read down below, this combine two data, journalId and lineItems | true    |
 
 #### IVoucherDataForSavingToDB
-| name    | type           | description                      | require |
-| ------- | -------------- | -------------------------------- | ------  |
-| journalId | number | the index of journal that will be connect to new voucher | **true** |
-| lineItems | ILineItem[] | the line items of the voucher (ILineItems need to have accountId) | true |
+| name      | type        | description                                                       | require  |
+| --------- | ----------- | ----------------------------------------------------------------- | -------- |
+| journalId | number      | the index of journal that will be connect to new voucher          | **true** |
+| lineItems | ILineItem[] | the line items of the voucher (ILineItems need to have accountId) | true     |
 
 
 
@@ -5272,35 +5369,35 @@ Body: JSON type
 
 ## Response
 ### Response Parameters
-| name    | type                   | description                                   |
-| ------- | ---------------------- | --------------------------------------------- |
-| powerby | string                 | iSunFA v0.1.2+50                              |
-| success | boolean                | true or false                                 |
-| code    | string                 | response code                                 |
-| message | string                 | description the status of the request         |
+| name    | type                | description                                                      |
+| ------- | ------------------- | ---------------------------------------------------------------- |
+| powerby | string              | iSunFA v0.1.2+50                                                 |
+| success | boolean             | true or false                                                    |
+| code    | string              | response code                                                    |
+| message | string              | description the status of the request                            |
 | payload | Custom type \| null | the shape of data has no interface, but it follow Prisma.voucher |
 
 #### payload custom type
-| name     | type           | description                       |
-| -------- | -------------- | --------------------------------- |
-| id | string         | the id of the **voucher** that was created     |
-| journalId | number | the journal that the voucher connect to |
-| no | string | the voucher serial number, it will increase base on company, format is `YYYYMMDD001` |
-|createdAt | number | the timestamp of the voucher created (timestamp in second) |
-|updatedAt | number | the timestamp of the voucher updated (timestamp in second) |
-| lineItems  | Prisma.LineItem[] \| null | the lineItems that was created |
+| name      | type                      | description                                                                          |
+| --------- | ------------------------- | ------------------------------------------------------------------------------------ |
+| id        | string                    | the id of the **voucher** that was created                                           |
+| journalId | number                    | the journal that the voucher connect to                                              |
+| no        | string                    | the voucher serial number, it will increase base on company, format is `YYYYMMDD001` |
+| createdAt | number                    | the timestamp of the voucher created (timestamp in second)                           |
+| updatedAt | number                    | the timestamp of the voucher updated (timestamp in second)                           |
+| lineItems | Prisma.LineItem[] \| null | the lineItems that was created                                                       |
 
 #### Prisma.LineItem
-| name         | type   | description                                 |
-| ------------ | ------ | ------------------------------------------- |
-| id           | number | the id of the lineItem                      |
-| amount       | number | the amount of the lineItem                  |
-| description  | string | the description of the lineItem             |
-| debit        | boolean| is debit or credit             |
-| accountId    | number | the account that the lineItem connect to   |
-| voucherId    | number | the voucher that the lineItem connect to   |
-| createdAt    | number | the timestamp of the lineItem created (timestamp in second) |
-| updatedAt    | number | the timestamp of the lineItem updated (timestamp in second) |
+| name        | type    | description                                                 |
+| ----------- | ------- | ----------------------------------------------------------- |
+| id          | number  | the id of the lineItem                                      |
+| amount      | number  | the amount of the lineItem                                  |
+| description | string  | the description of the lineItem                             |
+| debit       | boolean | is debit or credit                                          |
+| accountId   | number  | the account that the lineItem connect to                    |
+| voucherId   | number  | the voucher that the lineItem connect to                    |
+| createdAt   | number  | the timestamp of the lineItem created (timestamp in second) |
+| updatedAt   | number  | the timestamp of the lineItem updated (timestamp in second) |
 
 ### Response Example
 
@@ -6629,17 +6726,17 @@ POST /company/:companyId/account
 ```
 
 #### Cookies
-| name | type | description | require | default |
-| ---- | ---- | ----------- | ------- | ------- |
-| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+| name | type   | description                                                                                   | require | default |
+| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
+| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
 
 #### query
-| name | type | description | require | default |
-| ---- | ---- | ----------- | ------- | ------- |
-| type | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome", will get all accounts if not provided| false | undefined |
-| liquidity | string | the liquidity of account, "true" or "false", if string is neither of these, will be consider as "false", will get all accounts if not provided | false | undefined |
-| page | number | the page number of the response, 1 if not provided | false | 1 |
-| limit | number | the limit of accounts per response, 10 if not provided | false | 10 |
+| name      | type        | description                                                                                                                                    | require | default   |
+| --------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------- |
+| type      | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome", will get all accounts if not provided   | false   | undefined |
+| liquidity | string      | the liquidity of account, "true" or "false", if string is neither of these, will be consider as "false", will get all accounts if not provided | false   | undefined |
+| page      | number      | the page number of the response, 1 if not provided                                                                                             | false   | 1         |
+| limit     | number      | the limit of accounts per response, 10 if not provided                                                                                         | false   | 10        |
 
 ### Request Example
 ```
@@ -6649,27 +6746,27 @@ GET /company/1/account?type=asset&liquidity=true&page=1&limit=10
 ## Response
 
 ### Response Parameters
-| name    | type                   | description                                   |
-| ------- | ---------------------- | --------------------------------------------- |
-| powerby | string                 | iSunFA v0.1.2+50                              |
-| success | boolean                | true or false                                 |
-| code    | string                 | response code                                 |
-| message | string                 | description the status of the request         |
-| payload | IAccount\[\] | check below |
+| name    | type         | description                           |
+| ------- | ------------ | ------------------------------------- |
+| powerby | string       | iSunFA v0.1.2+50                      |
+| success | boolean      | true or false                         |
+| code    | string       | response code                         |
+| message | string       | description the status of the request |
+| payload | IAccount\[\] | check below                           |
 
 #### IAccount
-| name    | type                   | description                                   |
-| ------- | ---------------------- | --------------------------------------------- |
-| id | number | the id of the account |
-| companyId | number | the company that the account belong to |
-| system | string | the system that the account belong to |
-| type | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome" |
-| liquidity | boolean | the liquidity of account (current or not current) |
-| debit | boolean | the debit of account (debit or credit) |
-| code | string | the code of account, can use this code to mapping in18 multi-language json file |
-| name | string | the name of account,  this value is custom by user, it should be empty string if this account is regulated by government |
-|createdAt | number | the timestamp of the account created (timestamp in second) |
-|updatedAt | number | the timestamp of the account updated (timestamp in second) |
+| name      | type        | description                                                                                                              |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| id        | number      | the id of the account                                                                                                    |
+| companyId | number      | the company that the account belong to                                                                                   |
+| system    | string      | the system that the account belong to                                                                                    |
+| type      | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome"                    |
+| liquidity | boolean     | the liquidity of account (current or not current)                                                                        |
+| debit     | boolean     | the debit of account (debit or credit)                                                                                   |
+| code      | string      | the code of account, can use this code to mapping in18 multi-language json file                                          |
+| name      | string      | the name of account,  this value is custom by user, it should be empty string if this account is regulated by government |
+| createdAt | number      | the timestamp of the account created (timestamp in second)                                                               |
+| updatedAt | number      | the timestamp of the account updated (timestamp in second)                                                               |
 
 ### Response example
 - 成功的回傳
@@ -6720,14 +6817,14 @@ POST /company/:companyId/account/:accountId
 ```
 
 #### Cookies
-| name | type | description | require | default |
-| ---- | ---- | ----------- | ------- | ------- |
-| sid | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId  |  true  |  -   |
+| name | type   | description                                                                                   | require | default |
+| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
+| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
 
 #### params
-| name | type | description | require | default |
-| ---- | ---- | ----------- | ------- | ------- |
-|accountId | string | the id of the account | true | - |
+| name      | type   | description           | require | default |
+| --------- | ------ | --------------------- | ------- | ------- |
+| accountId | string | the id of the account | true    | -       |
 
 ### Request Example
 ```
@@ -6736,27 +6833,27 @@ GET /company/1/account/1
 
 ## Response
 ### Response Parameters
-| name    | type                   | description                                   |
-| ------- | ---------------------- | --------------------------------------------- |
-| powerby | string                 | iSunFA v0.1.2+50                              |
-| success | boolean                | true or false                                 |
-| code    | string                 | response code                                 |
-| message | string                 | description the status of the request         |
-| payload | IAccount| check below |
+| name    | type     | description                           |
+| ------- | -------- | ------------------------------------- |
+| powerby | string   | iSunFA v0.1.2+50                      |
+| success | boolean  | true or false                         |
+| code    | string   | response code                         |
+| message | string   | description the status of the request |
+| payload | IAccount | check below                           |
 
 #### IAccount
-| name    | type                   | description                                   |
-| ------- | ---------------------- | --------------------------------------------- |
-| id | number | the id of the account |
-| companyId | number | the company that the account belong to |
-| system | string | the system that the account belong to |
-| type | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome" |
-| liquidity | boolean | the liquidity of account (current or not current) |
-| debit | boolean | the debit of account (debit or credit) |
-| code | string | the code of account, can use this code to mapping in18 multi-language json file |
-| name | string | the name of account,  this value is custom by user, it should be empty string if this account is regulated by government |
-|createdAt | number | the timestamp of the account created (timestamp in second) |
-|updatedAt | number | the timestamp of the account updated (timestamp in second) |
+| name      | type        | description                                                                                                              |
+| --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| id        | number      | the id of the account                                                                                                    |
+| companyId | number      | the company that the account belong to                                                                                   |
+| system    | string      | the system that the account belong to                                                                                    |
+| type      | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome"                    |
+| liquidity | boolean     | the liquidity of account (current or not current)                                                                        |
+| debit     | boolean     | the debit of account (debit or credit)                                                                                   |
+| code      | string      | the code of account, can use this code to mapping in18 multi-language json file                                          |
+| name      | string      | the name of account,  this value is custom by user, it should be empty string if this account is regulated by government |
+| createdAt | number      | the timestamp of the account created (timestamp in second)                                                               |
+| updatedAt | number      | the timestamp of the account updated (timestamp in second)                                                               |
 
 ### Response example
 - 成功的回傳
@@ -7115,13 +7212,13 @@ GET `/company/1/employee/3`
 
 ### Response Parameters
 
-| name    | type                    | description                  |
-| ------- | ----------------------- | ---------------------------- |
-| powerby | string                  | iSunFA v0.1.2+50             |
-| success | boolean                 | true or false                |
-| code    | string                  | response code                |
-| message | string                  | description of response data |
-| payload | EmployeeData \| {} | response data       |
+| name    | type               | description                  |
+| ------- | ------------------ | ---------------------------- |
+| powerby | string             | iSunFA v0.1.2+50             |
+| success | boolean            | true or false                |
+| code    | string             | response code                |
+| message | string             | description of response data |
+| payload | EmployeeData \| {} | response data                |
 
 ### EmployeeData
 | name                | type     | description                                                 |
@@ -7355,13 +7452,13 @@ PUT `/company/:companyId/employee/:employeeId`
 | employeeId | number | specific employee number | yes      | -       |
 
 ### Body
-| name                | type   | description                            |
-| ------------------- | ------ | -------------------------------------- |
-| salary              | number | the employee's base salary             |
-| bonus               | number | bonus received by the employee         |
-| salary_payment_mode | string | method of salary payment               |
-| pay_frequency       | string | frequency of salary payment            |
-| insurance_payment   | number | insurance paid by employer, should calculating automatically              |
+| name                | type   | description                                                  |
+| ------------------- | ------ | ------------------------------------------------------------ |
+| salary              | number | the employee's base salary                                   |
+| bonus               | number | bonus received by the employee                               |
+| salary_payment_mode | string | method of salary payment                                     |
+| pay_frequency       | string | frequency of salary payment                                  |
+| insurance_payment   | number | insurance paid by employer, should calculating automatically |
 
 
 ### Request Example
@@ -7382,13 +7479,13 @@ const body = {
 
 ### Response Parameters
 
-| name    | type    | description                   |
-| ------- | ------- | ----------------------------- |
-| powerby | string  | iSunFA v0.1.2+50              |
-| success | boolean | true or false                 |
-| code    | string  | response code                 |
-| message | string  | description the update status |
-| payload | EmployeeData \| {} | response data       |
+| name    | type               | description                   |
+| ------- | ------------------ | ----------------------------- |
+| powerby | string             | iSunFA v0.1.2+50              |
+| success | boolean            | true or false                 |
+| code    | string             | response code                 |
+| message | string             | description the update status |
+| payload | EmployeeData \| {} | response data                 |
 
 ### EmployeeData
 | name                | type     | description                                                 |
@@ -7456,18 +7553,18 @@ GET `/company/1/salary`
 
 ### Response Parameters
 
-| name    | type                    | description                  |
-| ------- | ----------------------- | ---------------------------- |
-| powerby | string                  | iSunFA v0.1.2+50             |
-| success | boolean                 | true or false                |
-| code    | string                  | response code                |
-| message | string                  | description of response data |
+| name    | type           | description                  |
+| ------- | -------------- | ---------------------------- |
+| powerby | string         | iSunFA v0.1.2+50             |
+| success | boolean        | true or false                |
+| code    | string         | response code                |
+| message | string         | description of response data |
 | payload | Salary[] \| {} | array of response data       |
 
 ### Salary
-| name       | type          | description                             |
-| ---------- | ------------- | --------------------------------------- |
-| department | string        | the department the employees belongs to |
+| name       | type                           | description                             |
+| ---------- | ------------------------------ | --------------------------------------- |
+| department | string                         | the department the employees belongs to |
 | names_ids  | { name: string; id: number }[] | the employees' names  and ids           |
 
 ### Response Example
@@ -8344,12 +8441,12 @@ GET `/company/1/project`
 ## Response
 ### Response Parameters
 
-| name    | type          | description                              |
-| ------- | ------------- | ---------------------------------------- |
-| powerby | string        | iSunFA v0.1.2+50                         |
-| success | boolean       | Indicates if the API call was successful |
-| code    | string        | HTTP response code                       |
-| message | string        | Description of the response              |
+| name    | type            | description                              |
+| ------- | --------------- | ---------------------------------------- |
+| powerby | string          | iSunFA v0.1.2+50                         |
+| success | boolean         | Indicates if the API call was successful |
+| code    | string          | HTTP response code                       |
+| message | string          | Description of the response              |
 | payload | Project[] \| {} | project object or {}                     |
 
 ### Project
@@ -8769,24 +8866,24 @@ GET `/company/1/project/1/milestone`
 ## Response
 ### Response Parameters
 
-| name    | type          | description                              |
-| ------- | ------------- | ---------------------------------------- |
-| powerby | string        | iSunFA v0.1.2+50                         |
-| success | boolean       | Indicates if the API call was successful |
-| code    | string        | HTTP response code                       |
-| message | string        | Description of the response              |
-| payload | Milestone[] \| {} | milestone object or {}                     |
+| name    | type              | description                              |
+| ------- | ----------------- | ---------------------------------------- |
+| powerby | string            | iSunFA v0.1.2+50                         |
+| success | boolean           | Indicates if the API call was successful |
+| code    | string            | HTTP response code                       |
+| message | string            | Description of the response              |
+| payload | Milestone[] \| {} | milestone object or {}                   |
 
 ### Milestone
 
-| name      | type   | description                           |
-| --------- | ------ | ------------------------------------- |
-| id        | string | unique identifier for the milestone    |
-| projectId | string | unique identifier for the project     |
-| startDate | number | start date of the milestone            |
-| endDate   | number | end date of the milestone              |
-| status    | string | status of the milestone                |
-| createdAt | number | timestamp for the milestone creation   |
+| name      | type   | description                             |
+| --------- | ------ | --------------------------------------- |
+| id        | string | unique identifier for the milestone     |
+| projectId | string | unique identifier for the project       |
+| startDate | number | start date of the milestone             |
+| endDate   | number | end date of the milestone               |
+| status    | string | status of the milestone                 |
+| createdAt | number | timestamp for the milestone creation    |
 | updatedAt | number | timestamp for the milestone last update |
 
 ### Response Example
@@ -8845,11 +8942,11 @@ PUT `/company/:companyId/project/:projectId/milestone/:milestoneId`
 
 ### Body
 
-| name      | type   | description                           |
-| --------- | ------ | ------------------------------------- |
-| startDate | number | start date of the milestone            |
-| endDate   | number | end date of the milestone              |
-| status    | string | status of the milestone                |
+| name      | type   | description                 |
+| --------- | ------ | --------------------------- |
+| startDate | number | start date of the milestone |
+| endDate   | number | end date of the milestone   |
+| status    | string | status of the milestone     |
 
 ### Request Example
 ```typescript
@@ -8865,24 +8962,24 @@ const body = {
 ## Response
 ### Response Parameters
 
-| name    | type          | description                              |
-| ------- | ------------- | ---------------------------------------- |
-| powerby | string        | iSunFA v0.1.2+50                         |
-| success | boolean       | Indicates if the API call was successful |
-| code    | string        | HTTP response code                       |
-| message | string        | Description of the response              |
-| payload | Milestone \| {} | milestone object or {}                     |
+| name    | type            | description                              |
+| ------- | --------------- | ---------------------------------------- |
+| powerby | string          | iSunFA v0.1.2+50                         |
+| success | boolean         | Indicates if the API call was successful |
+| code    | string          | HTTP response code                       |
+| message | string          | Description of the response              |
+| payload | Milestone \| {} | milestone object or {}                   |
 
 ### Milestone
 
-| name      | type   | description                           |
-| --------- | ------ | ------------------------------------- |
-| id        | string | unique identifier for the milestone    |
-| projectId | string | unique identifier for the project     |
-| startDate | number | start date of the milestone            |
-| endDate   | number | end date of the milestone              |
-| status    | string | status of the milestone                |
-| createdAt | number | timestamp for the milestone creation   |
+| name      | type   | description                             |
+| --------- | ------ | --------------------------------------- |
+| id        | string | unique identifier for the milestone     |
+| projectId | string | unique identifier for the project       |
+| startDate | number | start date of the milestone             |
+| endDate   | number | end date of the milestone               |
+| status    | string | status of the milestone                 |
+| createdAt | number | timestamp for the milestone creation    |
 | updatedAt | number | timestamp for the milestone last update |
 
 ### Response Example
@@ -8937,13 +9034,13 @@ GET `/company/1/project/1/progress`
 
 ### Response Parameters
 
-| name    | type          | description                              |
-| ------- | ------------- | ---------------------------------------- |
-| powerby | string        | iSunFA v0.1.2+50                         |
-| success | boolean       | Indicates if the API call was successful |
-| code    | string        | HTTP response code                       |
-| message | string        | Description of the response              |
-| payload | number \| {} | progress object or {}                     |
+| name    | type         | description                              |
+| ------- | ------------ | ---------------------------------------- |
+| powerby | string       | iSunFA v0.1.2+50                         |
+| success | boolean      | Indicates if the API call was successful |
+| code    | string       | HTTP response code                       |
+| message | string       | Description of the response              |
+| payload | number \| {} | progress object or {}                    |
 
 ### Response Example
 
@@ -8989,25 +9086,25 @@ GET `/company/1/project/1/sale`
 ## Response
 ### Response Parameters
 
-| name    | type          | description                              |
-| ------- | ------------- | ---------------------------------------- |
-| powerby | string        | iSunFA v0.1.2+50                         |
-| success | boolean       | Indicates if the API call was successful |
-| code    | string        | HTTP response code                       |
-| message | string        | Description of the response              |
-| payload | sale   \| {} | sale object or {}                     |
+| name    | type         | description                              |
+| ------- | ------------ | ---------------------------------------- |
+| powerby | string       | iSunFA v0.1.2+50                         |
+| success | boolean      | Indicates if the API call was successful |
+| code    | string       | HTTP response code                       |
+| message | string       | Description of the response              |
+| payload | sale   \| {} | sale object or {}                        |
 
 ### Sale
 
-| name         | type   | description                           |
-| ------------ | ------ | ------------------------------------- |
-| id           | string | unique identifier for the sale        |
-| projectId    | string | unique identifier for the project     |
-| date         | number | date of the sale                      |
-| totalSales   | number | total sales of the project            |
-| comparison   | number | comparison of the project             |
-| createdAt    | number | timestamp for the sale creation       |
-| updatedAt    | number | timestamp for the sale last update    |
+| name       | type   | description                        |
+| ---------- | ------ | ---------------------------------- |
+| id         | string | unique identifier for the sale     |
+| projectId  | string | unique identifier for the project  |
+| date       | number | date of the sale                   |
+| totalSales | number | total sales of the project         |
+| comparison | number | comparison of the project          |
+| createdAt  | number | timestamp for the sale creation    |
+| updatedAt  | number | timestamp for the sale last update |
 
 ### Response Example
 
@@ -9062,28 +9159,28 @@ GET `/company/1/project/1/value`
 ## Response
 ### Response Parameters
 
-| name    | type          | description                              |
-| ------- | ------------- | ---------------------------------------- |
-| powerby | string        | iSunFA v0.1.2+50                         |
-| success | boolean       | Indicates if the API call was successful |
-| code    | string        | HTTP response code                       |
-| message | string        | Description of the response              |
-| payload | Value \| {} | value object or {}                     |
+| name    | type        | description                              |
+| ------- | ----------- | ---------------------------------------- |
+| powerby | string      | iSunFA v0.1.2+50                         |
+| success | boolean     | Indicates if the API call was successful |
+| code    | string      | HTTP response code                       |
+| message | string      | Description of the response              |
+| payload | Value \| {} | value object or {}                       |
 
 ### Value
 
-| name                   | type   | description                           |
-| ---------------------- | ------ | ------------------------------------- |
-| id                     | string | unique identifier for the value       |
-| projectId              | string | unique identifier for the project     |
-| totalRevenue           | number | total revenue of the project          |
-| totalRevenueGrowthIn30d| number | total revenue growth in 30 days       |
-| totalExpense           | number | total expenses of the project         |
-| netProfit              | number | net profit of the project             |
-| netProfitGrowthIn30d   | number | net profit growth in 30 days          |
-| netProfitGrowthInYear  | number | net profit growth in a year           |
-| createdAt              | number | timestamp for the value creation      |
-| updatedAt              | number | timestamp for the value last update   |
+| name                    | type   | description                         |
+| ----------------------- | ------ | ----------------------------------- |
+| id                      | string | unique identifier for the value     |
+| projectId               | string | unique identifier for the project   |
+| totalRevenue            | number | total revenue of the project        |
+| totalRevenueGrowthIn30d | number | total revenue growth in 30 days     |
+| totalExpense            | number | total expenses of the project       |
+| netProfit               | number | net profit of the project           |
+| netProfitGrowthIn30d    | number | net profit growth in 30 days        |
+| netProfitGrowthInYear   | number | net profit growth in a year         |
+| createdAt               | number | timestamp for the value creation    |
+| updatedAt               | number | timestamp for the value last update |
 
 ### Response Example
 
@@ -9139,26 +9236,26 @@ GET `/company/1/project/1/workrate`
 ## Response
 ### Response Parameters
 
-| name    | type          | description                              |
-| ------- | ------------- | ---------------------------------------- |
-| powerby | string        | iSunFA v0.1.2+50                         |
-| success | boolean       | Indicates if the API call was successful |
-| code    | string        | HTTP response code                       |
-| message | string        | Description of the response              |
-| payload | WorkRate \| {} | work rate object or {}                     |
+| name    | type           | description                              |
+| ------- | -------------- | ---------------------------------------- |
+| powerby | string         | iSunFA v0.1.2+50                         |
+| success | boolean        | Indicates if the API call was successful |
+| code    | string         | HTTP response code                       |
+| message | string         | Description of the response              |
+| payload | WorkRate \| {} | work rate object or {}                   |
 
 ### WorkRate
 
-| name         | type   | description                           |
-| ------------ | ------ | ------------------------------------- |
-| id           | string | unique identifier for the work rate    |
-| employeeProjectId | string | unique identifier for the employee project     |
-| member       | Member | member object                         |
-| involvementRate | number | involvement rate of the project       |
-| expectedHours | number | expected hours of the project         |
-| actualHours  | number | actual hours of the project           |
-| createdAt    | number | timestamp for the work rate creation   |
-| updatedAt    | number | timestamp for the work rate last update|
+| name              | type   | description                                |
+| ----------------- | ------ | ------------------------------------------ |
+| id                | string | unique identifier for the work rate        |
+| employeeProjectId | string | unique identifier for the employee project |
+| member            | Member | member object                              |
+| involvementRate   | number | involvement rate of the project            |
+| expectedHours     | number | expected hours of the project              |
+| actualHours       | number | actual hours of the project                |
+| createdAt         | number | timestamp for the work rate creation       |
+| updatedAt         | number | timestamp for the work rate last update    |
 
 ### Member
 
@@ -9661,10 +9758,10 @@ POST /company/:companyId/invoice
 - Body should include `invoice: IInvoice` interface
 - `ocrId` is optional, if provided, it need to be a string of number
 
-| name             | type           | description            |
-| ---------------- | -------------- | -------------------------------------------------------------------------------------------------- |
-| ocrId  (optional)  | number \| null | The index of ocr in Database, need to be **numaric string**, it can be retrieve from `IUnprocessedOCR`, which can be fetch by `GET /OCR`, if "null", it will be consider as user skip OCR process and upload new journal by user input |
-| invoice          | IInvoice       | The invoice data that need to be upload to AICH, and create a new journal in database.             |
+| name              | type           | description                                                                                                                                                                                                                            |
+| ----------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ocrId  (optional) | number \| null | The index of ocr in Database, need to be **numaric string**, it can be retrieve from `IUnprocessedOCR`, which can be fetch by `GET /OCR`, if "null", it will be consider as user skip OCR process and upload new journal by user input |
+| invoice           | IInvoice       | The invoice data that need to be upload to AICH, and create a new journal in database.                                                                                                                                                 |
 
 ex:
 ```
@@ -9698,20 +9795,20 @@ or
 | payment          | Payment        | A object containing payment details.                                                                                                                        |
 
 #### Payment
-| name               | type                     | description                                                                                    |
-| ------------------ | ------------------------ | ---------------------------------------------------------------------------------------------- |
-| isRevenue          | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
-| price              | number                   | The total amount of money involved in the transaction.                                         |
-| hasTax             | boolean                  | Specifies whether the amount includes tax.                                                     |
-| taxPercentage      | number                   | The tax rate, for example, 0 or 5, etc.                                                        |
-| hasFee             | boolean                  | Indicates whether there is a handling fee included.                                            |
-| fee                | number                   | The amount of the handling fee.                                                                |
-| method      | string                   | The method by which money is received or paid out.                                             |
-| period      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
-| installmentPeriod  | number                   | The number of installments for payment.                                                        |
-| alreadyPaid | number                   | The amount of money that has already been paid or collected.                                   |
-| status      | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
-| progress           | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
+| name              | type                     | description                                                                                    |
+| ----------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| isRevenue         | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price             | number                   | The total amount of money involved in the transaction.                                         |
+| hasTax            | boolean                  | Specifies whether the amount includes tax.                                                     |
+| taxPercentage     | number                   | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee            | boolean                  | Indicates whether there is a handling fee included.                                            |
+| fee               | number                   | The amount of the handling fee.                                                                |
+| method            | string                   | The method by which money is received or paid out.                                             |
+| period            | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod | number                   | The number of installments for payment.                                                        |
+| alreadyPaid       | number                   | The amount of money that has already been paid or collected.                                   |
+| status            | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
+| progress          | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ```ts
 export interface IInvoice {
@@ -9806,13 +9903,13 @@ or
 | success | boolean              | true or false                         |
 | code    | string               | response code                         |
 | message | string               | description the status of the request |
-| payload | payload(check below) | -       |
+| payload | payload(check below) | -                                     |
 
 ### payload
-| name       | type                 | description                           |
-| ---------- | -------------------- | ------------------------------------- |
-| journalId  | number               | the unique index for the journal in database,  it's the journal that been updated of created|
-| resultStatus| IAccountResultStatus | the result status of AICH of the invoice |
+| name         | type                 | description                                                                                  |
+| ------------ | -------------------- | -------------------------------------------------------------------------------------------- |
+| journalId    | number               | the unique index for the journal in database,  it's the journal that been updated of created |
+| resultStatus | IAccountResultStatus | the result status of AICH of the invoice                                                     |
 
 ### IAccountResultStatus
 | name     | type           | description                       |
@@ -9878,45 +9975,45 @@ GET /company/1/invoice/1
 ## Response
 ### Response Parameters
 
-| name    | type      | description                           |
-| ------- | --------- | ------------------------------------- |
-| powerby | string    | iSunFA v0.1.2+50                      |
-| success | boolean   | true or false                         |
-| code    | string    | response code                         |
-| message | string    | description the status of the request |
-| payload | Invoice   |  invoice data                 |
+| name    | type    | description                           |
+| ------- | ------- | ------------------------------------- |
+| powerby | string  | iSunFA v0.1.2+50                      |
+| success | boolean | true or false                         |
+| code    | string  | response code                         |
+| message | string  | description the status of the request |
+| payload | Invoice | invoice data                          |
 
 ### Invoice
-| name             | type                    | description                                                                         |
-| ---------------- | ----------------------- | ----------------------------------------------------------------------------------- |
-| journalId        | number                  | the unique id of the journal                                                |
-| date             | number                  | timestamp, date of invoice occur                                                    |
-| eventType        | EventType               | 'income', 'payment', 'transfer'                                                     |
-| paymentReason    | string                  | which account（會計科目） should this invoice belongs to                            |
-| venderOrSupplier | string                  | the company that pay money                                                          |
-| description      | string                  | text to describe why invoice is existed                                             |
-| project          | string                  | the name of related project   |
-| projectId        | number                  | the id of related project      |
-| contract         | string                  | the name of related contract   |
-| contractId       | number                  | the id of related contract     |
-| payment          | Payment                 | the payment information                                                             |
+| name             | type      | description                                              |
+| ---------------- | --------- | -------------------------------------------------------- |
+| journalId        | number    | the unique id of the journal                             |
+| date             | number    | timestamp, date of invoice occur                         |
+| eventType        | EventType | 'income', 'payment', 'transfer'                          |
+| paymentReason    | string    | which account（會計科目） should this invoice belongs to |
+| venderOrSupplier | string    | the company that pay money                               |
+| description      | string    | text to describe why invoice is existed                  |
+| project          | string    | the name of related project                              |
+| projectId        | number    | the id of related project                                |
+| contract         | string    | the name of related contract                             |
+| contractId       | number    | the id of related contract                               |
+| payment          | Payment   | the payment information                                  |
 
 
 ### Payment
-| name               | type                    | description                                                                                    |
-| ------------------ | ----------------------- | ---------------------------------------------------------------------------------------------- |
-| isRevenue          | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
-| price              | number                  | The total amount of money involved in the transaction.                                         |
-| hasTax             | boolean                 | Specifies whether the amount includes tax.                                                     |
-| taxPercentage      | number                  | The tax rate, for example, 0 or 5, etc.                                                        |
-| hasFee             | boolean                 | Indicates whether there is a handling fee included.                                            |
-| fee                | number                  | The amount of the handling fee.                                                                |
-| method      | string                  | The method by which money is received or paid out.                                             |
-| period      | PaymentPeriodType(enum) | The timing of payment, either at once ('atOnce') or in installments ('installment').               |
-| installmentPeriod  | number                  | The number of installments for payment.                                                        |
-| alreadyPaid | number                  | The amount of money that has already been paid or collected.                                   |
-| status      | PaymentStatusType(enum) | The status of the payment.  'paid' or 'unpaid' or 'partial'                                     |
-| progress           | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
+| name              | type                    | description                                                                                    |
+| ----------------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
+| isRevenue         | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price             | number                  | The total amount of money involved in the transaction.                                         |
+| hasTax            | boolean                 | Specifies whether the amount includes tax.                                                     |
+| taxPercentage     | number                  | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee            | boolean                 | Indicates whether there is a handling fee included.                                            |
+| fee               | number                  | The amount of the handling fee.                                                                |
+| method            | string                  | The method by which money is received or paid out.                                             |
+| period            | PaymentPeriodType(enum) | The timing of payment, either at once ('atOnce') or in installments ('installment').           |
+| installmentPeriod | number                  | The number of installments for payment.                                                        |
+| alreadyPaid       | number                  | The amount of money that has already been paid or collected.                                   |
+| status            | PaymentStatusType(enum) | The status of the payment.  'paid' or 'unpaid' or 'partial'                                    |
+| progress          | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 
 ### Response Example
@@ -10216,7 +10313,7 @@ GET `/company/1/project_progress?date=2024-03-01`
 | date       | number   | timestamp, the date you  query                                                  |
 | categories | string[] | progress status array                                                           |
 | series     | object[] | contain name and array data of how many projects corresponding to each progress |
-| empty      | boolean  | check if series number is empty                  |
+| empty      | boolean  | check if series number is empty                                                 |
 
 ### Response Example
 - 成功的回傳
@@ -10383,14 +10480,14 @@ GET `/company/1/profit_insight`
 | payload | ProfitInsight \| {} | response data                |
 
 ###  ProfitInsight
-| name             | type   | description                                                          |
-| ---------------- | ------ | -------------------------------------------------------------------- |
-| profitChange     | number | total profit growth rate of all projects compared to previous day    |
-| topProjectRoi    | number | highest ROI among all the projects                                   |
-| preLaunchProject | number | numbers of projects which are going to be online(progress: beta testing) |
-| emptyProfitChange         | boolean    | check if today and yesterday profit is empty                  |
-| emptyTopProjectRoi        | boolean    | check if project is empty                  |
-| emptyPreLaunchProject     | boolean    | check if pre launch project is empty                  |
+| name                  | type    | description                                                              |
+| --------------------- | ------- | ------------------------------------------------------------------------ |
+| profitChange          | number  | total profit growth rate of all projects compared to previous day        |
+| topProjectRoi         | number  | highest ROI among all the projects                                       |
+| preLaunchProject      | number  | numbers of projects which are going to be online(progress: beta testing) |
+| emptyProfitChange     | boolean | check if today and yesterday profit is empty                             |
+| emptyTopProjectRoi    | boolean | check if project is empty                                                |
+| emptyPreLaunchProject | boolean | check if pre launch project is empty                                     |
 
 ### Response Example
 - 成功的回傳
@@ -10736,12 +10833,12 @@ GET `/company/1/labor_cost_chart?date=2024-06-19`
 | payload | LaborCostChartData \| {} | object of labor cost chart data or {} |
 
 ### LaborCostChartData
-| Name       | Type     | Description                                                                                                               |
-| ---------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
-| date  | number   | The date you request, typically represented as a timestamp.                                             |
-| categories | string[] | An array of categories for all active projects.                                                                       |
+| Name       | Type     | Description                                                                       |
+| ---------- | -------- | --------------------------------------------------------------------------------- |
+| date       | number   | The date you request, typically represented as a timestamp.                       |
+| categories | string[] | An array of categories for all active projects.                                   |
 | series     | number[] | An array of numerical values, each representing the labor costs for each project. |
-| empty      | boolean  | check if any cost happened                  |
+| empty      | boolean  | check if any cost happened                                                        |
 
 
 ### Response Example
@@ -10813,7 +10910,7 @@ GET `/company/1/income_expense_trend?period=month`
 | categories  | string[]                                           | An array of months or years used in the chart.                                                                                                                             |
 | series      | { name: string; data: number[]; }[]                | An array of objects, with value related to designated period separately in income, expense, and profit                                                                     |
 | annotations | { name: string; data: { absolute: number; }[]; }[] | An array of objects for annotations, each with a name(income, expense, and profit) and a data array containing objects that provide absolute values for designated period. |
-| empty       | boolean    | check if series or categories is empty                  |
+| empty       | boolean                                            | check if series or categories is empty                                                                                                                                     |
 
 ### Response Example
   - 成功的回傳
