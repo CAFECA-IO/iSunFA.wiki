@@ -8,9 +8,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
 - [A020001](#getAccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
 - [A020002](#getAccountsById) - `GET /company/:companyId/account/:accountId`
-- ~[A020003](#createNewAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040`~
-- ~[A020004](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00040`~
-- ~[A021005](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040`~
+- [A020003](#createNewSubAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
+- [A020004](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
+- [A021005](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
 - ~[A030006](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`~
 - [A040001](#createAsset) - `POST /company/:companyId/asset` - `ISFMK00052`
 - [A040002](#listAsset) - `GET /company/:companyId/asset` - `ISFMK00052`
