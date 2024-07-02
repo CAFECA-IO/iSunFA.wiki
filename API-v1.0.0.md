@@ -3652,7 +3652,7 @@ PageMeta
 # createAsset
 
 ## Description
-Create a new property asset that will automatically depreciate over time and generate the appropriate accounting vouchers.
+Create a new asset that will automatically depreciate over time and generate the appropriate accounting vouchers.
 
 ## Request
 ### URL
@@ -3672,14 +3672,15 @@ POST /company/:companyId/asset
 | voucherId           | number | The voucher id that the asset is associated with        | true     | -       |
 | projectId           | number | The project id that the asset is associated with        | true     | -       |
 | contractId          | number | The contract id that the asset is associated with       | true     | -       |
-| name                | string | The name of the property                                | true     | -       |
-| tag                 | string | The tag of the property                                 | true     | -       |
-| type                | string | The type of the property                                | true     | -       |
-| description         | string | A description of the property                           | true     | -       |
-| startDate           | string | The start date the property was purchased, (YYYY-MM-DD) | true     | -       |
-| endDate             | string | The end date the property was purchased, (YYYY-MM-DD)   | true     | -       |
-| price               | string | The purchase price of the property                      | true     | -       |
-| residualValue       | string | The residual value of the property                      | true     | -       |
+| name                | string | The name of the asset                                | true     | -       |
+| label               | string | The lable of the asset                                 | true     | -       |
+| type                | string | The type of the asset                                | true     | -       |
+| description         | string | A description of the asset                           | true     | -       |
+| supplier            | string | The supplier of the asset                            | true     | -       |
+| startDate           | string | The start date the asset was purchased, (YYYY-MM-DD) | true     | -       |
+| endDate             | string | The end date the asset was purchased, (YYYY-MM-DD)   | true     | -       |
+| price               | string | The purchase price of the asset                      | true     | -       |
+| residualValue       | string | The residual value of the asset                      | true     | -       |
 | depreciationMethod  | string | The method of depreciation                              | true     | -       |
 | estimatedUsefulLife | number | The estimated useful life in months                     | true     | -       |
 
@@ -3693,7 +3694,7 @@ POST /company/:companyId/asset
     "name": "mac",
     "tag": "computer",
     "type": "liquid",
-    "description": "property discription",
+    "description": "asset discription",
     "startDate": "2024-01-01",
     "endDate": "2024-11-01",
     "price": 20,
@@ -3710,24 +3711,25 @@ POST /company/:companyId/asset
 | success | boolean | Whether the asset creation was successful |
 | code    | string  | The response code                         |
 | message | string  | A message about the asset creation        |
-| payload | Asset   | The details of the created property asset |
+| payload | Asset   | The details of the created asset |
 
 Asset
 
 | name                | type   | description                                                             |
 | ------------------- | ------ | ----------------------------------------------------------------------- |
-| id                  | number | property id                                                             |
+| id                  | number | asset id                                                             |
 | voucherId           | number | The voucher id that the asset is associated with                        |
 | projectId           | number | The project id that the asset is associated with                        |
 | contractId          | number | The contract id that the asset is associated with                       |
-| name                | string | The name of the property                                                |
-| tag                 | string | The tag of the property                                                 |
-| type                | string | The type of the property                                                |
-| description         | string | A description of the property                                           |
-| startDate           | number | The start date the property was purchased, (YYYY-MM-DD)                 |
-| endDate             | number | The end date the property was purchased, (YYYY-MM-DD)                   |
-| price               | number | The purchase price of the property                                      |
-| residualValue       | number | The residual value of the property                                      |
+| name                | string | The name of the asset                                                |
+| label                 | string | The label of the asset                                                 |
+| type                | string | The type of the asset                                                |
+| description         | string | A description of the asset                                           |
+| supplier            | string | The supplier of the asset                                           |
+| startDate           | number | The start date the asset was purchased, (YYYY-MM-DD)                 |
+| endDate             | number | The end date the asset was purchased, (YYYY-MM-DD)                   |
+| price               | number | The purchase price of the asset                                      |
+| residualValue       | number | The residual value of the asset                                      |
 | depreciationMethod  | string | The method of depreciation                                              |
 | estimatedUsefulLife | number | The estimated useful life in months                                     |
 | createdAt           | number | The timestamp representing the date and time the asset was created      |
@@ -3742,16 +3744,17 @@ Asset
   "powerby": "ISunFa API v1.0.0",
   "success": true,
   "code": "201",
-  "message": "Property asset created successfully.",
+  "message": "Asset created successfully.",
   "payload": {
     "id": 123456,
     "voucherId": 123456,
     "projectId": 123456,
     "contractId": 123456,
     "name": "mac",
-    "tag": "computer",
+    "label": "computer",
     "type": "liquid",
-    "description": "property description",
+    "description": "asset description",
+    "supplier": "apple",
     "startDate": "2024-01-01",
     "endDate": "2024-11-01",
     "price": 20,
@@ -3770,12 +3773,12 @@ Asset
   "powerby": "ISunFa API v1.0.0",
   "success": false,
   "code": "400",
-  "message": "Failed to create property asset. Invalid data provided.",
+  "message": "Failed to create asset. Invalid data provided.",
 }
 ```
 # listAsset
 
-- Description: Retrieve a list of property assets associated with a specific project, with pagination support.
+- Description: Retrieve a list of assets associated with a specific project, with pagination support.
 
 ## Request
 ### URL
@@ -3796,24 +3799,25 @@ GET /company/:companyId/asset
 | success | boolean | Whether the asset creation was successful |
 | code    | string  | The response code                         |
 | message | string  | A message about the asset creation        |
-| payload | Asset   | The details of the created property asset |
+| payload | Asset   | The details of the created asset |
 
 Asset
 
 | name                | type   | description                                                             |
 | ------------------- | ------ | ----------------------------------------------------------------------- |
-| id                  | number | property id                                                             |
+| id                  | number | asset id                                                             |
 | voucherId           | number | The voucher id that the asset is associated with                        |
 | projectId           | number | The project id that the asset is associated with                        |
 | contractId          | number | The contract id that the asset is associated with                       |
-| name                | string | The name of the property                                                |
-| tag                 | string | The tag of the property                                                 |
-| type                | string | The type of the property                                                |
-| description         | string | A description of the property                                           |
-| startDate           | number | The start date the property was purchased, (YYYY-MM-DD)                 |
-| endDate             | number | The end date the property was purchased, (YYYY-MM-DD)                   |
-| price               | number | The purchase price of the property                                      |
-| residualValue       | number | The residual value of the property                                      |
+| name                | string | The name of the asset                                                |
+| label                 | string | The label of the asset                                                 |
+| type                | string | The type of the asset                                                |
+| description         | string | A description of the asset                                           |
+| supplier           | string | The supplier of the asset                                           |
+| startDate           | number | The start date the asset was purchased, (YYYY-MM-DD)                 |
+| endDate             | number | The end date the asset was purchased, (YYYY-MM-DD)                   |
+| price               | number | The purchase price of the asset                                      |
+| residualValue       | number | The residual value of the asset                                      |
 | depreciationMethod  | string | The method of depreciation                                              |
 | estimatedUsefulLife | number | The estimated useful life in months                                     |
 | createdAt           | number | The timestamp representing the date and time the asset was created      |
@@ -3826,16 +3830,16 @@ Asset
   "powerby": "ISunFa API v1.0.0",
   "success": true,
   "code": "200",
-  "message": "Property asset created successfully.",
+  "message": " Asset created successfully.",
   "payload": {
     "id": 123456,
     "voucherId": 123456,
     "projectId": 123456,
     "contractId": 123456,
     "name": "mac",
-    "tag": "computer",
+    "label": "computer",
     "type": "liquid",
-    "description": "property description",
+    "description": "asset description",
     "startDate": "2024-01-01",
     "endDate": "2024-11-01",
     "price": 20,
@@ -3854,14 +3858,14 @@ Asset
   "powerby": "ISunFa API v1.0.0",
   "success": false,
   "code": "400",
-  "message": "Failed to create property asset. Invalid data provided.",
+  "message": "Failed to create asset. Invalid data provided.",
 }
 ```
 
 # getAsset
 
 ## Description
-Retrieve the details of a specific property asset for review or editing.
+Retrieve the details of a specific asset for review or editing.
 
 ## Request
 ### URL
@@ -3873,7 +3877,7 @@ GET /company/:companyId/asset/:assetId
 
 | name | type   | description                              | required |
 | ---- | ------ | ---------------------------------------- | -------- |
-| id   | string | Unique identifier for the property asset | true     |
+| id   | string | Unique identifier for the asset | true     |
 
 ## Response
 ### Response Parameters
@@ -3884,7 +3888,7 @@ GET /company/:companyId/asset/:assetId
 | success | boolean | Whether the retrieval was successful        |
 | code    | string  | The response code                           |
 | message | string  | A message about the retrieval               |
-| payload | Asset   | The details of the requested property asset |
+| payload | Asset   | The details of the requested asset |
 
 Asset (as defined in POST)
 
@@ -3895,16 +3899,17 @@ Asset (as defined in POST)
   "powerby": "ISunFa API v1.0.0",
   "success": true,
   "code": "200",
-  "message": "Property asset details retrieved successfully.",
+  "message": " Asset details retrieved successfully.",
   "payload": {
     "id": 123456,
     "voucherId": 123456,
     "projectId": 123456,
     "contractId": 123456,
     "name": "mac",
-    "tag": "computer",
+    "label": "computer",
     "type": "liquid",
-    "description": "property description",
+    "description": "asset description",
+    "supplier": "apple",
     "startDate": "2024-01-01",
     "endDate": "2024-11-01",
     "price": 20,
@@ -3923,14 +3928,14 @@ Asset (as defined in POST)
   "powerby": "ISunFa API v1.0.0",
   "success": false,
   "code": "404",
-  "message": "Property asset not found.",
+  "message": " Asset not found.",
 }
 ```
 
 # updateAsset
 
 ## Description
-Update the details of an existing property asset.
+Update the details of an existing asset.
 
 ## Request
 ### URL
@@ -3942,7 +3947,7 @@ PUT /company/:companyId/asset/:id
 
 | name | type   | description                              | required |
 | ---- | ------ | ---------------------------------------- | -------- |
-| id   | string | Unique identifier for the property asset | true     |
+| id   | string | Unique identifier for the asset | true     |
 
 ### Body Parameters
 
@@ -3953,14 +3958,15 @@ PUT /company/:companyId/asset/:id
 | voucherId           | number | The voucher id that the asset is associated with        | true     | -       |
 | projectId           | number | The project id that the asset is associated with        | true     | -       |
 | contractId          | number | The contract id that the asset is associated with       | true     | -       |
-| name                | string | The name of the property                                | true     | -       |
-| tag                 | string | The tag of the property                                 | true     | -       |
-| type                | string | The type of the property                                | true     | -       |
-| description         | string | A description of the property                           | true     | -       |
-| startDate           | string | The start date the property was purchased, (YYYY-MM-DD) | true     | -       |
-| endDate             | string | The end date the property was purchased, (YYYY-MM-DD)   | true     | -       |
-| price               | string | The purchase price of the property                      | true     | -       |
-| residualValue       | string | The residual value of the property                      | true     | -       |
+| name                | string | The name of the asset                                | true     | -       |
+| label                 | string | The label of the asset                                 | true     | -       |
+| type                | string | The type of the asset                                | true     | -       |
+| description         | string | A description of the asset                           | true     | -       |
+| supplier           | string | The supplier of the asset                            | true     | -       |
+| startDate           | string | The start date the asset was purchased, (YYYY-MM-DD) | true     | -       |
+| endDate             | string | The end date the asset was purchased, (YYYY-MM-DD)   | true     | -       |
+| price               | string | The purchase price of the asset                      | true     | -       |
+| residualValue       | string | The residual value of the asset                      | true     | -       |
 | depreciationMethod  | string | The method of depreciation                              | true     | -       |
 | estimatedUsefulLife | number | The estimated useful life in months                     | true     | -       |
 
@@ -3973,7 +3979,7 @@ PUT /company/:companyId/asset/:id
     "name": "mac",
     "tag": "computer",
     "type": "liquid",
-    "description": "property discription",
+    "description": "asset discription",
     "startDate": "2024-01-01",
     "endDate": "2024-11-01",
     "price": 20,
@@ -3995,16 +4001,17 @@ Same as the POST response parameters.
   "powerby": "ISunFa API v1.0.0",
   "success": true,
   "code": "200",
-  "message": "Property asset updated successfully.",
+  "message": " Asset updated successfully.",
   "payload": {
     "id": 123456,
     "voucherId": 123456,
     "projectId": 123456,
     "contractId": 123456,
     "name": "mac",
-    "tag": "computer",
+    "label": "computer",
     "type": "liquid",
-    "description": "property description",
+    "description": "asset description",
+    "supplier": "apple",
     "startDate": "2024-01-01",
     "endDate": "2024-11-01",
     "price": 20,
@@ -4023,7 +4030,7 @@ Same as the POST response parameters.
   "powerby": "ISunFa API v1.0.0",
   "success": false,
   "code": "400",
-  "message": "Failed to update property asset. Invalid data provided.",
+  "message": "Failed to update asset. Invalid data provided.",
 }
 ```
 
