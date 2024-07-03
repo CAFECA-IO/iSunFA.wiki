@@ -6729,7 +6729,7 @@ GET `/account_public?code=1103&account="銀行存款"`
 ## Request
 ### Request url
 ```
-POST /company/:companyId/account
+GET /company/:companyId/account
 ```
 
 #### Cookies
@@ -6896,32 +6896,26 @@ GET /company/1/account/1
 }
 ```
 
-# createNewAccountingAccount
-- description: This API provides the functionality to create a new accounting account.
+# createNewSubAccountingAccount
+- description: This API provides the functionality to create a new sub accounting account.
 ## Request
 ### Request url
 ```typescript
 POST `/company/:companyId/account`
 ```
 ### Body
-| name      | type   | description                               | required | default |
-| --------- | ------ | ----------------------------------------- | -------- | ------- |
-| type      | string | asset / liability / equity                | yes      | -       |
-| liquidity | string | current / non-current / na                | yes      | -       |
-| account   | string | the name of the accounting account        | yes      | -       |
-| code      | string | the code number of the accounting account | yes      | -       |
-| name      | string | teh note of the accounting account        | yes      | -       |
+| name      | type   | description                                        | required | default |
+| --------- | ------ | -------------------------------------------------- | -------- | ------- |
+| accountId | number | the unique number of the parent accounting account | yes      | -       |
+| name      | string | the name / note of the accounting account          | yes      | -       |
 
 ### Request Example
 ```typescript
 POST `/company/1/account`
 
 const body = {
-  "type": "asset",
-  "liquidity": "current",
-  "account": "cash",
-  "code": "1103-1",
-  "name": "Taiwan Bank"
+  "accountId": 251,
+  "name": "華奇銀行"
 }
 ```
 
@@ -6929,45 +6923,70 @@ const body = {
 
 ### Response Parameters
 
-| name    | type            | description                        |
-| ------- | --------------- | ---------------------------------- |
-| powerby | string          | iSunFA v0.1.2+50                   |
-| success | boolean         | true or false                      |
-| code    | string          | response code                      |
-| message | string          | description the status of the post |
-| payload | response data[] | array of response data             |
+| name    | type    | description                       |
+| ------- | ------- | --------------------------------- |
+| powerby | string  | iSunFA v0.1.2+50                  |
+| success | boolean | true or false                     |
+| code    | string  | response code                     |
+| message | string  | description the status of the put |
+| payload | Account | response data                     |
 
-### Response Data
-| name      | type   | description                                  |
-| --------- | ------ | -------------------------------------------- |
-| id        | number | the auto generated id of the created account |
-| type      | string | asset / liability / equity                   |
-| liquidity | string | current / non-current / na                   |
-| account   | string | the name of the accounting account           |
-| code      | string | the code number of the accounting account    |
-| name      | string | the note of the accounting account           |
+### Account
+| name      | type    | description                                         |
+| --------- | ------- | --------------------------------------------------- |
+| id        | number  | the unique id of the updated account                |
+| companyId | number  | the id of the company                               |
+| system    | string  | the name of the system which the account belongs to |
+| type      | string  | AccountType                                         |
+| debit     | boolean | whether it is a debit                               |
+| liquidity | boolean | whether its liquidity is current                    |
+| code      | string  | the code number of the accounting account           |
+| name      | string  | the name / note of the accounting account           |
+| createdAt | number  | the creation timestamp                              |
+| updatedAt | number  | the update timestamp                                |
+| deletedAt | number  | the deletion timestamp                              |
 
+### AccountType
+- 'asset'
+- 'liability'
+- 'equity'
+- 'revenue'
+- 'cost'
+- 'income'
+- 'expense'
+- 'gainOrLoss'
+- 'otherComprehensiveIncome'
+- 'cashFlow'
+- 'changeInEquity'
+- 'other'
 
 ### Response Example
 - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "create successful",
-        "payload": [
-          { 
-            "id": 1,
-            "type": "asset",
-            "liquidity": "current",
-            "account": "cash",
-            "code": "1103-1",
-            "name": "Taiwan Bank"
-          },
-        ]
+```json
+{
+    "powerby": "iSunFA v0.1.6+11",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": {
+        "id": 1478,
+        "companyId": 1,
+        "system": "IFRS",
+        "type": "asset",
+        "debit": true,
+        "liquidity": true,
+        "code": "1100-1",
+        "name": "華奇銀行",
+        "forUser": true,
+        "parentCode": "1100",
+        "rootCode": "1100",
+        "createdAt": 1719997790,
+        "updatedAt": 1719997790,
+        "level": 3,
+        "deletedAt": null
     }
-    ```
+}
+```
 - 失敗的回傳
     ```json
     {
@@ -6975,7 +6994,7 @@ const body = {
         "success": false,
         "code":  "400",
         "message": "create failed",
-        "payload": null
+        "payload": {}
     }
     ```
 
