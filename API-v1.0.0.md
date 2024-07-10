@@ -42,6 +42,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`~
 - ~[C050003](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`~
 - ~[C060001](#deleteCardById) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`~
+- [C070001](#getChallenge) - `GET /challenge` - `ISFMK00001`
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
 - [E010002](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
@@ -12088,3 +12089,58 @@ DELETE `/company/1/admin/1`
 }
 ```
 
+# getChallenge
+
+- description: This API provides the functionality to get a challenge which format is base64URL.
+
+## Request
+
+### Request url
+
+```typescript
+GET `/challenge`
+```
+
+### Request Example
+
+```typescript
+GET `/challenge`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type   | description                           |
+| ------- | ------ | ------------------------------------- |
+| powerby | string | iSunFA v0.1.2+50                      |
+| success | boolean | true or false                         |
+| code    | string | response code                         |
+| message | string | description the status of the request |
+| payload | string | challenge                             |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code": "200",
+    "message": "Success",
+    "payload": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpYXQiOjE2MzQwNzQwNzAsImV4cCI6MTYzNDA3NDA3MX0",
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code":  "422",
+  "message": "Invalid input parameter",
+  "payload": ""
+}
+```
