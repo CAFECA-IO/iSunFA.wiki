@@ -74,6 +74,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [O011001](#createOCRAnalyzingProcess) - `POST /company/:companyId/ocr`
 - ~[O011002](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`~
 - [O011003](#getUnprocessedOCR) - `GET /company/:companyId/ocr`
+- [0011004](#deleteOCRbyResultId) - `DELETE /company/:companyId/ocr/:resultId`
 - [P020001](#listProject) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
@@ -2829,9 +2830,9 @@ GET `/company/1/ocr`
 | success | boolean             | true or false                |
 | code    | string              | response code                |
 | message | string              | description of response data |
-| payload | IUnprocessedOCR\[\] | response data or \[\]        |
+| payload | IOCR\[\]            | response data or \[\]        |
 
-### IUnprocessedJournal
+### IOCR
 | name         | type           | description                                                                                                                    |
 | ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | id           | number         | the unique identifier for the **journal**                                                                                      |
@@ -2845,7 +2846,7 @@ GET `/company/1/ocr`
 
 
 ```ts
-export interface IUnprocessedJournal {
+export interface IOCR {
   id: number;
   aichResultId: string;
   imageName: string;
@@ -3019,6 +3020,64 @@ export interface IInvoiceDataForSavingToDB {
   "success": true,
   "code":  "400",
   "message": "Reason why api request failed",
+}
+```
+
+# deleteOCRbyResultId
+- description: delete OCR by resultId
+
+## Request
+### Request url
+```typescript
+DELETE /company/:companyId/ocr/:result
+```
+
+### Request Example
+
+```typescript
+DELETE /company/1/ocr/b6e8a6c6e7
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | ISunFa api 1.0.0             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | IOCR    | response data                |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": true,
+    "code":  "200",
+    "message": "delete successfully",
+    "payload": {
+        "id": 3,
+        "aichResultId": "b6e8a6c6e70eb1c92bbd",
+        "imageUrl": "/api/v1/company/0/invoice/621d30213185179d76ffa7e00.jpg/image",
+        "imageName": "621d30213185179d76ffa7e00.jpg",
+        "imageSize": "487.03 KB",
+        "status": "systemError",
+        "progress": 0,
+        "createdAt": 1718594724
+    }
+}
+```
+- 失敗的回傳
+```json
+{
+    "powerby": "ISunFa api 1.0.0",
+    "success": false,
+    "code":  "422",
+    "message": "invalid input parameter",
+    "payload": null
 }
 ```
 
@@ -12143,4 +12202,3 @@ GET `/challenge`
   "message": "Invalid input parameter",
   "payload": ""
 }
-```
