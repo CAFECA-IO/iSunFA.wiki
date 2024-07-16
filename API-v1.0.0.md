@@ -94,7 +94,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
 - [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
 - [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
-- [R010002](#createFinancialReportJson) - `POST /company/:companyId/report_financial`
+- [R010002](#createFinancialReport) - `POST /company/:companyId/report_financial`
 - [R011001](#getFinancialReportJsonStatus) - `GET /company/:companyId/report_financial/:reportId/status`
 - [R011002](#getFinancialReportJsonResult) - `GET /company/:companyId/report_financial/:reportId`
 
@@ -5831,32 +5831,80 @@ GET `/company/1/report_financial?type=Balance Sheet&language=English&start_date=
     }
     ```
 
-# createFinancialReportJson
+# createFinancialReport
 
-- description: 用來從AICH產生financial report的json檔案
+- description: Create a financial report based on the given date and financial statement name. Base on
+  financial statement name, startDate and endDate, this API will find if the report has been
+  generated or not, if the report has been generated it will return the ID of that report, if not it
+  will create a new report and return the id of that report. This API will generate the report base
+  on lastPeriodStartDate and lastPeriodEndDate (which base on startDate minus one year and endDate
+  minus one year), and will return the ID of the last period report if it has been generated.
+
 ## Request
-### Request url
-```typescript
-POST `/company/:companyId/report_financial`
+
+### Request URL
+
 ```
-### Body
+POST /company/:companyId/report_financial
+```
 
-Body: 目前從缺，但是傳入的檔案是BAIFA [evidence context](https://github.com/CAFECA-IO/BAIFA/wiki/API-v1.1.1#balance_sheet) 的內容一模一樣
+### Query
 
-### Response
-- 成功的回傳
+| name                | type                                                                        | description                                                                                                                                                                   | require | default                   |
+| ------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------- |
+| projectId           | numeric \| undefined                                                        | which project this financial report will link to, it will be set as null if: 1. not provided, 2.provide null or undefined 3. provide other non numeric words                  | false   | undefined                 |
+| reportType          | ReportSheetType                                                             | which financial statement you want to create, see description below, it will be BalanceSheet if not provided                                                                  | false   | BalanceSheet              |
+| reportLanguage      | string                                                                      | this query is not implemented, it will only add language tag to report name                                                                                                   | false   | "tw"                      |
+| startDate           | timestamp in second (millisecond will be transform into second if provided) | start date of the financial report period, it will be set to 0 if choosing BalanceSheet as reportType, this number minus 1 year will be the start date of last period         | true    | first second of this year |
+| endDate             | timestamp in second (millisecond will be transform into second if provided) | end date of the financial report period, this number minus 1 year will be the start date of last period                                                                       | true    | last second of today      |
+| financialOrAnalysis | string                                                                      | since report_financial and report_analysis might be combined, use "financial" (or not provided) to actually generate financial report, it will be "financial" if not provided | false   | "financial"               |
+
+#### ReportSheetType
+
+| name                       | type   | description                            |
+| -------------------------- | ------ | -------------------------------------- |
+| BalanceSheet               | string | it represent "balanceSheet"            |
+| IncomeStatement            | string | it represent "incomeStatement"         |
+| CashFlowStatement          | string | it represent "cashFlowStatement"       |
+| CHANGE_IN_EQUITY_STATEMENT | string | it represent "changeInEquityStatement" |
+
+## Response
+
+| name               | type   | description                             |
+| ------------------ | ------ | --------------------------------------- |
+| thisPeriodReportId | number | the id of the report generated or found |
+| lastPeriodReportId | number | the id of the report generated or found |
+
+### Success Response
+
 ```json
 {
-    "powerby": "powered by AICH 0.0.1+2",
-    "success": true,
-    "code": "200",
-    "message": "Audit Report uploaded successfully",
-    "payload": {
-        "resultId": "74a6274624",
-        "status": "inProgress"
-    }
+  "powerby": "iSunFA v0.1.8+36",
+  "success": true,
+  "code": "201ISF0000",
+  "message": "Created successfully",
+  "payload": {
+    "thisPeriodReportId": 10000000,
+    "lastPeriodReportId": 10000001
+  }
 }
 ```
+
+### Error Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+36",
+  "success": false,
+  "code": "400ISF0001",
+  "message": "Invalid request",
+  "payload": {
+    "thisPeriodReportId": -1,
+    "lastPeriodReportId": -1
+  }
+}
+```
+
 
 # getFinancialReportJsonStatus
 - description: 用來取得AICH把資料處理好了嗎(處理的速度很慢)
