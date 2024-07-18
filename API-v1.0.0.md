@@ -5872,8 +5872,8 @@ POST /company/:companyId/report_financial
 
 | name               | type   | description                             |
 | ------------------ | ------ | --------------------------------------- |
-| thisPeriodReportId | number | the id of the report generated or found |
-| lastPeriodReportId | number | the id of the report generated or found |
+| id | number | the id of the report generated or found |
+
 
 ### Success Response
 
@@ -5883,10 +5883,7 @@ POST /company/:companyId/report_financial
   "success": true,
   "code": "201ISF0000",
   "message": "Created successfully",
-  "payload": {
-    "thisPeriodReportId": 10000000,
-    "lastPeriodReportId": 10000001
-  }
+  "payload": 10000001
 }
 ```
 
