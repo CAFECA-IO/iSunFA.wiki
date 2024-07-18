@@ -5846,7 +5846,7 @@ POST /company/:companyId/report_financial
 }
 ```
 
-＃ getFinancialReportById
+# getFinancialReportById
 
 - get single financial report after creating a new financial report, now have balance sheet, income
   statement, cash flow statement
