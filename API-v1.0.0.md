@@ -93,10 +93,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
 - ~[P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
 - [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
-- [R010001](#getFinancialReport) - `GET /company/:companyId/report_financial` - `ISFMK00029`
-- [R010002](#createFinancialReport) - `POST /company/:companyId/report_financial`
-- [R011001](#getFinancialReportJsonStatus) - `GET /company/:companyId/report_financial/:reportId/status`
-- [R011002](#getFinancialReportJsonResult) - `GET /company/:companyId/report_financial/:reportId`
+- [R010001](#createFinancialReport) - `POST /company/:companyId/report_financial`
+- [R010002](#getFinancialReportById) - `GET /company/:companyId/report_financial`
+- [R011002](#getFinancialReportById) - `GET /company/:companyId/report_financial/:reportId`
 
 - [R020001](#getAnalysisReport) - `GET /company/:companyId/report_analysis` - `ISFMK00037 `
 - (待實作)[R020002](#createAnalysisReportJson) - `POST /company/:companyId/report_analysis`
@@ -5775,61 +5774,6 @@ GET /company/1/ocr/1229001/result
 }
 ```
 
-# getFinancialReport
-- description: This API provides the functionality to get a financial report (Balance Sheet, Income Statement, or Cash Flow Statement).
-## Request
-### Request url
-```typescript
-GET `/company/:companyId/report_financial`
-```
-### Query
-| name       | type   | description                                                                     | required | default |
-| ---------- | ------ | ------------------------------------------------------------------------------- | -------- | ------- |
-| type       | string | type of financial report (Balance Sheet/ Income Statement/ Cash Flow Statement) | yes      | -       |
-| language   | string | applied language of the report                                                  | yes      | -       |
-| start_date | date   | the start date of the report                                                    | yes      | -       |
-| end_date   | date   | the end date of the report                                                      | yes      | -       |
-
-
-### Request Example
-```typescript
-GET `/company/1/report_financial?type=Balance Sheet&language=English&start_date=2024-03-31&end_date=2024-03-31
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type    | description                        |
-| ------- | ------- | ---------------------------------- |
-| powerby | string  | iSunFA v0.1.2+50                   |
-| success | boolean | true or false                      |
-| code    | string  | response code                      |
-| message | string  | description the status of the post |
-| payload | string  | url link of the report             |
-
-### Response Example
-- 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": "http://www.google.com.br"
-    }
-    ```
-- 失敗的回傳
-
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": false,
-        "code":  "400",
-        "message": "bad request",
-        "payload": null
-    }
-    ```
 
 # createFinancialReport
 
@@ -5902,6 +5846,158 @@ POST /company/:companyId/report_financial
 }
 ```
 
+＃ getFinancialReportById
+
+- get single financial report after creating a new financial report, now have balance sheet, income
+  statement, cash flow statement
+
+## Request
+
+### Request URL
+
+```
+GET /company/:companyId/report_financial/:reportId
+```
+
+### Param
+
+| name     | type    | description                                                                                                                                                       | require | default   |
+| -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------- |
+| reportId | numeric | report id of financial report, becareful that analysis report and financial report using same id from database, but this api can only be used on financial report | true    | undefined |
+
+## Response
+
+### Response Parameters
+
+| name    | type        | description                  |
+| ------- | ----------- | ---------------------------- |
+| powerby | string      | ISunFa api 1.0.0             |
+| success | boolean     | true or false                |
+| code    | string      | response code                |
+| message | string      | description of response data |
+| payload | check below | response data                |
+
+### payload
+
+| name    | type                         | description                                                      |
+| ------- | ---------------------------- | ---------------------------------------------------------------- |
+| general | IAccountReadyForFrontend\[\] | an general version of financial report, contain less information |
+| details | IAccountReadyForFrontend\[\] | an details version of financial report, contain all information  |
+
+### IAccountReadyForFrontend
+
+| name                  | type   | description                                             |
+| --------------------- | ------ | ------------------------------------------------------- |
+| code                  | string | code of account, it will be empty string if it is title |
+| name                  | string | name of account                                         |
+| curPeriodAmount       | number | current period amount                                   |
+| curPeriodAmountString | string | current period amount string                            |
+| curPeriodPercentage   | number | current period percentage                               |
+| prePeriodAmount       | number | previous period amount                                  |
+| prePeriodAmountString | string | previous period amount string                           |
+| prePeriodPercentage   | number | previous period percentage                              |
+| indent                | number | which level of indent can be use on name                |
+
+```ts
+export interface IAccountReadyForFrontend {
+  code: string;
+  name: string;
+  curPeriodAmount: number;
+  curPeriodAmountString: string;
+  curPeriodPercentage: number;
+  prePeriodAmount: number;
+  prePeriodAmountString: string;
+  prePeriodPercentage: number;
+  indent: number;
+}
+```
+
+#### ReportSheetType
+
+| name                       | type   | description                            |
+| -------------------------- | ------ | -------------------------------------- |
+| BalanceSheet               | string | it represent "balanceSheet"            |
+| IncomeStatement            | string | it represent "incomeStatement"         |
+| CashFlowStatement          | string | it represent "cashFlowStatement"       |
+| CHANGE_IN_EQUITY_STATEMENT | string | it represent "changeInEquityStatement" |
+
+### Success Response
+
+```json
+{
+    "powerby": "iSunFA v0.1.8+42",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "general": [
+            {
+                "code": "",
+                "name": "營業活動之現金流量",
+                "curPeriodAmount": 0,
+                "curPeriodAmountString": "0",
+                "curPeriodPercentage": 0,
+                "prePeriodAmount": 0,
+                "prePeriodAmountString": "0",
+                "prePeriodPercentage": 0,
+                "indent": 0
+            },
+            {
+                "code": "A10000",
+                "name": "本期稅前淨利（淨損）",
+                "curPeriodAmount": 0,
+                "curPeriodAmountString": "0",
+                "curPeriodPercentage": 0,
+                "prePeriodAmount": 0,
+                "prePeriodAmountString": "0",
+                "prePeriodPercentage": 0,
+                "indent": 1
+            },
+        ...
+        ],
+        "details": [
+            {
+                "code": "A00030",
+                "name": "本期稅前淨利（淨損）",
+                "curPeriodAmount": 1400,
+                "curPeriodPercentage": 0,
+                "curPeriodAmountString": "1,400",
+                "prePeriodAmount": 1400,
+                "prePeriodPercentage": 0,
+                "prePeriodAmountString": "1,400",
+                "indent": 1
+            },
+            {
+                "code": "A20100",
+                "name": "收益費損項目合計",
+                "curPeriodAmount": 0,
+                "curPeriodPercentage": 0,
+                "curPeriodAmountString": "0",
+                "prePeriodAmount": 0,
+                "prePeriodPercentage": 0,
+                "prePeriodAmountString": "0",
+                "indent": 2
+            },
+        ...
+        ]
+    }
+}
+```
+
+### Error Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+42",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": {
+    "general": [],
+    "details": []
+  }
+}
+```
 
 
 
