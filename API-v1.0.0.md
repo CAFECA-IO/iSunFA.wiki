@@ -102,7 +102,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - (待實作)[R021001](#getAnalysisReportJsonStatus) - `GET /company/:companyId/report_analysis/:reportId/status`
 - (待實作)[R021002](#getAnalysisReportJsonResult) - `GET /company/:companyId/report_analysis/:reportId`
 
-- [R030001](#getReportPending) - `GET /company/:companyId/report_pending`
 
 - [R040001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
 - [R040002](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
@@ -10317,133 +10316,267 @@ GET `/company/1/report_generated`
         "payload": {}
     }
     ```
+# getReportGenerated
 
-# getReportPending
-- description: This API provides the functionality to get all pending reports.
+- description: get all pending report of company, it will return all Generated report of company,
+  including financial report and analysis report
+
 ## Request
-### Request url
-```typescript
-GET `/company/:companyId/report_pending`
+
+### Request URL
+
+```
+GET /company/:companyId/report_generated
 ```
 
-### Request Example
-```typescript
-GET `/company/1/report_pending`
+### Query
+
+```
+const { targetPage, pageSize, sortBy, sortOrder, startDateInSecond, endDateInSecond, searchQuery } = req.query;
+```
+
+| name              | type                                                        | description                                                                    | require | default                 |
+| ----------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------ | ------- | ----------------------- |
+| targetPage        | numeric                                                     | which page of date you want to check                                           | false   | 1                       |
+| pageSize          | numeric                                                     | how many items a page need to return                                           | false   | 10                      |
+| sortBy            | 'createdAt' \| 'name' \| 'type' \| 'reportType' \| 'status' | which category to be sort by                                                   | false   | "createdAt"             |
+| sortOrder         | 'desc' \| 'asc                                              | is "sortBy" need to be ascent or descent                                       | false   | "desc"                  |
+| startDateInSecond | numeric (timestamp in second)                               | items "from" after this date will be selected (Balance sheet won't check this) | false   | 0                       |
+| endDateInSecond   | numeric (timestamp in second)                               | items "to" before this date will be selected                                   | false   | Number.MAX_SAFE_INTEGER |
+| searchQuery       | string                                                      | keyword use to search name, type, report type                                  | false   | undefined               |
+
+```
+GET /company/:companyId/report_generated?targetPage=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDateInSecond=0&endDateInSecond=1717948800&searchQuery=balance sheet
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type                      | description                         |
-| ------- | ------------------------- | ----------------------------------- |
-| powerby | string                    | iSunFA v0.1.2+50                    |
-| success | boolean                   | true or false                       |
-| code    | string                    | response code                       |
-| message | string                    | description of the request          |
-| payload | PendingReportItem[] \| {} | array of pending reports info or {} |
+| name    | type                          | description                  |
+| ------- | ----------------------------- | ---------------------------- |
+| powerby | string                        | ISunFa api 1.0.0             |
+| success | boolean                       | true or false                |
+| code    | string                        | response code                |
+| message | string                        | description of response data |
+| payload | IPaginatedGeneratedReportItem | response data                |
 
-### PendingReportItem
-| Name             | Type                                              | Description                                                                                                                               |
-| ---------------- | ------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| id               | string                                            | The unique identifier for the report item.                                                                                                |
-| name             | string                                            | The name of the report.                                                                                                                   |
-| createdTimestamp | number                                            | The timestamp when the report was created.                                                                                                |
-| period           | { startTimestamp: number; endTimestamp: number; } | The time period that the report covers.                                                                                                   |
-| type             | string                                            | analysis / financial                                                                                                                      |
-| reportType       | string                                            | balance_sheet, comprehensive_income_statement, cash_flow_statement / financial_performance, cost_analysis, hr_utilization forecast_report |
-| paused           | boolean                                           | Indicates if the report generation is paused.                                                                                             |
-| remainingSeconds | number                                            | The number of seconds until report generated.                                                                                             |
+#### IPaginatedGeneratedReportItem
 
+| name      | type                   | description            |
+| --------- | ---------------------- | ---------------------- |
+| data      | IGeneratedReportItem[] | list of pending report |
+| totalPage | number                 | total page of item     |
+| page      | number                 | current page           |
 
-### Response Example
-  - 成功的回傳
-```json
-{
-  "powerby": "iSunFA v0.1.4+46",
-  "success": true,
-  "code": "200ISF0002",
-  "message": "Get successfully",
-  "payload": [
-    {
-      "id": "1",
-      "name": "Cash Flow Statement-20240420-1",
-      "createdTimestamp": 1713611226,
-      "period": {
-        "startTimestamp": 1683043200,
-        "endTimestamp": 1704067200
-      },
-      "type": "financial",
-      "reportType": "cash_flow_statement",
-      "paused": false,
-      "remainingSeconds": 10
-    },
-    {
-      "id": "2",
-      "name": "Cash Flow Statement-20240505-1",
-      "createdTimestamp": 1714897574,
-      "period": {
-        "startTimestamp": 1695609600,
-        "endTimestamp": 1698106883
-      },
-      "type": "financial",
-      "reportType": "cash_flow_statement",
-      "paused": true,
-      "remainingSeconds": 250
-    },
-    {
-      "id": "3",
-      "name": "Comprehensive Income Statement-20240412-1",
-      "createdTimestamp": 1712863312,
-      "period": {
-        "startTimestamp": 1685721600,
-        "endTimestamp": 1704076800
-      },
-      "type": "financial",
-      "reportType": "comprehensive_income_statement",
-      "paused": false,
-      "remainingSeconds": 1615
-    },
-    {
-      "id": "4",
-      "name": "Balance Sheet-20240423-1",
-      "createdTimestamp": 1713846643,
-      "period": {
-        "startTimestamp": 1693113600,
-        "endTimestamp": 1704096000
-      },
-      "type": "financial",
-      "reportType": "balance_sheet",
-      "paused": false,
-      "remainingSeconds": 3680
-    },
-    {
-      "id": "5",
-      "name": "Balance Sheet-20240501-1",
-      "createdTimestamp": 1714508675,
-      "period": {
-        "startTimestamp": 1698374400,
-        "endTimestamp": 1714022400
-      },
-      "type": "financial",
-      "reportType": "balance_sheet",
-      "paused": false,
-      "remainingSeconds": 30
-    }
-  ]
+#### IPendingReportItem
+
+| name                   | type                                                                                         | description                                                                |
+| ---------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| id                     | string                                                                                       | id of report                                                               |
+| name                   | string                                                                                       | name of report                                                             |
+| createdTimestamp       | number                                                                                       | timestamp of report created                                                |
+| period                 | { startTimestamp: number (means: "from"), endTimestamp: number (means: "to")}                | period of report                                                           |
+| type                   | ReportType (financial, analysis)                                                             | type of report                                                             |
+| reportType             | FinancialReportTypesKey (balance_sheet, comprehensive_income_statement, cash_flow_statement) | report type of report                                                      |
+| project                | { id: string, name: string, code: string }                                                   | id is id of project, name is name of project, code is also name of project |
+| reportLinkId           | string                                                                                       | report link id                                                             |
+| downloadLink           | string                                                                                       | download link url                                                          |
+| blockchainExplorerLink | string                                                                                       | blockchain explorer link url                                               |
+| evidenceId             | string                                                                                       | evidence id of report                                                      |
+
+```ts
+export interface IBasicReportItem {
+  id: string;
+  name: string;
+  createdTimestamp: number;
+  period: {
+    startTimestamp: number;
+    endTimestamp: number;
+  };
+  type: ReportType;
+  reportType: FinancialReportTypesKey;
+}
+
+export interface IGeneratedReportItem extends IBasicReportItem {
+  project: {
+    id: string;
+    name: string;
+    code: string;
+  } | null;
+  reportLinkId: string;
+  downloadLink: string;
+  blockchainExplorerLink: string;
+  evidenceId: string;
 }
 ```
-  - 失敗的回傳
 
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": false,
-        "code":  "405",
-        "message": "Method not allowed",
-        "payload": {}
-    }
-    ```
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+51",
+  "success": true,
+  "code": "201ISF0000",
+  "message": "Created successfully",
+  "payload": {
+    "data": [
+      {
+        "id": "10000008",
+        "name": "1_Statement of Cash Flows_tw_19750522",
+        "createdTimestamp": 1721279742,
+        "period": {
+          "startTimestamp": 0,
+          "endTimestamp": 170000000
+        },
+        "type": "cashFlowStatement",
+        "reportType": "cash_flow_statement",
+        "project": null,
+        "reportLinkId": "",
+        "downloadLink": "",
+        "blockchainExplorerLink": "",
+        "evidenceId": ""
+      },
+      {
+        "id": "10000007",
+        "name": "1_Statement of Comprehensive Income_tw_19750522",
+        "createdTimestamp": 1721279682,
+        "period": {
+          "startTimestamp": 0,
+          "endTimestamp": 170000000
+        },
+        "type": "incomeStatement",
+        "reportType": "comprehensive_income_statement",
+        "project": null,
+        "reportLinkId": "",
+        "downloadLink": "",
+        "blockchainExplorerLink": "",
+        "evidenceId": ""
+      },
+      {
+        "id": "10000006",
+        "name": "1_Statement of Financial Position_tw_19750522",
+        "createdTimestamp": 1721279656,
+        "period": {
+          "startTimestamp": 0,
+          "endTimestamp": 170000000
+        },
+        "type": "balanceSheet",
+        "reportType": "balance_sheet",
+        "project": null,
+        "reportLinkId": "",
+        "downloadLink": "",
+        "blockchainExplorerLink": "",
+        "evidenceId": ""
+      },
+      {
+        "id": "8888880",
+        "name": "Balance Sheet-20240429-1",
+        "createdTimestamp": 1714331987,
+        "period": {
+          "startTimestamp": 1715270400,
+          "endTimestamp": 1717862400
+        },
+        "type": "balance_sheet",
+        "project": {
+          "id": "9999993",
+          "name": "iSunOne",
+          "code": "iSunOne"
+        },
+        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
+        "downloadLink": "https: //BFample.com/download/report.pdf",
+        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
+        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
+      },
+      {
+        "id": "8888878",
+        "name": "Balance Sheet-20240427-1",
+        "createdTimestamp": 1714220640,
+        "period": {
+          "startTimestamp": 1715443200,
+          "endTimestamp": 1718035200
+        },
+        "type": "balance_sheet",
+        "project": {
+          "id": "9999992",
+          "name": "BAIFA",
+          "code": "BAIFA"
+        },
+        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+        "downloadLink": "https: //BFample.com/download/report.pdf",
+        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+      },
+      {
+        "id": "8888876",
+        "name": "Cash Flow Balance Sheet-20240423-1-20240420-1",
+        "createdTimestamp": 1713815673,
+        "period": {
+          "startTimestamp": 1715616000,
+          "endTimestamp": 1718208000
+        },
+        "type": "balance_sheet",
+        "project": null,
+        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+        "downloadLink": "https: //BFample.com/download/report.pdf",
+        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+      },
+      {
+        "id": "8888879",
+        "name": "Comprehensive Income Statement-20240422-1",
+        "createdTimestamp": 1713755682,
+        "period": {
+          "startTimestamp": 1715356800,
+          "endTimestamp": 1717948800
+        },
+        "type": "comprehensive_income_statement",
+        "project": null,
+        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000011111111111111111111111117",
+        "downloadLink": "https: //BFample.com/download/report.pdf",
+        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
+      },
+      {
+        "id": "8888877",
+        "name": "Cash Flow Statement-20240420-1",
+        "createdTimestamp": 1713543101,
+        "period": {
+          "startTimestamp": 1715529600,
+          "endTimestamp": 1718121600
+        },
+        "type": "cash_flow_statement",
+        "project": {
+          "id": "9999991",
+          "name": "iSunFA",
+          "code": "iSunFA"
+        },
+        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+        "downloadLink": "https: //BFample.com/download/report.pdf",
+        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
+        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
+      }
+    ],
+    "page": 1,
+    "totalPages": 1
+  }
+}
+```
+
+- Error response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+51",
+  "success": true,
+  "code": "201ISF0000",
+  "message": "Created successfully",
+  "payload": null
+}
+```
+
 
 # getLaborCostChart
 - description: This API provides the functionality to get data about labor cost chart.
