@@ -102,16 +102,18 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - (待實作)[R021001](#getAnalysisReportJsonStatus) - `GET /company/:companyId/report_analysis/:reportId/status`
 - (待實作)[R021002](#getAnalysisReportJsonResult) - `GET /company/:companyId/report_analysis/:reportId`
 
-- [R030001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
-- [R030002](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
-- [R031001](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
-- [R031002](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
-- [R031003](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
+- [R030001](#getReportPending) - `GET /company/:companyId/report_pending`
 
-- [R040001](#getReportGenerated) - `GET /company/:companyId/report_generated` - `ISFMK00066`
-- [R050001](#getReportPending) - `GET /company/:companyId/report_pending` - `ISFMK00066`
+- [R040001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
+- [R040002](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
+- [R041001](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
+- [R041002](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
+- [R041003](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
 
-- [R060001](#getReportById) - `GET /company/:companyId/report/:reportId` - `ISFMK00022`
+- [R050001](#getReportGenerated) - `GET /company/:companyId/report_generated` - `ISFMK00066`
+- [R060001](#getReportPending) - `GET /company/:companyId/report_pending` - `ISFMK00066`
+
+- [R070001](#getReportById) - `GET /company/:companyId/report/:reportId` - `ISFMK00022`
 
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
@@ -9652,6 +9654,185 @@ GET /company/1/invoice/1/image
 # createAnalysisReportJson
 # getAnalysisReportJsonStatus
 # getAnalysisReportJsonResult
+
+# getReportPending
+
+- description: get all pending report of company, it will return all pending report of company,
+  including financial report and analysis report
+
+## Request
+
+### Request URL
+
+```
+GET /company/:companyId/report_pending
+```
+
+### Query
+
+```
+const { targetPage, pageSize, sortBy, sortOrder, startDateInSecond, endDateInSecond, searchQuery } = req.query;
+```
+
+| name              | type                                                        | description                                                                    | require | default                 |
+| ----------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------ | ------- | ----------------------- |
+| targetPage        | numeric                                                     | which page of date you want to check                                           | false   | 1                       |
+| pageSize          | numeric                                                     | how many items a page need to return                                           | false   | 10                      |
+| sortBy            | 'createdAt' \| 'name' \| 'type' \| 'reportType' \| 'status' | which category to be sort by                                                   | false   | "createdAt"             |
+| sortOrder         | 'desc' \| 'asc                                              | is "sortBy" need to be ascent or descent                                       | false   | "desc"                  |
+| startDateInSecond | numeric (timestamp in second)                               | items "from" after this date will be selected (Balance sheet won't check this) | false   | 0                       |
+| endDateInSecond   | numeric (timestamp in second)                               | items "to" before this date will be selected                                   | false   | Number.MAX_SAFE_INTEGER |
+| searchQuery       | string                                                      | keyword use to search name, type, report type                                  | false   | undefined               |
+
+```
+GET /company/:companyId/report_pending?targetPage=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDateInSecond=0&endDateInSecond=1717948800&searchQuery=balance sheet
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                        | description                  |
+| ------- | --------------------------- | ---------------------------- |
+| powerby | string                      | ISunFa api 1.0.0             |
+| success | boolean                     | true or false                |
+| code    | string                      | response code                |
+| message | string                      | description of response data |
+| payload | IPaginatedPendingReportItem | response data                |
+
+#### IPaginatedPendingReportItem
+
+| name      | type                 | description            |
+| --------- | -------------------- | ---------------------- |
+| data      | IPendingReportItem[] | list of pending report |
+| totalPage | number               | total page of item     |
+| page      | number               | current page           |
+
+#### IPendingReportItem
+
+| name             | type                                                                                         | description                 |
+| ---------------- | -------------------------------------------------------------------------------------------- | --------------------------- |
+| id               | string                                                                                       | id of report                |
+| name             | string                                                                                       | name of report              |
+| createdTimestamp | number                                                                                       | timestamp of report created |
+| period           | { startTimestamp: number (means: "from"), endTimestamp: number (means: "to")}                | period of report            |
+| type             | ReportType (financial, analysis)                                                             | type of report              |
+| reportType       | FinancialReportTypesKey (balance_sheet, comprehensive_income_statement, cash_flow_statement) | report type of report       |
+| paused           | boolean                                                                                      | is report paused            |
+| remainingSeconds | number                                                                                       | remaining seconds of report |
+
+```ts
+export interface IBasicReportItem {
+  id: string;
+  name: string;
+  createdTimestamp: number;
+  period: {
+    startTimestamp: number;
+    endTimestamp: number;
+  };
+  type: ReportType;
+  reportType: FinancialReportTypesKey;
+}
+
+export interface IPendingReportItem extends IBasicReportItem {
+  paused: boolean;
+  remainingSeconds: number;
+}
+  balance_sheet = 'balance_sheet',
+  comprehensive_income_statement = 'comprehensive_income_statement',
+  cash_flow_statement = 'cash_flow_statement',
+```
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+51",
+  "success": true,
+  "code": "201ISF0000",
+  "message": "Created successfully",
+  "payload": {
+    "data": [
+      {
+        "id": "8888872",
+        "name": "Cash Flow Statement-20240505-1",
+        "createdTimestamp": 1714897574,
+        "period": {
+          "startTimestamp": 1695609600,
+          "endTimestamp": 1698106883
+        },
+        "type": "cash_flow_statement",
+        "remainingSeconds": 250,
+        "paused": true
+      },
+      {
+        "id": "8888875",
+        "name": "Balance Sheet-20240501-1",
+        "createdTimestamp": 1714508675,
+        "period": {
+          "startTimestamp": 1698374400,
+          "endTimestamp": 1714022400
+        },
+        "type": "balance_sheet",
+        "remainingSeconds": 30,
+        "paused": false
+      },
+      {
+        "id": "8888874",
+        "name": "Balance Sheet-20240423-1",
+        "createdTimestamp": 1713846643,
+        "period": {
+          "startTimestamp": 1693113600,
+          "endTimestamp": 1704096000
+        },
+        "type": "balance_sheet",
+        "remainingSeconds": 3680,
+        "paused": false
+      },
+      {
+        "id": "8888871",
+        "name": "Cash Flow Statement-20240420-1",
+        "createdTimestamp": 1713611226,
+        "period": {
+          "startTimestamp": 1683043200,
+          "endTimestamp": 1704067200
+        },
+        "type": "cash_flow_statement",
+        "remainingSeconds": 10,
+        "paused": false
+      },
+      {
+        "id": "8888873",
+        "name": "Comprehensive Income Statement-20240412-1",
+        "createdTimestamp": 1712863312,
+        "period": {
+          "startTimestamp": 1685721600,
+          "endTimestamp": 1704076800
+        },
+        "type": "comprehensive_income_statement",
+        "remainingSeconds": 1615,
+        "paused": false
+      }
+    ],
+    "page": 1,
+    "totalPages": 1
+  }
+}
+```
+
+- Error response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+51",
+  "success": true,
+  "code": "201ISF0000",
+  "message": "Created successfully",
+  "payload": null
+}
+```
 
 # getProfitComparison
 - description: This API provides the functionality to query income, expenses of each project within the designed period.
