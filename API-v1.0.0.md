@@ -1603,9 +1603,9 @@ GET /company/1
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | Company | response data                |
+| payload | CompanyDetail | response data                |
 
-#### Company
+#### CompanyDetail
 
 | name      | type   | description                     |
 | --------- | ------ | ------------------------------- |
@@ -1616,6 +1616,7 @@ GET /company/1
 | startDate | number | start date of the company       |
 | createAt  | number | create timestamp of the company |
 | updateAt  | number | update timestamp of the company |
+| ownerId   | number | owner of the company's id       |
 
 ### Response Example
 - 成功的回傳
