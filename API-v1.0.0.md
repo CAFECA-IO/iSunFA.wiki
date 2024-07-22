@@ -8902,8 +8902,17 @@ GET /company/1/journal?isUploaded=true&page=1&pageSize=10&eventType=expense&sort
 | success | boolean                            | true or false                         |
 | code    | string                             | response code                         |
 | message | string                             | description the status of the request |
-| payload | IPaginatedData<IJournalListItem[]> | all journal data                      |
+| payload | {
+    [key: string]: IPaginatedData<IJournalListItem[]>;
+  } | both uploaded and upcoming journal data                      |
 
+### JOURNAL_EVENT
+```
+JOURNAL_EVENT {
+  UPLOADED = 'JOURNAL.UPLOADED',
+  UPCOMING = 'JOURNAL.UPCOMING',
+}
+```
 ### IPaginatedData
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
@@ -8946,47 +8955,74 @@ GET /company/1/journal?isUploaded=true&page=1&pageSize=10&eventType=expense&sort
 
 ```json
 {
-  "powerby": "iSunFA v0.1.2+50",
-  "success": true,
-  "code": "200",
-  "message": "List journal successfully",
-  "payload": {
-    "data": [
-      {
-        "id": 1,
-        "date": 1630000000,
-        "type": "expense",
-        "particulars": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
-        "fromTo": "Equipment",
-        "account": [
-          {
-            "id": 1,
-            "debit": true,
-            "account": "購買軟體",
-            "amount": 10450
-          },
-          {
-            "id": 2,
-            "debit": false,
-            "account": "銀行存款",
-            "amount": 10450
-          }
-        ],
-        "projectName": "BAIFA",
-        "projectImageId": "1",
-        "voucherId": 1,
-        "voucherNo": "1"
-      }
-    ],
-    "page": 1,
-    "totalPages": 1,
-    "totalCount": 1,
-    "pageSize": 10,
-    "hasNextPage": false,
-    "hasPreviousPage": false,
-    "sortOrder": "desc",
-    "sortBy": "createdAt"
-  }
+    "powerby": "iSunFA v0.1.8+51",
+    "success": true,
+    "code": "200ISF0001",
+    "message": "List successfully",
+    "payload": {
+        "JOURNAL.UPLOADED": {
+            "data": [],
+            "page": 1,
+            "totalPages": 0,
+            "totalCount": 0,
+            "pageSize": 10,
+            "hasNextPage": false,
+            "hasPreviousPage": false,
+            "sort": [
+                {
+                    "sortBy": "createdAt",
+                    "sortOrder": "desc"
+                },
+                {
+                    "sortBy": "JOURNAL.UPLOADED",
+                    "sortOrder": ""
+                }
+            ]
+        },
+        "JOURNAL.UPCOMING": {
+            "data": [
+                {
+                    "id": 10000003,
+                    "date": 1721635633,
+                    "type": "payment",
+                    "particulars": "小熱拿鐵 x1, 合計 1項, $35",
+                    "fromTo": "全家便利商店股份有限公司",
+                    "account": [
+                        {
+                            "id": 10000018,
+                            "debit": false,
+                            "account": "在途現金",
+                            "amount": 35
+                        },
+                        {
+                            "id": 10000019,
+                            "debit": true,
+                            "account": "庫存現金",
+                            "amount": 35
+                        }
+                    ],
+                    "voucherId": 10000001,
+                    "voucherNo": "20240722001"
+                }
+            ],
+            "page": 1,
+            "totalPages": 1,
+            "totalCount": 1,
+            "pageSize": 10,
+            "hasNextPage": false,
+            "hasPreviousPage": false,
+            "sort": [
+                {
+                    "sortBy": "createdAt",
+                    "sortOrder": "desc"
+                },
+                {
+                    "sortBy": "JOURNAL.UPCOMING",
+                    "sortOrder": ""
+                }
+            ]
+        }
+    }
 }
 ```
 
