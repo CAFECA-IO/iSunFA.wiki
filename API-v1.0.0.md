@@ -22,7 +22,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A060002](#getAdminById) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, ``ISFMK00063`
 - [A060003](#updateAdminById) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
 - [A060004](#deleteAdminById) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
-- [A060005](#transferOwner) - `PUT /company/:companyId/admin/:adminId/transfer_owner` - `ISFMK0069`
+- [A060005](#transferOwner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
 - [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
 - [C010002](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
 - [C011001](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
@@ -11609,7 +11609,7 @@ const body = {
 ### Request url
 
 ```typescript
-PUT `/company/:companyId/admin/:adminId/transfer_owner`
+PUT `/company/:companyId/transfer_owner`
 ```
 
 ### Request Body
@@ -11622,7 +11622,7 @@ PUT `/company/:companyId/admin/:adminId/transfer_owner`
 ### Request Example
 
 ```typescript
-PUT /company/1/admin/1/transfer_owner
+PUT /company/1/transfer_owner
 const body = {
     "userId": 1
 }
