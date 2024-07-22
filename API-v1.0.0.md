@@ -120,7 +120,18 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S011001](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
 - [S011002](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
 - [S012001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`
-- [S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `
+
+- [S020001](#getAllSalaryRecords) - `GET /company/:companyId/salary` - `ISFMK00067` 
+- [S020002](#createSalaryRecords) - `POST /company/:companyId/salary` - `ISFMK00067` 
+- [S020003](#updateSalaryRecords) - `PUT /company/:companyId/salary` - `ISFMK00067` 
+- [S020004](#getASalaryRecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- [S020005](#updateASalaryRecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- [S021001](#createASalaryVoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊` 
+- [S022001](#getAllSalaryVoucherFolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
+- [S022002](#getASalaryVoucherFolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
+- [S022003](#updateASalaryVoucherFolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
+
+- ~[S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `~
 - ~[S021001](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `~
 - [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 `
 - [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 `
@@ -11994,3 +12005,1065 @@ GET `/challenge`
   "message": "Invalid input parameter",
   "payload": ""
 }
+
+# getAllSalaryRecords
+- description: This API provides the functionality to get all salary records.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/salary`
+```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+
+
+### Request Example
+```typescript
+GET `/company/1/salary`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                                   | description                  |
+| ------- | -------------------------------------- | ---------------------------- |
+| powerby | string                                 | iSunFA v0.1.2+50             |
+| success | boolean                                | true or false                |
+| code    | string                                 | response code                |
+| message | string                                 | description of response data |
+| payload | ISalaryRecord[] \| ISalaryRecord \| {} | response data                |
+
+### ISalaryRecord
+| name               | type    | description                                        |
+| ------------------ | ------- | -------------------------------------------------- |
+| id                 | number  | unique number of the salary record                 |
+| employeeId         | number  | unique number of the employee                      |
+| employeeName       | string  | employee name                                      |
+| employeeDepartment | string  | employee department                                |
+| salary             | number  | employee salary                                    |
+| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)        |
+| bonus              | number  | employee bonus                                     |
+| description        | string  | description of the salary record                   |
+| startDate          | number  | start duration of the salary record                |
+| endDate            | number  | end duration of the salary record                  |
+| workingHour        | number  | working hours in the duration of the salary record |
+| confirmed          | boolean | if the salary record is confirmed                  |
+| createdAt          | number  | creation timestamp of the salary record            |
+| updatedAt          | number  | update timestamp of the salary record              |
+
+
+### Response Example
+- 成功的回傳
+```json
+  {
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "200ISF0001",
+    "message": "List successfully",
+    "payload": [
+        {
+            "id": 10000000,
+            "employeeId": 10000000,
+            "employeeName": "aook",
+            "employeeDepartment": "Engineering",
+            "salary": 6000,
+            "insurancePayment": 250,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": false,
+            "createdAt": 1721115051,
+            "updatedAt": 1721115051
+        },
+        {
+            "id": 10000001,
+            "employeeId": 10000001,
+            "employeeName": "book",
+            "employeeDepartment": "Engineering",
+            "salary": 5000,
+            "insurancePayment": 200,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": false,
+            "createdAt": 1721115051,
+            "updatedAt": 1721115051
+        },
+        {
+            "id": 10000002,
+            "employeeId": 10000002,
+            "employeeName": "cook",
+            "employeeDepartment": "Engineering",
+            "salary": 4000,
+            "insurancePayment": 150,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": false,
+            "createdAt": 1721115051,
+            "updatedAt": 1721115051
+        }
+    ]
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
+# createSalaryRecords
+- description: This API provides the functionality to post many salary records.
+## Request
+### Request url
+```typescript
+POST `/company/:companyId/salary`
+```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+
+### Body
+| name           | type     | description                                        |
+| -------------- | -------- | -------------------------------------------------- |
+| type           | string   | type of the salary record("Salary" / "Bonus")      |
+| frequency      | string   | frequency of the payment("Month" / "Year" / "Day") |
+| startDate      | number   | start timestamp of the salary record period        |
+| endDate        | number   | end timestamp of the salary record period          |
+| employeeIdList | number[] | list of employee IDs                               |
+| description    | string   | description of salary records                      |
+
+### Request Example
+```typescript
+POST `/company/1/salary`
+```
+
+- Body
+```json
+{
+    "type": "Salary",
+    "frequency": "Month",
+    "startDate": 1717527265,
+    "endDate": 1720119265,
+    "employeeIdList": [10000000, 10000001, 10000002],
+    "description": "June Salary"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                                   | description                  |
+| ------- | -------------------------------------- | ---------------------------- |
+| powerby | string                                 | iSunFA v0.1.2+50             |
+| success | boolean                                | true or false                |
+| code    | string                                 | response code                |
+| message | string                                 | description of response data |
+| payload | ISalaryRecord[] \| ISalaryRecord \| {} | response data                |
+
+### ISalaryRecord
+| name               | type    | description                                        |
+| ------------------ | ------- | -------------------------------------------------- |
+| id                 | number  | unique number of the salary record                 |
+| employeeId         | number  | unique number of the employee                      |
+| employeeName       | string  | employee name                                      |
+| employeeDepartment | string  | employee department                                |
+| salary             | number  | employee salary                                    |
+| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)        |
+| bonus              | number  | employee bonus                                     |
+| description        | string  | description of the salary record                   |
+| startDate          | number  | start duration of the salary record                |
+| endDate            | number  | end duration of the salary record                  |
+| workingHour        | number  | working hours in the duration of the salary record |
+| confirmed          | boolean | if the salary record is confirmed                  |
+| createdAt          | number  | creation timestamp of the salary record            |
+| updatedAt          | number  | update timestamp of the salary record              |
+
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": [
+        {
+            "id": 10000003,
+            "employeeId": 10000000,
+            "employeeName": "aook",
+            "employeeDepartment": "Engineering",
+            "salary": 200000,
+            "insurancePayment": 1000,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": false,
+            "createdAt": 1721635489,
+            "updatedAt": 1721635489
+        },
+        {
+            "id": 10000004,
+            "employeeId": 10000001,
+            "employeeName": "book",
+            "employeeDepartment": "Engineering",
+            "salary": 5000,
+            "insurancePayment": 200,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": false,
+            "createdAt": 1721635489,
+            "updatedAt": 1721635489
+        },
+        {
+            "id": 10000005,
+            "employeeId": 10000002,
+            "employeeName": "cook",
+            "employeeDepartment": "Engineering",
+            "salary": 4000,
+            "insurancePayment": 150,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": false,
+            "createdAt": 1721635489,
+            "updatedAt": 1721635489
+        }
+    ]
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
+# updateSalaryRecords
+- description: This API provides the functionality to update unconfirmed salary records.
+## Request
+### Request url
+```typescript
+PUT `/company/:companyId/salary`
+```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+
+
+### Request Example
+```typescript
+PUT `/company/1/salary`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                                   | description                  |
+| ------- | -------------------------------------- | ---------------------------- |
+| powerby | string                                 | iSunFA v0.1.2+50             |
+| success | boolean                                | true or false                |
+| code    | string                                 | response code                |
+| message | string                                 | description of response data |
+| payload | ISalaryRecord[] \| ISalaryRecord \| {} | response data                |
+
+### ISalaryRecord
+| name               | type    | description                                        |
+| ------------------ | ------- | -------------------------------------------------- |
+| id                 | number  | unique number of the salary record                 |
+| employeeId         | number  | unique number of the employee                      |
+| employeeName       | string  | employee name                                      |
+| employeeDepartment | string  | employee department                                |
+| salary             | number  | employee salary                                    |
+| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)        |
+| bonus              | number  | employee bonus                                     |
+| description        | string  | description of the salary record                   |
+| startDate          | number  | start duration of the salary record                |
+| endDate            | number  | end duration of the salary record                  |
+| workingHour        | number  | working hours in the duration of the salary record |
+| confirmed          | boolean | if the salary record is confirmed                  |
+| createdAt          | number  | creation timestamp of the salary record            |
+| updatedAt          | number  | update timestamp of the salary record              |
+
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": [
+        {
+            "id": 10000000,
+            "employeeId": 10000000,
+            "employeeName": "aook",
+            "employeeDepartment": "Engineering",
+            "salary": 6000,
+            "insurancePayment": 250,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": true,
+            "createdAt": 1721115051,
+            "updatedAt": 1721635854
+        },
+        {
+            "id": 10000001,
+            "employeeId": 10000001,
+            "employeeName": "book",
+            "employeeDepartment": "Engineering",
+            "salary": 5000,
+            "insurancePayment": 200,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": true,
+            "createdAt": 1721115051,
+            "updatedAt": 1721635854
+        },
+        {
+            "id": 10000002,
+            "employeeId": 10000002,
+            "employeeName": "cook",
+            "employeeDepartment": "Engineering",
+            "salary": 4000,
+            "insurancePayment": 150,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": true,
+            "createdAt": 1721115051,
+            "updatedAt": 1721635854
+        },
+        {
+            "id": 10000003,
+            "employeeId": 10000000,
+            "employeeName": "aook",
+            "employeeDepartment": "Engineering",
+            "salary": 200000,
+            "insurancePayment": 1000,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": true,
+            "createdAt": 1721635489,
+            "updatedAt": 1721635854
+        },
+        {
+            "id": 10000004,
+            "employeeId": 10000001,
+            "employeeName": "book",
+            "employeeDepartment": "Engineering",
+            "salary": 5000,
+            "insurancePayment": 200,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": true,
+            "createdAt": 1721635489,
+            "updatedAt": 1721635854
+        },
+        {
+            "id": 10000005,
+            "employeeId": 10000002,
+            "employeeName": "cook",
+            "employeeDepartment": "Engineering",
+            "salary": 4000,
+            "insurancePayment": 150,
+            "bonus": 0,
+            "description": "June Salary",
+            "startDate": 1717527265,
+            "endDate": 1720119265,
+            "workingHour": 184,
+            "confirmed": true,
+            "createdAt": 1721635489,
+            "updatedAt": 1721635854
+        }
+    ]
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
+# getASalaryRecord
+- description: This API provides the functionality to get a salary record.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/salary/:salaryId`
+```
+### Query
+| name      | type   | description                      | required | default |
+| --------- | ------ | -------------------------------- | -------- | ------- |
+| companyId | number | specific id of the company       | yes      | -       |
+| salaryId  | number | specific id of the salary record | yes      | -       |
+
+
+### Request Example
+```typescript
+GET `/company/1/salary/1`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                            | description                  |
+| ------- | ------------------------------- | ---------------------------- |
+| powerby | string                          | iSunFA v0.1.2+50             |
+| success | boolean                         | true or false                |
+| code    | string                          | response code                |
+| message | string                          | description of response data |
+| payload | ISalaryRecordWithProjects \| {} | response data                |
+
+### ISalaryRecordWithProjects
+| name               | type                           | description                                        |
+| ------------------ | ------------------------------ | -------------------------------------------------- |
+| id                 | number                         | unique number of the salary record                 |
+| employeeId         | number                         | unique number of the employee                      |
+| employeeName       | string                         | employee name                                      |
+| employeeDepartment | string                         | employee department                                |
+| salary             | number                         | employee salary                                    |
+| insurancePayment   | number                         | insurance paid by the company(健保+勞保+勞退)      |
+| bonus              | number                         | employee bonus                                     |
+| description        | string                         | description of the salary record                   |
+| startDate          | number                         | start duration of the salary record                |
+| endDate            | number                         | end duration of the salary record                  |
+| workingHour        | number                         | working hours in the duration of the salary record |
+| confirmed          | boolean                        | if the salary record is confirmed                  |
+| createdAt          | number                         | creation timestamp of the salary record            |
+| updatedAt          | number                         | update timestamp of the salary record              |
+| projects           | { id: number; name: string }[] | involved projects of the salary record             |
+
+### Response Example
+- 成功的回傳
+```json
+{
+  "powerby": "iSunFA v0.1.8+52",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": {
+    "id": 10000003,
+    "employeeId": 10000000,
+    "employeeName": "aook",
+    "employeeDepartment": "Engineering",
+    "salary": 200000,
+    "insurancePayment": 1000,
+    "bonus": 0,
+    "description": "June Salary",
+    "startDate": 1717527265,
+    "endDate": 1720119265,
+    "workingHour": 184,
+    "confirmed": true,
+    "createdAt": 1721635489,
+    "updatedAt": 1721635854,
+    "projects": [
+      {
+        "id": 9999991,
+        "name": "iSunFA"
+      }
+    ]
+  }
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
+# updateASalaryRecord
+- description: This API provides the functionality to update a salary record.
+## Request
+### Request url
+```typescript
+PUT `/company/:companyId/salary/:salaryId`
+```
+### Query
+| name      | type   | description                      | required | default |
+| --------- | ------ | -------------------------------- | -------- | ------- |
+| companyId | number | specific id of the company       | yes      | -       |
+| salaryId  | number | specific id of the salary record | yes      | -       |
+
+### Body
+| name             | type                           | description                            |
+| ---------------- | ------------------------------ | -------------------------------------- |
+| department       | string                         | department of the employee             |
+| name             | string                         | name of the employee                   |
+| salary           | number                         | salary of the employee                 |
+| bonus            | number                         | bonus of the employee                  |
+| insurancePayment | number                         | insurance paid by the company(健保+勞保+勞退)    |
+| description      | string                         | description of the salary record              |
+| projects         | { id: number; name: string; hours: number }[] | involved projects info of the salary record |
+| startDate          | number                         | start duration of the salary record                |
+| endDate            | number                         | end duration of the salary record                  |
+| workingHours        | number                         | working hours in the duration of the salary record |
+
+
+### Request Example
+```typescript
+PUT `/company/1/salary/1`
+```
+
+- Body
+```json
+{
+    "name": "book",
+    "department": "Engineering",
+    "salary": 5000,
+    "insurancePayment": 200,
+    "bonus": 0,
+    "description": "June Salary",
+    "startDate": 1717527265,
+    "endDate": 1720119265,
+    "workingHours": 184,
+    "projects": [
+      {
+        "id": 9999991,
+        "name": "iSunFA",
+        "hours": 80
+      },
+      {
+        "id": 9999992,
+        "name": "BAIFA",
+        "hours": 70
+      }
+    ]
+  }
+
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                                    | description                  |
+| ------- | --------------------------------------- | ---------------------------- |
+| powerby | string                                  | iSunFA v0.1.2+50             |
+| success | boolean                                 | true or false                |
+| code    | string                                  | response code                |
+| message | string                                  | description of response data |
+| payload | ISalaryRecordWithProjectsAndHours \| {} | response data                |
+
+### ISalaryRecordWithProjectsAndHours
+| name               | type                           | description                                        |
+| ------------------ | ------------------------------ | -------------------------------------------------- |
+| id                 | number                         | unique number of the salary record                 |
+| employeeId         | number                         | unique number of the employee                      |
+| employeeName       | string                         | employee name                                      |
+| employeeDepartment | string                         | employee department                                |
+| salary             | number                         | employee salary                                    |
+| insurancePayment   | number                         | insurance paid by the company(健保+勞保+勞退)      |
+| bonus              | number                         | employee bonus                                     |
+| description        | string                         | description of the salary record                   |
+| startDate          | number                         | start duration of the salary record                |
+| endDate            | number                         | end duration of the salary record                  |
+| workingHour        | number                         | working hours in the duration of the salary record |
+| confirmed          | boolean                        | if the salary record is confirmed                  |
+| createdAt          | number                         | creation timestamp of the salary record            |
+| updatedAt          | number                         | update timestamp of the salary record              |
+| projects           | { id: number; name: string; hours: number }[] | involved projects of the salary record             |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": 10000004,
+        "employeeId": 10000001,
+        "employeeName": "book",
+        "employeeDepartment": "Engineering",
+        "salary": 5000,
+        "insurancePayment": 200,
+        "bonus": 0,
+        "description": "June Salary",
+        "startDate": 1717527265,
+        "endDate": 1720119265,
+        "workingHour": 184,
+        "confirmed": true,
+        "createdAt": 1721635489,
+        "updatedAt": 1721637905,
+        "projects": [
+            {
+                "id": 9999991,
+                "name": "iSunFA",
+                "hours": 80
+            },
+            {
+                "id": 9999992,
+                "name": "BAIFA",
+                "hours": 70
+            }
+        ]
+    }
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
+
+# createASalaryVoucher
+- description: This API provides the functionality to post a voucher for salary records.
+## Request
+### Request url
+```typescript
+POST `/company/:companyId/salary/voucher`
+```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+
+### Body
+| name                 | type     | description                      |
+| -------------------- | -------- | -------------------------------- |
+| salaryRecordsIdsList | number[] | array of IDs of salary records   |
+| voucherType          | string   | voucher type("Salary" / "Bonus") |
+
+
+### Request Example
+```typescript
+POST `/company/1/salary/voucher`
+```
+
+- Body
+```json
+{
+    "salaryRecordsIdsList": [10000000,10000001,10000002],
+    "voucherType": "Salary"    
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type          | description                  |
+| ------- | ------------- | ---------------------------- |
+| powerby | string        | iSunFA v0.1.2+50             |
+| success | boolean       | true or false                |
+| code    | string        | response code                |
+| message | string        | description of response data |
+| payload | voucherFolder \| {} | response data                |
+
+### voucherFolder
+| name      | type   | description                      |
+| --------- | ------ | -------------------------------- |
+| id        | number | unique number of the folder      |
+| name      | string | folder name                      |
+| createdAt | number | creation timestamp of the folder |
+| updatedAt | number | update timestamp of the folder   |
+| companyId | number | unique number of the company     |
+
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": {
+        "id": 10000001,
+        "name": "Salary Voucher: 20240722001",
+        "createdAt": 1721638861,
+        "updatedAt": 1721638861,
+        "companyId": 10000000
+    }
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
+# getAllSalaryVoucherFolders
+- description: This API provides the functionality to get all salary voucher folders.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/salary/folder`
+```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+
+
+### Request Example
+```typescript
+GET `/company/1/salary/folder`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                                   | description                  |
+| ------- | -------------------------------------- | ---------------------------- |
+| powerby | string                                 | iSunFA v0.1.2+50             |
+| success | boolean                                | true or false                |
+| code    | string                                 | response code                |
+| message | string                                 | description of response data |
+| payload | IFolder[] \| IFolder \| {} | response data                |
+
+### IFolder
+| name      | type   | description                      |
+| --------- | ------ | -------------------------------- |
+| id        | number | unique number of the folder      |
+| name      | string | folder name                      |
+| createdAt | number | creation timestamp of the folder |
+
+
+### Response Example
+- 成功的回傳
+```json
+{
+  "powerby": "iSunFA v0.1.8+52",
+  "success": true,
+  "code": "200ISF0001",
+  "message": "List successfully",
+  "payload": [
+    {
+      "id": 10000000,
+      "name": "薪資傳票六月",
+      "createdAt": 1721115205
+    },
+    {
+      "id": 10000001,
+      "name": "Salary Voucher: 20240722001",
+      "createdAt": 1721638861
+    }
+  ]
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
+# getASalaryVoucherFolder
+- description: This API provides the functionality to get a salary voucher folder with voucher and salary records.
+## Request
+### Request url
+```typescript
+GET `/company/:companyId/salary/folder/:folderId`
+```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+| folderId  | number | specific id of the folder  | yes      | -       |
+
+
+### Request Example
+```typescript
+GET `/company/10000000/salary/folder/10000000`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                 | description                  |
+| ------- | -------------------- | ---------------------------- |
+| powerby | string               | iSunFA v0.1.2+50             |
+| success | boolean              | true or false                |
+| code    | string               | response code                |
+| message | string               | description of response data |
+| payload | IFolderContent \| {} | response data                |
+
+### IFolderContent
+| name             | type             | description                             |
+| ---------------- | ---------------- | --------------------------------------- |
+| id               | number           | unique number of the folder             |
+| name             | string           | folder name                             |
+| createdAt        | number           | creation timestamp of the folder        |
+| voucher          | IJournalListItem | the voucher info                        |
+| salaryRecordList | ISalaryRecord[]  | array of salary records for the voucher |
+
+### IJournalListItem
+| name        | type                                                              | description                                                                                                                       |
+| ----------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| id          | number                                                            | unique id of the voucher                                                                                                          |
+| date        | number                                                            | creation timestamp of the voucher                                                                                                 |
+| type        | string                                                            | type of the voucher("Payment")                                                                                                    |
+| particulars | string                                                            | details of the voucher("Salary Bookkeeping")                                                                                      |
+| fromTo      | string                                                            | source or destination of the voucher("Employees")                                                                                 |
+| account     | { id: number; debit: boolean; account: string; amount: number }[] | list of account details(id: accounting account code, debit: if it's a debit accounting account, account: accounting account name) |
+| voucherId   | number                                                            | unique id of the voucher                                                                                                          |
+| voucherNo   | string                                                            | number of the voucher                                                                                                             |
+
+### ISalaryRecord
+| name               | type    | description                                        |
+| ------------------ | ------- | -------------------------------------------------- |
+| id                 | number  | unique number of the salary record                 |
+| employeeId         | number  | unique number of the employee                      |
+| employeeName       | string  | employee name                                      |
+| employeeDepartment | string  | employee department                                |
+| salary             | number  | employee salary                                    |
+| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)        |
+| bonus              | number  | employee bonus                                     |
+| description        | string  | description of the salary record                   |
+| startDate          | number  | start duration of the salary record                |
+| endDate            | number  | end duration of the salary record                  |
+| workingHour        | number  | working hours in the duration of the salary record |
+| confirmed          | boolean | if the salary record is confirmed                  |
+| createdAt          | number  | creation timestamp of the salary record            |
+| updatedAt          | number  | update timestamp of the salary record              |
+
+### Response Example
+- 成功的回傳
+```json
+{
+  "powerby": "iSunFA v0.1.8+52",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": {
+    "id": 10000000,
+    "name": "薪資傳票七月",
+    "createdAt": 1721115205,
+    "voucher": {
+      "id": 10000000,
+      "date": 1721115205,
+      "type": "Payment",
+      "particulars": "Salary Bookkeeping",
+      "fromTo": "Employees",
+      "account": [
+        {
+          "id": 2201,
+          "debit": false,
+          "account": "應付薪資",
+          "amount": 15600
+        },
+        {
+          "id": 6110,
+          "debit": true,
+          "account": "薪資支出",
+          "amount": 15600
+        }
+      ],
+      "voucherId": 10000000,
+      "voucherNo": "20240716001"
+    },
+    "salaryRecordList": [
+      {
+        "id": 10000001,
+        "employeeId": 10000001,
+        "employeeName": "book",
+        "employeeDepartment": "Engineering",
+        "salary": 5000,
+        "insurancePayment": 200,
+        "bonus": 0,
+        "description": "June Salary",
+        "startDate": 1717527265,
+        "endDate": 1720119265,
+        "workingHour": 184,
+        "confirmed": true,
+        "createdAt": 1721115051,
+        "updatedAt": 1721635854
+      },
+      {
+        "id": 10000000,
+        "employeeId": 10000000,
+        "employeeName": "aook",
+        "employeeDepartment": "Engineering",
+        "salary": 6000,
+        "insurancePayment": 250,
+        "bonus": 0,
+        "description": "June Salary",
+        "startDate": 1717527265,
+        "endDate": 1720119265,
+        "workingHour": 184,
+        "confirmed": true,
+        "createdAt": 1721115051,
+        "updatedAt": 1721635854
+      },
+      {
+        "id": 10000002,
+        "employeeId": 10000002,
+        "employeeName": "cook",
+        "employeeDepartment": "Engineering",
+        "salary": 4000,
+        "insurancePayment": 150,
+        "bonus": 0,
+        "description": "June Salary",
+        "startDate": 1717527265,
+        "endDate": 1720119265,
+        "workingHour": 184,
+        "confirmed": true,
+        "createdAt": 1721115051,
+        "updatedAt": 1721635854
+      }
+    ]
+  }
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
+# updateASalaryVoucherFolder
+- description: This API provides the functionality to update a name of a salary voucher folder.
+## Request
+### Request url
+```typescript
+PUT `/company/:companyId/salary/folder/:folderId`
+```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+| folderId  | number | specific id of the folder  | yes      | -       |
+
+### Body
+| name | type   | description        |
+| ---- | ------ | ------------------ |
+| name | string | name of the folder |
+
+
+### Request Example
+```typescript
+PUT `/company/10000000/salary/folder/10000000`
+```
+
+- Body
+```json
+{
+    "name": "薪資傳票七月"
+}
+```
+## Response
+
+### Response Parameters
+
+| name    | type          | description                  |
+| ------- | ------------- | ---------------------------- |
+| powerby | string        | iSunFA v0.1.2+50             |
+| success | boolean       | true or false                |
+| code    | string        | response code                |
+| message | string        | description of response data |
+| payload | IFolder \| {} | response data                |
+
+### IFolder
+| name      | type   | description                      |
+| --------- | ------ | -------------------------------- |
+| id        | number | unique number of the folder      |
+| name      | string | folder name                      |
+| createdAt | number | creation timestamp of the folder |
+
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": 10000000,
+        "name": "薪資傳票七月",
+        "createdAt": 1721115205
+    }
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
