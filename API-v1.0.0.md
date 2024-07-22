@@ -8902,9 +8902,7 @@ GET /company/1/journal?isUploaded=true&page=1&pageSize=10&eventType=expense&sort
 | success | boolean                            | true or false                         |
 | code    | string                             | response code                         |
 | message | string                             | description the status of the request |
-| payload | {
-    [key: string]: IPaginatedData<IJournalListItem[]>;
-  } | both uploaded and upcoming journal data                      |
+| payload | {[key: string]: IPaginatedData<IJournalListItem[]>} | both uploaded and upcoming journal data                      |
 
 ### JOURNAL_EVENT
 ```
