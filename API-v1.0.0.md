@@ -121,7 +121,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S011002](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
 - [S012001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`
 - [S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `
-- [S021001](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `
+- ~[S021001](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `~
 - [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 `
 - [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 `
 - [S050001](#signOut) - `POST /sign-out`
