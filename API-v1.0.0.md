@@ -131,7 +131,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S022002](#getASalaryVoucherFolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
 - [S022003](#updateASalaryVoucherFolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
 
-- ~[S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `~
+- ~[S020001](# getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `~
 - ~[S021001](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `~
 - [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 `
 - [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 `
