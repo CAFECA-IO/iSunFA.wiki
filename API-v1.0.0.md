@@ -11609,7 +11609,7 @@ const body = {
 ### Request url
 
 ```typescript
-PUT `/company/:companyId/transfer_owner`
+PUT `/company/:companyId/admin/:adminId/transfer_owner`
 ```
 
 ### Request Body
@@ -11622,7 +11622,7 @@ PUT `/company/:companyId/transfer_owner`
 ### Request Example
 
 ```typescript
-PUT /company/1/transfer_owner
+PUT /company/1/admin/1/transfer_owner
 const body = {
     "userId": 1
 }
