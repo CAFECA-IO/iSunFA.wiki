@@ -21,7 +21,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A060001](#listAdmin) - `GET /company/:companyId/admin` - `ISFMK00005`
 - [A060002](#getAdminById) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, ``ISFMK00063`
 - [A060003](#updateAdminById) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
-- [A070003](#deleteAdminById) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
+- [A060004](#deleteAdminById) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
+- [A060005](#transferOwner) - `PUT /company/:companyId/admin/:adminId/transfer_owner` - `ISFMK0069`
 - [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
 - [C010002](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
 - [C011001](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
@@ -1597,13 +1598,13 @@ GET /company/1
 
 ### Response Parameters
 
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | iSunFA v0.1.2+50             |
-| success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | CompanyDetail | response data                |
+| name    | type                 | description                  |
+| ------- | -------------------- | ---------------------------- |
+| powerby | string               | iSunFA v0.1.2+50             |
+| success | boolean              | true or false                |
+| code    | string               | response code                |
+| message | string               | description of response data |
+| payload | CompanyDetail & Role | response data                |
 
 #### CompanyDetail
 
@@ -1618,6 +1619,17 @@ GET /company/1
 | updateAt  | number | update timestamp of the company |
 | ownerId   | number | owner of the company's id       |
 
+#### Role
+
+| name        | type     | description            |
+| ----------- | -------- | ---------------------- |
+| id          | string   | role's id              |
+| name        | string   | role's name            |
+| companyId   | string   | id of the company      |
+| companyName | string   | name of the company    |
+| permissions | string[] | permission of the role |
+
+
 ### Response Example
 - 成功的回傳
 ```json
@@ -1627,10 +1639,23 @@ GET /company/1
     "code":  "200",
     "message": "Get successfully",
     "payload": {
-        "id":"1",
-        "name": "Baifa",
-        "code":"123",
-        "regional":"Taiwan",
+        "company": {
+          "id":"1",
+          "name": "iSunFA",
+          "code":"168",
+          "regional":"Taiwan",
+          "startDate": 1630000000,
+          "createAt": 1630000000,
+          "updateAt": 1630000000,
+          "ownerId": 1
+        },
+        "role": {
+          "id":"1",
+          "name": "admin",
+          "companyId":"1",
+          "companyName":"iSunFA",
+          "permissions": ["create", "read", "update", "delete"]
+        }
     },
 }
 ```
@@ -1639,9 +1664,9 @@ GET /company/1
 {
     "powerby": "iSunFA v0.1.2+50",
     "success": false,
-    "code":  "422",
-    "message": "Invalid input parameter",
-    "payload": {}
+    "code":  "404",
+    "message": "Resource not found",
+    "payload": null
 }
 ```
 
@@ -5816,9 +5841,9 @@ POST /company/:companyId/report_financial
 
 ## Response
 
-| name               | type   | description                             |
-| ------------------ | ------ | --------------------------------------- |
-| id | number | the id of the report generated or found |
+| name | type   | description                             |
+| ---- | ------ | --------------------------------------- |
+| id   | number | the id of the report generated or found |
 
 
 ### Success Response
@@ -8880,40 +8905,40 @@ GET /company/1/journal?isUploaded=true&page=1&pageSize=10&eventType=expense&sort
 | payload | IPaginatedData<IJournalListItem[]> | all journal data                      |
 
 ### IPaginatedData
-| name          | type               | description                                         |
-| ------------- | ------------------ | --------------------------------------------------- |
-| data          | IJournalListItem[] | The journal data                                    |
-| page          | number             | The page number                                     |
-| totalPages    | number             | The total number of pages                          |
-| totalCount    | number             | The total number of items                          |
-| pageSize      | number             | The number of items per page                        |
-| hasNextPage   | boolean            | Indicates if there is a next page                   |
-| hasPreviousPage | boolean          | Indicates if there is a previous page               |
-| sortOrder     | string             | The order to sort by                                |
-| sortBy        | string             | The field to sort by                                |
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | IJournalListItem[] | The journal data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sortOrder       | string             | The order to sort by                  |
+| sortBy          | string             | The field to sort by                  |
 
 ### IJournalListItem
-| name          | type               | description                                         |
-| ------------- | ------------------ | --------------------------------------------------- |
-| id            | number             | The unique identifier of the journal                 |
-| date          | number             | The date of the journal                              |
-| type          | string             | The type of the journal                              |
-| particulars    | string            | The particulars of the journal                       |
-| fromTo        | string             | The from/to of the journal                           |
-| account       | IAccount[]         | The account of the journal                           |
-| projectName   | string             | The project name of the journal                      |
-| projectImageId | string            | The project image id of the journal                  |
-| voucherId     | number             | The voucher id of the journal                        |
-| voucherNo     | string             | The voucher number of the journal                    |
+| name           | type       | description                          |
+| -------------- | ---------- | ------------------------------------ |
+| id             | number     | The unique identifier of the journal |
+| date           | number     | The date of the journal              |
+| type           | string     | The type of the journal              |
+| particulars    | string     | The particulars of the journal       |
+| fromTo         | string     | The from/to of the journal           |
+| account        | IAccount[] | The account of the journal           |
+| projectName    | string     | The project name of the journal      |
+| projectImageId | string     | The project image id of the journal  |
+| voucherId      | number     | The voucher id of the journal        |
+| voucherNo      | string     | The voucher number of the journal    |
 
 ### IAccount
 
-| name          | type               | description                                         |
-| ------------- | ------------------ | --------------------------------------------------- |
-| id            | number             | The unique identifier of the account                 |
-| debit         | boolean            | The debit of the journal                            |
-| account       | string             | The account of the journal                          | 
-| amount        | number             | The amount of the journal                           |
+| name    | type    | description                          |
+| ------- | ------- | ------------------------------------ |
+| id      | number  | The unique identifier of the account |
+| debit   | boolean | The debit of the journal             |
+| account | string  | The account of the journal           |
+| amount  | number  | The amount of the journal            |
 
 ### Response Example
 
@@ -9371,10 +9396,10 @@ or
 | payload | payload(check below) | -                                     |
 
 ### payload
-| name         | type                 | description                                                                                  |
-| ------------ | -------------------- | -------------------------------------------------------------------------------------------- |
+| name         | type                 | description                                                                                          |
+| ------------ | -------------------- | ---------------------------------------------------------------------------------------------------- |
 | journalId    | number               | the unique index for the journal in the database,  it's the journal that has been updated or created |
-| resultStatus | IAccountResultStatus | the result status of AICH of the invoice                                                     |
+| resultStatus | IAccountResultStatus | the result status of AICH of the invoice                                                             |
 
 ### IAccountResultStatus
 | name     | type           | description                       |
@@ -11576,6 +11601,164 @@ const body = {
 }
 ```
 
+# transferOwner
+- description: This API provides the functionality to transfer the ownership of a company to another admin.
+
+## Request
+
+### Request url
+
+```typescript
+PUT `/company/:companyId/transfer_owner`
+```
+
+### Request Body
+
+| name   | type   | description | require | default |
+| ------ | ------ | ----------- | ------- | ------- |
+| userId | string | user id     | true    | -       |
+
+
+### Request Example
+
+```typescript
+PUT /company/1/transfer_owner
+const body = {
+    "userId": 1
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                           |
+| ------- | ------- | ------------------------------------- |
+| powerby | string  | iSunFA v0.1.2+50                      |
+| success | boolean | true or false                         |
+| code    | string  | response code                         |
+| message | string  | description the status of the request |
+| payload | Admin[] | updated admin info                    |
+
+#### Admin
+
+| Name      | Type    | Description                   |
+| --------- | ------- | ----------------------------- |
+| id        | number  | id of admin                   |
+| user      | user    | user of admin                 |
+| company   | company | company of admin              |
+| role      | role    | role of admin                 |
+| email     | string  | email of admin                |
+| status    | string  | status of admin               |
+| startDate | number  | start date of the admin       |
+| endDate   | number  | end date of the admin         |
+| createAt  | number  | create timestamp of the admin |
+| updateAt  | number  | update timestamp of the admin |
+
+#### User
+| name         | type   | description                         |
+| ------------ | ------ | ----------------------------------- |
+| id           | string | the unique identifier for the user  |
+| name         | string | the user's name                     |
+| fullName     | string | the user's full name (optional)     |
+| email        | string | the user's email address (optional) |
+| phone        | string | the user's phone number (optional)  |
+| credentialId | string | the credential ID                   |
+| publicKey    | string | the public key                      |
+| algorithm    | string | the encryption algorithm used       |
+| imageId      | string | avatar of the user                  |
+
+#### Company
+
+| name      | type   | description                     |
+| --------- | ------ | ------------------------------- |
+| id        | number | id of company                   |
+| name      | string | name of company                 |
+| code      | string | code of company                 |
+| regional  | string | regional of company             |
+| startDate | number | start date of the company       |
+| createAt  | number | create timestamp of the company |
+| updateAt  | number | update timestamp of the company |
+
+#### Role
+
+| name        | type     | description            |
+| ----------- | -------- | ---------------------- |
+| id          | string   | role's id              |
+| name        | string   | role's name            |
+| companyId   | string   | id of the company      |
+| companyName | string   | name of the company    |
+| permissions | string[] | permission of the role |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code": "200",
+    "message": "Success",
+    "payload": {
+        "id": 1,
+        "userId": 11,
+        "companyId": 24,
+        "roleId": 19,
+        "email": "test_PUT_INVITATION@test",
+        "status": false,
+        "startDate": 1717571361,
+        "endDate": null,
+        "createdAt": 1717571361,
+        "updatedAt": 1717571361,
+        "user": {
+            "id": 11,
+            "name": "",
+            "fullName": null,
+            "email": "test_PUT_INVITATION@test",
+            "phone": null,
+            "credentialId": "test_PUT_INVITATION",
+            "publicKey": "",
+            "algorithm": "",
+            "imageId": null,
+            "createdAt": 1717565772,
+            "updatedAt": 1717565772
+        },
+        "company": {
+            "id": 24,
+            "name": "Test Company",
+            "code": "TST_invitation3",
+            "regional": "TW",
+            "kycStatus": false,
+            "imageId": "imageId",
+            "startDate": 1717565772,
+            "createdAt": 1717565772,
+            "updatedAt": 1717565772
+        },
+        "role": {
+            "id": 19,
+            "name": "admin",
+            "permissions": [],
+            "createdAt": 1717565772,
+            "updatedAt": 1717565772
+        }
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code":  "422",
+  "message": "Invalid input parameter",
+  "payload": {}
+}
+```
+
+
 # deleteAdminById
 - description: This API provides the functionality to delete an admin by id.
 
@@ -11605,7 +11788,7 @@ DELETE `/company/1/admin/1`
 | message | string  | description the status of the request |
 | payload | Admin   | admin info                            |
 
-### Admin
+#### Admin
 
 | Name      | Type    | Description                   |
 | --------- | ------- | ----------------------------- |
@@ -11620,7 +11803,7 @@ DELETE `/company/1/admin/1`
 | createAt  | number  | create timestamp of the admin |
 | updateAt  | number  | update timestamp of the admin |
 
-### User
+#### User
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
 | id           | string | the unique identifier for the user  |
@@ -11633,7 +11816,7 @@ DELETE `/company/1/admin/1`
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
 
-### Company
+#### Company
 
 | name      | type   | description                     |
 | --------- | ------ | ------------------------------- |
