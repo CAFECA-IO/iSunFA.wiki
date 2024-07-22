@@ -9202,7 +9202,7 @@ POST /company/:companyId/journal
 ```
 # createInvoice
 - description: 
-    - Upload Invoice Data in `ISFMK00052`，body need to match `IInvoice` when POSTing. If journalId provided is null, which means User want to create a new invoice, a new invoice and a new journal will be created, otherwise update the journal that was created when invoice image upload.
+    - Upload Invoice Data in `ISFMK00052`，body need to match `IInvoice` when POSTing.
     - If ocrId is provided, meaning that the invoice data is coming from AICH, and ocr data already exist in database, by providing ocrId, the ocr data woll be connect to Journal.
     - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
     - logic flow:
@@ -9212,6 +9212,7 @@ POST /company/:companyId/journal
         - 4. upload IInvoice to AICH
         - 5. If journalId is null, create a new journal than create a new invoice, connect journalId to invoice, otherwise update the invoice that has certain journalId
         - 6. Return the resultId and status of the invoice (IAccountResultStatus)
+
 ## Request
 ### Request url
 ```
@@ -9244,19 +9245,19 @@ or
 
 
 #### IInvoice
-| name             | type           | description                                                                                                                                                 |
-| ---------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| journalId        | number \| null | The unique identifier for the journal that invoice belongs to, if "null", it will be consider as user skip OCR process and upload new journal by user input |
-| date             | number         | The timestamp representing the date and time. (second)                                                                                                      |
-| eventType        | EventType      | The type of event ('income', 'payment', 'transfer').                                                                                                        |
-| paymentReason    | string         | The reason for the payment.                                                                                                                                 |
-| description      | string         | A description of the transaction.                                                                                                                           |
-| vendorOrSupplier | string         | The name of the vendor or supplier involved.                                                                                                                |
-| projectId        | string \|null  | The identifier for the project.   (can be null )                                                                                                            |
-| project          | string  \|null | The name of the project.   (can be null )                                                                                                                   |
-| contractId       | string  \|null | The unique identifier for the contract.   (can be null )                                                                                                    |
-| contract         | string  \|null | The name or title of the contract.   (can be null )                                                                                                         |
-| payment          | Payment        | A object containing payment details.                                                                                                                        |
+| name             | type           | description                                              |
+| ---------------- | -------------- | -------------------------------------------------------- |
+| journalId        | null           | this value is not required, just use null                |
+| date             | number         | The timestamp representing the date and time. (second)   |
+| eventType        | EventType      | The type of event ('income', 'payment', 'transfer').     |
+| paymentReason    | string         | The reason for the payment.                              |
+| description      | string         | A description of the transaction.                        |
+| vendorOrSupplier | string         | The name of the vendor or supplier involved.             |
+| projectId        | string \|null  | The identifier for the project.   (can be null )         |
+| project          | string  \|null | The name of the project.   (can be null )                |
+| contractId       | string  \|null | The unique identifier for the contract.   (can be null ) |
+| contract         | string  \|null | The name or title of the contract.   (can be null )      |
+| payment          | Payment        | A object containing payment details.                     |
 
 #### Payment
 | name              | type                     | description                                                                                    |
