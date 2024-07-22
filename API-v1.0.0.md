@@ -9243,7 +9243,7 @@ or
 ```
 
 
-#### IInvoiceData
+#### IInvoice
 | name             | type           | description                                                                                                                                                 |
 | ---------------- | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | journalId        | number \| null | The unique identifier for the journal that invoice belongs to, if "null", it will be consider as user skip OCR process and upload new journal by user input |
@@ -9372,7 +9372,7 @@ or
 ### payload
 | name         | type                 | description                                                                                  |
 | ------------ | -------------------- | -------------------------------------------------------------------------------------------- |
-| journalId    | number               | the unique index for the journal in database,  it's the journal that been updated of created |
+| journalId    | number               | the unique index for the journal in the database,  it's the journal that has been updated or created |
 | resultStatus | IAccountResultStatus | the result status of AICH of the invoice                                                     |
 
 ### IAccountResultStatus
@@ -9530,67 +9530,162 @@ GET /company/1/invoice/1
 
 # updateAnInvoice
 
-## Description
-Get an invoice upload status.
+
+- description:
+  - Update an invoice in `ISFMK00052`，body need to match IInvoice when POSTing and name it
+    `invoice` insite the body. `JournalId` must be not null. This api will use `JournalId` to find
+    the invoice to update, not `InvoiceId` provided in the parameter.
+  - updated invoice will be resend to AICH, and new aichResultId will be generated and return.
 
 ## Request
-### Request url
+
+### Request URL
+
 ```
-GET /company/:companyId/invoice/:invoiceId/status
+PUT /company/:companyId/invoice/:invoiceId
 ```
 
-### Param
-| name      | type   | description | require | default |
-| --------- | ------ | ----------- | ------- | ------- |
-| invoiceId | string | invoice id  | true    | -       |
+#### Body
 
-### Request Example
+| name    | type     | description                                                                            |
+| ------- | -------- | -------------------------------------------------------------------------------------- |
+| invoice | IInvoice | The invoice data that need to be upload to AICH, and create a new journal in database. |
+
+ex:
+
+```json
+{
+    "invoice": IInvoice
+}
 ```
-GET /company/1/invoice/1/status
+
+#### IInvoice
+
+| name             | type          | description                                                                              |
+| ---------------- | ------------- | ---------------------------------------------------------------------------------------- |
+| journalId        | number        | The unique identifier for the journal that invoice belongs to, it "**Must**" be provided |
+| date             | number        | The timestamp representing the date and time. (second)                                   |
+| eventType        | EventType     | The type of event ('income', 'payment', 'transfer').                                     |
+| paymentReason    | string        | The reason for the payment.                                                              |
+| description      | string        | A description of the transaction.                                                        |
+| vendorOrSupplier | string        | The name of the vendor or supplier involved.                                             |
+| projectId        | string \|null | The identifier for the project. (can be null )                                           |
+| project          | string \|null | The name of the project. (can be null )                                                  |
+| contractId       | string \|null | The unique identifier for the contract. (can be null )                                   |
+| contract         | string \|null | The name or title of the contract. (can be null )                                        |
+| payment          | Payment       | A object containing payment details.                                                     |
+
+#### Payment
+
+| name              | type                     | description                                                                                    |
+| ----------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| isRevenue         | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price             | number                   | The total amount of money involved in the transaction.                                         |
+| hasTax            | boolean                  | Specifies whether the amount includes tax.                                                     |
+| taxPercentage     | number                   | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee            | boolean                  | Indicates whether there is a handling fee included.                                            |
+| fee               | number                   | The amount of the handling fee.                                                                |
+| method            | string                   | The method by which money is received or paid out.                                             |
+| period            | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod | number                   | The number of installments for payment.                                                        |
+| alreadyPaid       | number                   | The amount of money that has already been paid or collected.                                   |
+| status            | PaymentStatusType(enum)  | The status of the payment. "paid" or "unpaid" or "partial                                      |
+| progress          | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
+
+##### body example
+
+```json
+{
+  "invoice": {
+    "journalId": 10000000,
+    "date": 1715356800,
+    "eventType": "income",
+    "paymentReason": "Buy a cup of coffee",
+    "description": "CCC",
+    "vendorOrSupplier": "Carrefour",
+    "project": "None",
+    "projectId": null,
+    "contract": "None",
+    "contractId": null,
+    "payment": {
+      "price": 2320,
+      "hasTax": true,
+      "taxPercentage": 0,
+      "hasFee": false,
+      "fee": 0,
+      "method": "Cash",
+      "installmentPeriod": 0,
+      "alreadyPaid": 0,
+      "isRevenue": true,
+      "progress": 57,
+      "period": "atOnce",
+      "status": "unpaid"
+    }
+  }
+}
 ```
 
 ## Response
+
 ### Response Parameters
 
-| name    | type           | description                           |
-| ------- | -------------- | ------------------------------------- |
-| powerby | string         | iSunFA v0.1.2+50                      |
-| success | boolean        | true or false                         |
-| code    | string         | response code                         |
-| message | string         | description the status of the request |
-| payload | ProgressStatus | the upload status                     |
+| name    | type                 | description                           |
+| ------- | -------------------- | ------------------------------------- |
+| powerby | string               | iSunFA v0.1.2+50                      |
+| success | boolean              | true or false                         |
+| code    | string               | response code                         |
+| message | string               | description the status of the request |
+| payload | payload(check below) | -                                     |
+
+### payload
+
+| name         | type                 | description                                                                                         |
+| ------------ | -------------------- | --------------------------------------------------------------------------------------------------- |
+| journalId    | number               | the unique index for the journal in the database, it's the journal that has been updated or created |
+| resultStatus | IAccountResultStatus | the result status of AICH of the invoice                                                            |
+
+### IAccountResultStatus
+
+| name     | type           | description                       |
+| -------- | -------------- | --------------------------------- |
+| resultId | string         | the id of the result              |
+| status   | ProgressStatus | the progress status of the result |
 
 ### ProgressStatus
-| name           | type   | description                                                                                     |
-| -------------- | ------ | ----------------------------------------------------------------------------------------------- |
-| ProgressStatus | string | `inProgress`, `invalidInput`, `alreadyUpload`, `notFound`, `success`, `llmError`, `systemError` |
 
+| name                 | type   | description                                  |
+| -------------------- | ------ | -------------------------------------------- |
+| ProgressStatus(enum) | string | 'inProgress','alreadyUpload', 'invalidInput' |
 
-### Response Example
-
-- 成功的回傳
+- 成功的回傳：
 
 ```json
 {
-    "powerby": "iSunFA v0.1.2+50",
-    "success": true,
-    "code": "200",
-    "message": "Success",
-    "payload": "success"
+  "powerby": "iSunFA v0.1.4+78",
+  "success": true,
+  "code": "201ISF0000",
+  "message": "Update successfully",
+  "payload": {
+    "journalId": 10000000,
+    "resultStatus": {
+      "resultId": "717316182a",
+      "status": "alreadyUpload"
+    }
+  }
 }
 ```
 
-- 失敗的回傳
-
+- 失敗的回傳：
 ```json
 {
-  "powerby": "iSunFA v0.1.2+50",
-  "success": false,
-  "code":  "504",
-  "message": "Gateway timeout",
-  "payload": {}
+    "powerby": "iSunFA v0.1.4+10",
+    "success": false,
+    "code": "500ISF0002",
+    "message": "Database create failed",
+    "payload": {}
 }
 ```
+
 
 # getAnInvoiceImage
 
