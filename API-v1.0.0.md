@@ -6695,9 +6695,11 @@ GET `/company/:companyId/employee`
 ### Query
 | name        | type   | description                                        | required | default |
 | ----------- | ------ | -------------------------------------------------- | -------- | ------- |
+| companyId   | string | specific id of the company                         | yes      | -       |
 | targetPage  | string | the page number to be retrieved                    | false     | 1       |
 | pageSize    | string | the number of items per page                       | false     | 10      |
 | searchQuery | string | the query string used to search for specific items | false    | ""      |
+
 
 ### Request Example
 ```typescript
