@@ -7034,10 +7034,10 @@ POST `/company/1/employee`
 DELETE `/company/:companyId/employee/:employeeId`
 ```
 ### Query
-| name       | type   | description            | required | default |
-| ---------- | ------ | ---------------------- | -------- | ------- |
-| employeeId | number | the id of the employee | yes      | -       |
-
+| name       | type   | description                | required | default |
+| ---------- | ------ | -------------------------- | -------- | ------- |
+| companyId  | string | specific id of the company | yes      | -       |
+| employeeId | string | specific employee number   | yes      | -       |
 
 ### Request Example
 ```typescript
@@ -7058,15 +7058,15 @@ DELETE `/company/1/employee/3`
 
 ### Response Example
 - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "delete successfully",
-        "payload": {}
-    }
-    ```
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "200ISF0004",
+    "message": "Delete successfully",
+    "payload": {}
+}
+```
 - 失敗的回傳
 
     ```json
