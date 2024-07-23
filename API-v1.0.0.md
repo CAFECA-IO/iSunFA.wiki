@@ -6693,14 +6693,15 @@ GET `/company/:companyId/employee`
 ```
 
 ### Query
-| name  | type | description                                      | required | default |
-| ----- | ---- | ------------------------------------------------ | -------- | ------- |
-| page  | int  | specify the page number of results to return     | no       | 1       |
-| limit | int  | the maximum number of results to return per page | no       | 10      |
+| name        | type   | description                                        | required | default |
+| ----------- | ------ | -------------------------------------------------- | -------- | ------- |
+| targetPage  | string | the page number to be retrieved                    | false     | 1       |
+| pageSize    | string | the number of items per page                       | false     | 10      |
+| searchQuery | string | the query string used to search for specific items | false    | ""      |
 
 ### Request Example
 ```typescript
-GET `/company/1/employee?page=2&limit=5`
+GET `/company/10000000/employee?targetPage=2&pageSize=2`
 ```
 
 ## Response
@@ -6713,46 +6714,62 @@ GET `/company/1/employee?page=2&limit=5`
 | success | boolean                 | true or false                |
 | code    | string                  | response code                |
 | message | string                  | description of response data |
-| payload | response data[] \| null | array of response data       |
+| payload | IEasyEmployeeWithPagination \| null | response data       |
 
-### Response data
-| name       | type   | description                            |
-| ---------- | ------ | -------------------------------------- |
-| id         | number | the employee's id                      |
-| name       | string | the employee's name                    |
-| salary     | number | the employee's base salary             |
-| department | string | the department the employee belongs to |
+### IEasyEmployeeWithPagination
+| name            | type            | description                           |
+| --------------- | --------------- | ------------------------------------- |
+| data            | IEasyEmployee[] | an array of employee data             |
+| page            | number          | the current page number               |
+| totalPages      | number          | the total number of pages             |
+| totalCount      | number          | the total number of records           |
+| pageSize        | number          | the number of records per page        |
+| hasNextPage     | boolean         | indicates if there is a next page     |
+| hasPreviousPage | boolean         | indicates if there is a previous page |
+
+### IEasyEmployee
+| name         | type   | description                            |
+| ------------ | ------ | -------------------------------------- |
+| id           | number | the unique identifier for the employee |
+| name         | string | the name of the employee               |
+| salary       | number | the salary of the employee             |
+| department   | string | the department the employee belongs to |
+| payFrequency | string | the frequency of salary payment        |
 
 ### Response Example
   - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": [
-          { 
-            "id": 1,
-            "name": "John Doe",
-            "salary": 45000,
-            "department": "Tech Dev",
-          },
-          {
-            "id": 2,
-            "name": "Jane Smith",
-            "salary": 55000,
-            "department": "Product Design",
-          },
-          { 
-            "id": 3,
-            "name": "Bob Brown",
-            "salary": 60000,
-            "department": "Marketing",
-          }
-        ]
-    }
-    ```
+```json
+{
+  "powerby": "iSunFA v0.1.8+52",
+  "success": true,
+  "code": "200ISF0001",
+  "message": "List successfully",
+  "payload": {
+    "data": [
+      {
+        "id": 10000002,
+        "name": "cook",
+        "department": "Engineering",
+        "payFrequency": "monthly",
+        "salary": 4000
+      },
+      {
+        "id": 10000004,
+        "name": "bee",
+        "department": "Marketing",
+        "payFrequency": "Monthly",
+        "salary": 45000
+      }
+    ],
+    "page": 2,
+    "totalPages": 2,
+    "totalCount": 4,
+    "pageSize": 2,
+    "hasNextPage": false,
+    "hasPreviousPage": true
+  }
+}
+```
   - 失敗的回傳
 
     ```json
