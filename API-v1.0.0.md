@@ -6792,9 +6792,10 @@ GET `/company/10000000/employee?targetPage=2&pageSize=2`
 GET `/company/:companyId/employee/:employeeId`
 ```
 ### Query
-| name       | type   | description              | required | default |
-| ---------- | ------ | ------------------------ | -------- | ------- |
-| employeeId | number | specific employee number | yes      | -       |
+| name       | type   | description                | required | default |
+| ---------- | ------ | -------------------------- | -------- | ------- |
+| companyId  | string | specific id of the company | yes      | -       |
+| employeeId | string | specific employee number   | yes      | -       |
 
 
 ### Request Example
@@ -6806,53 +6807,58 @@ GET `/company/1/employee/3`
 
 ### Response Parameters
 
-| name    | type               | description                  |
-| ------- | ------------------ | ---------------------------- |
-| powerby | string             | iSunFA v0.1.2+50             |
-| success | boolean            | true or false                |
-| code    | string             | response code                |
-| message | string             | description of response data |
-| payload | EmployeeData \| {} | response data                |
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | IEmployeeData \| {} | response data                |
 
-### EmployeeData
-| name                | type     | description                                                 |
-| ------------------- | -------- | ----------------------------------------------------------- |
-| id                  | number   | the employee's id                                           |
-| name                | string   | the employee's name                                         |
-| salary              | number   | the employee's base salary                                  |
-| department          | string   | the department the employee belongs to                      |
-| start_date          | number   | the date the employee started working                       |
-| bonus               | number   | bonus received by the employee                              |
-| salary_payment_mode | string   | method of salary payment                                    |
-| pay_frequency       | string   | frequency of salary payment                                 |
-| projects            | string[] | list of projects the employee is involved in                |
-| insurance_payments  | number   | total insurance paid by the employer (eg, labor and health) |
+### IEmployeeData
+| name                | type                           | description                                                    |
+| ------------------- | ------------------------------ | -------------------------------------------------------------- |
+| id                  | number                         | the unique identifier of the employee                          |
+| name                | string                         | the name of the employee                                       |
+| salary              | number                         | the salary of the employee                                     |
+| department          | string                         | the department the employee belongs to                         |
+| start_date          | number                         | the start date of the employee's employment (timestamp)        |
+| bonus               | number                         | the bonus for the employee                                     |
+| salary_payment_mode | string                         | the mode of salary payment                                     |
+| pay_frequency       | string                         | the frequency of salary payment                                |
+| projects            | { id: number, name: string }[] | the projects the employee is involved in                       |
+| insurance_payments  | number                         | the employee insurance paid by the employer                    |
+| additionalOfTotal   | number                         | the additional amount of salary, bonus, and insurance_payments |
 
 
 ### Response Example
- - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": 
-         { 
-            "id": 3,
-            "name": "Bob Brown",
-            "salary": 60000,
-            "department": "Marketing",
-            "start_date": 1718807894,
-            "bonus": 7500,
-            "salary_payment_mode": "Bank Transfer",
-            "pay_frequency": "Hourly",
-            "projects": ["Project A", "Project B", "Project C"],
-            "insurance_payments": 5500,
-         }
-        
-    }
-    ```
+  - 成功的回傳
+```json
+{
+  "powerby": "iSunFA v0.1.8+52",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": {
+    "id": 10000000,
+    "name": "aook",
+    "salary": 200000,
+    "department": "Engineering",
+    "start_date": 1630435200,
+    "bonus": 1000,
+    "salary_payment_mode": "Cash",
+    "pay_frequency": "Monthly",
+    "projects": [
+      {
+        "id": 9999991,
+        "name": "iSunFA"
+      }
+    ],
+    "insurance_payments": 1000,
+    "additionalOfTotal": 202000
+  }
+}
+```
   - 失敗的回傳
 
     ```json
