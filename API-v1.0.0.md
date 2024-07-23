@@ -39,6 +39,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `ISFMK00069`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
 - [C042001](#selectCompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- [C042002](#updateCompanyImage) - `PUT /company/:companyId/image`  - `ISFMK00062` 可能與`ISFMK00061` 共用
 - ~[C050001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`~
 - ~[C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`~
 - ~[C050003](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`~
@@ -94,6 +95,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
 - ~[P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
 - [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
+- [P080001](#updateProjectImage) - `PUT /company/:companycId/project/:projectId/image` - `ISFMK00061` 
 - [R010001](#createFinancialReport) - `POST /company/:companyId/report_financial`
 - [R010002](#getFinancialReportById) - `GET /company/:companyId/report_financial`
 - [R011002](#getFinancialReportById) - `GET /company/:companyId/report_financial/:reportId`
@@ -1794,12 +1796,25 @@ PUT /company/1
 
 #### Company
 
-| name     | type   | description         |
-| -------- | ------ | ------------------- |
-| id       | number | id of company       |
-| name     | string | name of company     |
-| code     | string | code of company     |
-| regional | string | regional of company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
+
+```typescript
+{
+  "name": "iSunFA",
+  "code": "168",
+  "regional": "Taiwan",
+}
+```
 
 ### Response Example
 
@@ -1815,6 +1830,106 @@ PUT /company/1
         "name": "iSunFA",
         "code":"168",
         "regional":"Taiwan",
+        "kycStatus": false,
+        "imageId": "123",
+        "startDate": 1630000000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
+    },
+}
+```
+
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "422",
+    "message": "Invalid input parameter",
+    "payload": {}
+}
+```
+
+# updateCompanyImage
+- description: update company image
+## Request
+### Request url
+```typescript
+PUT /company/:companyId/image
+```
+
+### Request Example
+
+```typescript
+PUT /company/1
+```
+
+### Body
+
+| name     | type     | description                                                                | require | default |
+| -------- | -------- | -------------------------------------------------------------------------- | ------- | ------- |
+| formData | FormData | Need to use `new FormData` to post images (see example down below) | true    | -       |
+
+formData內包含
+
+| name  | type     | description                                                                                             | require | default |
+| ----- | -------- | ------------------------------------------------------------------------------------------------------- | ------- | ------- |
+| file | File\[\] | An array of Image  | true    | -       |
+
+### Request Example
+```ts
+  const formData = new FormData()
+  formData.append('file', [file])
+
+  const body = formData
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Company | response data                |
+
+#### Company
+
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
+
+
+### Response Example
+
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Update successfully",
+    "payload": {
+        "id":"1",
+        "name": "iSunFA",
+        "code":"168",
+        "regional":"Taiwan",
+        "kycStatus": false,
+        "imageId": "123",
+        "startDate": 1630000000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
     },
 }
 ```
@@ -6696,8 +6811,8 @@ GET `/company/:companyId/employee`
 | name        | type   | description                                        | required | default |
 | ----------- | ------ | -------------------------------------------------- | -------- | ------- |
 | companyId   | string | specific id of the company                         | yes      | -       |
-| targetPage  | string | the page number to be retrieved                    | false     | 1       |
-| pageSize    | string | the number of items per page                       | false     | 10      |
+| targetPage  | string | the page number to be retrieved                    | false    | 1       |
+| pageSize    | string | the number of items per page                       | false    | 10      |
 | searchQuery | string | the query string used to search for specific items | false    | ""      |
 
 
@@ -6710,13 +6825,13 @@ GET `/company/10000000/employee?targetPage=2&pageSize=2`
 
 ### Response Parameters
 
-| name    | type                    | description                  |
-| ------- | ----------------------- | ---------------------------- |
-| powerby | string                  | iSunFA v0.1.2+50             |
-| success | boolean                 | true or false                |
-| code    | string                  | response code                |
-| message | string                  | description of response data |
-| payload | IEasyEmployeeWithPagination \| null | response data       |
+| name    | type                                | description                  |
+| ------- | ----------------------------------- | ---------------------------- |
+| powerby | string                              | iSunFA v0.1.2+50             |
+| success | boolean                             | true or false                |
+| code    | string                              | response code                |
+| message | string                              | description of response data |
+| payload | IEasyEmployeeWithPagination \| null | response data                |
 
 ### IEasyEmployeeWithPagination
 | name            | type            | description                           |
@@ -7132,12 +7247,12 @@ PUT `/company/1/employee/3`
 
 ### Response Parameters
 
-| name    | type               | description                   |
-| ------- | ------------------ | ----------------------------- |
-| powerby | string             | iSunFA v0.1.2+50              |
-| success | boolean            | true or false                 |
-| code    | string             | response code                 |
-| message | string             | description the update status |
+| name    | type                | description                   |
+| ------- | ------------------- | ----------------------------- |
+| powerby | string              | iSunFA v0.1.2+50              |
+| success | boolean             | true or false                 |
+| code    | string              | response code                 |
+| message | string              | description the update status |
 | payload | IEmployeeData \| {} | response data                 |
 
 ### IEmployeeData
@@ -8414,6 +8529,118 @@ const body = {
 }
 ```
 
+# updateProjectImage
+- description: update project image
+## Request
+### Request url
+```typescript
+PUT /company/:companyId/project/:projectId/image
+```
+
+### Request Example
+
+```typescript
+PUT /company/1/project/3/image
+```
+
+### Body
+
+| name     | type     | description                                                                | require | default |
+| -------- | -------- | -------------------------------------------------------------------------- | ------- | ------- |
+| formData | FormData | Need to use `new FormData` to post images (see example down below) | true    | -       |
+
+formData內包含
+
+| name  | type     | description                                                                                             | require | default |
+| ----- | -------- | ------------------------------------------------------------------------------------------------------- | ------- | ------- |
+| file | File\[\] | An array of Image  | true    | -       |
+
+### Request Example
+```ts
+  const formData = new FormData()
+  formData.append('file', [file])
+
+  const body = formData
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Project | response data                |
+
+### Project
+| name           | type     | description                           |
+| -------------- | -------- | ------------------------------------- |
+| id             | string   | unique identifier for the project     |
+| companyId      | string   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the project     |
+| name           | string   | name of the project                   |
+| income         | number   | total income of the project           |
+| expense        | number   | total expenses of the project         |
+| profit         | number   | total profit of the project           |
+| contractAmount | number   | total contract amount of the project  |
+| stage          | string   | current stage of the project          |
+| members        | Member[] | list of usernames of project members  |
+| createdAt      | number   | timestamp for the project creation    |
+| updatedAt      | number   | timestamp for the project last update |
+
+### Member
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| name    | string | name of the member        |
+| imageId | string | id for the member's image |
+
+### Response Example
+
+- Success Response
+
+```typescript
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "update project",
+  "payload": {
+    id: "3",
+    companyId: "1",
+    imageId: "3",
+    name: "Project 3A",
+    income: 1000,
+    expense: 500,
+    profit: 500,
+    contractAmount: 2000,
+    stage: "Selling",
+    members: [
+      {
+        name: "Eva",
+        imageId: "3"
+      }
+    ],
+    createdAt: 1630000000,
+    updatedAt: 1630000000
+  };
+}
+```
+
+- Failure Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+}
+```
+
 # deleteAProject
 
 - Description: delete a project
@@ -8996,13 +9223,13 @@ GET /company/1/journal?isUploaded=true&page=1&pageSize=10&eventType=expense&sort
 
 ## Response
 ### Response Parameters
-| name    | type                               | description                           |
-| ------- | ---------------------------------- | ------------------------------------- |
-| powerby | string                             | iSunFA v0.1.2+50                      |
-| success | boolean                            | true or false                         |
-| code    | string                             | response code                         |
-| message | string                             | description the status of the request |
-| payload | {[key: string]: IPaginatedData<IJournalListItem[]>} | both uploaded and upcoming journal data                      |
+| name    | type                                                | description                             |
+| ------- | --------------------------------------------------- | --------------------------------------- |
+| powerby | string                                              | iSunFA v0.1.2+50                        |
+| success | boolean                                             | true or false                           |
+| code    | string                                              | response code                           |
+| message | string                                              | description the status of the request   |
+| payload | {[key: string]: IPaginatedData<IJournalListItem[]>} | both uploaded and upcoming journal data |
 
 ### JOURNAL_EVENT
 ```
@@ -12134,7 +12361,7 @@ GET `/company/1/salary`
 | employeeName       | string  | employee name                                      |
 | employeeDepartment | string  | employee department                                |
 | salary             | number  | employee salary                                    |
-| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)        |
+| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)      |
 | bonus              | number  | employee bonus                                     |
 | description        | string  | description of the salary record                   |
 | startDate          | number  | start duration of the salary record                |
@@ -12275,7 +12502,7 @@ POST `/company/1/salary`
 | employeeName       | string  | employee name                                      |
 | employeeDepartment | string  | employee department                                |
 | salary             | number  | employee salary                                    |
-| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)        |
+| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)      |
 | bonus              | number  | employee bonus                                     |
 | description        | string  | description of the salary record                   |
 | startDate          | number  | start duration of the salary record                |
@@ -12395,7 +12622,7 @@ PUT `/company/1/salary`
 | employeeName       | string  | employee name                                      |
 | employeeDepartment | string  | employee department                                |
 | salary             | number  | employee salary                                    |
-| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)        |
+| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)      |
 | bonus              | number  | employee bonus                                     |
 | description        | string  | description of the salary record                   |
 | startDate          | number  | start duration of the salary record                |
@@ -12632,18 +12859,18 @@ PUT `/company/:companyId/salary/:salaryId`
 | salaryId  | number | specific id of the salary record | yes      | -       |
 
 ### Body
-| name             | type                           | description                            |
-| ---------------- | ------------------------------ | -------------------------------------- |
-| department       | string                         | department of the employee             |
-| name             | string                         | name of the employee                   |
-| salary           | number                         | salary of the employee                 |
-| bonus            | number                         | bonus of the employee                  |
-| insurancePayment | number                         | insurance paid by the company(健保+勞保+勞退)    |
-| description      | string                         | description of the salary record              |
-| projects         | { id: number; name: string; hours: number }[] | involved projects info of the salary record |
-| startDate          | number                         | start duration of the salary record                |
-| endDate            | number                         | end duration of the salary record                  |
-| workingHours        | number                         | working hours in the duration of the salary record |
+| name             | type                                          | description                                        |
+| ---------------- | --------------------------------------------- | -------------------------------------------------- |
+| department       | string                                        | department of the employee                         |
+| name             | string                                        | name of the employee                               |
+| salary           | number                                        | salary of the employee                             |
+| bonus            | number                                        | bonus of the employee                              |
+| insurancePayment | number                                        | insurance paid by the company(健保+勞保+勞退)      |
+| description      | string                                        | description of the salary record                   |
+| projects         | { id: number; name: string; hours: number }[] | involved projects info of the salary record        |
+| startDate        | number                                        | start duration of the salary record                |
+| endDate          | number                                        | end duration of the salary record                  |
+| workingHours     | number                                        | working hours in the duration of the salary record |
 
 
 ### Request Example
@@ -12692,22 +12919,22 @@ PUT `/company/1/salary/1`
 | payload | ISalaryRecordWithProjectsAndHours \| {} | response data                |
 
 ### ISalaryRecordWithProjectsAndHours
-| name               | type                           | description                                        |
-| ------------------ | ------------------------------ | -------------------------------------------------- |
-| id                 | number                         | unique number of the salary record                 |
-| employeeId         | number                         | unique number of the employee                      |
-| employeeName       | string                         | employee name                                      |
-| employeeDepartment | string                         | employee department                                |
-| salary             | number                         | employee salary                                    |
-| insurancePayment   | number                         | insurance paid by the company(健保+勞保+勞退)      |
-| bonus              | number                         | employee bonus                                     |
-| description        | string                         | description of the salary record                   |
-| startDate          | number                         | start duration of the salary record                |
-| endDate            | number                         | end duration of the salary record                  |
-| workingHour        | number                         | working hours in the duration of the salary record |
-| confirmed          | boolean                        | if the salary record is confirmed                  |
-| createdAt          | number                         | creation timestamp of the salary record            |
-| updatedAt          | number                         | update timestamp of the salary record              |
+| name               | type                                          | description                                        |
+| ------------------ | --------------------------------------------- | -------------------------------------------------- |
+| id                 | number                                        | unique number of the salary record                 |
+| employeeId         | number                                        | unique number of the employee                      |
+| employeeName       | string                                        | employee name                                      |
+| employeeDepartment | string                                        | employee department                                |
+| salary             | number                                        | employee salary                                    |
+| insurancePayment   | number                                        | insurance paid by the company(健保+勞保+勞退)      |
+| bonus              | number                                        | employee bonus                                     |
+| description        | string                                        | description of the salary record                   |
+| startDate          | number                                        | start duration of the salary record                |
+| endDate            | number                                        | end duration of the salary record                  |
+| workingHour        | number                                        | working hours in the duration of the salary record |
+| confirmed          | boolean                                       | if the salary record is confirmed                  |
+| createdAt          | number                                        | creation timestamp of the salary record            |
+| updatedAt          | number                                        | update timestamp of the salary record              |
 | projects           | { id: number; name: string; hours: number }[] | involved projects of the salary record             |
 
 ### Response Example
@@ -12796,12 +13023,12 @@ POST `/company/1/salary/voucher`
 
 ### Response Parameters
 
-| name    | type          | description                  |
-| ------- | ------------- | ---------------------------- |
-| powerby | string        | iSunFA v0.1.2+50             |
-| success | boolean       | true or false                |
-| code    | string        | response code                |
-| message | string        | description of response data |
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
 | payload | voucherFolder \| {} | response data                |
 
 ### voucherFolder
@@ -12864,12 +13091,12 @@ GET `/company/1/salary/folder`
 
 ### Response Parameters
 
-| name    | type                                   | description                  |
-| ------- | -------------------------------------- | ---------------------------- |
-| powerby | string                                 | iSunFA v0.1.2+50             |
-| success | boolean                                | true or false                |
-| code    | string                                 | response code                |
-| message | string                                 | description of response data |
+| name    | type                       | description                  |
+| ------- | -------------------------- | ---------------------------- |
+| powerby | string                     | iSunFA v0.1.2+50             |
+| success | boolean                    | true or false                |
+| code    | string                     | response code                |
+| message | string                     | description of response data |
 | payload | IFolder[] \| IFolder \| {} | response data                |
 
 ### IFolder
@@ -12973,7 +13200,7 @@ GET `/company/10000000/salary/folder/10000000`
 | employeeName       | string  | employee name                                      |
 | employeeDepartment | string  | employee department                                |
 | salary             | number  | employee salary                                    |
-| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)        |
+| insurancePayment   | number  | insurance paid by the company(健保+勞保+勞退)      |
 | bonus              | number  | employee bonus                                     |
 | description        | string  | description of the salary record                   |
 | startDate          | number  | start duration of the salary record                |
