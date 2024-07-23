@@ -7087,32 +7087,45 @@ DELETE `/company/1/employee/3`
 PUT `/company/:companyId/employee/:employeeId`
 ```
 ### Query
-| name       | type   | description              | required | default |
-| ---------- | ------ | ------------------------ | -------- | ------- |
-| employeeId | number | specific employee number | yes      | -       |
+| name       | type   | description                | required | default |
+| ---------- | ------ | -------------------------- | -------- | ------- |
+| companyId  | string | specific id of the company | yes      | -       |
+| employeeId | string | specific employee number   | yes      | -       |
 
 ### Body
-| name                | type   | description                                                  |
-| ------------------- | ------ | ------------------------------------------------------------ |
-| salary              | number | the employee's base salary                                   |
-| bonus               | number | bonus received by the employee                               |
-| salary_payment_mode | string | method of salary payment                                     |
-| pay_frequency       | string | frequency of salary payment                                  |
-| insurance_payment   | number | insurance paid by employer, should calculating automatically |
+| name             | type                           | description                                 |
+| ---------------- | ------------------------------ | ------------------------------------------- |
+| insurancePayment | number                         | the employee insurance paid by the employer |
+| salary           | number                         | the employee's base salary                  |
+| projectIdsNames  | { id: number, name: string }[] | the projects the employee is involved in    |
+| bonus            | number                         | the employee's bonus                        |
+| salaryPayMode    | string                         | method of salary payment                    |
+| payFrequency     | string                         | frequency of salary payment                 |
 
 
 ### Request Example
 ```typescript
 PUT `/company/1/employee/3`
-
-const body = {
-  salary: 75000,
-  bonus: 5100,
-  salary_payment_mode: "Cash",
-  pay_frequency: "Monthly",
-  insurance_payment: 5000
+```
+- Body
+```json
+{   
+    "insurancePayment": 1000,
+    "salaryPayMode": "Cash",
+    "payFrequency": "Monthly",
+    "salary": 200000,
+    "bonus": 1000,
+    "projectIdsNames": [
+        {
+            "id": 9999991,
+            "name": "iSunFA"
+        },
+              {
+            "id": 9999992,
+            "name": "BAIFA"
+        }
+    ]
 }
-
 ```
 
 ## Response
@@ -7125,46 +7138,57 @@ const body = {
 | success | boolean            | true or false                 |
 | code    | string             | response code                 |
 | message | string             | description the update status |
-| payload | EmployeeData \| {} | response data                 |
+| payload | IEmployeeData \| {} | response data                 |
 
-### EmployeeData
-| name                | type     | description                                                 |
-| ------------------- | -------- | ----------------------------------------------------------- |
-| id                  | number   | the employee's id                                           |
-| name                | string   | the employee's name                                         |
-| salary              | number   | the employee's base salary                                  |
-| department          | string   | the department the employee belongs to                      |
-| start_date          | number   | the date the employee started working                       |
-| bonus               | number   | bonus received by the employee                              |
-| salary_payment_mode | string   | method of salary payment                                    |
-| pay_frequency       | string   | frequency of salary payment                                 |
-| projects            | string[] | list of projects the employee is involved in                |
-| insurance_payments  | number   | total insurance paid by the employer (eg, labor and health) |
+### IEmployeeData
+| name                | type                           | description                                                    |
+| ------------------- | ------------------------------ | -------------------------------------------------------------- |
+| id                  | number                         | the unique identifier of the employee                          |
+| name                | string                         | the name of the employee                                       |
+| salary              | number                         | the salary of the employee                                     |
+| department          | string                         | the department the employee belongs to                         |
+| start_date          | number                         | the start date of the employee's employment (timestamp)        |
+| bonus               | number                         | the bonus for the employee                                     |
+| salary_payment_mode | string                         | the mode of salary payment                                     |
+| pay_frequency       | string                         | the frequency of salary payment                                |
+| projects            | { id: number, name: string }[] | the projects the employee is involved in                       |
+| insurance_payments  | number                         | the employee insurance paid by the employer                    |
+| additionalOfTotal   | number                         | the additional amount of salary, bonus, and insurance_payments |
+
+
 
 ### Response Example
 - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "update successfully",
-        "payload": 
-         { 
-            "id": 3,
-            "name": "Bob Brown",
-            "salary": 75000,
-            "department": "Marketing",
-            "start_date": 1718807894,
-            "bonus": 5100,
-            "salary_payment_mode": "Cash",
-            "pay_frequency": "Monthly",
-            "projects": ["Project A", "Project B", "Project C"],
-            "insurance_payments": 5000,
-         }
-
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": 10000000,
+        "name": "aook",
+        "salary": 200000,
+        "department": "Engineering",
+        "start_date": 1630435200,
+        "bonus": 1000,
+        "salary_payment_mode": "Cash",
+        "pay_frequency": "Monthly",
+        "projects": [
+            {
+                "id": 9999991,
+                "name": "iSunFA"
+            },
+            {
+                "id": 9999992,
+                "name": "BAIFA"
+            }
+        ],
+        "insurance_payments": 1000,
+        "additionalOfTotal": 202000
     }
-    ```
+}
+```
 - 失敗的回傳
     ```json
     {
