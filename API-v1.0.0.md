@@ -6913,62 +6913,101 @@ GET `/company/1/department`
     }
     ```
 
-# CreateAnEmployee
+# createAnEmployee
 - description: This API provides the functionality to create a new employee information.
 ## Request
 ### Request url
 ```typescript
 POST `/company/:companyId/employee`
 ```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | string | specific id of the company | yes      | -       |
+
+
 ### Body
-| name                | type   | description                            |
-| ------------------- | ------ | -------------------------------------- |
-| name                | string | the employee's name                    |
-| salary              | number | the employee's base salary             |
-| department          | string | the department the employee belongs to |
-| start_date          | date   | the date the employee started working  |
-| bonus               | number | bonus received by the employee         |
-| salary_payment_mode | string | method of salary payment               |
-| pay_frequency       | string | frequency of salary payment            |
+| name          | type   | description                            |
+| ------------- | ------ | -------------------------------------- |
+| name          | string | the employee's name                    |
+| salary        | number | the employee's base salary             |
+| department    | string | the department the employee belongs to |
+| bonus         | number | the employee's bonus                   |
+| salaryPayMode | string | method of salary payment               |
+| payFrequency  | string | frequency of salary payment            |
 
 
 ### Request Example
 ```typescript
 POST `/company/1/employee`
+```
 
-const body = {
-  name: "Michael Chen",
-  salary: 70000,
-  department: "Engineering",
-  start_date: "2024-04-18", //(當下日期)
-  bonus: 5000,
-  salary_payment_mode: "Cash",
-  pay_frequency: "Monthly"
+- Body
+```json
+{   
+    "name": "bee",
+    "department": "Marketing",
+    "salaryPayMode": "Cash",
+    "payFrequency": "Monthly",
+    "salary": 45000,
+    "bonus": 0
 }
-
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type    | description                        |
-| ------- | ------- | ---------------------------------- |
-| powerby | string  | iSunFA v0.1.2+50                   |
-| success | boolean | true or false                      |
-| code    | string  | response code                      |
-| message | string  | description the status of the post |
+| name    | type              | description                        |
+| ------- | ----------------- | ---------------------------------- |
+| powerby | string            | iSunFA v0.1.2+50                   |
+| success | boolean           | true or false                      |
+| code    | string            | response code                      |
+| message | string            | description the status of the post |
+| payload | IEmployee \| null | response data                      |
+
+### IEmployee
+| name             | type                | description                                                   |
+| ---------------- | ------------------- | ------------------------------------------------------------- |
+| id               | number              | the unique identifier for the employee                        |
+| name             | string              | the name of the employee                                      |
+| imageId          | string \| undefined | the id of the employee's image, if any                        |
+| departmentId     | number              | the id of the department the employee belongs to              |
+| companyId        | number              | the id of the company the employee works for                  |
+| salary           | number              | the salary of the employee                                    |
+| insurancePayment | number              | the employee insurance paid by the employer                   |
+| bonus            | number              | the bonus for the employee                                    |
+| salaryPayMode    | string              | the mode of salary payment                                    |
+| payFrequency     | string              | the frequency of salary payment                               |
+| startDate        | number              | the start date of the employee's employment (timestamp)       |
+| endDate          | number \| undefined | the end date of the employee's employment, if any (timestamp) |
+| createdAt        | number              | the timestamp when the employee record was created            |
+| updatedAt        | number              | the timestamp when the employee record was last updated       |
 
 ### Response Example
 - 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "create employee successful",
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": {
+        "id": 10000005,
+        "name": "bee",
+        "departmentId": 10000000,
+        "companyId": 10000000,
+        "salary": 45000,
+        "insurancePayment": 8823,
+        "bonus": 0,
+        "salaryPayMode": "Cash",
+        "payFrequency": "Monthly",
+        "startDate": 1721704554,
+        "createdAt": 1721704554,
+        "updatedAt": 1721704554
     }
-    ```
+}
+```
 - 失敗的回傳
 
     ```json
@@ -6977,6 +7016,7 @@ const body = {
         "success": false,
         "code":  "400",
         "message": "create employee failed",
+        "payload": null
     }
     ```
 
