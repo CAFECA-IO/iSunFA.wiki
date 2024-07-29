@@ -1550,15 +1550,17 @@ GET /company
 
 #### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 ### Response Example
 - 成功的回傳
@@ -1570,17 +1572,16 @@ GET /company
     "message": "List successfully",
     "payload": [
         {
-          "id":"1",
-          "name": "Baifa",
-          "code":"123",
-          "regional":"Taiwan",
-        },
-        {
-          "id":"2",
-          "name": "iSunFA",
-          "code":"168",
-          "regional":"Taiwan",
-        }
+        "id":"1",
+        "name": "iSunFA",
+        "code":"168",
+        "regional":"Taiwan",
+        "kycStatus": false,
+        "imageId": "123",
+        "startDate": 1630000000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
+    },
     ],
 }
 ```
@@ -1723,15 +1724,17 @@ const body = {
 
 #### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 ### Response Example
 - 成功的回傳
@@ -1746,6 +1749,11 @@ const body = {
         "name": "iSunFA",
         "code":"168",
         "regional":"Taiwan",
+        "kycStatus": false,
+        "imageId": "123",
+        "startDate": 1630000000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
     },
 }
 ```
@@ -1973,12 +1981,17 @@ DELETE /company/1
 
 #### Company
 
-| name     | type   | description         |
-| -------- | ------ | ------------------- |
-| id       | number | id of company       |
-| name     | string | name of company     |
-| code     | string | code of company     |
-| regional | string | regional of company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 ### Response Example
 
@@ -1994,6 +2007,11 @@ DELETE /company/1
         "name": "iSunFA",
         "code":"168",
         "regional":"Taiwan",
+        "kycStatus": false,
+        "imageId": "123",
+        "startDate": 1630000000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
     },
 }
 ```
@@ -7488,7 +7506,6 @@ GET `/user`
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
 | phone        | string | the user's phone number (optional)  |
-| kycStatus    | string | the user's KYC status (optional)    |
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
@@ -7758,17 +7775,19 @@ GET `/session`
 | message | string         | description of response data |
 | payload | company & user | response data or {}          |
 
-#### company
+#### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 #### user
 
@@ -7811,34 +7830,21 @@ PUT `/company/1/select`
 | success | boolean        | true or false                |
 | code    | string         | response code                |
 | message | string         | description of response data |
-| payload | company & user | response data or {}          |
+| payload | company        | response data or {}          |
 
-#### company
+#### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
-
-#### user
-
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 ### Response Example
   - 成功的回傳
@@ -7848,7 +7854,17 @@ PUT `/company/1/select`
       "success": true,
       "code":  "200",
       "message": "Select Company sucessfully",
-      "payload": "1"
+      "payload": {
+        "id":"1",
+        "name": "iSunFA",
+        "code":"168",
+        "regional":"Taiwan",
+        "kycStatus": false,
+        "imageId": "123",
+        "startDate": 1630000000,
+        "createdAt": 1630000000,
+        "updatedAt": 1630000000
+    }
     }
     ```
 - 失敗的回傳
@@ -11357,17 +11373,19 @@ const body = {
 | message | string  | description the status of the request |
 | payload | company | company create invitation             |
 
-### company
+#### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 ### Response Example
 
@@ -11524,17 +11542,19 @@ GET `/company/1/admin`
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
 
-### Company
+#### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 #### Role
 
@@ -11715,17 +11735,19 @@ GET `/company/1/admin/1`
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
 
-### Company
+#### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 #### Role
 
@@ -11872,17 +11894,19 @@ const body = {
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
 
-### Company
+#### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 #### Role
 
@@ -12031,15 +12055,17 @@ const body = {
 
 #### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 #### Role
 
@@ -12179,15 +12205,17 @@ DELETE `/company/1/admin/1`
 
 #### Company
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
 
 #### Role
 
