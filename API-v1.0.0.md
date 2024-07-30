@@ -6,7 +6,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 # API list
 ### BaseUrl: `/api/v1`
 - [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
-- [A020001](#getAccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
+- [A020001](#getAllAccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
 - [A020002](#getAccountsById) - `GET /company/:companyId/account/:accountId`
 - [A020003](#createNewSubAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
 - [A020004](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
@@ -6345,95 +6345,157 @@ GET `/account_public?code=1103&account="銀行存款"`
     }
     ```
 
-# getAccounts
-- description: 
-    - Get all accounts (會計科目) of certain company and all accounts that is regulated by government (which companyId is 1), and return the account data in the response
-    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
-
+# getAllAccounts
+- description: This API provides the functionality to get all accounting accounts with pagination.
 ## Request
 ### Request url
+```typescript
+GET `/company/:companyId/account`
 ```
-GET /company/:companyId/account
-```
+### Query
+| name                  | type    | description                       | required | default   |
+| --------------------- | ------- | --------------------------------- | -------- | --------- |
+| companyId             | number  | specific id of the company        | yes      | -         |
+| includeDefaultAccount | boolean | whether including default account | no       | undefined |
+| liquidity             | boolean | whether containing liquidity      | no       | undefined |
+| type                  | string  | which AccountType                 | no       | undefined |
+| reportType            | string  | which ReportSheetType             | no       | undefined |
+| equityType            | string  | which EquityType                  | no       | undefined |
+| forUser               | boolean | whether used by user              | no       | undefined |
+| page                  | number  | page number                       | no       | 1         |
+| limit                 | number  | items per page                    | no       | 10        |
+| sortBy                | string  | sort by 'code' or 'createdAt'     | no       | 'code'    |
+| sortOrder             | string  | sort order 'asc' or 'desc'        | no       | 'asc'     |
+| searchKey             | string  | search keywords                   | no       | undefined |
 
-#### Cookies
-| name | type   | description                                                                                   | require | default |
-| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
-| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
-
-#### query
-| name      | type        | description                                                                                                                                    | require | default   |
-| --------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------- |
-| type      | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome", will get all accounts if not provided   | false   | undefined |
-| liquidity | string      | the liquidity of account, "true" or "false", if string is neither of these, will be consider as "false", will get all accounts if not provided | false   | undefined |
-| page      | number      | the page number of the response, 1 if not provided                                                                                             | false   | 1         |
-| limit     | number      | the limit of accounts per response, 10 if not provided                                                                                         | false   | 10        |
+- AccountType
+  - asset, liability, equity, revenue, cost, income, expense, gainOrLoss, otherComprehensiveIncome, cashFlow, changeInEquity, other
+- ReportSheetType
+  - balanceSheet, incomeStatement, cashFlowStatement, changeInEquityStatement
+- EquityType
+  - stock, capitalSurplus, retainedEarnings, otherEquity
 
 ### Request Example
-```
-GET /company/1/account?type=asset&liquidity=true&page=1&limit=10
+```typescript
+GET `/company/1/account?limit=2`
 ```
 
 ## Response
 
 ### Response Parameters
-| name    | type         | description                           |
-| ------- | ------------ | ------------------------------------- |
-| powerby | string       | iSunFA v0.1.2+50                      |
-| success | boolean      | true or false                         |
-| code    | string       | response code                         |
-| message | string       | description the status of the request |
-| payload | IAccount\[\] | check below                           |
 
-#### IAccount
-| name      | type        | description                                                                                                              |
-| --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
-| id        | number      | the id of the account                                                                                                    |
-| companyId | number      | the company that the account belong to                                                                                   |
-| system    | string      | the system that the account belong to                                                                                    |
-| type      | AccountType | the type of account, "asset", "liability" , "equity", "income", "expense", "otherComprehensiveIncome"                    |
-| liquidity | boolean     | the liquidity of account (current or not current)                                                                        |
-| debit     | boolean     | the debit of account (debit or credit)                                                                                   |
-| code      | string      | the code of account, can use this code to mapping in18 multi-language json file                                          |
-| name      | string      | the name of account,  this value is custom by user, it should be empty string if this account is regulated by government |
-| createdAt | number      | the timestamp of the account created (timestamp in second)                                                               |
-| updatedAt | number      | the timestamp of the account updated (timestamp in second)                                                               |
+| name    | type                      | description                  |
+| ------- | ------------------------- | ---------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50             |
+| success | boolean                   | true or false                |
+| code    | string                    | response code                |
+| message | string                    | description of response data |
+| payload | IPaginatedAccount \| null | response data                |
 
-### Response example
+### IPaginatedAccount
+| name            | type                                     | description                      |
+| --------------- | ---------------------------------------- | -------------------------------- |
+| data            | IAccount[]                               | the data of the current page     |
+| page            | number                                   | the current page number          |
+| totalPages      | number                                   | the total number of pages        |
+| totalCount      | number                                   | the total number of items        |
+| pageSize        | number                                   | the number of items per page     |
+| hasNextPage     | boolean                                  | whether there is a next page     |
+| hasPreviousPage | boolean                                  | whether there is a previous page |
+| sort            | { sortBy: string; sortOrder: string; }[] | the sorting criteria             |
+
+
+### IAccount
+| name      | type           | description                                         |
+| --------- | -------------- | --------------------------------------------------- |
+| id        | number         | the unique id of the updated account                |
+| companyId | number         | the id of the company                               |
+| system    | string         | the name of the system which the account belongs to |
+| type      | string         | AccountType                                         |
+| debit     | boolean        | whether it is a debit                               |
+| liquidity | boolean        | whether its liquidity is current                    |
+| code      | string         | the code number of the accounting account           |
+| name      | string         | the name / note of the accounting account           |
+| createdAt | number         | the creation timestamp                              |
+| updatedAt | number         | the update timestamp                                |
+| deletedAt | number or null | the deletion timestamp                              |
+
+### AccountType
+- 'asset'
+- 'liability'
+- 'equity'
+- 'revenue'
+- 'cost'
+- 'income'
+- 'expense'
+- 'gainOrLoss'
+- 'otherComprehensiveIncome'
+- 'cashFlow'
+- 'changeInEquity'
+- 'other'                                                           |
+
+### Response Example
 - 成功的回傳
 ```json
 {
-    "powerby": "iSunFA v0.1.5+1",
-    "success": true,
-    "code": "200ISF0002",
-    "message": "Get successfully",
-    "payload": [
-        {
-            "id": 29,
-            "companyId": 1,
-            "system": "IFRS",
-            "type": "asset",
-            "liquidity": false,
-            "debit": false,
-            "code": "0201422",
-            "name": "減：累計折耗-礦產資源 (this is for demo, real data will be empty string)",
-            "createdAt": 1718681566,
-            "updatedAt": 1718681566
-        }
+  "powerby": "iSunFA v0.1.8+103",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "data": [
+      {
+        "id": 10000540,
+        "companyId": 99999991,
+        "system": "IFRS",
+        "type": "asset",
+        "liquidity": true,
+        "debit": true,
+        "code": "1101",
+        "name": "庫存現金",
+        "createdAt": 0,
+        "updatedAt": 0,
+        "deletedAt": null
+      },
+      {
+        "id": 10000541,
+        "companyId": 99999991,
+        "system": "IFRS",
+        "type": "asset",
+        "liquidity": true,
+        "debit": true,
+        "code": "1102",
+        "name": "零用金／週轉金",
+        "createdAt": 0,
+        "updatedAt": 0,
+        "deletedAt": null
+      }
+    ],
+    "page": 1,
+    "totalPages": 467,
+    "totalCount": 934,
+    "pageSize": 2,
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "sort": [
+      {
+        "sortBy": "code",
+        "sortOrder": "asc"
+      }
     ]
+  }
 }
 ```
-
 - 失敗的回傳
-```json
-{
-    "powerby": "iSunFA v0.1.2+50",
-    "success": false,
-    "code":  "422ISF0000",
-    "message": "Invalid input parameters",
-    "payload": {}
-}
-```
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
+    }
+    ```
 
 # getAccountsById
 
