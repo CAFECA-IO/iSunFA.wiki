@@ -5,7 +5,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 # API list
 ### BaseUrl: `/api/v1`
-- [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1)
+### 除 [A010001](#getAuditReports), [C070001](#getChallenge), [S030001](#signIn), [S040001](#signUp), [S050001](#signOut), [S060001](#getSession) API不驗證登入, 其餘API皆會驗證登入
+- [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
 - [A020001](#getAllAccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
 - [A020002](#getAccountsById) - `GET /company/:companyId/account/:accountId`
 - [A020003](#createNewSubAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
@@ -44,7 +45,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`~
 - ~[C050003](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`~
 - ~[C060001](#deleteCardById) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`~
-- [C070001](#getChallenge) - `GET /challenge` - `ISFMK00001`
+- [C070001](#getChallenge) - `GET /challenge` - `ISFMK00001` [不需驗證登入]
 - [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
 - [E010002](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
@@ -137,10 +138,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - ~[S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `~
 - ~[S021001](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `~
-- [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 `
-- [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 `
-- [S050001](#signOut) - `POST /sign-out`
-- [S060001](#getSession) - `GET /session` - `ISFMK00001`
+- [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 ` [不需驗證登入]
+- [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 ` [不需驗證登入]
+- [S050001](#signOut) - `POST /sign-out` [不需驗證登入]
+- [S060001](#getSession) - `GET /session` - `ISFMK00001` [不需驗證登入]
 - [U010001](#getAllUsers) - `GET /user`
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
@@ -12065,7 +12066,7 @@ PUT `/company/:companyId/transfer_owner`
 
 | name   | type   | description | require | default |
 | ------ | ------ | ----------- | ------- | ------- |
-| userId | string | user id     | true    | -       |
+| newOwnerId | string | newOwnerId     | true    | -       |
 
 
 ### Request Example
@@ -12073,7 +12074,7 @@ PUT `/company/:companyId/transfer_owner`
 ```typescript
 PUT /company/1/transfer_owner
 const body = {
-    "userId": 1
+    "newOwnerId": "1"
 }
 ```
 
