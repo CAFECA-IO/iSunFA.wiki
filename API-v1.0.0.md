@@ -88,7 +88,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`~
 - ~[P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`~
 - [P024001](#getMilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
-- [P024002](#updateMilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, ``ISFMK00061`
+- [P024002](#updateMilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, `ISFMK00061`
 - [P025001](#getProgress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
 - [P026001](#getSale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
 - [P027001](#getvalue) - `GET /company/:companyId/project/:projectId/value` - `ISFMK00033`
