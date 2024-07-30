@@ -151,6 +151,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
+- [V011002](#updateAVoucherById) - `PUT /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
 - [V012001](#vouchergetpreviewcreatingprocessstatebyresultid) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
 - ~[V013002](#vouchergetpreviewvoucherbyresultid) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`~
 
@@ -13654,3 +13655,166 @@ JOURNAL_EVENT {
         "payload": null
     }
     ```
+
+# updateAVoucherById
+-  Description: This API provides the functionality to update a voucher info.
+
+## Request
+### Request url
+```
+PUT /company/:companyId/voucher/:voucherId
+```
+
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+| voucherId | number | specific id of the voucher | yes      | -       |
+
+### Body
+| name    | type                      | description                                                     | require |
+| ------- | ------------------------- | --------------------------------------------------------------- | ------- |
+| voucher | IVoucherDataForSavingToDB | read down below, this combine two data, journalId and lineItems | true    |
+
+#### IVoucherDataForSavingToDB
+| name      | type        | description                                                       | require  |
+| --------- | ----------- | ----------------------------------------------------------------- | -------- |
+| journalId | number      | the index of journal that will be connect to new voucher          | **true** |
+| lineItems | ILineItem[] | the line items of the voucher (ILineItems need to have accountId) | true     |
+
+
+### Request Example
+```
+PUT /company/1/voucher/1
+```
+
+Body: JSON type
+```json
+{
+    "voucher": {
+        "journalId": 15,
+        "lineItems": [
+            {
+                "lineItemIndex": "'20240426001'",
+                "account": "'電信費'",
+                "description": "'光世代電路月租費： 593, HiNet企業專案服務費: 1607'",
+                "debit": true,
+                "amount": 2210,
+                "accountId": 1
+            },
+            {
+                "lineItemIndex": "'20240325002'",
+                "account": "'進項稅額'",
+                "description": "'WSTP會計師工作輔助幡: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300'",
+                "debit": true,
+                "amount": 110,
+                "accountId": 2
+            },
+            {
+                "lineItemIndex": "'20240426003'",
+                "account": "'銀行存款'",
+                "description": "'合庫銀行'",
+                "debit": false,
+                "amount": 2310,
+                "accountId": 3
+            }
+        ]
+    }
+}
+```
+
+## Response
+### Response Parameters
+| name    | type                | description                                                      |
+| ------- | ------------------- | ---------------------------------------------------------------- |
+| powerby | string              | iSunFA v0.1.2+50                                                 |
+| success | boolean             | true or false                                                    |
+| code    | string              | response code                                                    |
+| message | string              | description the status of the request                            |
+| payload | Custom type \| null | the shape of data has no interface, but it follow Prisma.voucher |
+
+#### payload custom type
+| name      | type                      | description                                                                          |
+| --------- | ------------------------- | ------------------------------------------------------------------------------------ |
+| id        | string                    | the id of the **voucher** that was created                                           |
+| journalId | number                    | the journal that the voucher connect to                                              |
+| no        | string                    | the voucher serial number, it will increase base on company, format is `YYYYMMDD001` |
+| createdAt | number                    | the timestamp of the voucher created (timestamp in second)                           |
+| updatedAt | number                    | the timestamp of the voucher updated (timestamp in second)                           |
+| lineItems | Prisma.LineItem[] \| null | the lineItems that was created                                                       |
+
+#### Prisma.LineItem
+| name        | type    | description                                                 |
+| ----------- | ------- | ----------------------------------------------------------- |
+| id          | number  | the id of the lineItem                                      |
+| amount      | number  | the amount of the lineItem                                  |
+| description | string  | the description of the lineItem                             |
+| debit       | boolean | is debit or credit                                          |
+| accountId   | number  | the account that the lineItem connect to                    |
+| voucherId   | number  | the voucher that the lineItem connect to                    |
+| createdAt   | number  | the timestamp of the lineItem created (timestamp in second) |
+| updatedAt   | number  | the timestamp of the lineItem updated (timestamp in second) |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+78",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": {
+        "id": 1,
+        "journalId": 1,
+        "no": "2024617001",
+        "createdAt": 1718612861,
+        "updatedAt": 1718612861,
+        "lineItems": [
+            {
+                "id": 2,
+                "amount": 110,
+                "description": "'WSTP會計師工作輔助幡: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300'",
+                "debit": true,
+                "accountId": 61,
+                "voucherId": 1,
+                "createdAt": 1718612861,
+                "updatedAt": 1718612861
+            },
+            {
+                "id": 1,
+                "amount": 2210,
+                "description": "'光世代電路月租費： 593, HiNet企業專案服務費: 1607'",
+                "debit": true,
+                "accountId": 61,
+                "voucherId": 1,
+                "createdAt": 1718612861,
+                "updatedAt": 1718612861
+            },
+            {
+                "id": 3,
+                "amount": 2310,
+                "description": "'合庫銀行'",
+                "debit": false,
+                "accountId": 61,
+                "voucherId": 1,
+                "createdAt": 1718612861,
+                "updatedAt": 1718612861
+            }
+        ]
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code":  "502",
+  "message": "Bad gateway data from AICH is invalid type",
+  "payload": {}
+}
+```
