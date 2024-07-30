@@ -13533,7 +13533,7 @@ JOURNAL_EVENT {
 ### IInvoice
 | name             | type           | description                                              |
 | ---------------- | -------------- | -------------------------------------------------------- |
-| journalId        | null           | this value is not required, just use null                |
+| journalId        | number         | the id of the journal                                    |
 | date             | number         | The timestamp representing the date and time. (second)   |
 | eventType        | EventType      | The type of event ('income', 'payment', 'transfer').     |
 | paymentReason    | string         | The reason for the payment.                              |
@@ -13546,19 +13546,19 @@ JOURNAL_EVENT {
 | payment          | Payment        | A object containing payment details.                     |
 
 ### IVoucherDataForSavingToDB
-| name             | type                      | description                                                                                                                               |
-| ---------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| journalId        | null                      | The unique identifier for the journal that invoice belongs to. (But when ocr return, it doesn't know which journal it belong, so is null) |
-| date             | number                    | The timestamp representing the date and time. (second)                                                                                    |
-| eventType        | EventType                 | The type of event ('income', 'payment', 'transfer').                                                                                      |
-| paymentReason    | string                    | The reason for the payment.                                                                                                               |
-| description      | string                    | A description of the transaction.                                                                                                         |
-| venderOrSupplier | string                    | The name of the vendor or supplier involved.                                                                                              |
-| projectId        | string (always be "None") | The identifier for the project.   (return "None" due to the fact that aich hasn't fix yet )                                               |
-| project          | string (always be "None") | The name of the project.   (return "None" due to the fact that aich hasn't fix yet )                                                      |
-| contractId       | string (always be "None") | The unique identifier for the contract.   (return "None" due to the fact that aich hasn't fix yet )                                       |
-| contract         | string (always be "None") | The name or title of the contract.   (return "None" due to the fact that aich hasn't fix yet )                                            |
-| payment          | Payment                   | A object containing payment details.                                                                                                      |
+| name      | type          | description                                                                                                                                                      |
+| --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| journalId        | number         | the id of the journal                                    |
+| lineItems  | ILineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                                                         |
+
+### ILineItem
+| name          | type    | description                                                                                                                                     |
+| ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| lineItemIndex | string  | The unique index of the line item entry. But this has no actual meaning, just random response from aich, real id will be number and store in db |
+| account       | string  | The account associated with the line item.                                                                                                      |
+| description   | string  | A detailed description of the line item.                                                                                                        |
+| debit         | boolean | Indicates if the item is a debit (true) or credit (false).                                                                                      |
+| amount        | number  | The monetary amount of the line item.                                                                                                           |
 
 ### Payment
 | name               | type                     | description                                                                                    |
