@@ -65,6 +65,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [J010001](#listJournal) - `GET /company/:companyId/journal` - `ISFMK00038` 
 - ~[J010002](#createAJournal) - `POST /company/:companyId/journal` - `ISFMK00050右邊`~
 - [J011001](#getProcessedJournalData) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00024` 
+- [J011002](#deleteAJournalById) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
+
 - ~[J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/` - `ISFMK00015` `ISFMK00035`~ 
 - [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
 - [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
@@ -13472,5 +13474,182 @@ PUT `/company/10000000/salary/folder/10000000`
         "code":  "400",
         "message": "bad request",
         "payload": {}
+    }
+    ```
+
+# deleteAJournalById
+- description: This API provides the functionality to delete a journal by id through updating delete time for related payment, invoice, lineItem, voucher, journal data.
+## Request
+### Request url
+```typescript
+DELETE `/company/:companyId/journal/:journalId`
+```
+### Query
+| name      | type   | description                | required | default |
+| --------- | ------ | -------------------------- | -------- | ------- |
+| companyId | number | specific id of the company | yes      | -       |
+| journalId | number | specific id of the journal | yes      | -       |
+
+
+### Request Example
+```typescript
+DELETE `/company/1/journal/10000035`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type             | description                  |
+| ------- | ---------------- | ---------------------------- |
+| powerby | string           | iSunFA v0.1.2+50             |
+| success | boolean          | true or false                |
+| code    | string           | response code                |
+| message | string           | description of response data |
+| payload | IJournal \| null | response data                |
+
+### IJournal
+| name          | type                      | description                       |
+| ------------- | ------------------------- | --------------------------------- |
+| id            | number                    | the id of the journal             |
+| event         | JOURNAL_EVENT             | the journal event                 |
+| tokenContract | string                    | the token contract address        |
+| tokenId       | string                    | the token identifier              |
+| aichResultId  | string                    | the AI check result identifier    |
+| projectId     | number                    | the project identifier            |
+| contractId    | number                    | the contract identifier           |
+| imageUrl      | string                    | the image URL                     |
+| invoice       | IInvoice                  | the invoice data                  |
+| voucher       | IVoucherDataForSavingToDB | the voucher data for saving to DB |
+
+### JOURNAL_EVENT
+```typescript
+JOURNAL_EVENT {
+  UPLOADED = 'JOURNAL.UPLOADED',
+  UPCOMING = 'JOURNAL.UPCOMING',
+}
+```
+
+### IInvoice
+| name             | type           | description                                              |
+| ---------------- | -------------- | -------------------------------------------------------- |
+| journalId        | null           | this value is not required, just use null                |
+| date             | number         | The timestamp representing the date and time. (second)   |
+| eventType        | EventType      | The type of event ('income', 'payment', 'transfer').     |
+| paymentReason    | string         | The reason for the payment.                              |
+| description      | string         | A description of the transaction.                        |
+| vendorOrSupplier | string         | The name of the vendor or supplier involved.             |
+| projectId        | string \|null  | The identifier for the project.   (can be null )         |
+| project          | string  \|null | The name of the project.   (can be null )                |
+| contractId       | string  \|null | The unique identifier for the contract.   (can be null ) |
+| contract         | string  \|null | The name or title of the contract.   (can be null )      |
+| payment          | Payment        | A object containing payment details.                     |
+
+### IVoucherDataForSavingToDB
+| name             | type                      | description                                                                                                                               |
+| ---------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| journalId        | null                      | The unique identifier for the journal that invoice belongs to. (But when ocr return, it doesn't know which journal it belong, so is null) |
+| date             | number                    | The timestamp representing the date and time. (second)                                                                                    |
+| eventType        | EventType                 | The type of event ('income', 'payment', 'transfer').                                                                                      |
+| paymentReason    | string                    | The reason for the payment.                                                                                                               |
+| description      | string                    | A description of the transaction.                                                                                                         |
+| venderOrSupplier | string                    | The name of the vendor or supplier involved.                                                                                              |
+| projectId        | string (always be "None") | The identifier for the project.   (return "None" due to the fact that aich hasn't fix yet )                                               |
+| project          | string (always be "None") | The name of the project.   (return "None" due to the fact that aich hasn't fix yet )                                                      |
+| contractId       | string (always be "None") | The unique identifier for the contract.   (return "None" due to the fact that aich hasn't fix yet )                                       |
+| contract         | string (always be "None") | The name or title of the contract.   (return "None" due to the fact that aich hasn't fix yet )                                            |
+| payment          | Payment                   | A object containing payment details.                                                                                                      |
+
+### Payment
+| name               | type                     | description                                                                                    |
+| ------------------ | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| isRevenue          | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price              | number                   | The total amount of money involved in the transaction.                                         |
+| hasTax             | boolean                  | Specifies whether the amount includes tax.                                                     |
+| taxPercentage      | number                   | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee             | boolean                  | Indicates whether there is a handling fee included.                                            |
+| fee                | number                   | The amount of the handling fee.                                                                |
+| paymentMethod      | string                   | The method by which money is received or paid out.                                             |
+| paymentPeriod      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod  | number                   | The number of installments for payment.                                                        |
+| paymentAlreadyDone | number                   | The amount of money that has already been paid or collected.                                   |
+| paymentStatus      | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
+| progress           | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
+
+### Response Example
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.8+103",
+    "success": true,
+    "code": "200ISF0004",
+    "message": "Delete successfully",
+    "payload": {
+        "id": 10000035,
+        "event": "JOURNAL.UPLOADED",
+        "tokenContract": "",
+        "tokenId": "",
+        "aichResultId": "b284a6f08a45ba147252",
+        "projectId": 0,
+        "contractId": 0,
+        "imageUrl": "",
+        "invoice": {
+            "journalId": 10000035,
+            "date": 1719936000,
+            "eventType": "payment",
+            "paymentReason": "a",
+            "description": "sdf",
+            "vendorOrSupplier": "asd",
+            "projectId": null,
+            "project": null,
+            "contractId": null,
+            "contract": null,
+            "payment": {
+                "isRevenue": true,
+                "price": 1234,
+                "hasTax": false,
+                "taxPercentage": 0,
+                "hasFee": false,
+                "fee": 0,
+                "method": "PAYMENT_METHOD.CASH",
+                "period": "atOnce",
+                "installmentPeriod": 0,
+                "alreadyPaid": 0,
+                "status": "unpaid",
+                "progress": 0
+            }
+        },
+        "voucher": {
+            "journalId": 10000035,
+            "lineItems": [
+                {
+                    "lineItemIndex": "10000106",
+                    "amount": 1,
+                    "debit": true,
+                    "account": "銀行存款",
+                    "description": "",
+                    "accountId": 10000542
+                },
+                {
+                    "lineItemIndex": "10000107",
+                    "amount": 1,
+                    "debit": false,
+                    "account": "庫存現金",
+                    "description": "",
+                    "accountId": 10000540
+                }
+            ]
+        }
+    }
+}
+```
+- 失敗的回傳
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": null
     }
     ```
