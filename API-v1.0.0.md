@@ -6357,6 +6357,8 @@ GET `/account_public?code=1103&account="銀行存款"`
 GET `/company/:companyId/account`
 ```
 ### Query
+When `undefined` is provided (or not provided that query), that query will be ignored, which means all accounts will be provided
+
 | name                  | type    | description                       | required | default   |
 | --------------------- | ------- | --------------------------------- | -------- | --------- |
 | companyId             | number  | specific id of the company        | yes      | -         |
