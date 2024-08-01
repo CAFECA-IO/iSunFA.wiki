@@ -13619,13 +13619,13 @@ Body: JSON type
 ## Request
 ### Request url
 ```typescript
-PUT /company/:companyId/file
+POST /company/:companyId/file
 ```
 
 ### Request Example
 
 ```typescript
-PUT /company/1/file
+POST /company/1/file
 ```
 
 ### Body
