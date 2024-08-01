@@ -40,7 +40,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `ISFMK00069`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
 - [C042001](#selectCompany) - `PUT /company/:companyId/select` - `ISFMK00004`
-- [C042002](#updateCompanyImage) - `PUT /company/:companyId/image`  - `ISFMK00062` 可能與`ISFMK00061` 共用
 - ~[C050001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`~
 - ~[C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`~
 - ~[C050003](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`~
@@ -52,7 +51,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E011001](#getAnEmployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
 - [E011002](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
 - [E011003](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
-
+- [F010001](#createFile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
+- [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
+- [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
 - [I010001](#createInvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
 - [I011001](#getAnInvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)`
 - [I011002](#updateAnInvoice) - `PUT /company/:companyId/invoice/:invoiceId`
@@ -98,7 +99,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
 - ~[P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
 - [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
-- [P080001](#updateProjectImage) - `PUT /company/:companycId/project/:projectId/image` - `ISFMK00061` 
 - [R010001](#createFinancialReport) - `POST /company/:companyId/report_financial`
 - [R010002](#getFinancialReportById) - `GET /company/:companyId/report_financial`
 - [R011002](#getFinancialReportById) - `GET /company/:companyId/report_financial/:reportId`
@@ -1827,101 +1827,6 @@ PUT /company/1
   "regional": "Taiwan",
 }
 ```
-
-### Response Example
-
-- 成功的回傳
-```json
-{
-    "powerby": "iSunFA v0.1.2+50",
-    "success": true,
-    "code":  "200",
-    "message": "Update successfully",
-    "payload": {
-        "id":"1",
-        "name": "iSunFA",
-        "code":"168",
-        "regional":"Taiwan",
-        "kycStatus": false,
-        "imageId": "123",
-        "startDate": 1630000000,
-        "createdAt": 1630000000,
-        "updatedAt": 1630000000
-    },
-}
-```
-
-- 失敗的回傳
-```json
-{
-    "powerby": "iSunFA v0.1.2+50",
-    "success": false,
-    "code":  "422",
-    "message": "Invalid input parameter",
-    "payload": {}
-}
-```
-
-# updateCompanyImage
-- description: update company image
-## Request
-### Request url
-```typescript
-PUT /company/:companyId/image
-```
-
-### Request Example
-
-```typescript
-PUT /company/1
-```
-
-### Body
-
-| name     | type     | description                                                                | require | default |
-| -------- | -------- | -------------------------------------------------------------------------- | ------- | ------- |
-| formData | FormData | Need to use `new FormData` to post images (see example down below) | true    | -       |
-
-formData內包含
-
-| name  | type     | description                                                                                             | require | default |
-| ----- | -------- | ------------------------------------------------------------------------------------------------------- | ------- | ------- |
-| file | File\[\] | An array of Image  | true    | -       |
-
-### Request Example
-```ts
-  const formData = new FormData()
-  formData.append('file', [file])
-
-  const body = formData
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | iSunFA v0.1.2+50             |
-| success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | Company | response data                |
-
-#### Company
-
-| name      | type    | description                     |
-| --------- | ------- | ------------------------------- |
-| id        | number  | id of company                   |
-| name      | string  | name of company                 |
-| code      | string  | code of company                 |
-| regional  | string  | regional of company             |
-| kycStatus | boolean | kyc status of company           |
-| imageId   | string  | image id of company             |
-| startDate | number  | start date of the company       |
-| createdAt | number  | create timestamp of the company |
-| updatedAt | number  | update timestamp of the company |
-
 
 ### Response Example
 
@@ -7892,13 +7797,13 @@ PUT `/company/1/select`
 
 ### Response Parameters
 
-| name    | type           | description                  |
-| ------- | -------------- | ---------------------------- |
-| powerby | string         | iSunFA v0.1.2+50             |
-| success | boolean        | true or false                |
-| code    | string         | response code                |
-| message | string         | description of response data |
-| payload | company        | response data or {}          |
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | company | response data or {}          |
 
 #### Company
 
@@ -8546,118 +8451,6 @@ const body = {
 | code    | string        | HTTP response code                       |
 | message | string        | Description of the response              |
 | payload | Project \| {} | project object or {}                     |
-
-### Project
-| name           | type     | description                           |
-| -------------- | -------- | ------------------------------------- |
-| id             | string   | unique identifier for the project     |
-| companyId      | string   | unique identifier for the company     |
-| imageId        | string   | unique identifier for the project     |
-| name           | string   | name of the project                   |
-| income         | number   | total income of the project           |
-| expense        | number   | total expenses of the project         |
-| profit         | number   | total profit of the project           |
-| contractAmount | number   | total contract amount of the project  |
-| stage          | string   | current stage of the project          |
-| members        | Member[] | list of usernames of project members  |
-| createdAt      | number   | timestamp for the project creation    |
-| updatedAt      | number   | timestamp for the project last update |
-
-### Member
-| name    | type   | description               |
-| ------- | ------ | ------------------------- |
-| name    | string | name of the member        |
-| imageId | string | id for the member's image |
-
-### Response Example
-
-- Success Response
-
-```typescript
-{
-  "powerby": "iSunFA v0.1.2+50",
-  "success": true,
-  "code": "200",
-  "message": "update project",
-  "payload": {
-    id: "3",
-    companyId: "1",
-    imageId: "3",
-    name: "Project 3A",
-    income: 1000,
-    expense: 500,
-    profit: 500,
-    contractAmount: 2000,
-    stage: "Selling",
-    members: [
-      {
-        name: "Eva",
-        imageId: "3"
-      }
-    ],
-    createdAt: 1630000000,
-    updatedAt: 1630000000
-  };
-}
-```
-
-- Failure Response
-
-```json
-{
-  "powerby": "iSunFA v0.1.2+50",
-  "success": false,
-  "code": "404",
-  "message": "Resource not found",
-  "payload": {} 
-}
-```
-
-# updateProjectImage
-- description: update project image
-## Request
-### Request url
-```typescript
-PUT /company/:companyId/project/:projectId/image
-```
-
-### Request Example
-
-```typescript
-PUT /company/1/project/3/image
-```
-
-### Body
-
-| name     | type     | description                                                                | require | default |
-| -------- | -------- | -------------------------------------------------------------------------- | ------- | ------- |
-| formData | FormData | Need to use `new FormData` to post images (see example down below) | true    | -       |
-
-formData內包含
-
-| name  | type     | description                                                                                             | require | default |
-| ----- | -------- | ------------------------------------------------------------------------------------------------------- | ------- | ------- |
-| file | File\[\] | An array of Image  | true    | -       |
-
-### Request Example
-```ts
-  const formData = new FormData()
-  formData.append('file', [file])
-
-  const body = formData
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | iSunFA v0.1.2+50             |
-| success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | Project | response data                |
 
 ### Project
 | name           | type     | description                           |
@@ -12067,9 +11860,9 @@ PUT `/company/:companyId/transfer_owner`
 
 ### Request Body
 
-| name   | type   | description | require | default |
-| ------ | ------ | ----------- | ------- | ------- |
-| newOwnerId | string | newOwnerId     | true    | -       |
+| name       | type   | description | require | default |
+| ---------- | ------ | ----------- | ------- | ------- |
+| newOwnerId | string | newOwnerId  | true    | -       |
 
 
 ### Request Example
@@ -13550,10 +13343,10 @@ JOURNAL_EVENT {
 | payment          | Payment        | A object containing payment details.                     |
 
 ### IVoucherDataForSavingToDB
-| name      | type          | description                                                                                                                                                      |
-| --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| journalId        | number         | the id of the journal                                    |
-| lineItems  | ILineItem\[\] | Line items of voucher, each line item represent each line in irl voucher                                                                                         |
+| name      | type          | description                                                              |
+| --------- | ------------- | ------------------------------------------------------------------------ |
+| journalId | number        | the id of the journal                                                    |
+| lineItems | ILineItem\[\] | Line items of voucher, each line item represent each line in irl voucher |
 
 ### ILineItem
 | name          | type    | description                                                                                                                                     |
@@ -13818,5 +13611,229 @@ Body: JSON type
   "code":  "502",
   "message": "Bad gateway data from AICH is invalid type",
   "payload": {}
+}
+```
+
+# createFile
+- description: post file for kyc or update image
+## Request
+### Request url
+```typescript
+PUT /company/:companyId/file
+```
+
+### Request Example
+
+```typescript
+PUT /company/1/file
+```
+
+### Body
+
+| name     | type     | description                                                        | require | default |
+| -------- | -------- | ------------------------------------------------------------------ | ------- | ------- |
+| formData | FormData | Need to use `new FormData` to post images (see example down below) | true    | -       |
+
+#### FormData
+
+| name     | type       | description       | require | default |
+| -------- | ---------- | ----------------- | ------- | ------- |
+| file     | File\[\]   | An array of Image | true    | -       |
+| type     | UploadType | type of usage     | true    | -       |
+| targetId | number     | target id         | true    | -       |
+
+#### UploadType
+
+| name    | type   | description   | require | default |
+| ------- | ------ | ------------- | ------- | ------- |
+| KYC     | string | kyc file      | true    | -       |
+| COMPANY | string | company image | true    | -       |
+| USER    | string | user image    | true    | -       |
+| PROJECT | string | project image | true    | -       |
+
+### Request Example
+```ts
+  const formData = new FormData()
+  formData.append('file', [file])
+  formData.append('type', 'kyc')
+  formData.append('targetId', 1)
+
+  const body = formData
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | File    | response data                |
+
+#### File
+
+| name    | type    | description            |
+| ------- | ------- | ---------------------- |
+| id      | number  | the id of the file     |
+| size    | number  | the size of the file   |
+| existed | boolean | if the file is existed |
+
+
+### Response Example
+
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Update successfully",
+    "payload": {
+        "id": 1,
+        "size": 100,
+        "existed": true
+    }
+}
+```
+
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "422",
+    "message": "Invalid input parameter",
+    "payload": {}
+}
+```
+
+# getFileById
+
+- description: get file by id
+
+## Request
+### Request url
+```typescript
+GET /company/:companyId/file/:fileId
+```
+
+### Request Example
+
+```typescript
+GET /company/1/file/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | File    | response data                |
+
+#### File
+
+| name    | type    | description            |
+| ------- | ------- | ---------------------- |
+| id      | number  | the id of the file     |
+| size    | number  | the size of the file   |
+| existed | boolean | if the file is existed |
+
+### Response Example
+
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Get successfully",
+    "payload": {
+        "id": 1,
+        "size": 100,
+        "existed": true
+    }
+}
+```
+
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "404",
+    "message": "Not found",
+    "payload": {}
+}
+```
+
+# deleteFileById
+
+- description: delete file by id
+
+## Request
+### Request url
+```typescript
+DELETE /company/:companyId/file/:fileId
+```
+
+### Request Example
+
+```typescript
+DELETE /company/1/file/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | File    | response data                |
+
+#### File
+
+| name    | type    | description            |
+| ------- | ------- | ---------------------- |
+| id      | number  | the id of the file     |
+| size    | number  | the size of the file   |
+| existed | boolean | if the file is existed |
+
+### Response Example
+
+- 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Delete successfully",
+    "payload": {
+        "id": 1,
+        "size": 100,
+        "existed": false
+    }
+}
+```
+
+- 失敗的回傳
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "404",
+    "message": "Not found",
+    "payload": {}
 }
 ```
