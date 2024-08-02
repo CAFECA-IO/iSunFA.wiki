@@ -13628,6 +13628,12 @@ POST /company/:companyId/file
 POST /company/1/file
 ```
 
+### Query
+| name     | type       | description       | require | default |
+| -------- | ---------- | ----------------- | ------- | ------- |
+| type     | UploadType | type of usage     | true    | -       |
+| targetId | number     | target id         | true    | -       |
+
 ### Body
 
 | name     | type     | description                                                        | require | default |
@@ -13639,8 +13645,6 @@ POST /company/1/file
 | name     | type       | description       | require | default |
 | -------- | ---------- | ----------------- | ------- | ------- |
 | file     | File\[\]   | An array of Image | true    | -       |
-| type     | UploadType | type of usage     | true    | -       |
-| targetId | number     | target id         | true    | -       |
 
 #### UploadType
 
@@ -13653,10 +13657,10 @@ POST /company/1/file
 
 ### Request Example
 ```ts
+  POST /company/1/file?type=company&?targetId=1
+
   const formData = new FormData()
   formData.append('file', [file])
-  formData.append('type', 'kyc')
-  formData.append('targetId', 1)
 
   const body = formData
 ```
