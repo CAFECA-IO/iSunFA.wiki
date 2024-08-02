@@ -3480,11 +3480,11 @@ POST /company/:companyId/project
 ### Body
 
 ### newProject
-| name    | type     | description                          |
-| ------- | -------- | ------------------------------------ |
-| name    | string   | name of the project                  |
-| stage   | string   | current stage of the  project        |
-| members | string[] | list of usernames of project members |
+| name         | type     | description                          |
+| ------------ | -------- | ------------------------------------ |
+| name         | string   | name of the project                  |
+| stage        | string   | current stage of the  project        |
+| memberIdList | string[] | list of usernames of project members |
 
 ### Request Example
 
@@ -3494,7 +3494,7 @@ POST /company/1/project
 const body = {
   name: "Project 3",
   stage: "Designing",
-  members: ["Bob", "John"]
+  memberIdList: ["Bob", "John"]
 }
 ```
 
