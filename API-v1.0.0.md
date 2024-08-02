@@ -1636,6 +1636,7 @@ GET /company/1
 | createAt  | number | create timestamp of the company |
 | updateAt  | number | update timestamp of the company |
 | ownerId   | number | owner of the company's id       |
+| kycStatusDetail | string | kyc status detail of company |
 
 #### Role
 
