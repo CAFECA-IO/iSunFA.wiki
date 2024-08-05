@@ -5929,156 +5929,146 @@ POST /company/:companyId/report_financial
 
 # getFinancialReportById
 
-- get single financial report after creating a new financial report, now have balance sheet, income
-  statement, cash flow statement
+- description:
+  - get Financial Report by id, it will return Balance sheet, Income statement or cash flow
+  - need to be called after login
 
 ## Request
 
-### Request URL
+### Request url
 
 ```
 GET /company/:companyId/report_financial/:reportId
 ```
 
-### Param
+### Params
 
-| name     | type    | description                                                                                                                                                       | require | default   |
-| -------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | --------- |
-| reportId | numeric | report id of financial report, becareful that analysis report and financial report using same id from database, but this api can only be used on financial report | true    | undefined |
+| name      | type   | description                                      | required | default |
+| --------- | ------ | ------------------------------------------------ | -------- | ------- |
+| companyId | number | specific id of the company, can be random number | yes      | -       |
+| reportId  | number | specific id of the report                        | yes      | -       |
+
+### Request Example
+
+```
+GET /company/1/report_financial/1
+```
 
 ## Response
 
-### Response Parameters
+### Response Paremeter
 
-| name    | type        | description                  |
-| ------- | ----------- | ---------------------------- |
-| powerby | string      | ISunFa api 1.0.0             |
-| success | boolean     | true or false                |
-| code    | string      | response code                |
-| message | string      | description of response data |
-| payload | check below | response data                |
+| name    | type            | description      |
+| ------- | --------------- | ---------------- |
+| powerby | string          | iSunFA v0.1.2+50 |
+| success | boolean         | true or false    |
+| code    | string          | response code    |
+| message | string          | description      |
+| payload | FinancialReport | the data         |
 
-### payload
+#### FinancialReport
 
-| name    | type                         | description                                                      |
-| ------- | ---------------------------- | ---------------------------------------------------------------- |
-| general | IAccountReadyForFrontend\[\] | an general version of financial report, contain less information |
-| details | IAccountReadyForFrontend\[\] | an details version of financial report, contain all information  |
+| name       | type                                                                                                                                                                                          | description                                                       |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| company    | `{id: number, code: string, name: string}`                                                                                                                                                    | company related info                                              |
+| preDate    | `{from: number, to: number }`                                                                                                                                                                 | last period time spam, it will be same date of curDate last year  |
+| curDate    | `{from: number, to: number }`                                                                                                                                                                 | it will be from and to of current date                            |
+| reportType | ReportSheetType `{ BALANCE_SHEET = 'balanceSheet', INCOME_STATEMENT = 'incomeStatement', CASH_FLOW_STATEMENT = 'cashFlowStatement', CHANGE_IN_EQUITY_STATEMENT = 'changeInEquityStatement',}` | Frinancial Report type                                            |
+| general    | FinancialReportItem\[\]                                                                                                                                                                       | simplified version of financial report rows                       |
+| detail     | FinancialReportItem\[\]                                                                                                                                                                       | detail version of financial report rows                           |
+| otherInfo  | BalanceSheetOtherInfo \| IncomeStatementOtherInfo \| CashFlowStatementOtherInfo                                                                                                               | base on your financial report type, it will return different info |
 
-### IAccountReadyForFrontend
+##### FinancialReportItem
 
-| name                  | type   | description                                             |
-| --------------------- | ------ | ------------------------------------------------------- |
-| code                  | string | code of account, it will be empty string if it is title |
-| name                  | string | name of account                                         |
-| curPeriodAmount       | number | current period amount                                   |
-| curPeriodAmountString | string | current period amount string                            |
-| curPeriodPercentage   | number | current period percentage                               |
-| prePeriodAmount       | number | previous period amount                                  |
-| prePeriodAmountString | string | previous period amount string                           |
-| prePeriodPercentage   | number | previous period percentage                              |
-| indent                | number | which level of indent can be use on name                |
+| name                  | type   | description                                                                |
+| --------------------- | ------ | -------------------------------------------------------------------------- |
+| code                  | string | code of accounting                                                         |
+| name                  | string | name of accounting                                                         |
+| curPeriodAmount       | number | this period amount of money                                                |
+| curPeriodAmountString | string | this period amount of money but in string, it will be brackets if negative |
+| curPeriodPercentage   | string | percentage of amount vs total amount of that account category              |
+| prePeriodAmount       | number | last period amount of money                                                |
+| prePeriodAmount       | string | last period amount of money but in string, it will be brackets if negative |
+| prePeriodPercentage   | string | percentage of amount vs total amount of that account category              |
+| indent                | number | what level of this account in account tree                                 |
 
-```ts
-export interface IAccountReadyForFrontend {
-  code: string;
-  name: string;
-  curPeriodAmount: number;
-  curPeriodAmountString: string;
-  curPeriodPercentage: number;
-  prePeriodAmount: number;
-  prePeriodAmountString: string;
-  prePeriodPercentage: number;
-  indent: number;
-}
+##### BalanceSheetOtherInfo
+
+| name                  | type                                                                       | description                                                                      |
+| --------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| assetLiabilityRatio   | `{[date: string]: {data: number[], labels: string[]}}`                     | data 和 labels 的順序是 \[資產, 負債, 權益\]，key 則是日期 YYYY-MM-DD            |
+| assetMixRatio         | `{[date: string]: {data: number[], labels: string[]}}`                     | data 和 labels 的順序是 \[資產, 負債, 權益\]，key 則是日期 YYYY-MM-DD            |
+| dso                   | `{ curDso: number; preDso: number;}`                                       | 應收週轉天數：curDso 是本期，preDso 是上期                                       |
+| inventoryTurnoverDays | `{ curInventoryTurnoverDays: number; preInventoryTurnoverDays: number; };` | 存貨週轉天數： curInventoryTurnoverDays 是本期， preInventoryTurnoverDays 是上期 |
+
+##### IncomeStatementOtherInfo
+
+| name                   | type        | description                      |
+| ---------------------- | ----------- | -------------------------------- |
+| revenueAndExpenseRatio | Check Below | 投入費用和成本, 與收入的倍數關係 |
+| revenueToRD            | Check Below | 收入提撥制研發費用比例           |
+
+###### RevenueAndExpenseRatio
+
+| name                  | type                                     | description                                                  |
+| --------------------- | ---------------------------------------- | ------------------------------------------------------------ |
+| revenue               | IAccountReadyForFrontend                 | revenue data of current year income statement                |
+| totalCost             | IAccountReadyForFrontend                 | total **Cost**(not expense) of current year income statement |
+| salesExpense          | IAccountReadyForFrontend                 | sale expense data of current year income statement           |
+| administrativeExpense | IAccountReadyForFrontend                 | admin expense data of current year income statement          |
+| ratio                 | `{curRatio: number; preRatio: number;};` | ratio of revenue/(cost + expense)                            |
+
+###### RevenueToRD
+
+| name                          | type                                     | description                                                       |
+| ----------------------------- | ---------------------------------------- | ----------------------------------------------------------------- |
+| revenue                       | IAccountReadyForFrontend                 | revenue data of current year income statement                     |
+| researchAndDevelopmentExpense | IAccountReadyForFrontend                 | Research and Development expense of current year income statement |
+| ratio                         | `{curRatio: number; preRatio: number;};` | ratio of revenue/(cost + expense)                                 |
+
+##### CashFlowStatementOtherInfo
+
+| name                  | type                                                  | description                                                                                                                                              |
+| --------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| operatingStabilized   | Check Below                                           | 營業活動穩定度：A 與 B 呈現穩定比例關係，公司的營業活動穩定                                                                                              |
+| lineChartDataForRatio | `{data: number[];labels: string[];}`                  | A 和 b 比例的線圖, labels 依照時間排列                                                                                                                   |
+| strategyInvest        | `[year: string]: {data: number[];labels: string[];};` | 依照年份列出 \[不動產、廠房、設備的收支項目, 策略性投資項目, 其他\] data 是資料內容，labels 是資料名稱                                                   |
+| thirdTitle            | string                                                | 三：營業活動穩定度 的標題內容                                                                                                                            |
+| forthTitle            | String                                                | 四：投資活動 - 「不動產, 廠房及設備」及 「策略性投資」 的標題內容                                                                                        |
+| fourPointOneTitle     | String                                                | 四之一：202X 年度上圖組成支系項及 ISunFa 認為                                                                                                            |
+| ourThoughts           | String\[\] (length is 3)                              | 四之一的 段落內容: outThoughts\[0\] 是第一段(不動產, 廠房, 設備的收支項目)，outThoughts\[1\] 是第二段（策略性投資項目），outThoughts\[2\] 是第三段(其他) |
+| freeCash              | Check Below                                           | 五、年度產生的自由現金圖表資料                                                                                                                           |
+
+###### OperatingStabilized
+
+| name                     | type                     | description                                                                                                                |
+| ------------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| beforeTaxIncome          | \[year: string\]: number | 5 period (current year ~ current year - 4) of income before tax                                                            |
+| amortizationDepreciation | \[year: string\]: number | 5 period (current year ~ current year - 4) of amortization and depreciation                                                |
+| tax                      | \[year: string\]: number | 5 period (current year ~ current year - 4) of tax expense                                                                  |
+| operatingIncomeCashFlow  | \[year: string\]: number | 5 period (current year ~ current year - 4) of operating income cash flow                                                   |
+| ratio                    | \[year: string\]: number | 5 period (current year ~ current year - 4) of (beforeTaxIncome + amortizationDepreciation + tax) / operatingIncomeCashFlow |
+
+###### FreeCash
+
+```typescript
+  freeCash: {
+    [year: string]: {
+      operatingCashFlow: number;
+      ppe: number;
+      intangibleAsset: number;
+      freeCash: number;
+    };
+  };
 ```
 
-#### ReportSheetType
-
-| name                       | type   | description                            |
-| -------------------------- | ------ | -------------------------------------- |
-| BalanceSheet               | string | it represent "balanceSheet"            |
-| IncomeStatement            | string | it represent "incomeStatement"         |
-| CashFlowStatement          | string | it represent "cashFlowStatement"       |
-| CHANGE_IN_EQUITY_STATEMENT | string | it represent "changeInEquityStatement" |
-
-### Success Response
-
-```json
-{
-    "powerby": "iSunFA v0.1.8+42",
-    "success": true,
-    "code": "200ISF0002",
-    "message": "Get successfully",
-    "payload": {
-        "general": [
-            {
-                "code": "",
-                "name": "營業活動之現金流量",
-                "curPeriodAmount": 0,
-                "curPeriodAmountString": "0",
-                "curPeriodPercentage": 0,
-                "prePeriodAmount": 0,
-                "prePeriodAmountString": "0",
-                "prePeriodPercentage": 0,
-                "indent": 0
-            },
-            {
-                "code": "A10000",
-                "name": "本期稅前淨利（淨損）",
-                "curPeriodAmount": 0,
-                "curPeriodAmountString": "0",
-                "curPeriodPercentage": 0,
-                "prePeriodAmount": 0,
-                "prePeriodAmountString": "0",
-                "prePeriodPercentage": 0,
-                "indent": 1
-            },
-        ...
-        ],
-        "details": [
-            {
-                "code": "A00030",
-                "name": "本期稅前淨利（淨損）",
-                "curPeriodAmount": 1400,
-                "curPeriodPercentage": 0,
-                "curPeriodAmountString": "1,400",
-                "prePeriodAmount": 1400,
-                "prePeriodPercentage": 0,
-                "prePeriodAmountString": "1,400",
-                "indent": 1
-            },
-            {
-                "code": "A20100",
-                "name": "收益費損項目合計",
-                "curPeriodAmount": 0,
-                "curPeriodPercentage": 0,
-                "curPeriodAmountString": "0",
-                "prePeriodAmount": 0,
-                "prePeriodPercentage": 0,
-                "prePeriodAmountString": "0",
-                "indent": 2
-            },
-        ...
-        ]
-    }
-}
-```
-
-### Error Response
-
-```json
-{
-  "powerby": "iSunFA v0.1.8+42",
-  "success": true,
-  "code": "200ISF0002",
-  "message": "Get successfully",
-  "payload": {
-    "general": [],
-    "details": []
-  }
-}
-```
+| name              | type   | description                          |
+| ----------------- | ------ | ------------------------------------ |
+| \[year\]          | string | 以年份當作 key, 有今年度和去年度資料 |
+| operatingCashFlow | number | 營業活動產生的現金流量               |
+| ppe               | number | 不動產、廠房及設備的收支項目         |
+| intangibleAsset   | number | 無形資產的收支項目                   |
+| freeCash          | number | 自由現金流量                         |
 
 
 
