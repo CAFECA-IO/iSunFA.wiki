@@ -101,7 +101,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
 - [R010001](#createReport) - `POST /company/:companyId/report`
 - [R010002](#listReport) - `GET /company/:companyId/report` - `ISFMK00066`
-- [R011002](#getReportById) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
+- [R011001](#getReportById) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
 
 - [R040001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
 - [R040002](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
