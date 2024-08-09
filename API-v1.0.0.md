@@ -99,26 +99,15 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
 - ~[P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
 - [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
-- [R010001](#createFinancialReport) - `POST /company/:companyId/report_financial`
-- [R010002](#getFinancialReportById) - `GET /company/:companyId/report_financial`
-- [R011002](#getFinancialReportById) - `GET /company/:companyId/report_financial/:reportId`
-
-- [R020001](#getAnalysisReport) - `GET /company/:companyId/report_analysis` - `ISFMK00037 `
-- (待實作)[R020002](#createAnalysisReportJson) - `POST /company/:companyId/report_analysis`
-- (待實作)[R021001](#getAnalysisReportJsonStatus) - `GET /company/:companyId/report_analysis/:reportId/status`
-- (待實作)[R021002](#getAnalysisReportJsonResult) - `GET /company/:companyId/report_analysis/:reportId`
-
+- [R010001](#createReport) - `POST /company/:companyId/report`
+- [R010002](#listReport) - `GET /company/:companyId/report` - `ISFMK00066`
+- [R011002](#getReportById) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
 
 - [R040001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
 - [R040002](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
 - [R041001](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
 - [R041002](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
 - [R041003](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
-
-- [R050001](#getReportGenerated) - `GET /company/:companyId/report_generated` - `ISFMK00066`
-- [R060001](#getReportPending) - `GET /company/:companyId/report_pending` - `ISFMK00066`
-
-- [R070001](#getReportById) - `GET /company/:companyId/report/:reportId` - `ISFMK00022`
 
 - [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
 - [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
@@ -1626,17 +1615,17 @@ GET /company/1
 
 #### CompanyDetail
 
-| name      | type   | description                     |
-| --------- | ------ | ------------------------------- |
-| id        | number | id of company                   |
-| name      | string | name of company                 |
-| code      | string | code of company                 |
-| regional  | string | regional of company             |
-| startDate | number | start date of the company       |
-| createAt  | number | create timestamp of the company |
-| updateAt  | number | update timestamp of the company |
-| ownerId   | number | owner of the company's id       |
-| kycStatusDetail | string | kyc status detail of company |
+| name            | type   | description                     |
+| --------------- | ------ | ------------------------------- |
+| id              | number | id of company                   |
+| name            | string | name of company                 |
+| code            | string | code of company                 |
+| regional        | string | regional of company             |
+| startDate       | number | start date of the company       |
+| createAt        | number | create timestamp of the company |
+| updateAt        | number | update timestamp of the company |
+| ownerId         | number | owner of the company's id       |
+| kycStatusDetail | string | kyc status detail of company    |
 
 #### Role
 
@@ -5856,9 +5845,9 @@ GET /company/1/ocr/1229001/result
 ```
 
 
-# createFinancialReport
+# createReport
 
-- description: Create a financial report based on the given date and financial statement name. Base on
+- description: Create a report based on the given date and financial statement name. Base on
   financial statement name, startDate and endDate, this API will find if the report has been
   generated or not, if the report has been generated it will return the ID of that report, if not it
   will create a new report and return the id of that report. This API will generate the report base
@@ -5870,28 +5859,28 @@ GET /company/1/ocr/1229001/result
 ### Request URL
 
 ```
-POST /company/:companyId/report_financial
+POST /company/:companyId/report
 ```
 
 ### Query
 
-| name                | type                                                                        | description                                                                                                                                                                   | require | default                   |
-| ------------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------- |
-| projectId           | numeric \| undefined                                                        | which project this financial report will link to, it will be set as null if: 1. not provided, 2.provide null or undefined 3. provide other non numeric words                  | false   | undefined                 |
-| reportType          | ReportSheetType                                                             | which financial statement you want to create, see description below, it will be BalanceSheet if not provided                                                                  | false   | BalanceSheet              |
-| reportLanguage      | string                                                                      | this query is not implemented, it will only add language tag to report name                                                                                                   | false   | "tw"                      |
-| startDate           | timestamp in second (millisecond will be transform into second if provided) | start date of the financial report period, it will be set to 0 if choosing BalanceSheet as reportType, this number minus 1 year will be the start date of last period         | false   | first second of this year |
-| endDate             | timestamp in second (millisecond will be transform into second if provided) | end date of the financial report period, this number minus 1 year will be the start date of last period                                                                       | false   | last second of today      |
-| financialOrAnalysis | string                                                                      | since report_financial and report_analysis might be combined, use "financial" (or not provided) to actually generate financial report, it will be "financial" if not provided | false   | "financial"               |
+| name           | type                                                                        | description                                                                                                                                                                   | require | default                   |
+| -------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------- |
+| projectId      | numeric \| undefined                                                        | which project this financial report will link to, it will be set as null if: 1. not provided, 2.provide null or undefined 3. provide other non numeric words                  | false   | undefined                 |
+| type           | ReportSheetType                                                             | which financial statement you want to create, see description below, it will be BalanceSheet if not provided                                                                  | false   | BalanceSheet              |
+| reportLanguage | string                                                                      | this query is not implemented, it will only add language tag to report name                                                                                                   | false   | "tw"                      |
+| from           | timestamp in second (millisecond will be transform into second if provided) | start date of the financial report period, it will be set to 0 if choosing BalanceSheet as reportType, this number minus 1 year will be the start date of last period         | false   | first second of this year |
+| to             | timestamp in second (millisecond will be transform into second if provided) | end date of the financial report period, this number minus 1 year will be the start date of last period                                                                       | false   | last second of today      |
+| reportType     | string                                                                      | since report_financial and report_analysis might be combined, use "financial" (or not provided) to actually generate financial report, it will be "financial" if not provided | false   | "financial"               |
 
 #### ReportSheetType
 
-| name                       | type   | description                            |
-| -------------------------- | ------ | -------------------------------------- |
-| BalanceSheet               | string | it represent "balanceSheet"            |
-| IncomeStatement            | string | it represent "incomeStatement"         |
-| CashFlowStatement          | string | it represent "cashFlowStatement"       |
-| CHANGE_IN_EQUITY_STATEMENT | string | it represent "changeInEquityStatement" |
+| name                | type   | description                                   |
+| ------------------- | ------ | --------------------------------------------- |
+| BALANCE_SHEET       | string | it represent "balance_sheet"                  |
+| INCOME_STATEMENT    | string | it represent "comprehensive_income_statement" |
+| CASH_FLOW_STATEMENT | string | it represent "cash_flow_statement"            |
+| REPORT_401          | string | it represent "report_401"                     |
 
 ## Response
 
@@ -5920,33 +5909,27 @@ POST /company/:companyId/report_financial
   "success": false,
   "code": "400ISF0001",
   "message": "Invalid request",
-  "payload": {
-    "thisPeriodReportId": -1,
-    "lastPeriodReportId": -1
-  }
+  "payload": -1
 }
 ```
 
-# getFinancialReportById
+# getReportById
 
-- description:
-  - get Financial Report by id, it will return Balance sheet, Income statement or cash flow
-  - need to be called after login
+- description: get Report by id, it will return Balance sheet, Income statement or cash flow or 401 report
 
 ## Request
 
 ### Request url
 
 ```
-GET /company/:companyId/report_financial/:reportId
+GET /company/:companyId/report/:reportId
 ```
 
 ### Params
 
-| name      | type   | description                                      | required | default |
-| --------- | ------ | ------------------------------------------------ | -------- | ------- |
-| companyId | number | specific id of the company, can be random number | yes      | -       |
-| reportId  | number | specific id of the report                        | yes      | -       |
+| name     | type   | description               | required | default |
+| -------- | ------ | ------------------------- | -------- | ------- |
+| reportId | number | specific id of the report | yes      | -       |
 
 ### Request Example
 
@@ -6069,65 +6052,6 @@ GET /company/1/report_financial/1
 | ppe               | number | 不動產、廠房及設備的收支項目         |
 | intangibleAsset   | number | 無形資產的收支項目                   |
 | freeCash          | number | 自由現金流量                         |
-
-
-
-# getAnalysisReport
-- description: This API provides the functionality to get an analysis report (Financial Performance / Cost Analysis / HR Utilization / Forecast Report).
-## Request
-### Request url
-```typescript
-GET `/company/:companyId/report_analysis`
-```
-### Query
-| name       | type   | description                                                                                        | required | default |
-| ---------- | ------ | -------------------------------------------------------------------------------------------------- | -------- | ------- |
-| type       | string | type of analysis report - Financial Performance / Cost Analysis / HR Utilization / Forecast Report | yes      | -       |
-| language   | string | applied language of the report                                                                     | yes      | -       |
-| start_date | date   | the start date of the report                                                                       | yes      | -       |
-| end_date   | date   | the end date of the report                                                                         | yes      | -       |
-
-
-### Request Example
-```typescript
-GET `/company/1/report_analysis?type=Financial Performance&language=English&start_date=2024-02-01&end_date=2024-03-31`
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type    | description                        |
-| ------- | ------- | ---------------------------------- |
-| powerby | string  | iSunFA v0.1.2+50                   |
-| success | boolean | true or false                      |
-| code    | string  | response code                      |
-| message | string  | description the status of the post |
-| payload | string  | url link of the report             |
-
-### Response Example
-- 成功的回傳
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": true,
-        "code":  "200",
-        "message": "request successful",
-        "payload": "http://www.google.com.br"
-    }
-    ```
-- 失敗的回傳
-
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": false,
-        "code":  "400",
-        "message": "bad request",
-        "payload": null
-    }
-    ```
-
 
 # getPublicAccounts
 - description: This API provides the functionality to get all public accounting accounts.
@@ -10001,189 +9925,6 @@ GET /company/1/invoice/1/image
 }
 ```
 
-# createAnalysisReportJson
-# getAnalysisReportJsonStatus
-# getAnalysisReportJsonResult
-
-# getReportPending
-
-- description: get all pending report of company, it will return all pending report of company,
-  including financial report and analysis report
-
-## Request
-
-### Request URL
-
-```
-GET /company/:companyId/report_pending
-```
-
-### Query
-
-```
-const { targetPage, pageSize, sortBy, sortOrder, startDateInSecond, endDateInSecond, searchQuery } = req.query;
-```
-
-| name              | type                                                        | description                                                                    | require | default                 |
-| ----------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------ | ------- | ----------------------- |
-| targetPage        | numeric                                                     | which page of date you want to check                                           | false   | 1                       |
-| pageSize          | numeric                                                     | how many items a page need to return                                           | false   | 10                      |
-| sortBy            | 'createdAt' \| 'name' \| 'type' \| 'reportType' \| 'status' | which category to be sort by                                                   | false   | "createdAt"             |
-| sortOrder         | 'desc' \| 'asc                                              | is "sortBy" need to be ascent or descent                                       | false   | "desc"                  |
-| startDateInSecond | numeric (timestamp in second)                               | items "from" after this date will be selected (Balance sheet won't check this) | false   | 0                       |
-| endDateInSecond   | numeric (timestamp in second)                               | items "to" before this date will be selected                                   | false   | Number.MAX_SAFE_INTEGER |
-| searchQuery       | string                                                      | keyword use to search name, type, report type                                  | false   | undefined               |
-
-```
-GET /company/:companyId/report_pending?targetPage=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDateInSecond=0&endDateInSecond=1717948800&searchQuery=balance sheet
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type                        | description                  |
-| ------- | --------------------------- | ---------------------------- |
-| powerby | string                      | ISunFa api 1.0.0             |
-| success | boolean                     | true or false                |
-| code    | string                      | response code                |
-| message | string                      | description of response data |
-| payload | IPaginatedPendingReportItem | response data                |
-
-#### IPaginatedPendingReportItem
-
-| name      | type                 | description            |
-| --------- | -------------------- | ---------------------- |
-| data      | IPendingReportItem[] | list of pending report |
-| totalPage | number               | total page of item     |
-| page      | number               | current page           |
-
-#### IPendingReportItem
-
-| name             | type                                                                                         | description                 |
-| ---------------- | -------------------------------------------------------------------------------------------- | --------------------------- |
-| id               | string                                                                                       | id of report                |
-| name             | string                                                                                       | name of report              |
-| createdTimestamp | number                                                                                       | timestamp of report created |
-| period           | { startTimestamp: number (means: "from"), endTimestamp: number (means: "to")}                | period of report            |
-| type             | ReportType (financial, analysis)                                                             | type of report              |
-| reportType       | FinancialReportTypesKey (balance_sheet, comprehensive_income_statement, cash_flow_statement) | report type of report       |
-| paused           | boolean                                                                                      | is report paused            |
-| remainingSeconds | number                                                                                       | remaining seconds of report |
-
-```ts
-export interface IBasicReportItem {
-  id: string;
-  name: string;
-  createdTimestamp: number;
-  period: {
-    startTimestamp: number;
-    endTimestamp: number;
-  };
-  type: ReportType;
-  reportType: FinancialReportTypesKey;
-}
-
-export interface IPendingReportItem extends IBasicReportItem {
-  paused: boolean;
-  remainingSeconds: number;
-}
-  balance_sheet = 'balance_sheet',
-  comprehensive_income_statement = 'comprehensive_income_statement',
-  cash_flow_statement = 'cash_flow_statement',
-```
-
-### Response Example
-
-- Success Response
-
-```json
-{
-  "powerby": "iSunFA v0.1.8+51",
-  "success": true,
-  "code": "201ISF0000",
-  "message": "Created successfully",
-  "payload": {
-    "data": [
-      {
-        "id": "8888872",
-        "name": "Cash Flow Statement-20240505-1",
-        "createdTimestamp": 1714897574,
-        "period": {
-          "startTimestamp": 1695609600,
-          "endTimestamp": 1698106883
-        },
-        "type": "cash_flow_statement",
-        "remainingSeconds": 250,
-        "paused": true
-      },
-      {
-        "id": "8888875",
-        "name": "Balance Sheet-20240501-1",
-        "createdTimestamp": 1714508675,
-        "period": {
-          "startTimestamp": 1698374400,
-          "endTimestamp": 1714022400
-        },
-        "type": "balance_sheet",
-        "remainingSeconds": 30,
-        "paused": false
-      },
-      {
-        "id": "8888874",
-        "name": "Balance Sheet-20240423-1",
-        "createdTimestamp": 1713846643,
-        "period": {
-          "startTimestamp": 1693113600,
-          "endTimestamp": 1704096000
-        },
-        "type": "balance_sheet",
-        "remainingSeconds": 3680,
-        "paused": false
-      },
-      {
-        "id": "8888871",
-        "name": "Cash Flow Statement-20240420-1",
-        "createdTimestamp": 1713611226,
-        "period": {
-          "startTimestamp": 1683043200,
-          "endTimestamp": 1704067200
-        },
-        "type": "cash_flow_statement",
-        "remainingSeconds": 10,
-        "paused": false
-      },
-      {
-        "id": "8888873",
-        "name": "Comprehensive Income Statement-20240412-1",
-        "createdTimestamp": 1712863312,
-        "period": {
-          "startTimestamp": 1685721600,
-          "endTimestamp": 1704076800
-        },
-        "type": "comprehensive_income_statement",
-        "remainingSeconds": 1615,
-        "paused": false
-      }
-    ],
-    "page": 1,
-    "totalPages": 1
-  }
-}
-```
-
-- Error response
-
-```json
-{
-  "powerby": "iSunFA v0.1.8+51",
-  "success": true,
-  "code": "201ISF0000",
-  "message": "Created successfully",
-  "payload": null
-}
-```
-
 # getProfitComparison
 - description: This API provides the functionality to query income, expenses of each project within the designed period.
 ## Request
@@ -10513,9 +10254,9 @@ GET `/company/1/profit_insight`
     ```
 
 
-# getReportGenerated
+# listReport
 
-- description: get all pending report of company, it will return all Generated report of company,
+- description: get all report of company, it will return all report of company by status,
   including financial report and analysis report
 
 ## Request
@@ -10523,13 +10264,13 @@ GET `/company/1/profit_insight`
 ### Request URL
 
 ```
-GET /company/:companyId/report_generated
+GET /company/:companyId/report
 ```
 
 ### Query
 
 ```
-const { targetPage, pageSize, sortBy, sortOrder, startDateInSecond, endDateInSecond, searchQuery } = req.query;
+const { targetPage, pageSize, sortBy, sortOrder, startDateInSecond, endDateInSecond, searchQuery, status } = req.query;
 ```
 
 | name              | type                                                        | description                                                                    | require | default                 |
@@ -10541,72 +10282,58 @@ const { targetPage, pageSize, sortBy, sortOrder, startDateInSecond, endDateInSec
 | startDateInSecond | numeric (timestamp in second)                               | items "from" after this date will be selected (Balance sheet won't check this) | false   | 0                       |
 | endDateInSecond   | numeric (timestamp in second)                               | items "to" before this date will be selected                                   | false   | Number.MAX_SAFE_INTEGER |
 | searchQuery       | string                                                      | keyword use to search name, type, report type                                  | false   | undefined               |
+| status            | 'pending' \| 'generated' \| 'all'                           | which status of report you want to get                                         | false   | 'all'                   |
 
 ```
-GET /company/:companyId/report_generated?targetPage=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDateInSecond=0&endDateInSecond=1717948800&searchQuery=balance sheet
+GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDateInSecond=0&endDateInSecond=1717948800&searchQuery=balance sheet
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type                          | description                  |
-| ------- | ----------------------------- | ---------------------------- |
-| powerby | string                        | ISunFa api 1.0.0             |
-| success | boolean                       | true or false                |
-| code    | string                        | response code                |
-| message | string                        | description of response data |
-| payload | IPaginatedGeneratedReportItem | response data                |
+| name    | type             | description                  |
+| ------- | ---------------- | ---------------------------- |
+| powerby | string           | ISunFa api 1.0.0             |
+| success | boolean          | true or false                |
+| code    | string           | response code                |
+| message | string           | description of response data |
+| payload | IPaginatedReport | response data                |
 
-#### IPaginatedGeneratedReportItem
+#### IPaginatedReport
 
-| name      | type                   | description            |
-| --------- | ---------------------- | ---------------------- |
-| data      | IGeneratedReportItem[] | list of pending report |
-| totalPage | number                 | total page of item     |
-| page      | number                 | current page           |
+| name      | type      | description        |
+| --------- | --------- | ------------------ |
+| data      | IReport[] | list of report     |
+| totalPage | number    | total page of item |
+| page      | number    | current page       |
 
-#### IPendingReportItem
+#### IReport
 
-| name                   | type                                                                                         | description                                                                |
-| ---------------------- | -------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| id                     | string                                                                                       | id of report                                                               |
-| name                   | string                                                                                       | name of report                                                             |
-| createdTimestamp       | number                                                                                       | timestamp of report created                                                |
-| period                 | { startTimestamp: number (means: "from"), endTimestamp: number (means: "to")}                | period of report                                                           |
-| type                   | ReportType (financial, analysis)                                                             | type of report                                                             |
-| reportType             | FinancialReportTypesKey (balance_sheet, comprehensive_income_statement, cash_flow_statement) | report type of report                                                      |
-| project                | { id: string, name: string, code: string }                                                   | id is id of project, name is name of project, code is also name of project |
-| reportLinkId           | string                                                                                       | report link id                                                             |
-| downloadLink           | string                                                                                       | download link url                                                          |
-| blockchainExplorerLink | string                                                                                       | blockchain explorer link url                                               |
-| evidenceId             | string                                                                                       | evidence id of report                                                      |
-
-```ts
-export interface IBasicReportItem {
-  id: string;
-  name: string;
-  createdTimestamp: number;
-  period: {
-    startTimestamp: number;
-    endTimestamp: number;
-  };
-  type: ReportType;
-  reportType: FinancialReportTypesKey;
-}
-
-export interface IGeneratedReportItem extends IBasicReportItem {
-  project: {
-    id: string;
-    name: string;
-    code: string;
-  } | null;
-  reportLinkId: string;
-  downloadLink: string;
-  blockchainExplorerLink: string;
-  evidenceId: string;
-}
-```
+| name                   | type                                               | description                                      |
+| ---------------------- | -------------------------------------------------- | ------------------------------------------------ |
+| id                     | number                                             | the unique index for the report in the database  |
+| companyId              | number                                             | the unique index for the company in the database |
+| tokenContract          | string                                             | the token contract of the report                 |
+| tokenId                | string                                             | the token id of the report                       |
+| name                   | string                                             | the name of the report                           |
+| from                   | number                                             | the start date of the report                     |
+| to                     | number                                             | the end date of the report                       |
+| type                   | ReportType(enum)                                   | the type of the report                           |
+| reportType             | ReportSheetType(enum)                              | the report type of the report                    |
+| status                 | string                                             | the status of the report                         |
+| remainingSeconds       | number                                             | the remaining seconds of the report              |
+| paused                 | boolean                                            | check if the report is paused                    |
+| projectId              | number \| null                                     | the unique index for the project in the database |
+| project                | { id: string, name: string, code: string } \| null | the project of the report                        |
+| reportLink             | string                                             | the link of the report                           |
+| downloadLink           | string                                             | the download link of the report                  |
+| blockChainExplorerLink | string                                             | the blockchain explorer link of the report       |
+| evidenceId             | string                                             | the evidence id of the report                    |
+| content                | IAccountReadyForFrontend[]                         | the content of the report                        |
+| otherInfo              | unknown                                            | other information of the report                  |
+| createdAt              | number                                             | the create date of the report                    |
+| updatedAt              | number                                             | the update date of the report                    |
 
 ### Response Example
 
@@ -10620,142 +10347,55 @@ export interface IGeneratedReportItem extends IBasicReportItem {
   "message": "Created successfully",
   "payload": {
     "data": [
-      {
-        "id": "10000008",
-        "name": "1_Statement of Cash Flows_tw_19750522",
-        "createdTimestamp": 1721279742,
-        "period": {
-          "startTimestamp": 0,
-          "endTimestamp": 170000000
-        },
-        "type": "cashFlowStatement",
-        "reportType": "cash_flow_statement",
-        "project": null,
-        "reportLinkId": "",
-        "downloadLink": "",
-        "blockchainExplorerLink": "",
-        "evidenceId": ""
-      },
-      {
-        "id": "10000007",
-        "name": "1_Statement of Comprehensive Income_tw_19750522",
-        "createdTimestamp": 1721279682,
-        "period": {
-          "startTimestamp": 0,
-          "endTimestamp": 170000000
-        },
-        "type": "incomeStatement",
-        "reportType": "comprehensive_income_statement",
-        "project": null,
-        "reportLinkId": "",
-        "downloadLink": "",
-        "blockchainExplorerLink": "",
-        "evidenceId": ""
-      },
-      {
-        "id": "10000006",
-        "name": "1_Statement of Financial Position_tw_19750522",
-        "createdTimestamp": 1721279656,
-        "period": {
-          "startTimestamp": 0,
-          "endTimestamp": 170000000
-        },
-        "type": "balanceSheet",
-        "reportType": "balance_sheet",
-        "project": null,
-        "reportLinkId": "",
-        "downloadLink": "",
-        "blockchainExplorerLink": "",
-        "evidenceId": ""
-      },
-      {
-        "id": "8888880",
-        "name": "Balance Sheet-20240429-1",
-        "createdTimestamp": 1714331987,
-        "period": {
-          "startTimestamp": 1715270400,
-          "endTimestamp": 1717862400
-        },
-        "type": "balance_sheet",
-        "project": {
-          "id": "9999993",
-          "name": "iSunOne",
-          "code": "iSunOne"
-        },
-        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
-        "downloadLink": "https: //BFample.com/download/report.pdf",
-        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117",
-        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
-      },
-      {
-        "id": "8888878",
-        "name": "Balance Sheet-20240427-1",
-        "createdTimestamp": 1714220640,
-        "period": {
-          "startTimestamp": 1715443200,
-          "endTimestamp": 1718035200
-        },
-        "type": "balance_sheet",
-        "project": {
-          "id": "9999992",
-          "name": "BAIFA",
-          "code": "BAIFA"
-        },
-        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-        "downloadLink": "https: //BFample.com/download/report.pdf",
-        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
-      },
-      {
-        "id": "8888876",
-        "name": "Cash Flow Balance Sheet-20240423-1-20240420-1",
-        "createdTimestamp": 1713815673,
-        "period": {
-          "startTimestamp": 1715616000,
-          "endTimestamp": 1718208000
-        },
-        "type": "balance_sheet",
-        "project": null,
-        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-        "downloadLink": "https: //BFample.com/download/report.pdf",
-        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
-      },
-      {
-        "id": "8888879",
-        "name": "Comprehensive Income Statement-20240422-1",
-        "createdTimestamp": 1713755682,
-        "period": {
-          "startTimestamp": 1715356800,
-          "endTimestamp": 1717948800
-        },
-        "type": "comprehensive_income_statement",
-        "project": null,
-        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000011111111111111111111111117",
-        "downloadLink": "https: //BFample.com/download/report.pdf",
-        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c109111111111111111111111111111111111111117"
-      },
-      {
-        "id": "8888877",
-        "name": "Cash Flow Statement-20240420-1",
-        "createdTimestamp": 1713543101,
-        "period": {
-          "startTimestamp": 1715529600,
-          "endTimestamp": 1718121600
-        },
-        "type": "cash_flow_statement",
-        "project": {
-          "id": "9999991",
-          "name": "iSunFA",
-          "code": "iSunFA"
-        },
-        "reportLinkId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-        "downloadLink": "https: //BFample.com/download/report.pdf",
-        "blockchainExplorerLink": "https: //baifa.io/en/app/chains/8017/evidence/505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-        "evidenceId": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007"
-      }
-    ],
+  {
+    "id": 1,
+    "companyId": 123,
+    "tokenContract": "0x123abc",
+    "tokenId": "456def",
+    "name": "Mock Report",
+    "from": 1630444800,
+    "to": 1633046400,
+    "type": "ReportType.FINANCIAL",
+    "reportType": "ReportSheetType.BALANCE_SHEET",
+    "status": "completed",
+    "remainingSeconds": 0,
+    "paused": false,
+    "projectId": null,
+    "project": null,
+    "reportLink": "https://example.com/report",
+    "downloadLink": "https://example.com/download",
+    "blockChainExplorerLink": "https://example.com/explorer",
+    "evidenceId": "abc123",
+    "content": [],
+    "otherInfo": null,
+    "createdAt": 1633046400,
+    "updatedAt": 1633046400
+  },
+  {
+    "id": 2,
+    "companyId": 123,
+    "tokenContract": "0x123abc",
+    "tokenId": "456def",
+    "name": "Mock Report",
+    "from": 1630444800,
+    "to": 1633046400,
+    "type": "ReportType.FINANCIAL",
+    "reportType": "ReportSheetType.BALANCE_SHEET",
+    "status": "completed",
+    "remainingSeconds": 0,
+    "paused": false,
+    "projectId": null,
+    "project": null,
+    "reportLink": "https://example.com/report",
+    "downloadLink": "https://example.com/download",
+    "blockChainExplorerLink": "https://example.com/explorer",
+    "evidenceId": "abc123",
+    "content": [],
+    "otherInfo": null,
+    "createdAt": 1633046400,
+    "updatedAt": 1633046400
+  }
+],
     "page": 1,
     "totalPages": 1
   }
@@ -10763,17 +10403,16 @@ export interface IGeneratedReportItem extends IBasicReportItem {
 ```
 
 - Error response
-
-```json
-{
-  "powerby": "iSunFA v0.1.8+51",
-  "success": true,
-  "code": "201ISF0000",
-  "message": "Created successfully",
-  "payload": null
-}
-```
-
+  
+  ```json
+  {
+    "powerby": "iSunFA v0.1.8+51",
+    "success": false,
+    "code": "500ISF0002",
+    "message": "Database list failed",
+    "payload": {}
+  }
+  ```
 
 # getLaborCostChart
 - description: This API provides the functionality to get data about labor cost chart.
@@ -11273,74 +10912,6 @@ const body = {
 }
 ```
 
-# getReportById
-- description: This API provides the functionality to get a report by id.
-## Request
-### Request url
-```typescript
-GET `/company/:companyId/report/:reportId`
-```
-
-### Request Example
-```typescript
-GET `/company/1/report/10`
-```
-## Param
-| name     | type   | description          | required | default |
-| -------- | ------ | -------------------- | -------- | ------- |
-| reportId | string | the id of the report | yes      | -       |
-
-## Response
-
-### Response Parameters
-
-| name    | type         | description                |
-| ------- | ------------ | -------------------------- |
-| powerby | string       | iSunFA v0.1.2+50           |
-| success | boolean      | true or false              |
-| code    | string       | response code              |
-| message | string       | description of the request |
-| payload | Report \| {} | report info or {}          |
-
-### Report
-| Name            | Type                               | Description                                                                                                                                                                                                 |
-| --------------- | ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| reportTypesName | { id: report type; name: string; } | An object containing the report type and name. Report type can be balance_sheet, comprehensive_income_statement, cash_flow_statement, financial_performance, cost_analysis, hr_utilization, forecast_report |
-| tokenContract   | string                             | The address of the token contract.                                                                                                                                                                          |
-| tokenId         | string                             | The unique identifier of the token.                                                                                                                                                                         |
-| reportLink      | string                             | The link to the report.                                                                                                                                                                                     |
-
-### Response Example
-  - 成功的回傳
-```json
-{
-  "powerby": "iSunFA v0.1.4+46",
-  "success": true,
-  "code": "200ISF0002",
-  "message": "Get successfully",
-  "payload": 
-    {
-      "reportTypesName": {
-        "id": "cash_flow_statement",
-        "name": "Cash Flow Statement-20240420-1",
-      },
-      "tokenContract": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
-      "tokenId": "37002036",
-      "reportLink": "505c1ddbd5d6cb47fc769577d6afaa0410f5c1090000000000000000000000000000000000000007",
-    },
-}
-```
-  - 失敗的回傳
-
-    ```json
-    {
-        "powerby": "iSunFA v0.1.2+50",
-        "success": false,
-        "code":  "405",
-        "message": "Method not allowed",
-        "payload": {}
-    }
-    ```
 # listAdmin
 - description: This API provides the functionality to get all admins of a company.
 ## Request
@@ -13620,10 +13191,10 @@ POST /company/1/file
 ```
 
 ### Query
-| name     | type       | description       | require | default |
-| -------- | ---------- | ----------------- | ------- | ------- |
-| type     | UploadType | type of usage     | true    | -       |
-| targetId | number     | target id         | true    | -       |
+| name     | type       | description   | require | default |
+| -------- | ---------- | ------------- | ------- | ------- |
+| type     | UploadType | type of usage | true    | -       |
+| targetId | number     | target id     | true    | -       |
 
 ### Body
 
@@ -13633,9 +13204,9 @@ POST /company/1/file
 
 #### FormData
 
-| name     | type       | description       | require | default |
-| -------- | ---------- | ----------------- | ------- | ------- |
-| file     | File\[\]   | An array of Image | true    | -       |
+| name | type     | description       | require | default |
+| ---- | -------- | ----------------- | ------- | ------- |
+| file | File\[\] | An array of Image | true    | -       |
 
 #### UploadType
 
