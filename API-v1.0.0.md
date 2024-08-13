@@ -8,7 +8,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### 除 [A010001](#getAuditReports), [C070001](#getChallenge), [S030001](#signIn), [S040001](#signUp), [S050001](#signOut), [S060001](#getSession) API不驗證登入, 其餘API皆會驗證登入
 - [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
 - [A020001](#getAllAccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
-- [A020002](#getAccountsById) - `GET /company/:companyId/account/:accountId`
+- [A020002](#getAccountById) - `GET /company/:companyId/account/:accountId`
 - [A020003](#createNewSubAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
 - [A020004](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
 - [A021005](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
@@ -6323,27 +6323,22 @@ GET `/company/1/account?limit=2`
     }
     ```
 
-# getAccountsById
+# getAccountById
 
 - description: 
-    - Get one accounts (會計科目) of certain companyId or that is regulated by government (which companyId is 1), and return the account data in the response, can not get the account that is customized by other company
-    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
+    - Get one account (會計科目) of certain companyId or that is regulated by government (which companyId is 1002), and return the account data in the response, can not get the account that is customized by other company
 
 ## Request
 ### Request url
 ```
-POST /company/:companyId/account/:accountId
+GET /company/:companyId/account/:accountId
 ```
 
-#### Cookies
-| name | type   | description                                                                                   | require | default |
-| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
-| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
-
-#### params
-| name      | type   | description           | require | default |
-| --------- | ------ | --------------------- | ------- | ------- |
-| accountId | string | the id of the account | true    | -       |
+#### Query
+| name                  | type    | description                       | required | default   |
+| --------------------- | ------- | --------------------------------- | -------- | --------- |
+| companyId             | number  | specific id of the company        | yes      | -         |
+| accountId             | number  | specific id of the account        | yes      | -         |
 
 ### Request Example
 ```
@@ -6373,6 +6368,7 @@ GET /company/1/account/1
 | name      | string      | the name of account,  this value is custom by user, it should be empty string if this account is regulated by government |
 | createdAt | number      | the timestamp of the account created (timestamp in second)                                                               |
 | updatedAt | number      | the timestamp of the account updated (timestamp in second)                                                               |
+| deletedAt | number      | the timestamp of the account deleted (timestamp in second)                                                               |
 
 ### Response example
 - 成功的回傳
@@ -6392,7 +6388,8 @@ GET /company/1/account/1
         "code": "0100005",
         "name": "營業成本",
         "createdAt": 1718681566,
-        "updatedAt": 1718681566
+        "updatedAt": 1718681566,
+        "deletedAt": null,
     }
 }
 ```
