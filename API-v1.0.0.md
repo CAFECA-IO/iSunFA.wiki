@@ -20,7 +20,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A050001](#askAiStatus) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
 - [A050002](#askAiResult) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
 - [A060001](#listAdmin) - `GET /company/:companyId/admin` - `ISFMK00005`
-- [A060002](#getAdminById) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, ``ISFMK00063`
+- [A060002](#getAdminById) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
 - [A060003](#updateAdminById) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
 - [A060004](#deleteAdminById) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
 - [A060005](#transferOwner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
@@ -354,15 +354,11 @@ ILineItem
 ```typescript
 GET /company/:companyId/client
 ```
-### Parameters
-| name     | type    | description     | required | default |
-| -------- | ------- | --------------- | -------- | ------- |
-| favorite | boolean | favorite client | false    | false   |
 
 ### Request Example
 
 ```typescript
-GET /company/1/client?favorite=false
+GET /company/1/client
 ```
 ## Response
 
@@ -374,14 +370,14 @@ GET /company/1/client?favorite=false
 | success | boolean  | true or false                |
 | code    | string   | response code                |
 | message | string   | description of response data |
-| payload | client[] | response data                |
+| payload | Client[] | response data                |
 
-#### client
+#### Client
 
 | name      | type    | description                                   |
 | --------- | ------- | --------------------------------------------- |
-| id        | string  | client's id                                   |
-| companyId | string  | id of the company associated with this client |
+| id        | number  | client's id                                   |
+| companyId | number  | id of the company associated with this client |
 | name      | string  | client's name                                 |
 | taxId     | string  | client's tax id                               |
 | favorite  | boolean | favorite client                               |
@@ -398,7 +394,8 @@ GET /company/1/client?favorite=false
     "message": "list all client ",
     "payload": [
        {
-          "id": "1",
+          "id": 1,
+          "companyId": 1000,
           "name": "cafeca",
           "taxId": "1234",
           "favorite": false,
@@ -406,10 +403,11 @@ GET /company/1/client?favorite=false
           "updatedAt": 1630000000,
        },
        {
-          "id": "2",
+          "id": 2,
+          "companyId": 1000,
           "name": "isunfa",
           "taxId": "3333",
-          "favorite": false,
+          "favorite": true,
           "createdAt": 1630000000,
           "updatedAt": 1630000000,
        }
@@ -434,7 +432,7 @@ GET /company/1/client?favorite=false
 ## Request
 ### Request url
 ```typescript
-GET /company/:companyId/client/:id
+GET /company/:companyId/client/:clientId
 ```
 
 ### Request Example
@@ -452,14 +450,14 @@ GET /company/1/client/1
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | client  | response data                |
+| payload | Client  | response data                |
 
-#### client
+#### Client
 
 | name      | type    | description                                   |
 | --------- | ------- | --------------------------------------------- |
-| id        | string  | client's id                                   |
-| companyId | string  | id of the company associated with this client |
+| id        | number  | client's id                                   |
+| companyId | number  | id of the company associated with this client |
 | name      | string  | client's name                                 |
 | taxId     | string  | client's tax id                               |
 | favorite  | boolean | favorite client                               |
@@ -475,7 +473,8 @@ GET /company/1/client/1
     "code":  "200",
     "message": "get clients by id",
     "payload": {
-          "id": "1",
+          "id": 1,
+          "companyId": 1000,
           "name": "cafeca",
           "taxId": "1234",
           "favorite": false,
@@ -502,7 +501,7 @@ GET /company/1/client/1
 ## Request
 ### Request url
 ```typescript
-POST /company/:companyId/client/
+POST /company/:companyId/client
 ```
 ### body
 | name     | type    | description     | required | default |
@@ -532,14 +531,14 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | client  | response data                |
+| payload | Client  | response data                |
 
-#### client
+#### Client
 
 | name      | type    | description                                   |
 | --------- | ------- | --------------------------------------------- |
-| id        | string  | client's id                                   |
-| companyId | string  | id of the company associated with this client |
+| id        | number  | client's id                                   |
+| companyId | number  | id of the company associated with this client |
 | name      | string  | client's name                                 |
 | taxId     | string  | client's tax id                               |
 | favorite  | boolean | favorite client                               |
@@ -555,10 +554,13 @@ const body = {
     "code":  "200",
     "message": "create client successfully",
     "payload": {
-          "id": "1",
+          "id": 1,
+          "companyId": 1000,
           "name": "cafeca",
           "taxId": "1234",
           "favorite": false,
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
        },
 }
 ```
@@ -578,7 +580,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-PUT /company/:companyId/client/:id
+PUT /company/:companyId/client/:clientId
 ```
 ### body
 | name     | type    | description     | required | default |
@@ -609,14 +611,14 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | client  | response data                |
+| payload | Client  | response data                |
 
-#### client
+#### Client
 
 | name      | type    | description                                   |
 | --------- | ------- | --------------------------------------------- |
-| id        | string  | client's id                                   |
-| companyId | string  | id of the company associated with this client |
+| id        | number  | client's id                                   |
+| companyId | number  | id of the company associated with this client |
 | name      | string  | client's name                                 |
 | taxId     | string  | client's tax id                               |
 | favorite  | boolean | favorite client                               |
@@ -632,9 +634,10 @@ const body = {
     "code":  "200",
     "message": "update client successfully",
     "payload": {
-          "id": "1",
+          "id": 1,
+          "companyId": 1000,
           "name": "cafeca",
-          "taxId": "1234",
+          "taxId": "5678",
           "favorite": false,
           "createdAt": 1630000000,
           "updatedAt": 1630000000,
@@ -657,7 +660,7 @@ const body = {
 ## Request
 ### Request url
 ```typescript
-DELETE /company/:companyId/client/:id
+DELETE /company/:companyId/client/:clientId
 ```
 ### Request Example
 
@@ -675,14 +678,14 @@ DELETE /company/1/client/2
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | client  | response data                |
+| payload | Client  | response data                |
 
-#### client
+#### Client
 
 | name      | type    | description                                   |
 | --------- | ------- | --------------------------------------------- |
-| id        | string  | client's id                                   |
-| companyId | string  | id of the company associated with this client |
+| id        | number  | client's id                                   |
+| companyId | number  | id of the company associated with this client |
 | name      | string  | client's name                                 |
 | taxId     | string  | client's tax id                               |
 | favorite  | boolean | favorite client                               |
@@ -698,7 +701,8 @@ DELETE /company/1/client/2
     "code":  "200",
     "message": "delete client successfully",
     "payload": {
-          "id": "2",
+          "id": 2,
+          "companyId": 1000,
           "name": "isunfa",
           "taxId": "3333",
           "favorite": false,
