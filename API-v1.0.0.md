@@ -1543,7 +1543,7 @@ GET /company
 | success | boolean   | true or false                |
 | code    | string    | response code                |
 | message | string    | description of response data |
-| payload | Company[] | response data                |
+| payload | {company: Company, role: Role}[] | response data                |
 
 #### Company
 
@@ -1559,6 +1559,15 @@ GET /company
 | createdAt | number  | create timestamp of the company |
 | updatedAt | number  | update timestamp of the company |
 
+#### Role
+
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of the role                   |
+| name      | string  | name of the role                 |
+| permissions      | string[]  | permission list                 |
+
+
 ### Response Example
 - 成功的回傳
 ```json
@@ -1568,18 +1577,31 @@ GET /company
     "code":  "200",
     "message": "List successfully",
     "payload": [
-        {
-        "id":"1",
-        "name": "iSunFA",
-        "code":"168",
-        "regional":"Taiwan",
+     {
+     "company": {
+        "id": 10000002,
+        "name": "kk",
+        "code": "123",
+        "regional": "Taiwan",
         "kycStatus": false,
-        "imageId": "123",
-        "startDate": 1630000000,
-        "createdAt": 1630000000,
-        "updatedAt": 1630000000
-    },
-    ],
+        "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/e8a48a55-2d97-4dc3-89fb-0fd3947cc971.svg",
+        "startDate": 1723538434,
+        "createdAt": 1723538434,
+        "updatedAt": 1723538434,
+        "deletedAt": null
+      },
+      "role": {
+        "id": 1003,
+        "name": "Owner",
+        "permissions": [
+          
+        ],
+        "createdAt": 1,
+        "updatedAt": 1,
+        "deletedAt": null
+      }
+    }
+  ]
 }
 ```
 - 失敗的回傳
@@ -1615,16 +1637,23 @@ GET /company/1
 | success | boolean              | true or false                |
 | code    | string               | response code                |
 | message | string               | description of response data |
-| payload | CompanyDetail & Role | response data                |
+| payload | CompanyAndRole | response data                |
+
+#### CompanyAndRole
+| name            | type   | description                     |
+| --------------- | ------ | ------------------------------- |
+| company              | CompanyDetail | company detail                   |
+| role            | Role | role                 |
 
 #### CompanyDetail
-
 | name            | type   | description                     |
 | --------------- | ------ | ------------------------------- |
 | id              | number | id of company                   |
 | name            | string | name of company                 |
 | code            | string | code of company                 |
 | regional        | string | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
 | startDate       | number | start date of the company       |
 | createAt        | number | create timestamp of the company |
 | updateAt        | number | update timestamp of the company |
@@ -1632,13 +1661,10 @@ GET /company/1
 | kycStatusDetail | string | kyc status detail of company    |
 
 #### Role
-
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
 | id          | string   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 
@@ -1650,25 +1676,32 @@ GET /company/1
     "success": true,
     "code":  "200",
     "message": "Get successfully",
-    "payload": {
-        "company": {
-          "id":"1",
-          "name": "iSunFA",
-          "code":"168",
-          "regional":"Taiwan",
-          "startDate": 1630000000,
-          "createAt": 1630000000,
-          "updateAt": 1630000000,
-          "ownerId": 1
-        },
-        "role": {
-          "id":"1",
-          "name": "admin",
-          "companyId":"1",
-          "companyName":"iSunFA",
-          "permissions": ["create", "read", "update", "delete"]
-        }
+   "payload": {
+    "company": {
+      "id": 10000002,
+      "name": "kk",
+      "code": "123",
+      "regional": "Taiwan",
+      "kycStatus": false,
+      "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/e8a48a55-2d97-4dc3-89fb-0fd3947cc971.svg",
+      "startDate": 1723538434,
+      "createdAt": 1723538434,
+      "updatedAt": 1723538434,
+      "deletedAt": null,
+      "ownerId": 10000003,
+      "kycStatusDetail": "NOT_STARTED"
     },
+    "role": {
+      "id": 1003,
+      "name": "Owner",
+      "permissions": [
+        
+      ],
+      "createdAt": 1,
+      "updatedAt": 1,
+      "deletedAt": null
+    }
+  }
 }
 ```
 - 失敗的回傳
@@ -1718,7 +1751,7 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | Company | response data                |
+| payload | {company: Company, role: Role} | response data                |
 
 #### Company
 
@@ -1734,6 +1767,14 @@ const body = {
 | createdAt | number  | create timestamp of the company |
 | updatedAt | number  | update timestamp of the company |
 
+#### Role
+
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of the role                   |
+| name      | string  | name of the role                 |
+| permissions      | string[]  | permission list                 |
+
 ### Response Example
 - 成功的回傳
 ```json
@@ -1742,17 +1783,32 @@ const body = {
     "success": true,
     "code":  "200",
     "message": "Create successfully",
-    "payload": {
-        "id":"1",
-        "name": "iSunFA",
-        "code":"168",
-        "regional":"Taiwan",
+    "payload": [
+     {
+     "company": {
+        "id": 10000002,
+        "name": "kk",
+        "code": "123",
+        "regional": "Taiwan",
         "kycStatus": false,
-        "imageId": "123",
-        "startDate": 1630000000,
-        "createdAt": 1630000000,
-        "updatedAt": 1630000000
-    },
+        "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/e8a48a55-2d97-4dc3-89fb-0fd3947cc971.svg",
+        "startDate": 1723538434,
+        "createdAt": 1723538434,
+        "updatedAt": 1723538434,
+        "deletedAt": null
+      },
+      "role": {
+        "id": 1003,
+        "name": "Owner",
+        "permissions": [
+          
+        ],
+        "createdAt": 1,
+        "updatedAt": 1,
+        "deletedAt": null
+      }
+    }
+  ]
 }
 ```
 - 失敗的回傳
