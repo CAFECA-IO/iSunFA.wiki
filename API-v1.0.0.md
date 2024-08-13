@@ -11468,6 +11468,8 @@ const body = {
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
+| createAt  | number  | create timestamp of the user |
+| updateAt  | number  | update timestamp of the user |
 
 #### Company
 
@@ -11489,8 +11491,6 @@ const body = {
 | ----------- | -------- | ---------------------- |
 | id          | string   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 ### Response Example
@@ -11542,8 +11542,6 @@ const body = {
             "id": 19,
             "name": "admin",
             "permissions": [],
-            "createdAt": 1717565772,
-            "updatedAt": 1717565772
         }
     }
 }
