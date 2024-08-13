@@ -29,7 +29,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C011001](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C011002](#updateClientById) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
 - [C011003](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
-- [C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`
+- ~[C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`~
 - [C030001](#listContract) - `GET /company/:companyId/contract` - `ISFMK00003`
 - [C030002](#createAContract) - `POST /company/:companyId/contract` - `ISFMK00011`
 - [C031001](#getAContract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
@@ -135,7 +135,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
 - [U011003](#deleteAnUser) - `DELETE /user/:userId`
-- [U020001](#getUnprocessJournal) - `GET /unprocess_journal`
+- ~[U020001](#getUnprocessJournal) - `GET /unprocess_journal`~
 - [U030001](#updateInvitation) - `PUT /user/:userid/invitation`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
