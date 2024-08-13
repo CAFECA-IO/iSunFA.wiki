@@ -10965,6 +10965,8 @@ GET `/company/1/admin`
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
+| createAt     | number  | create timestamp of the user |
+| updateAt     | number  | update timestamp of the user |
 
 #### Company
 
@@ -10986,8 +10988,6 @@ GET `/company/1/admin`
 | ----------- | -------- | ---------------------- |
 | id          | string   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 ### Response Example
@@ -11039,8 +11039,6 @@ GET `/company/1/admin`
                 "id": 19,
                 "name": "Test_invitaion",
                 "permissions": [],
-                "createdAt": 1717565772,
-                "updatedAt": 1717565772
             }
         },
         {
@@ -11082,8 +11080,6 @@ GET `/company/1/admin`
                 "id": 19,
                 "name": "Test_invitaion",
                 "permissions": [],
-                "createdAt": 1717565772,
-                "updatedAt": 1717565772
             }
         },
       ]
@@ -11158,6 +11154,9 @@ GET `/company/1/admin/1`
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
+| createAt     | number  | create timestamp of the user |
+| updateAt     | number  | update timestamp of the user |
+
 
 #### Company
 
@@ -11179,8 +11178,6 @@ GET `/company/1/admin/1`
 | ----------- | -------- | ---------------------- |
 | id          | string   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 ### Response Example
@@ -11231,8 +11228,6 @@ GET `/company/1/admin/1`
                 "id": 19,
                 "name": "Test_invitaion",
                 "permissions": [],
-                "createdAt": 1717565772,
-                "updatedAt": 1717565772
             }
         },
 }
@@ -11264,9 +11259,8 @@ PUT `/company/:companyId/admin/:adminId`
 
 | name   | type    | description  | require | default |
 | ------ | ------- | ------------ | ------- | ------- |
-| name   | string  | name         | false   | -       |
-| status | boolean | admin status | false   | -       |
-| role   | string  | role         | false   | -       |
+| status | boolean | admin status | yes   | -       |
+| roleName   | string  | role         | yes   | -       |
 
 ### Request Example
 
@@ -11274,7 +11268,7 @@ PUT `/company/:companyId/admin/:adminId`
 PUT /company/1/admin/1
 const body = {
     "status": false,
-    "role": "admin"
+    "roleName": "admin"
 }
 ```
 
@@ -11317,6 +11311,8 @@ const body = {
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
+| createdAt | number  | create timestamp of the user |
+| updatedAt | number  | update timestamp of the user |
 
 #### Company
 
@@ -11338,8 +11334,6 @@ const body = {
 | ----------- | -------- | ---------------------- |
 | id          | string   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 ### Response Example
@@ -11391,8 +11385,6 @@ const body = {
             "id": 19,
             "name": "admin",
             "permissions": [],
-            "createdAt": 1717565772,
-            "updatedAt": 1717565772
         }
     }
 }
@@ -11571,7 +11563,7 @@ const body = {
 
 
 # deleteAdminById
-- description: This API provides the functionality to delete an admin by id.
+- description: This API provides the functionality to delete an admin by id by updating deletedAt timestamp.
 
 ## Request
 
@@ -11626,6 +11618,8 @@ DELETE `/company/1/admin/1`
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
+| createAt  | number  | create timestamp of the user |
+| updateAt  | number  | update timestamp of the user |
 
 #### Company
 
@@ -11647,8 +11641,6 @@ DELETE `/company/1/admin/1`
 | ----------- | -------- | ---------------------- |
 | id          | string   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 ### Response Example
@@ -11700,8 +11692,6 @@ DELETE `/company/1/admin/1`
             "id": 19,
             "name": "admin",
             "permissions": [],
-            "createdAt": 1717565772,
-            "updatedAt": 1717565772
         }
     }
 }
