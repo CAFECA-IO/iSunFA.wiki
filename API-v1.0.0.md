@@ -70,8 +70,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [J011002](#deleteAJournalById) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
 
 - ~[J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/` - `ISFMK00015` `ISFMK00035`~ 
-- [K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`
-- [K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`
+companyKYC
+- [K010001](#companyKYC) - `POST /company/:companyId/kyc`
+- ~[K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`~
+- ~[K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`~
 - ~[L010001](#listAllLineItems) - `GET /company/:companyId/line_items`~
 - ~[L011001](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`~
 
@@ -4786,59 +4788,115 @@ POST /company/:companyId/kyc
 ### body
 | name     | type     | description          | required | default |
 | -------- | -------- | -------------------- | -------- | ------- |
-| formData | FormData | FormData of kyc info | true     | -       |
+| companyKYCForm | CompanyKYCForm | company kyc info | true     | -       |
 
-### formData
+### CompanyKYCForm
 | name                    | type   | description              | required | default |
 | ----------------------- | ------ | ------------------------ | -------- | ------- |
 | legalName               | string | entity's name            | true     | -       |
-| country                 | string | country                  | true     | -       |
+| country                 | CountryOptions | country          | true     | -       |
 | city                    | string | city                     | true     | -       |
 | address                 | string | entity's address         | true     | -       |
 | zipCode                 | string | zip code                 | true     | -       |
 | representativeName      | string | representative's name    | true     | -       |
-| registerCountry         | string | register country         | true     | -       |
-| structure               | string | structure                | true     | -       |
+| structure               | LegalStructureOptions | structure | true     | -       |
 | registrationNumber      | string | registration number      | true     | -       |
 | registrationDate        | string | registration date        | true     | -       |
-| industry                | string | registration industry    | true     | -       |
+| industry                | IndustryOptions | registration industry    | true     | -       |
 | contactPerson           | string | contact person name      | true     | -       |
 | contactPhone            | string | contact phone            | true     | -       |
 | contactEmail            | string | contact email            | true     | -       |
 | website                 | string | website                  | false    | -       |
-| registrationCertificate | file   | registration certificate | true     | -       |
-| taxCertificate          | file   | tax certificate          | true     | -       |
-| representativeIdType    | string | representative id type   | true     | -       |
-| representativeIdCard    | file   | representative id        | true     | -       |
+| registrationCertificateId | string   | registration certificate | true     | -       |
+| taxCertificateId          | string   | tax certificate          | true     | -       |
+| representativeIdType    | RepresentativeIDType | representative id type   | true     | -       |
+| representativeIdCardId    | string   | representative id card        | true     | -       |
 
+### CountryOptions
+```typescript
+export enum CountryOptions {
+  DEFAULT = '',
+  TAIWAN = 'Taiwan',
+  UNITED_STATES = 'United States',
+  CHINA = 'China',
+  HONG_KONG = 'Hong Kong',
+}
+```
+
+### LegalStructureOptions
+```typescript
+export enum LegalStructureOptions {
+  DEFAULT = '', 
+  SOLE_PROPRIETORSHIP = 'Sole Proprietorship',
+  PARTNERSHIP = 'Partnership',
+  CORPORATION = 'Corporation',
+  LIMITED_LIABILITY_COMPANY = 'Limited Liability Company',
+}
+```
+
+### IndustryOptions
+```typescript
+export enum IndustryOptions {
+  DEFAULT = '',
+  ACCOMMODATION_AND_FOOD_SERVICES = 'Accommodation and food services',
+  ADMINISTRATIVE_AND_SUPPORT_SERVICES = 'Administrative and support services',
+  ARTS_AND_RECREATION_SERVICES = 'Arts and Recreation services',
+  BASIC_METAL_PRODUCTION = 'Basic metal production',
+  BUSINESS_FRANCHISES = 'Business franchises',
+  CHEMICAL_SUBSTANCE = 'Chemical substance',
+  COMMERCE = 'Commerce',
+  COMPUTER_AND_ELECTRONIC_PRODUCT = 'Computer and Electronic Product',
+  CONSTRUCTION = 'Construction',
+  EDUCATION = 'Education',
+  FINANCE_AND_INSURANCE = 'Finance and insurance',
+  FINANCIAL_SERVICES = 'Financial services',
+  FOOD_INDUSTRY = 'Food industry',
+  HEALTHCARE_AND_SOCIAL_ASSISTANCE = 'Healthcare and social assistance',
+  INFORMATION = 'Information',
+  MINING = 'Mining',
+  OTHER_SERVICE_ACTIVITIES = 'Other service activities',
+  PERSONAL_SERVICES = 'Personal services',
+  REAL_ESTATE_ACTIVITIES = 'Real estate activities',
+  RETAIL = 'Retail',
+  THEMATIC_REPORTS = 'Thematic reports',
+  TRANSPORT_INDUSTRY = 'Transport industry',
+}
+```
+
+### RepresentativeIDType
+```typescript
+export enum RepresentativeIDType {
+  PASSPORT = 'PASSPORT',
+  ID_CARD = 'ID_CARD',
+  DRIVER_LICENSE = 'DRIVER_LICENSE',
+}
+```
 
 ### Request Example
 
 ```typescript
 POST /company/1/kyc
 
-const formData = new FormData();
-formData.append('legalName', 'mermer');
-formData.append('country', 'Taiwan');
-formData.append('city', 'Taipei');
-formData.append('address', '106-Taipei-xinyi road');
-formData.append('zipCode', '106');
-formData.append('representativeName', 'bob');
-formData.append('registerCountry', 'Taiwan');
-formData.append('structure', 'company');
-formData.append('registrationNumber', '123456');
-formData.append('registrationDate', '2021-01-01');
-formData.append('industry', 'IT');
-formData.append('contactPerson', 'bob');
-formData.append('contactPhone', '0912345678');
-formData.append('contactEmail', 'bob@mermer.cc');
-formData.append('website', 'www.mermer.cc');
-formData.append('registrationCertificate', file);
-formData.append('taxCertificate', file);
-formData.append('representativeIdType', 'passport');
-formData.append('representativeIdCard', file);
-
-const body = formData
+const companyKYCForm = {
+  "legalName": "台灣科技有限公司",
+  "country": "Taiwan",
+  "city": "台北市",
+  "address": "信義路五段7號",
+  "zipCode": "110",
+  "representativeName": "王小明",
+  "structure": "Limited Liability Company",
+  "registrationNumber": "12345678",
+  "registrationDate": "2020-01-15",
+  "industry": "Technology",
+  "contactPerson": "李小華",
+  "contactPhone": "+886912345678",
+  "contactEmail": "contact@taiwantech.com",
+  "website": "https://www.taiwantech.com",
+  "registrationCertificateId": "RC123456789",
+  "taxCertificateId": "TC987654321",
+  "representativeIdType": "ID_CARD",
+  "representativeIdCardId": "A123456789"
+}
 ```
 ## Response
 
@@ -4850,14 +4908,14 @@ const body = formData
 | success | boolean    | true or false                |
 | code    | string     | response code                |
 | message | string     | description of response data |
-| payload | companyKYC | response data                |
+| payload | CompanyKYC | response data                |
 
-### companyKYC
+### CompanyKYC
 
 | name                      | type   | description                 |
 | ------------------------- | ------ | --------------------------- |
-| id                        | string | companyKYC's id             |
-| companyId                 | string | company's id                |
+| id                        | number | companyKYC's id             |
+| companyId                 | number | company's id                |
 | legalName                 | string | entity's name               |
 | country                   | string | country                     |
 | city                      | string | city                        |
@@ -4876,8 +4934,14 @@ const body = formData
 | registrationCertificateId | string | registration certificate id |
 | taxCertificateId          | string | tax certificate id          |
 | representativeIdCardId    | string | representative id card id   |
+| status                    | string | review status   |
+| reviewer                  | string | reviewer name   |
+| note                      | string | if any note   |
+| reviewAt                  | number | review time   |
 | createdAt                 | number | create time                 |
 | updatedAt                 | number | update time                 |
+| deletedAt                 | number | deleted time                 |
+
 
 ### Response Example
 
@@ -4889,28 +4953,33 @@ const body = formData
     "code":  "200",
     "message": "KYC for entity",
     "payload": {
-          "id":"1",
-          "companyId": "1",
+          "id":1,
+          "companyId": 1,
           "legalName": "mermer",
           "country": "Taiwan",
           "city": "Taipei",
           "address": "106-Taipei-xinyi road",
           "zipCode": "106",
           "representativeName": "bob",
-          "structure": "company",
+          "structure": "Limited Liability Company",
           "registrationNumber": "123456",
           "registrationDate": "2021-01-01",
-          "industry": "IT",
+          "industry": "Information",
           "contactPerson": "bob",
           "contactPhone": "0912345678",
           "contactEmail": "bob@mermer.cc",
           "website": "www.mermer.cc",
-          "representativeIdType": "passport",
+          "representativeIdType": "ID_CARD",
           "registrationCertificateId": "1",
           "taxCertificateId": "2",
           "representativeIdCardId": "3",
+          "status": "完成",
+          "reviewer": "Emma",
+          "note": "無",
+          "reviewAt": 123456,
           "createdAt": 123456,
           "updatedAt": 123456,
+          "deletedAt": null
     }
 }
 ```
