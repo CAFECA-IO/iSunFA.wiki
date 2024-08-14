@@ -81,7 +81,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [O011001](#createOCRAnalyzingProcess) - `POST /company/:companyId/ocr`
 - ~[O011002](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`~
 - [O011003](#getUnprocessedOCR) - `GET /company/:companyId/ocr`
-- [0011004](#deleteOCRbyResultId) - `DELETE /company/:companyId/ocr/:resultId`
+- [O011004](#deleteOCRbyResultId) - `DELETE /company/:companyId/ocr/:resultId`
 - [P020001](#listProject) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
@@ -3170,7 +3170,7 @@ export interface IInvoiceDataForSavingToDB {
 ## Request
 ### Request url
 ```typescript
-DELETE /company/:companyId/ocr/:result
+DELETE /company/:companyId/ocr/:resultId
 ```
 
 ### Request Example
@@ -3189,7 +3189,19 @@ DELETE /company/1/ocr/b6e8a6c6e7
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | IOCR    | response data                |
+| payload | OCR    | response data                |
+
+### OCR
+| name         | type           | description                                                                                                                    |
+| ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| id           | number         | the unique identifier for the **journal**                                                                                      |
+| aichResultId | string         | for asking result                                                                                                              |
+| imageName    | string         | the  name  of image (contain File extension)                                                                                   |
+| imageUrl     | string         | the url for frontend to show image                                                                                             |
+| imageSize    | string         | the size of image, ex: "10 KB" or "10 MB", round to 2 below decimal point                                                      |
+| progress    | number         | 0~100 Integer, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success |
+| status       | ProgressStatus | the status of OCR analyzing                                                                                                    |
+| createdAt    | number            | timestamp in second                                                                                                            |
 
 ### Response Example
 - 成功的回傳
