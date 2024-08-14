@@ -9059,7 +9059,6 @@ GET /company/:companyId/journal
 ## Query
 | name        | type    | description                          | required |
 | ----------- | ------- | ------------------------------------ | -------- |
-| isUploaded  | boolean | Indicates if the journal is uploaded | no       |
 | page        | number  | The page number                      | no       |
 | pageSize    | number  | The number of items per page         | no       |
 | eventType   | string  | The type of event                    | no       |
@@ -9071,7 +9070,7 @@ GET /company/:companyId/journal
 
 ### Request Example
 ```
-GET /company/1/journal?isUploaded=true&page=1&pageSize=10&eventType=expense&sortBy=createdAt&sortOrder=desc&startDate=1630000000&endDate=1630000000&searchQuery=journal
+GET /company/1/journal?page=1&pageSize=10&eventType=expense&sortBy=createdAt&sortOrder=desc&startDate=1630000000&endDate=1630000000&searchQuery=journal
 ```
 
 ## Response
@@ -9101,14 +9100,14 @@ JOURNAL_EVENT {
 | pageSize        | number             | The number of items per page          |
 | hasNextPage     | boolean            | Indicates if there is a next page     |
 | hasPreviousPage | boolean            | Indicates if there is a previous page |
-| sortOrder       | string             | The order to sort by                  |
-| sortBy          | string             | The field to sort by                  |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
 ### IJournalListItem
 | name           | type       | description                          |
 | -------------- | ---------- | ------------------------------------ |
 | id             | number     | The unique identifier of the journal |
 | date           | number     | The date of the journal              |
+| event           | JOURNAL_EVENT     | journal status              |
 | type           | string     | The type of the journal              |
 | particulars    | string     | The particulars of the journal       |
 | fromTo         | string     | The from/to of the journal           |
@@ -9162,6 +9161,7 @@ JOURNAL_EVENT {
                 {
                     "id": 10000003,
                     "date": 1721635633,
+                    "event": "JOURNAL.UPCOMING",
                     "type": "payment",
                     "particulars": "小熱拿鐵 x1, 合計 1項, $35",
                     "fromTo": "全家便利商店股份有限公司",
