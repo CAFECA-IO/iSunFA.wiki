@@ -7582,7 +7582,7 @@ GET `/user`
     ```
 
 # signIn
-- description: This API provides user authentication functionality through WebAuthn.
+- description: This API provides user authentication functionality through WebAuth.
 ## Request
 ### Request URL
 ```typescript
@@ -8713,8 +8713,8 @@ GET `/company/1/project/1/milestone`
 
 | name      | type   | description                             |
 | --------- | ------ | --------------------------------------- |
-| id        | string | unique identifier for the milestone     |
-| projectId | string | unique identifier for the project       |
+| id        | number | unique identifier for the milestone     |
+| projectId | number | unique identifier for the project       |
 | startDate | number | start date of the milestone             |
 | endDate   | number | end date of the milestone               |
 | status    | string | status of the milestone                 |
@@ -8733,8 +8733,8 @@ GET `/company/1/project/1/milestone`
   "message": "Get milestone successfully",
   "payload": [
     {
-      id: "1",
-      projectId: "1",
+      id: 1,
+      projectId: 1,
       startDate: 1630000000,
       endDate: 1630000000,
       status: "In Progress",
@@ -8742,8 +8742,8 @@ GET `/company/1/project/1/milestone`
       updatedAt: 1630000000
     },
     {
-      id: "2",
-      projectId: "1",
+      id: 2,
+      projectId: 1,
       startDate: 1630000000,
       endDate: 1630000000,
       status: "Completed",
