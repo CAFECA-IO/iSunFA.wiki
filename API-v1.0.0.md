@@ -70,7 +70,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [J011002](#deleteAJournalById) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
 
 - ~[J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/` - `ISFMK00015` `ISFMK00035`~ 
-companyKYC
 - [K010001](#companyKYC) - `POST /company/:companyId/kyc`
 - ~[K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`~
 - ~[K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`~
