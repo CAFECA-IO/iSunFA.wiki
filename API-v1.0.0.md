@@ -10815,16 +10815,16 @@ POST `/company/:companyId/invitation`
 
 | name  | type   | description | require | default |
 | ----- | ------ | ----------- | ------- | ------- |
-| email | string | email       | true    | -       |
-| role  | string | role        | true    | -       |
+| emails | string[] | email list      | true    | -       |
+| roleId | number | role id       | true    | -       |
 
 ### Request Example
 
 ```typescript
 POST /company/1/invitation
 const body = {
-    "email": "test",
-    "role": "admin"
+    "emails": ["test@hi.com"],
+    "roleId": 1
 }
 ```
 
@@ -10838,18 +10838,23 @@ const body = {
 | success | boolean    | true or false                         |
 | code    | string     | response code                         |
 | message | string     | description the status of the request |
-| payload | invitation | invitation content                    |
+| payload | Invitation[] | invitation content                    |
 
-### invitation
+### Invitation
 
 | name      | type    | description                                |
 | --------- | ------- | ------------------------------------------ |
 | id        | number  | id of invitation                           |
 | roleId    | number  | id of role                                 |
-| companyId | nummber | id of company                              |
+| companyId | number | id of company                              |
+| createdUserId | number | create user id                         |
 | code      | string  | code of invitation                         |
+| email      | string  | email address                         |
+| phone      | string  | phone number                         |
 | hasUsed   | boolean | whether the invitaion has been used or not |
 | expireAt  | number  | expire timestamp of the invitation         |
+| createdAt  | number  | creation timestamp         |
+| updatedAt  | number  | updated timestamp      |
 
 ### Response Example
 
@@ -10862,12 +10867,17 @@ const body = {
     "code": "200",
     "message": "Success",
     "payload": {
-        "id": 1,
-        "roleId": 1,
-        "companyId": 1,
-        "code": "123456",
-        "hasUsed": false,
-        "expireAt": 1711929600
+      "id": 1000,
+      "companyId": 1000,
+      "roleId": 1000,
+      "createdUserId": 1000,
+      "code": "testCode123",
+      "email": "example@example.com",
+      "phone": "1234567890",
+      "has_used": false,
+      "expired_at": 1935724800,
+      "created_at": 1635724800,
+      "updated_at": 1723605258,
     }
 }
 ```
