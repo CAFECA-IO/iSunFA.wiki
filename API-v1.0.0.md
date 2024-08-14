@@ -2473,75 +2473,78 @@ GET /company/:companyId/journal/:journalId
 | success | boolean     | true or false                         |
 | code    | string      | response code                         |
 | message | string      | description the status of the request |
-| payload | JournalData | The data processed from the document  |
+| payload | Journal | The data processed from the document  |
 
-### JournalData
+### Journal
 | name          | type               | description                                         |
 | ------------- | ------------------ | --------------------------------------------------- |
-| id            | string             | Unique identifier for the journal.                  |
+| id            | number             | Unique identifier for the journal.                  |
+| event            | JOURNAL_EVENT             | event type.                  |
 | tokenContract | string             | The contract address for the token.                 |
 | tokenId       | string             | Identifier for the specific token.                  |
-| voucherIndex  | string             | Index of the voucher within a collection or series. |
-| invoiceIndex  | string             | Index of the invoice associated with the voucher.   |
-| metadatas     | IVoucherMetaData[] | Array of metadata associated with the voucher.      |
-| lineItems     | LineItem[]         | Array of line items detailed in the voucher.        |
+| aichResultId       | string             | Identifier for the aich result.                  |
+| projectId       | number             | Identifier for the project.                  |
+| contractId       | number             | Identifier for the contract.                  |
+| imageUrl       | string             | image url.                  |
+| invoice       | Invoice             | invoice info.                  |
+| voucher       | VoucherDataForSavingToDB             | voucher info.                  |
 
-### IVoucherMetaData
-| name        | type        | description                                      |
-| ----------- | ----------- | ------------------------------------------------ |
-| date        | number      | The date of the voucher.                         |
-| voucherType | VoucherType | The type of the voucher                          |
-| companyId   | string      | Identifier for the company.                      |
-| companyName | string      | The name of the vendor or supplier.              |
-| description | string      | A brief description of the voucher.              |
-| reason      | string      | The reason for the payment.                      |
-| projectId   | string      | Identifier for the related project.              |
-| project     | string      | The name or description of the related project.  |
-| contractId  | string      | Identifier for the related contract.             |
-| contract    | string      | The name or description of the related contract. |
-| payment     | Payment     | The payment details of the voucher.              |
+### JOURNAL_EVENT
+```
+JOURNAL_EVENT {
+  UPLOADED = 'JOURNAL.UPLOADED',
+  UPCOMING = 'JOURNAL.UPCOMING',
+}
+```
+
+#### Invoice
+| name             | type           | description                                              |
+| ---------------- | -------------- | -------------------------------------------------------- |
+| journalId        | number / null           | this value is not required, just use null                |
+| date             | number         | The timestamp representing the date and time. (second)   |
+| eventType        | EventType      | The type of event ('income', 'payment', 'transfer').     |
+| paymentReason    | string         | The reason for the payment.                              |
+| description      | string         | A description of the transaction.                        |
+| vendorOrSupplier | string         | The name of the vendor or supplier involved.             |
+| projectId        | number \|null  | The identifier for the project.   (can be null )         |
+| project          | string  \|null | The name of the project.   (can be null )                |
+| contractId       | number  \|null | The unique identifier for the contract.   (can be null ) |
+| contract         | string  \|null | The name or title of the contract.   (can be null )      |
+| payment          | Payment        | A object containing payment details.                     |
+
+#### Payment
+| name              | type                     | description                                                                                    |
+| ----------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
+| isRevenue         | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
+| price             | number                   | The total amount of money involved in the transaction.                                         |
+| hasTax            | boolean                  | Specifies whether the amount includes tax.                                                     |
+| taxPercentage     | number                   | The tax rate, for example, 0 or 5, etc.                                                        |
+| hasFee            | boolean                  | Indicates whether there is a handling fee included.                                            |
+| fee               | number                   | The amount of the handling fee.                                                                |
+| method            | string                   | The method by which money is received or paid out.                                             |
+| period            | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| installmentPeriod | number                   | The number of installments for payment.                                                        |
+| alreadyPaid       | number                   | The amount of money that has already been paid or collected.                                   |
+| status            | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
+| progress          | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 
-### VoucherType(enum)
-| name        | type         | description                      |
-| ----------- | ------------ | -------------------------------- |
-| VoucherType | string(enum) | 'receive', 'expense', 'transfer' |
+### VoucherDataForSavingToDB
 
-
-### Payment
-| name               | type                    | description                                                                                    |
-| ------------------ | ----------------------- | ---------------------------------------------------------------------------------------------- |
-| isRevenue          | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
-| price              | number                  | The total amount of money involved in the transaction.                                         |
-| hasTax             | boolean                 | Specifies whether the amount includes tax.                                                     |
-| taxPercentage      | number                  | The tax rate, for example, 0 or 5, etc.                                                        |
-| hasFee             | boolean                 | Indicates whether there is a handling fee included.                                            |
-| fee                | number                  | The amount of the handling fee.                                                                |
-| paymentMethod      | string                  | The method by which money is received or paid out.                                             |
-| paymentPeriod      | PaymentPeriodType       | The timing of payment, either at once (atOnce) or in installments (installment).               |
-| installmentPeriod  | number                  | The number of installments for payment.                                                        |
-| paymentAlreadyDone | number                  | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | PaymentStatusType(enum) | The status of the payment.  "paid" or "unpaid" or "partial"                                    |
-| progress           | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
-
-### PaymentPeriodType
-| name              | type   | description             |
-| ----------------- | ------ | ----------------------- |
-| PaymentPeriodType | string | 'atOnce', 'installment' |
-
-### PaymentStatusType
-| name              | type   | description                 |
-| ----------------- | ------ | --------------------------- |
-| PaymentPeriodType | string | "paid", "unpaid", "partial" |
+| name      | type          | description                                                                                                                                                      |
+| --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| journalId | number          | journal id |
+| lineItem  | LineItem\[\] | Line items of voucher, each line item represent each line in url voucher                                                                                         |
 
 ### LineItem
-| name          | type    | description                                                |
-| ------------- | ------- | ---------------------------------------------------------- |
-| lineItemIndex | string  | The unique index of the line item entry.                   |
-| account       | string  | The account associated with the line item.                 |
-| description   | string  | A detailed description of the line item.                   |
-| debit         | boolean | Indicates if the item is a debit (true) or credit (false). |
-| amount        | number  | The monetary amount of the line item.                      |
+| name          | type    | description                                                                                                                                     |
+| ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| lineItemIndex | string  | The unique index of the line item entry. But this has no actual meaning, just random response from aich, real id will be number and store in db |
+| account       | string  | The account associated with the line item.                                                                                                      |
+| description   | string  | A detailed description of the line item.                                                                                                        |
+| debit         | boolean | Indicates if the item is a debit (true) or credit (false).                                                                                      |
+| amount        | number  | The monetary amount of the line item.                                                                                                           |
+| accountId     | number  | The account id of the line item.                                                                                                           |	
 
 ### Response Example
 
@@ -2549,61 +2552,67 @@ GET /company/:companyId/journal/:journalId
 
 ```json
 {
-  "powerby": "iSunFA v0.1.2+50",
-  "success": true,
-  "code": "200",
-  "message": "Get successfully",
-  "payload": {
-    "id": "1",
-    "tokenContract": "0x00000000219ab540356cBB839Cbe05303d7705Fa",
-    "tokenId": "37002036",
-    "voucherIndex": "1",
-    "invoiceIndex": "1",
-    "metadatas": [
-      {
-        "date": 1713139200000,
-        "voucherType": "expense",
-        "companyId": "1",
-        "companyName": "文中資訊股份有限公司",
-        "description": "WSTP會計師工作輔助幫手: 88725, 文中網路版主機授權費用: 8400, 文中工作站授權費用: 6300",
-        "reason": "Equipment",
-        "projectId": "1",
-        "project": "BAIFA",
-        "contractId": "1",
-        "contract": "Contract123",
-        "payment": {
-          "isRevenue": false,
-          "price": 109725,
-          "hasTax": true,
-          "taxPercentage": 5,
-          "hasFee": false,
-          "fee": 0,
-          "paymentMethod": "transfer",
-          "paymentPeriod": "atOnce",
-          "installmentPeriod":0,
-          "paymentAlreadyDone": 0,
-          "paymentStatus": "unpaid",
-          "progress": 0,
+    "powerby": "iSunFA v0.8.0",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "id": 10000224,
+        "tokenContract": "",
+        "tokenId": "",
+        "aichResultId": "b75850fb4d0601ad5f1d",
+        "projectId": 0,
+        "contractId": 0,
+        "imageUrl": "/api/v1/company/0/invoice/b8f3fcc73af5234058614fe04.png/image",
+        "event": "JOURNAL.UPLOADED",
+        "invoice": {
+            "journalId": 10000224,
+            "date": 1723132800,
+            "eventType": "income",
+            "paymentReason": "123",
+            "description": "123",
+            "vendorOrSupplier": "123",
+            "projectId": null,
+            "project": null,
+            "contractId": null,
+            "contract": null,
+            "payment": {
+                "isRevenue": true,
+                "price": 1000,
+                "hasTax": true,
+                "taxPercentage": 52,
+                "hasFee": false,
+                "fee": 0,
+                "method": "",
+                "period": "atOnce",
+                "installmentPeriod": 0,
+                "alreadyPaid": 1610599188,
+                "status": "paid",
+                "progress": 100
+            }
         },
-      }
-    ],
-    "lineItems": [
-      {
-        "lineItemIndex": "20240402001",
-        "account": "購買軟體",
-        "description": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
-        "debit": true,
-        "amount": 10450
-      },
-      {
-        "lineItemIndex": "20240402002",
-        "account": "銀行存款",
-        "description": "WSTP會計師工作輔助幫手: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
-        "debit": false,
-        "amount": 10450
-      }
-    ]
-  }
+        "voucher": {
+            "journalId": 10000224,
+            "lineItems": [
+                {
+                    "lineItemIndex": "10000310",
+                    "amount": 1000,
+                    "debit": true,
+                    "account": "指定透過損益按公允價值衡量之金融資產評價調整－流動",
+                    "description": "222",
+                    "accountId": 10000546
+                },
+                {
+                    "lineItemIndex": "10000311",
+                    "amount": 1000,
+                    "debit": false,
+                    "account": "零用金／週轉金",
+                    "description": "222",
+                    "accountId": 10000541
+                }
+            ]
+        }
+    }
 }
 ```
 
@@ -2615,6 +2624,7 @@ GET /company/:companyId/journal/:journalId
   "success": false,
   "code": "404",
   "message": "Resource not found"
+  "payload": null
 }
 ```
 
@@ -12922,9 +12932,9 @@ DELETE `/company/1/journal/10000035`
 | success | boolean          | true or false                |
 | code    | string           | response code                |
 | message | string           | description of response data |
-| payload | IJournal \| null | response data                |
+| payload | Journal \| null | response data                |
 
-### IJournal
+### Journal
 | name          | type                      | description                       |
 | ------------- | ------------------------- | --------------------------------- |
 | id            | number                    | the id of the journal             |
@@ -12935,8 +12945,8 @@ DELETE `/company/1/journal/10000035`
 | projectId     | number                    | the project identifier            |
 | contractId    | number                    | the contract identifier           |
 | imageUrl      | string                    | the image URL                     |
-| invoice       | IInvoice                  | the invoice data                  |
-| voucher       | IVoucherDataForSavingToDB | the voucher data for saving to DB |
+| invoice       | Invoice                  | the invoice data                  |
+| voucher       | VoucherDataForSavingToDB | the voucher data for saving to DB |
 
 ### JOURNAL_EVENT
 ```typescript
@@ -12946,7 +12956,7 @@ JOURNAL_EVENT {
 }
 ```
 
-### IInvoice
+### Invoice
 | name             | type           | description                                              |
 | ---------------- | -------------- | -------------------------------------------------------- |
 | journalId        | number         | the id of the journal                                    |
@@ -12955,19 +12965,19 @@ JOURNAL_EVENT {
 | paymentReason    | string         | The reason for the payment.                              |
 | description      | string         | A description of the transaction.                        |
 | vendorOrSupplier | string         | The name of the vendor or supplier involved.             |
-| projectId        | string \|null  | The identifier for the project.   (can be null )         |
+| projectId        | number \|null  | The identifier for the project.   (can be null )         |
 | project          | string  \|null | The name of the project.   (can be null )                |
-| contractId       | string  \|null | The unique identifier for the contract.   (can be null ) |
+| contractId       | number  \|null | The unique identifier for the contract.   (can be null ) |
 | contract         | string  \|null | The name or title of the contract.   (can be null )      |
 | payment          | Payment        | A object containing payment details.                     |
 
-### IVoucherDataForSavingToDB
+### VoucherDataForSavingToDB
 | name      | type          | description                                                              |
 | --------- | ------------- | ------------------------------------------------------------------------ |
 | journalId | number        | the id of the journal                                                    |
-| lineItems | ILineItem\[\] | Line items of voucher, each line item represent each line in irl voucher |
+| lineItems | LineItem\[\] | Line items of voucher, each line item represent each line in url voucher |
 
-### ILineItem
+### LineItem
 | name          | type    | description                                                                                                                                     |
 | ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry. But this has no actual meaning, just random response from aich, real id will be number and store in db |
@@ -12975,6 +12985,7 @@ JOURNAL_EVENT {
 | description   | string  | A detailed description of the line item.                                                                                                        |
 | debit         | boolean | Indicates if the item is a debit (true) or credit (false).                                                                                      |
 | amount        | number  | The monetary amount of the line item.                                                                                                           |
+| accountId        | number  | account number.                                                                                                           |
 
 ### Payment
 | name               | type                     | description                                                                                    |
@@ -12985,11 +12996,11 @@ JOURNAL_EVENT {
 | taxPercentage      | number                   | The tax rate, for example, 0 or 5, etc.                                                        |
 | hasFee             | boolean                  | Indicates whether there is a handling fee included.                                            |
 | fee                | number                   | The amount of the handling fee.                                                                |
-| paymentMethod      | string                   | The method by which money is received or paid out.                                             |
-| paymentPeriod      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
+| method      | string                   | The method by which money is received or paid out.                                             |
+| period      | PaymentPeriodType (enum) | The timing of payment, either at once (atOnce) or in installments (installment).               |
 | installmentPeriod  | number                   | The number of installments for payment.                                                        |
-| paymentAlreadyDone | number                   | The amount of money that has already been paid or collected.                                   |
-| paymentStatus      | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
+| alreadyPaid | number                   | The amount of money that has already been paid or collected.                                   |
+| status      | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
 | progress           | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### Response Example
@@ -13001,58 +13012,58 @@ JOURNAL_EVENT {
     "code": "200ISF0004",
     "message": "Delete successfully",
     "payload": {
-        "id": 10000035,
-        "event": "JOURNAL.UPLOADED",
+        "id": 10000224,
         "tokenContract": "",
         "tokenId": "",
-        "aichResultId": "b284a6f08a45ba147252",
+        "aichResultId": "b75850fb4d0601ad5f1d",
         "projectId": 0,
         "contractId": 0,
-        "imageUrl": "",
+        "imageUrl": "/api/v1/company/0/invoice/b8f3fcc73af5234058614fe04.png/image",
+        "event": "JOURNAL.UPLOADED",
         "invoice": {
-            "journalId": 10000035,
-            "date": 1719936000,
-            "eventType": "payment",
-            "paymentReason": "a",
-            "description": "sdf",
-            "vendorOrSupplier": "asd",
+            "journalId": 10000224,
+            "date": 1723132800,
+            "eventType": "income",
+            "paymentReason": "123",
+            "description": "123",
+            "vendorOrSupplier": "123",
             "projectId": null,
             "project": null,
             "contractId": null,
             "contract": null,
             "payment": {
                 "isRevenue": true,
-                "price": 1234,
-                "hasTax": false,
-                "taxPercentage": 0,
+                "price": 1000,
+                "hasTax": true,
+                "taxPercentage": 52,
                 "hasFee": false,
                 "fee": 0,
-                "method": "PAYMENT_METHOD.CASH",
+                "method": "",
                 "period": "atOnce",
                 "installmentPeriod": 0,
-                "alreadyPaid": 0,
-                "status": "unpaid",
-                "progress": 0
+                "alreadyPaid": 1610599188,
+                "status": "paid",
+                "progress": 100
             }
         },
         "voucher": {
-            "journalId": 10000035,
+            "journalId": 10000224,
             "lineItems": [
                 {
-                    "lineItemIndex": "10000106",
-                    "amount": 1,
+                    "lineItemIndex": "10000310",
+                    "amount": 1000,
                     "debit": true,
-                    "account": "銀行存款",
-                    "description": "",
-                    "accountId": 10000542
+                    "account": "指定透過損益按公允價值衡量之金融資產評價調整－流動",
+                    "description": "222",
+                    "accountId": 10000546
                 },
                 {
-                    "lineItemIndex": "10000107",
-                    "amount": 1,
+                    "lineItemIndex": "10000311",
+                    "amount": 1000,
                     "debit": false,
-                    "account": "庫存現金",
-                    "description": "",
-                    "accountId": 10000540
+                    "account": "零用金／週轉金",
+                    "description": "222",
+                    "accountId": 10000541
                 }
             ]
         }
