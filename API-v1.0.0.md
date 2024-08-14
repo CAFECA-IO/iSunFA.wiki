@@ -2802,26 +2802,19 @@ The response will be the image file itself, not a JSON object.
 - description: 
 	- Post an image or multiples images in formData (all image need to use the key "image" and append to formData), will return a list of OCR `resultId` and `status` of OCR analyzed. 
     - If you want to get all status of the uploaded image of certain company, you need to get from `GET /OCR` API.
-    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead 
 
 - logic flow:
-    - 1. Check companyId from cookie is valid
-    - 2. Post image to AICH for OCR analyzing
-    - 3. Retrieve the resultId and status of OCR analyzed from AICH
-    - 4. Create a row in `OCR` table in database to store the resultId, status of OCR analyzed and image related information
-    - 5. Return a list of `resultId` and `status` of OCR analyzed
-    - 6. **Warning**: this api won't create journal
+    - 1. Post image to AICH for OCR analyzing
+    - 2. Retrieve the resultId and status of OCR analyzed from AICH
+    - 3. Create a row in `OCR` table in database to store the resultId, status of OCR analyzed and image related information
+    - 4. Return a list of `resultId` and `status` of OCR analyzed
+    - 5. **Warning**: this api won't create journal
 ## Request
 
 ### Request url
 ```
 POST /company/:companyId/ocr
 ```
-
-### Cookies
-| name | type   | description                                                                                   | require | default |
-| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
-| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
 
 ### Body
 
@@ -2863,7 +2856,22 @@ AccountResultStatus
 | name    | type                                                            | description                    |
 | ------- | --------------------------------------------------------------- | ------------------------------ |
 | reultId | string                                                          | result Id                      |
-| status  | EventType Enum "invalidInput" \| "inProgress"\| "alreadyUpload" | status of current OCR ResultId |
+| status  | ProgressStatus Enum | status of current OCR ResultId |
+
+### ProgressStatus
+```typescript
+export enum ProgressStatus {
+  SUCCESS = 'success',
+  IN_PROGRESS = 'inProgress',
+  NOT_FOUND = 'notFound',
+  ALREADY_UPLOAD = 'alreadyUpload',
+  INVALID_INPUT = 'invalidInput',
+  LLM_ERROR = 'llmError',
+  SYSTEM_ERROR = 'systemError',
+  PAUSED = 'paused',
+  HAS_BEEN_USED = 'hasBeenUsed',
+}
+```
 
 ### Response Example
 
@@ -2933,9 +2941,8 @@ AccountResultStatus
 
 # getUnprocessedOCR
 ## description:
-- This API is mean to replace `/unprocess_journal`, it has same shape of response, but the Interface changed to `IUnprocessedOCR[]`
+- This API is mean to replace `/unprocess_journal`, it has same shape of response, but the Interface changed to `Ocr[]`
 - This API can return all OCR process that are not yet bond to certain invoice, which means it will return the OCR that contain aichResultId, but have null value on `journalId` in database
-- `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead 
 
 - 
 ## Request
@@ -2943,12 +2950,6 @@ AccountResultStatus
 ```typescript
 GET `/company/:companyId/ocr`
 ```
-
-### Cookies
-| name | type   | description                                                                                   | require | default |
-| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
-| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
-
 
 ### Query
 | name      | type   | description                                          | required | default |
@@ -2970,9 +2971,9 @@ GET `/company/1/ocr`
 | success | boolean  | true or false                |
 | code    | string   | response code                |
 | message | string   | description of response data |
-| payload | IOCR\[\] | response data or \[\]        |
+| payload | Ocr\[\] | response data or \[\]        |
 
-### IOCR
+### Ocr
 | name         | type           | description                                                                                                                    |
 | ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | id           | number         | the unique identifier for the **journal**                                                                                      |
@@ -2980,9 +2981,9 @@ GET `/company/1/ocr`
 | imageName    | string         | the  name  of image (contain File extension)                                                                                   |
 | imageUrl     | string         | the url for frontend to show image                                                                                             |
 | imageSize    | string         | the size of image, ex: "10 KB" or "10 MB", round to 2 below decimal point                                                      |
-| progress.    | number         | 0~100 Integer, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success |
+| progress    | number         | 0~100 Integer, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success |
 | status       | ProgressStatus | the status of OCR analyzing                                                                                                    |
-| createdAt    | int            | timestamp in second                                                                                                            |
+| createdAt    | number            | timestamp in second                                                                                                            |
 
 
 ```ts
