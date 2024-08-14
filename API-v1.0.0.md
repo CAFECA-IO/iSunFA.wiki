@@ -9442,15 +9442,13 @@ POST /company/:companyId/journal
 # createInvoice
 - description: 
     - Upload Invoice Data in `ISFMK00052`，body need to match `IInvoice` when POSTing.
-    - If ocrId is provided, meaning that the invoice data is coming from AICH, and ocr data already exist in database, by providing ocrId, the ocr data woll be connect to Journal.
-    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
+    - If ocrId is provided, meaning that the invoice data is coming from AICH, and ocr data already exist in database, by providing ocrId, the ocr data will be connected to Journal.
     - logic flow:
-        - 1. Check companyId from cookie is valid
-        - 2. Format Body to IInvoice
-        - 3. Format ocrId, it can be rather null or **number** (need to provided in body)
-        - 4. upload IInvoice to AICH
-        - 5. If journalId is null, create a new journal than create a new invoice, connect journalId to invoice, otherwise update the invoice that has certain journalId
-        - 6. Return the resultId and status of the invoice (IAccountResultStatus)
+        - 1. Format Body to IInvoice
+        - 2. Format ocrId, it can be rather null or **number** (need to provided in body)
+        - 3. upload IInvoice to AICH
+        - 4. If journalId is null, create a new journal than create a new invoice, connect journalId to invoice, otherwise update the invoice that has certain journalId
+        - 5. Return the resultId and status of the invoice (IAccountResultStatus)
 
 ## Request
 ### Request url
@@ -9464,7 +9462,7 @@ POST /company/:companyId/invoice
 
 | name              | type           | description                                                                                                                                                                                                                            |
 | ----------------- | -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| ocrId  (optional) | number \| null | The index of ocr in Database, need to be **numaric string**, it can be retrieve from `IUnprocessedOCR`, which can be fetch by `GET /OCR`, if "null", it will be consider as user skip OCR process and upload new journal by user input |
+| ocrId  (optional) | number \| null | The index of ocr in Database, need to be **numeric string**, it can be retrieve from `IUnprocessedOCR`, which can be fetch by `GET /OCR`, if "null", it will be consider as user skip OCR process and upload new journal by user input |
 | invoice           | IInvoice       | The invoice data that need to be upload to AICH, and create a new journal in database.                                                                                                                                                 |
 
 ex:
