@@ -135,7 +135,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U010001](#getAllUsers) - `GET /user`
 - [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
-- [U011003](#deleteAnUser) - `DELETE /user/:userId`
+- ~[U011003](#deleteAnUser) - `DELETE /user/:userId`~
 - ~[U020001](#getUnprocessJournal) - `GET /unprocess_journal`~
 - [U030001](#updateInvitation) - `PUT /user/:userid/invitation`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
@@ -7637,12 +7637,12 @@ GET `/user`
 | success | boolean                 | true or false                |
 | code    | string                  | response code                |
 | message | string                  | description of response data |
-| payload | response data[] \| null | array of response data       |
+| payload | User[] \| {} | array of response data or {}      |
 
-### Response data
+### User
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
+| id           | number | the unique identifier for the user  |
 | name         | string | the user's name                     |
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
@@ -7650,10 +7650,13 @@ GET `/user`
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
+| createdAt      | number | timestamp of creating                  |
+| updatedAt      | number | timestamp of updateing                  |
+| deletedAt      | number | timestamp of deleting                  |
 
 ### Response Example
   - 成功的回傳
-    ```json
+```json
     {
         "powerby": "iSunFA v0.1.2+50",
         "success": true,
@@ -7661,26 +7664,46 @@ GET `/user`
         "message": "List Users successfully",
         "payload": [
           {
-            "id": "1",
+            "id": 1,
             "name": "John",
             "fullName": "John Doe",
             "email": "john@mermer.cc",
             "phone": "12345678",
-            "kycStatus": "verified",
             "credentialId": "1",
             "publicKey": "public-key",
-            "algorithm": "ES256"
+            "algorithm": "ES256",
+            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422,
+            "deletedAt": null
           },
           {
-            "id": "2",
+            "id": 2,
             "name": "Jane",
+            "fullName": "Jane Higher",
+            "email": "jane@mermer.cc",
+            "phone": "12765878",
             "credentialId": "2",
             "publicKey": "public-key",
-            "algorithm": "ES256"
+            "algorithm": "ES256",
+            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422,
+            "deletedAt": null
           }
         ]
     }
-    ```
+```
+
+- Unsuccessful Response
+```json
+ {
+    "powerby": "iSunFA v0.8.0+5",
+    "success": false,
+    "code": "401ISF0000",
+    "message": "Get failed",
+    "payload": {}
+```
 
 # signIn
 - description: This API provides user authentication functionality through WebAuth.
@@ -8134,9 +8157,9 @@ GET `/user/1`
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | user    |                              | {} | response data or {} |
+| payload | User or null | response data or null |
 
-### user
+### User
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
 | id           | string | the unique identifier for the user  |
