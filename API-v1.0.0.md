@@ -6065,7 +6065,7 @@ POST /company/:companyId/report
 
 # getReportById
 
-- description: get Report by id, it will return Balance sheet, Income statement or cash flow or 401 report
+- description: get Report by id, it will return Balance sheet, Income statement or Cash flow or 401 report
 
 ## Request
 
@@ -6084,12 +6084,12 @@ GET /company/:companyId/report/:reportId
 ### Request Example
 
 ```
-GET /company/1/report_financial/1
+GET /company/1/report/1
 ```
 
 ## Response
 
-### Response Paremeter
+### Response Parameter
 
 | name    | type            | description      |
 | ------- | --------------- | ---------------- |
@@ -6097,7 +6097,7 @@ GET /company/1/report_financial/1
 | success | boolean         | true or false    |
 | code    | string          | response code    |
 | message | string          | description      |
-| payload | FinancialReport | the data         |
+| payload | FinancialReport or Report(only for 401 report) | the data         |
 
 #### FinancialReport
 
@@ -6106,9 +6106,9 @@ GET /company/1/report_financial/1
 | company    | `{id: number, code: string, name: string}`                                                                                                                                                    | company related info                                              |
 | preDate    | `{from: number, to: number }`                                                                                                                                                                 | last period time spam, it will be same date of curDate last year  |
 | curDate    | `{from: number, to: number }`                                                                                                                                                                 | it will be from and to of current date                            |
-| reportType | ReportSheetType `{ BALANCE_SHEET = 'balanceSheet', INCOME_STATEMENT = 'incomeStatement', CASH_FLOW_STATEMENT = 'cashFlowStatement', CHANGE_IN_EQUITY_STATEMENT = 'changeInEquityStatement',}` | Frinancial Report type                                            |
+| reportType | ReportSheetType `{ BALANCE_SHEET = 'balance_sheet', INCOME_STATEMENT = 'comprehensive_income_statement', CASH_FLOW_STATEMENT = 'cash_flow_statement', REPORT_401 = 'report_401',}` | Financial Report type                                            |
 | general    | FinancialReportItem\[\]                                                                                                                                                                       | simplified version of financial report rows                       |
-| detail     | FinancialReportItem\[\]                                                                                                                                                                       | detail version of financial report rows                           |
+| details     | FinancialReportItem\[\]                                                                                                                                                                       | detail version of financial report rows                           |
 | otherInfo  | BalanceSheetOtherInfo \| IncomeStatementOtherInfo \| CashFlowStatementOtherInfo                                                                                                               | base on your financial report type, it will return different info |
 
 ##### FinancialReportItem
@@ -6202,6 +6202,138 @@ GET /company/1/report_financial/1
 | ppe               | number | 不動產、廠房及設備的收支項目         |
 | intangibleAsset   | number | 無形資產的收支項目                   |
 | freeCash          | number | 自由現金流量                         |
+
+### Response example
+```json
+{
+  "powerby": "iSunFA v0.1.8+101",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "company": {
+      "id": 10000131,
+      "code": "123456",
+      "name": "aaa"
+    },
+    "reportType": "incomeStatement",
+    "preDate": {
+      "from": 1688140800,
+      "to": 1690732799
+    },
+    "curDate": {
+      "from": 1719763200,
+      "to": 1722355199
+    },
+    "details": [
+      {
+        "code": "",
+        "name": "營業收入",
+        "curPeriodAmount": 0,
+        "curPeriodPercentage": 0,
+        "curPeriodAmountString": "0",
+        "prePeriodAmount": 0,
+        "prePeriodPercentage": 0,
+        "prePeriodAmountString": "0",
+        "indent": 0
+      },...
+    ],
+    "general": [
+      {
+        "code": "4000",
+        "name": "營業收入合計",
+        "curPeriodAmount": 0,
+        "curPeriodPercentage": 0,
+        "curPeriodAmountString": "0",
+        "prePeriodAmount": 0,
+        "prePeriodPercentage": 0,
+        "prePeriodAmountString": "0",
+        "indent": 0
+      },...
+    ],
+  "otherInfo": {
+      "revenueAndExpenseRatio": {
+        "revenue": {
+          "code": "4000",
+          "name": "營業收入合計",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "totalCost": {
+          "code": "5000",
+          "name": "營業成本合計",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "salesExpense": {
+          "code": "6100",
+          "name": "推銷費用",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "administrativeExpense": {
+          "code": "6200",
+          "name": "管理費用",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "ratio": {
+          "curRatio": 0,
+          "preRatio": 0
+        }
+      },
+      "revenueToRD": {
+        "revenue": {
+          "code": "4000",
+          "name": "營業收入合計",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "researchAndDevelopmentExpense": {
+          "code": "6300",
+          "name": "研究發展費用",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "ratio": {
+          "curRatio": 0,
+          "preRatio": 0
+        }
+      }
+    }
+  }
+}
+```
 
 # getPublicAccounts
 - description: This API provides the functionality to get all public accounting accounts.
@@ -10515,8 +10647,8 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
 | name                   | string                                             | the name of the report                           |
 | from                   | number                                             | the start date of the report                     |
 | to                     | number                                             | the end date of the report                       |
-| type                   | ReportType(enum)                                   | the type of the report                           |
-| reportType             | ReportSheetType(enum)                              | the report type of the report                    |
+| type                   | ReportType(enum)                                   | the type of the report('financial' / 'analysis')                           |
+| reportType             | ReportSheetType(enum)                              | the report type of the report('balance_sheet' / 'comprehensive_income_statement' / 'cash_flow_statement' / 'report_401')                    |
 | status                 | string                                             | the status of the report                         |
 | remainingSeconds       | number                                             | the remaining seconds of the report              |
 | paused                 | boolean                                            | check if the report is paused                    |
@@ -10531,6 +10663,19 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
 | createdAt              | number                                             | the create date of the report                    |
 | updatedAt              | number                                             | the update date of the report                    |
 
+### IAccountReadyForFrontend
+| name                   | type    | description                                      |
+| ---------------------- | ------- | ------------------------------------------------ |
+| code                   | string  | The unique identifier for the account.           |
+| name                   | string  | The name of the account.                         |
+| curPeriodAmount        | number  | The amount for the current period.               |
+| curPeriodAmountString  | string  | The amount for the current period as a string.   |
+| curPeriodPercentage    | number  | The percentage for the current period.           |
+| prePeriodAmount        | number  | The amount for the previous period.              |
+| prePeriodAmountString  | string  | The amount for the previous period as a string.  |
+| prePeriodPercentage    | number  | The percentage for the previous period.          |
+| indent                 | number  | The indentation level for display purposes.      |
+
 ### Response Example
 
 - Success Response
@@ -10540,7 +10685,7 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
   "powerby": "iSunFA v0.1.8+51",
   "success": true,
   "code": "201ISF0000",
-  "message": "Created successfully",
+  "message": "Get successfully",
   "payload": {
     "data": [
   {
@@ -10551,8 +10696,8 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
     "name": "Mock Report",
     "from": 1630444800,
     "to": 1633046400,
-    "type": "ReportType.FINANCIAL",
-    "reportType": "ReportSheetType.BALANCE_SHEET",
+    "type": "financial",
+    "reportType": "balance_sheet",
     "status": "completed",
     "remainingSeconds": 0,
     "paused": false,
@@ -10562,7 +10707,19 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
     "downloadLink": "https://example.com/download",
     "blockChainExplorerLink": "https://example.com/explorer",
     "evidenceId": "abc123",
-    "content": [],
+    "content": [
+      {
+        "code": "4000",
+        "name": "營業收入合計",
+        "curPeriodAmount": 0,
+        "curPeriodPercentage": 0,
+        "curPeriodAmountString": "0",
+        "prePeriodAmount": 0,
+        "prePeriodPercentage": 0,
+        "prePeriodAmountString": "0",
+        "indent": 0
+      }......
+    ],
     "otherInfo": null,
     "createdAt": 1633046400,
     "updatedAt": 1633046400
@@ -10575,8 +10732,8 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
     "name": "Mock Report",
     "from": 1630444800,
     "to": 1633046400,
-    "type": "ReportType.FINANCIAL",
-    "reportType": "ReportSheetType.BALANCE_SHEET",
+    "type": "financial",
+    "reportType": "balance_sheet",
     "status": "completed",
     "remainingSeconds": 0,
     "paused": false,
@@ -10586,14 +10743,36 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
     "downloadLink": "https://example.com/download",
     "blockChainExplorerLink": "https://example.com/explorer",
     "evidenceId": "abc123",
-    "content": [],
+    "content": [
+      {
+        "code": "4000",
+        "name": "營業收入合計",
+        "curPeriodAmount": 0,
+        "curPeriodPercentage": 0,
+        "curPeriodAmountString": "0",
+        "prePeriodAmount": 0,
+        "prePeriodPercentage": 0,
+        "prePeriodAmountString": "0",
+        "indent": 0
+      }......
+    ],
     "otherInfo": null,
     "createdAt": 1633046400,
     "updatedAt": 1633046400
   }
 ],
     "page": 1,
-    "totalPages": 1
+    "totalPages": 0,
+    "totalCount": 0,
+    "pageSize": 10,
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "sort": [
+        {
+            "sortBy": "createdAt",
+            "sortOrder": "desc"
+        }
+    ]
   }
 }
 ```
