@@ -142,7 +142,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - ~[V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`~
 - [V011002](#updateAVoucherById) - `PUT /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
-- [V012001](#vouchergetpreviewcreatingprocessstatebyresultid) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`
+- ~[V012001](#vouchergetpreviewcreatingprocessstatebyresultid) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`~
 - ~[V013002](#vouchergetpreviewvoucherbyresultid) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`~
 
 
@@ -5580,15 +5580,12 @@ GET /company/1/voucher/1229001
 # createAVoucher
 
 -  Description:
-    - **Warning**: The lineItem that post to voucher is using it's "account" to connect to the account in database, means that api will search the account by the "account" name that match the "account" in lineItem, if not found, it will use "其他費用".
     - Save voucher data into database, POST body need to be  `IVoucherDataForSavingToDB` Type, It will create voucher and related line items in database, and return the created result.
-    - `companyId` in the url has no use (can be any number or string), companyId will be retrieve from cookie instead
     - logic flow:
-        - 1. Check companyId from cookie
-        - 2. Check and Format Body to IVoucherDataForSavingToDB
-        - 3. Create a new voucher
-        - 4. Create a new line item for the voucher, and connect to the voucher
-        - 5. Return voucher (type will be Prisma.voucher)
+        - 1. Check and Format Body to IVoucherDataForSavingToDB
+        - 2. Create a new voucher
+        - 3. Create a new line item for the voucher, and connect to the voucher
+        - 4. Return voucher (type will be Prisma.voucher)
 
 ## Request
 ### Request url
@@ -5596,13 +5593,6 @@ GET /company/1/voucher/1229001
 ```
 POST /company/:companyId/voucher
 ```
-
-
-
-### Cookies
-| name | type   | description                                                                                   | require | default |
-| ---- | ------ | --------------------------------------------------------------------------------------------- | ------- | ------- |
-| sid  | string | if using postman for testing, sid need to be provide in cookie, so that api can get companyId | true    | -       |
 
 ### Body
 | name    | type                      | description                                                     | require |
@@ -5614,7 +5604,6 @@ POST /company/:companyId/voucher
 | --------- | ----------- | ----------------------------------------------------------------- | -------- |
 | journalId | number      | the index of journal that will be connect to new voucher          | **true** |
 | lineItems | ILineItem[] | the line items of the voucher (ILineItems need to have accountId) | true     |
-
 
 
 
@@ -5666,16 +5655,17 @@ Body: JSON type
 | success | boolean             | true or false                                                    |
 | code    | string              | response code                                                    |
 | message | string              | description the status of the request                            |
-| payload | Custom type \| null | the shape of data has no interface, but it follow Prisma.voucher |
+| payload | Custom type \| null | the shape of data has no interface, but it follows Prisma.voucher |
 
 #### payload custom type
 | name      | type                      | description                                                                          |
 | --------- | ------------------------- | ------------------------------------------------------------------------------------ |
-| id        | string                    | the id of the **voucher** that was created                                           |
+| id        | number                    | the id of the **voucher** that was created                                           |
 | journalId | number                    | the journal that the voucher connect to                                              |
 | no        | string                    | the voucher serial number, it will increase base on company, format is `YYYYMMDD001` |
 | createdAt | number                    | the timestamp of the voucher created (timestamp in second)                           |
 | updatedAt | number                    | the timestamp of the voucher updated (timestamp in second)                           |
+| deletedAt   | number  | the timestamp of the voucher deleted (timestamp in second) |
 | lineItems | Prisma.LineItem[] \| null | the lineItems that was created                                                       |
 
 #### Prisma.LineItem
@@ -5689,6 +5679,7 @@ Body: JSON type
 | voucherId   | number  | the voucher that the lineItem connect to                    |
 | createdAt   | number  | the timestamp of the lineItem created (timestamp in second) |
 | updatedAt   | number  | the timestamp of the lineItem updated (timestamp in second) |
+| deletedAt   | number  | the timestamp of the lineItem deleted (timestamp in second) |
 
 ### Response Example
 
@@ -5706,6 +5697,7 @@ Body: JSON type
         "no": "2024617001",
         "createdAt": 1718612861,
         "updatedAt": 1718612861,
+        "deletedAt": null,
         "lineItems": [
             {
                 "id": 2,
@@ -5715,7 +5707,8 @@ Body: JSON type
                 "accountId": 61,
                 "voucherId": 1,
                 "createdAt": 1718612861,
-                "updatedAt": 1718612861
+                "updatedAt": 1718612861,
+                "deletedAt": null
             },
             {
                 "id": 1,
@@ -5725,7 +5718,8 @@ Body: JSON type
                 "accountId": 61,
                 "voucherId": 1,
                 "createdAt": 1718612861,
-                "updatedAt": 1718612861
+                "updatedAt": 1718612861,
+                "deletedAt": null
             },
             {
                 "id": 3,
@@ -5735,7 +5729,8 @@ Body: JSON type
                 "accountId": 61,
                 "voucherId": 1,
                 "createdAt": 1718612861,
-                "updatedAt": 1718612861
+                "updatedAt": 1718612861,
+                "deletedAt": null
             }
         ]
     }
@@ -13242,11 +13237,12 @@ Body: JSON type
 #### payload custom type
 | name      | type                      | description                                                                          |
 | --------- | ------------------------- | ------------------------------------------------------------------------------------ |
-| id        | string                    | the id of the **voucher** that was created                                           |
+| id        | number                    | the id of the **voucher** that was created                                           |
 | journalId | number                    | the journal that the voucher connect to                                              |
 | no        | string                    | the voucher serial number, it will increase base on company, format is `YYYYMMDD001` |
 | createdAt | number                    | the timestamp of the voucher created (timestamp in second)                           |
 | updatedAt | number                    | the timestamp of the voucher updated (timestamp in second)                           |
+| deletedAt   | number  | the timestamp of the voucher deleted (timestamp in second) |
 | lineItems | Prisma.LineItem[] \| null | the lineItems that was created                                                       |
 
 #### Prisma.LineItem
@@ -13260,6 +13256,7 @@ Body: JSON type
 | voucherId   | number  | the voucher that the lineItem connect to                    |
 | createdAt   | number  | the timestamp of the lineItem created (timestamp in second) |
 | updatedAt   | number  | the timestamp of the lineItem updated (timestamp in second) |
+| deletedAt   | number  | the timestamp of the lineItem deleted (timestamp in second) |
 
 ### Response Example
 
@@ -13277,6 +13274,7 @@ Body: JSON type
         "no": "2024617001",
         "createdAt": 1718612861,
         "updatedAt": 1718612861,
+        "deletedAt": null,
         "lineItems": [
             {
                 "id": 2,
@@ -13286,7 +13284,8 @@ Body: JSON type
                 "accountId": 61,
                 "voucherId": 1,
                 "createdAt": 1718612861,
-                "updatedAt": 1718612861
+                "updatedAt": 1718612861,
+                "deletedAt": null
             },
             {
                 "id": 1,
@@ -13296,7 +13295,8 @@ Body: JSON type
                 "accountId": 61,
                 "voucherId": 1,
                 "createdAt": 1718612861,
-                "updatedAt": 1718612861
+                "updatedAt": 1718612861,
+                "deletedAt": null
             },
             {
                 "id": 3,
@@ -13306,7 +13306,8 @@ Body: JSON type
                 "accountId": 61,
                 "voucherId": 1,
                 "createdAt": 1718612861,
-                "updatedAt": 1718612861
+                "updatedAt": 1718612861,
+                "deletedAt": null
             }
         ]
     }
