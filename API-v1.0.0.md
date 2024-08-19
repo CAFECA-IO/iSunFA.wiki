@@ -7808,7 +7808,7 @@ GET `/session`
 | success | boolean        | true or false                |
 | code    | string         | response code                |
 | message | string         | description of response data |
-| payload | company & user | response data or {}          |
+| payload | {user: User, company: Company}| response data or {}          |
 
 #### Company
 
@@ -7824,19 +7824,70 @@ GET `/session`
 | createdAt | number  | create timestamp of the company |
 | updatedAt | number  | update timestamp of the company |
 
-#### user
+#### User
 
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
+| id           | number | the unique identifier for the user  |
 | name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
+| fullName     | string | the user's full name      |
+| email        | string | the user's email address |
+| phone        | string | the user's phone number   |
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
+| createdAt | number  | create timestamp of the user |
+| updatedAt | number  | update timestamp of the user |
+
+### Response Example
+  - 成功的回傳
+```json
+{
+    "powerby": "iSunFA v0.8.0+5",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "user": {
+            "id": 10000003,
+            "name": "kk",
+            "fullName": null,
+            "email": null,
+            "phone": null,
+            "credentialId": "R6aDz6fregySJ0F8acGIaplNDc8",
+            "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPUsCYcM_XtlNp2zgbAs3kupP98Q7eagZw4qLGqogl3CovKNCqotnZl2FR9iXkzT0YDg4pukBwdPWIZdmvuY57A==",
+            "algorithm": "ES256",
+            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422,
+            "deletedAt": null
+        },
+        "company": {
+            "id": 10000002,
+            "name": "kk",
+            "code": "123",
+            "regional": "Taiwan",
+            "kycStatus": false,
+            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/e8a48a55-2d97-4dc3-89fb-0fd3947cc971.svg",
+            "startDate": 1723538434,
+            "createdAt": 1723538434,
+            "updatedAt": 1723538434,
+            "deletedAt": null
+        }
+    }
+}
+```
+- 失敗的回傳
+```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": false,
+      "code": "404",
+      "message": "Resource not found",
+      "payload": {} 
+    }
+```
 
 # selectCompany
 - description: This API provides the functionality to select a company.
