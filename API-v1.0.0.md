@@ -2015,10 +2015,8 @@ GET /company/1/role
 
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
-| id          | string   | role's id              |
+| id          | number   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 
@@ -2032,17 +2030,13 @@ GET /company/1/role
     "message": "List successfully",
     "payload": [
         {
-          "id":"1",
+          "id":1,
           "name": "Bob",
-          "companyId":"123",
-          "companyName":"Baifa",
           "permissions":["auditing_viewer", "accounting_editor", "internalControl_editor"],
         },
         {
-          "id":"2",
+          "id":2,
           "name": "Alice",
-          "companyId":"168",
-          "companyName":"iSunFA",
           "permissions":["read"],
         }
     ],
@@ -2093,10 +2087,8 @@ GET /company/1/role/1
 
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
-| id          | string   | role's id              |
+| id          | number   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 
@@ -2110,10 +2102,8 @@ GET /company/1/role/1
     "message": "Get successfully",
     "payload": [
         {
-          "id":"1",
+          "id":1,
           "name": "Bob",
-          "companyId":"1",
-          "companyName":"mermer",
           "permissions":["auditing_viewer", "accounting_editor", "internalControl_editor"],
         }
     ],
@@ -2169,10 +2159,8 @@ const body = {
 
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
-| id          | string   | role's id              |
+| id          | number   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 
@@ -2186,11 +2174,9 @@ const body = {
     "message": "Created successfully",
     "payload": [
         {
-          "id":"1",
+          "id":1,
           "name": "Bobie",
-          "companyId":"1",
-          "companyName":"mermer",
-          "permissions":["auditing_viewer"],
+          "permissions":['auditing_editor', 'accounting_editor', 'internalControl_editor'],
         }
     ],
 }
@@ -2220,8 +2206,6 @@ PUT /company/1/role/1
 
 const body = {
   "name": "Bobie",
-  "companyId":"1",
-  "companyName":"mermer",
   "permissions":["auditing_viewer"],
 }
 ```
@@ -2235,8 +2219,6 @@ const body = {
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 ## Response
@@ -2255,10 +2237,8 @@ const body = {
 
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
-| id          | string   | role's id              |
+| id          | number   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 
@@ -2272,10 +2252,8 @@ const body = {
     "message": "Update successfully",
     "payload": [
         {
-          "id":"1",
+          "id": 1,
           "name": "Bobie",
-          "companyId":"1",
-          "companyName":"mermer",
           "permissions":["auditing_viewer"],
         }
     ],
@@ -2326,10 +2304,8 @@ DELETE /company/1/role/1
 
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
-| id          | string   | role's id              |
+| id          | number   | role's id              |
 | name        | string   | role's name            |
-| companyId   | string   | id of the company      |
-| companyName | string   | name of the company    |
 | permissions | string[] | permission of the role |
 
 
@@ -2343,10 +2319,8 @@ DELETE /company/1/role/1
     "message": "Delete successfully",
     "payload": [
         {
-          "id":"1",
+          "id": 1,
           "name": "Bobie",
-          "companyId":"1",
-          "companyName":"mermer",
           "permissions":["auditing_viewer"],
         }
     ],
