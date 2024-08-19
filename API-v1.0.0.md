@@ -9087,7 +9087,7 @@ GET `/company/1/project/1/progress`
 | success | boolean      | Indicates if the API call was successful |
 | code    | string       | HTTP response code                       |
 | message | string       | Description of the response              |
-| payload | number \| {} | progress object or {}                    |
+| payload | number | progress object or 0                   |
 
 ### Response Example
 
@@ -9111,7 +9111,7 @@ GET `/company/1/project/1/progress`
   "success": false,
   "code": "404",
   "message": "Resource not found",
-  "payload": {} 
+  "payload": 0
 }
 ```
 
