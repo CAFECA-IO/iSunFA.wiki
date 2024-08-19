@@ -9219,7 +9219,7 @@ GET `/company/1/project/1/value`
 | name                    | type   | description                         |
 | ----------------------- | ------ | ----------------------------------- |
 | id                      | string | unique identifier for the value     |
-| projectId               | string | unique identifier for the project   |
+| projectId               | number | unique identifier for the project   |
 | totalRevenue            | number | total revenue of the project        |
 | totalRevenueGrowthIn30d | number | total revenue growth in 30 days     |
 | totalExpense            | number | total expenses of the project       |
@@ -9241,7 +9241,7 @@ GET `/company/1/project/1/value`
   "message": "Get value successfully",
   "payload": {
     id: "1",
-    projectId: "1",
+    projectId: 1,
     totalRevenue: 1000,
     totalRevenueGrowthIn30d: 500,
     totalExpense: 500,
