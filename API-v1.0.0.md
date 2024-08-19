@@ -137,7 +137,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
 - ~[U011003](#deleteAnUser) - `DELETE /user/:userId`~
 - ~[U020001](#getUnprocessJournal) - `GET /unprocess_journal`~
-- [U030001](#updateInvitation) - `PUT /user/:userid/invitation`
+- [U030001](#updateInvitation) - `PUT /user/:userId/invitation`
 - ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
 - [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - ~[V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`~
@@ -8162,7 +8162,7 @@ GET `/user/1`
 ### User
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
+| id           | number | the unique identifier for the user  |
 | name         | string | the user's name                     |
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
@@ -8170,7 +8170,9 @@ GET `/user/1`
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
+| createdAt      | number | timestamp of creating                  |
+| updatedAt      | number | timestamp of updateing                  |
+| deletedAt      | number | timestamp of deleting                  |
 
 ### Response Example
   - 成功的回傳
@@ -8182,14 +8184,17 @@ GET `/user/1`
       "message": "Get User sucessfully",
       "payload": 
         {
-          "id": "1",
+          "id": 1,
           "name": "John",
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
           "credentialId": "1",
           "publicKey": "public-key",
-          "algorithm": "ES256"
+          "algorithm": "ES256",
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422,
+          "deletedAt": null
         },
     }
     ```
@@ -8322,12 +8327,12 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | user    |                              | {} | response data or {} |
+| payload | User    | response data |
 
-### user
+### User
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
+| id           | number | the unique identifier for the user  |
 | name         | string | the user's name                     |
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
@@ -8335,11 +8340,13 @@ const body = {
 | credentialId | string | the credential ID                   |
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
+| createdAt      | number | timestamp of creating                  |
+| updatedAt      | number | timestamp of updateing                  |
+| deletedAt      | number | timestamp of deleting                  |
 
 ### Response Example
   - 成功的回傳
-    ```json
+```json
     {
       "powerby": "iSunFA v0.1.2+50",
       "success": true,
@@ -8347,17 +8354,20 @@ const body = {
       "message": "Update User sucessfully",
       "payload": 
         {
-          "id": "1",
+          "id": 1,
           "name": "John",
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
           "credentialId": "1",
           "publicKey": "public-key",
-          "algorithm": "ES256"
+          "algorithm": "ES256",
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422,
+          "deletedAt": null
         },
     }
-    ```
+```
 - 失敗的回傳
   ```json
   {
@@ -11246,7 +11256,7 @@ const body = {
 
 ### updateInvitation
 
-- description: This API provides the functionality to update an invitation for inviting a user.
+- description: This API provides the functionality to update an invitation for inviting an user.
 
 ## Request
 
@@ -11281,10 +11291,38 @@ const body = {
 | success | boolean | true or false                         |
 | code    | string  | response code                         |
 | message | string  | description the status of the request |
-| payload | company | company create invitation             |
+| payload | Admin or null | admin info or null            |
+
+#### Admin
+| name      | type     | description                                                      |
+| --------- | -------- | ---------------------------------------------------------------- |
+| id        | number   | The unique identifier for the admin.                             |
+| user      | User    | The user associated with the admin.                              |
+| company   | Company | The company to which the admin belongs.                          |
+| role      | Role    | The role assigned to the admin.                                  |
+| email     | string   | The email address of the admin.                                  |
+| status    | boolean  | The current status of the admin.  |
+| startDate | number   | The start date of the admin's role, represented as a timestamp.  |
+| endDate   | number   | The end date of the admin's role, represented as a timestamp.    |
+| createdAt | number   | The timestamp when the admin record was created.                 |
+| updatedAt | number   | The timestamp when the admin record was last updated.            |
+
+### User
+| name         | type   | description                         |
+| ------------ | ------ | ----------------------------------- |
+| id           | number | the unique identifier for the user  |
+| name         | string | the user's name                     |
+| fullName     | string | the user's full name (optional)     |
+| email        | string | the user's email address (optional) |
+| phone        | string | the user's phone number (optional)  |
+| credentialId | string | the credential ID                   |
+| publicKey    | string | the public key                      |
+| algorithm    | string | the encryption algorithm used       |
+| createdAt      | number | timestamp of creating                  |
+| updatedAt      | number | timestamp of updateing                  |
+| deletedAt      | number | timestamp of deleting                  |
 
 #### Company
-
 | name      | type    | description                     |
 | --------- | ------- | ------------------------------- |
 | id        | number  | id of company                   |
@@ -11293,9 +11331,16 @@ const body = {
 | regional  | string  | regional of company             |
 | kycStatus | boolean | kyc status of company           |
 | imageId   | string  | image id of company             |
-| startDate | number  | start date of the company       |
+| startDate | number  | start timestamp of the company       |
 | createdAt | number  | create timestamp of the company |
 | updatedAt | number  | update timestamp of the company |
+
+#### Role
+| name        | type     | description            |
+| ----------- | -------- | ---------------------- |
+| id          | number   | role's id              |
+| name        | string   | role's name            |
+| permissions | string[] | permission of the role |
 
 ### Response Example
 
@@ -11307,15 +11352,45 @@ const body = {
     "success": true,
     "code": "200",
     "message": "Success",
-    "payload": {
-        "id": 1,
-        "name": "iSunFA",
-        "code": "IS",
-        "regional": "Taiwan",
-        "startDate": 1711929600,
-        "createAt": 1711929600,
-        "updateAt": 1711929600
-    }
+    "payload": 
+     {
+            "id": 1,
+            "email": "test_PUT_INVITATION@test",
+            "status": true,
+            "startDate": 1717571361,
+            "endDate": null,
+            "createdAt": 1717571361,
+            "updatedAt": 1717571361,
+            "user": {
+                "id": 11,
+                "name": "",
+                "fullName": null,
+                "email": "test_PUT_INVITATION@test",
+                "phone": null,
+                "credentialId": "test_PUT_INVITATION",
+                "publicKey": "",
+                "algorithm": "",
+                "imageId": null,
+                "createdAt": 1717565772,
+                "updatedAt": 1717565772
+            },
+            "company": {
+                "id": 24,
+                "name": "Test Company",
+                "code": "TST_invitation3",
+                "regional": "TW",
+                "kycStatus": false,
+                "imageId": "imageId",
+                "startDate": 1717565772,
+                "createdAt": 1717565772,
+                "updatedAt": 1717565772
+            },
+            "role": {
+                "id": 19,
+                "name": "Test_invitaion",
+                "permissions": [],
+            }
+        },
 }
 ```
 
