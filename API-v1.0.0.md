@@ -110,11 +110,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R041002](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
 - [R041003](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
 
-- [S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`
-- [S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `
-- [S011001](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
-- [S011002](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`
-- [S012001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`
+- ~[S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`~
+- ~[S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `~
+- ~[S011001](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`~
+- ~[S011002](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`~
+- ~[S012001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`~
 
 - [S020001](#getAllSalaryRecords) - `GET /company/:companyId/salary` - `ISFMK00067` 
 - [S020002](#createSalaryRecords) - `POST /company/:companyId/salary` - `ISFMK00067` 
