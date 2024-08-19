@@ -9146,7 +9146,7 @@ GET `/company/1/project/1/sale`
 | name       | type   | description                        |
 | ---------- | ------ | ---------------------------------- |
 | id         | string | unique identifier for the sale     |
-| projectId  | string | unique identifier for the project  |
+| projectId  | number | unique identifier for the project  |
 | date       | number | date of the sale                   |
 | totalSales | number | total sales of the project         |
 | comparison | number | comparison of the project          |
@@ -9165,7 +9165,7 @@ GET `/company/1/project/1/sale`
   "message": "Get sale successfully",
   "payload": {
     id: "1",
-    projectId: "1",
+    projectId: 1,
     date: 1630000000,
     totalSales: 1000,
     comparison: 500,
