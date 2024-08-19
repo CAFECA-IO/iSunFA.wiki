@@ -7718,9 +7718,16 @@ POST `/sign-in`
 ### Body Parameters
 | name                 | type   | description                                      | required | default |
 | -------------------- | ------ | ------------------------------------------------ | -------- | ------- |
-| authentication       | object | object containing the authentication information | yes      | -       |
-| registeredCredential | string | the credential already registered on the server  | yes      | -       |
-| challenge            | string | challenge used for authentication                | yes      | -       |
+| authentication       | AuthenticationEncoded | object containing the authentication information | yes      | -       |
+
+### AuthenticationEncoded
+| name              | type    | description                                                                 |
+| ----------------- | ------- | --------------------------------------------------------------------------- |
+| credentialId      | string  | The unique identifier for the credential.                                   |
+| authenticatorData | string  | The data provided by the authenticator during the authentication process.   |
+| clientData        | string  | The data provided by the client during the authentication process.          |
+| signature         | string  | The cryptographic signature generated during the authentication process.    |
+| userHandle        | string  | An optional identifier for the user, used to identify the user account.     |
 
 ### Request Example
 ```typescript
@@ -7732,14 +7739,9 @@ const body = {
     credentialId: "3924HhJdJMy_svnUowT8eoXrOOO6NLP8SK85q2RPxdU",
     authenticatorData: "SZYN5YgOjGh0NBcPZHZgW4_krrmihjLHmVzzuoMdl2MFAAAAAQ==",
     clientData: "eyJ0eXBlIjoid2ViYXV0aG4uZ2V0IiwiY2hhbGxlbmdlIjoiNTY1MzViMTMtNWQ5My00MTk0LWEyODItZjIzNGMxYzI0NTAwIiwib3JpZ2luIjoiaHR0cDovL2xvY2FsaG9zdDo4MDgwIiwiY3Jvc3NPcmlnaW4iOmZhbHNlLCJvdGhlcl9rZXlzX2Nhbl9iZV9hZGRlZF9oZXJlIjoiZG8gbm90IGNvbXBhcmUgY2xpZW50RGF0YUpTT04gYWdhaW5zdCBhIHRlbXBsYXRlLiBTZWUgaHR0cHM6Ly9nb28uZ2wveWFiUGV4In0=",
-    signature: "MEUCIAqtFVRrn7q9HvJCAsOhE3oKJ-Hb4ISfjABu4lH70MKSAiEA666slmop_oCbmNZdc-QemTv2Rq4g_D7UvIhWT_vVp8M="
+    signature: "MEUCIAqtFVRrn7q9HvJCAsOhE3oKJ-Hb4ISfjABu4lH70MKSAiEA666slmop_oCbmNZdc-QemTv2Rq4g_D7UvIhWT_vVp8M=",
+    userHandle: "U0ZqZFJPQWNZdXd4QkswNjhzMEQralJ6OHhqQmt6TmF0RlhTTUcwZFZDOD0"
   },
-  registeredCredential: 
-    // registered credential
-  "3924HhJdJMy_svnUowT8eoXrOOO6NLP8SK85q2RPxdU",
-  challenge: 
-  // randomly generated challenge code
-  "a7c61ef9-dc23-4806-b486-2428938a547e"
 }
 ```
 
@@ -7753,12 +7755,12 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | user    |                              | {} | response data or {} |
+| payload | User or null | response data or null |
 
-### user
+### User
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
+| id           | number | the unique identifier for the user  |
 | name         | string | the user's name                     |
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
@@ -7767,34 +7769,44 @@ const body = {
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
+| createdAt      | number | timestamp of creating                  |
+| updatedAt      | number | timestamp of updateing                  |
+| deletedAt      | number | timestamp of deleting                  |
+
 
 ### Response Example
   - 成功的回傳
-    ```json
-    {
-      "powerby": "iSunFA v0.1.2+50",
-      "success": true,
-      "code":  "200",
-      "message": "Get User sucessfully",
-      "payload": 
-        {
-          "id": "1",
-          "name": "John",
-          "fullName": "John Doe",
-          "email": "john@mermer.cc",
-          "phone": "12345678",
-          "credentialId": "1",
-          "publicKey": "public-key",
-          "algorithm": "ES256"
-        },
+```json
+ {
+    "powerby": "iSunFA v0.8.0+5",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "id": 10000003,
+        "name": "kk",
+        "fullName": "",
+        "email": "",
+        "phone": "",
+        "credentialId": "R6aDz6fregySJ0F8acGIaplNDc8",
+        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPUsCYcM_XtlNp2zgbAs3kupP98Q7eagZw4qLGqogl3CovKNCqotnZl2FR9iXkzT0YDg4pukBwdPWIZdmvuY57A==",
+        "algorithm": "ES256",
+        "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+        "createdAt": 1723538422,
+        "updatedAt": 1723538422,
+        "deletedAt": null
     }
-    ```
+}
+```
 - Unsuccessful Response
-    ```json
-    {
-        "payload": "error"
-    }
-    ```
+```json
+ {
+    "powerby": "iSunFA v0.8.0+5",
+    "success": false,
+    "code": "401ISF0000",
+    "message": "Get failed",
+    "payload": null
+```
 
 # signUp
 - description: This API is used to register an user through WebAuthn.
@@ -7806,8 +7818,23 @@ POST `/sign-up`
 ### Body Parameters
 | name         | type   | description                                | required | default |
 | ------------ | ------ | ------------------------------------------ | -------- | ------- |
-| registration | object | object containing the registration details | yes      | -       |
+| registration | RegistrationEncoded | object containing the registration details | yes      | -       |
 
+### RegistrationEncoded
+| name              | type           | description                                                                 |
+| ----------------- | -------------- | --------------------------------------------------------------------------- |
+| username          | string         | The name of the user registering the credential.                            |
+| credential        | CredentialKey  | The key associated with the user's credential.                              |
+| authenticatorData | string         | The data provided by the authenticator during the registration process.     |
+| clientData        | string         | The data provided by the client during the registration process.            |
+| attestationData   | string         | Optional data that provides evidence of the authenticator's capabilities.   |
+
+### CredentialKey
+| name      | type     | description                                                      |
+| --------- | -------- | ---------------------------------------------------------------- |
+| id        | string   | The unique identifier for the credential.                        |
+| publicKey | string   | The public key used for verification.                            |
+| algorithm | string   | The cryptographic algorithm used, with possible values 'RS256' or 'ES256'. |
 
 ### Request Example
 ```typescript
@@ -7835,12 +7862,12 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | user    |                              | {} | response data or {} |
+| payload | User or null | response data or null |
 
-### user
+### User
 | name         | type   | description                         |
 | ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
+| id           | number | the unique identifier for the user  |
 | name         | string | the user's name                     |
 | fullName     | string | the user's full name (optional)     |
 | email        | string | the user's email address (optional) |
@@ -7849,34 +7876,44 @@ const body = {
 | publicKey    | string | the public key                      |
 | algorithm    | string | the encryption algorithm used       |
 | imageId      | string | avatar of the user                  |
+| createdAt      | number | timestamp of creating                  |
+| updatedAt      | number | timestamp of updateing                  |
+| deletedAt      | number | timestamp of deleting                  |
 
 ### Response Example
   - 成功的回傳
-    ```json
+```json
     {
       "powerby": "iSunFA v0.1.2+50",
       "success": true,
       "code":  "200",
-      "message": "Get User sucessfully",
+      "message": "Create sucessfully",
       "payload": 
         {
-          "id": "1",
+          "id": 1,
           "name": "John",
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
           "credentialId": "1",
           "publicKey": "public-key",
-          "algorithm": "ES256"
+          "algorithm": "ES256",
+          "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422,
+          "deletedAt": null
         },
     }
-    ```
+```
 - Unsuccessful Response
-    ```json
-    {
-        "payload": null
-    }
-    ```
+```json
+ {
+    "powerby": "iSunFA v0.8.0+5",
+    "success": false,
+    "code": "401ISF0000",
+    "message": "create failed",
+    "payload": null
+```
 
 # signOut
 - description: This API is used to sign out an user by clearing the FIDO2 cookie.
