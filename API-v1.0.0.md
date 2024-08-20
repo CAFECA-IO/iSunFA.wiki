@@ -1,163 +1,172 @@
 *## API code
-API code example : `A011001 `
+API code example : `A011001`
 
-The initial letter 'A' indicates that the API is located in a folder whose name begins with 'A'. Following this, the first two digits '01' specify the API's position in a sequence of folders, suggesting that it is the first folder starting with 'A'. The third digit '1' denotes the API's position within a subsequence of folders inside the initial folder starting with 'A', indicating it is in the first subfolder. Lastly, the final three digits '001' represent the API's sequence number within the subfolder, meaning it is the first API listed there. 
+The initial letter 'A' indicates that the API is located in a folder whose name begins with 'A'. Following this, the first two digits '01' specify the API's position in a sequence of folders, suggesting that it is the first folder starting with 'A'. The third digit '1' denotes the API's position within a subsequence of folders inside the initial folder starting with 'A', indicating it is in the first subfolder. Lastly, the final three digits '001' represent the API's sequence number within the subfolder, meaning it is the first API listed there.
 
 # API list
+
 ### BaseUrl: `/api/v1`
-### 除 [A010001](#getAuditReports), [C070001](#getChallenge), [S030001](#signIn), [S040001](#signUp), [S050001](#signOut), [S060001](#getSession) API不驗證登入, 其餘API皆會驗證登入
-- [A010001](#getAuditReports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
-- [A020001](#getAllAccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
-- [A020002](#getAccountById) - `GET /company/:companyId/account/:accountId`
-- [A020003](#createNewSubAccountingAccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
-- [A020004](#updateOwnAccountInfoById) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
-- [A021005](#deleteOwnAccountById) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
-- ~[A030006](#getPublicAccounts) - `GET /account_public` - `ISFMK00031`~
-- [A040001](#createAsset) - `POST /company/:companyId/asset` - `ISFMK00052`
-- [A040002](#listAsset) - `GET /company/:companyId/asset` - `ISFMK00052`
-- [A041001](#getAsset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
-- [A041002](#updateAsset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
-- [A050001](#askAiStatus) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
-- [A050002](#askAiResult) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
-- [A060001](#listAdmin) - `GET /company/:companyId/admin` - `ISFMK00005`
-- [A060002](#getAdminById) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
-- [A060003](#updateAdminById) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
-- [A060004](#deleteAdminById) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
-- [A060005](#transferOwner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
-- [C010001](#listClient) - `GET /company/:companyId/client` - `ISFMK00032`
-- [C010002](#createClient) - `POST /company/:companyId/client` - `ISFMK00032`
-- [C011001](#getClientById) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
-- [C011002](#updateClientById) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
-- [C011003](#deleteClientById) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
-- ~[C020001](#getCertificate) - `GET /company/:companyId/certificate/:clientId`~
-- [C030001](#listContract) - `GET /company/:companyId/contract` - `ISFMK00003`
-- [C030002](#createAContract) - `POST /company/:companyId/contract` - `ISFMK00011`
-- [C031001](#getAContract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
-- [C031002](#updateAContract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
+
+### 除 [A010001](#getauditreports), [C070001](#getchallenge), [S030001](#signin), [S040001](#signup), [S050001](#signout), [S060001](#getsession) API不驗證登入, 其餘API皆會驗證登入
+
+- [A010001](#getauditreports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
+- [A020001](#getallaccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
+- [A020002](#getaccountbyid) - `GET /company/:companyId/account/:accountId`
+- [A020003](#createnewsubaccountingaccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
+- [A020004](#updateownaccountinfobyid) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
+- [A021005](#deleteownaccountbyid) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
+- ~[A030006](#getpublicaccounts) - `GET /account_public` - `ISFMK00031`~
+- [A040001](#createasset) - `POST /company/:companyId/asset` - `ISFMK00052`
+- [A040002](#listasset) - `GET /company/:companyId/asset` - `ISFMK00052`
+- [A041001](#getasset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
+- [A041002](#updateasset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
+- [A050001](#askaistatus) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
+- [A050002](#askairesult) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
+- [A060001](#listadmin) - `GET /company/:companyId/admin` - `ISFMK00005`
+- [A060002](#getadminbyid) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
+- [A060003](#updateadminbyid) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
+- [A060004](#deleteadminbyid) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
+- [A060005](#transferowner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
+- [C010001](#listclient) - `GET /company/:companyId/client` - `ISFMK00032`
+- [C010002](#createclient) - `POST /company/:companyId/client` - `ISFMK00032`
+- [C011001](#getclientbyid) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
+- [C011002](#updateclientbyid) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
+- [C011003](#deleteclientbyid) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
+- ~[C020001](#getcertificate) - `GET /company/:companyId/certificate/:clientId`~
+- [C030001](#listcontract) - `GET /company/:companyId/contract` - `ISFMK00003`
+- [C030002](#createacontract) - `POST /company/:companyId/contract` - `ISFMK00011`
+- [C031001](#getacontract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
+- [C031002](#updateacontract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
 - [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
 - [C040002](#createcompany) - `POST /company` - `ISFMK00004`
 - [C041001](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069`
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `ISFMK00069`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
-- [C042001](#selectCompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
 - ~[C050001](#listcard) - `GET /company/:companyId/card` - `ISFMK00036`~
 - ~[C050002](#createcard) - `POST /company/:companyId/card` - `ISFMK00036`, `ISFMK00053`~
-- ~[C050003](#getCardById) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`~
-- ~[C060001](#deleteCardById) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`~
-- [C070001](#getChallenge) - `GET /challenge` - `ISFMK00001` [不需驗證登入]
-- [D010001](#getAllDepartments) - `GET /company/:companyId/department` - `ISFMK00041`
-- [E010001](#getAllEmployees) - `GET /company/:companyId/employee` - `ISFMK00041`
-- [E010002](#createAnEmployee) - `POST /company/:companyId/employee` - `ISFMK00041`
-- [E011001](#getAnEmployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
-- [E011002](#deleteAnEmployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
-- [E011003](#updateAnEmployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
-- [F010001](#createFile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
+- ~[C050003](#getcardbyid) - `GET /company/:companyId/card/:cardId` - `ISFMK00036`~
+- ~[C060001](#deletecardbyid) - `DELETE /company/:companyId/card/:cardId` - `ISFMK00036`~
+- [C070001](#getchallenge) - `GET /challenge` - `ISFMK00001` [不需驗證登入]
+- [D010001](#getalldepartments) - `GET /company/:companyId/department` - `ISFMK00041`
+- [E010001](#getallemployees) - `GET /company/:companyId/employee` - `ISFMK00041`
+- [E010002](#createanemployee) - `POST /company/:companyId/employee` - `ISFMK00041`
+- [E011001](#getanemployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
+- [E011002](#deleteanemployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
+- [E011003](#updateanemployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
+- [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
-- [I010001](#createInvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
-- [I011001](#getAnInvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)`
-- [I011002](#updateAnInvoice) - `PUT /company/:companyId/invoice/:invoiceId`
-- [I011003](#getAnInvoiceImage) - `GET /company/:companyId/invoice/:invoiceId/image` - `ISFMK00015, ISFMK00024`
+- [I010001](#createinvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
+- [I011001](#getaninvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)`
+- [I011002](#updateaninvoice) - `PUT /company/:companyId/invoice/:invoiceId`
+- [I011003](#getaninvoiceimage) - `GET /company/:companyId/invoice/:invoiceId/image` - `ISFMK00015, ISFMK00024`
 
-- [I020001](#getIncomeExpenseTrendChart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
-- [I030001](#createInvitation) - `POST /company/:companyId/invitation` - `ISFMK00005`
+- [I020001](#getincomeexpensetrendchart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
+- [I030001](#createinvitation) - `POST /company/:companyId/invitation` - `ISFMK00005`
 
-- ~[J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035`~ 
+- ~[J010001](#uploadJournalDocumentImage) - `POST /company/:companyId/journals/document/upload` - `ISFMK00015` `ISFMK00035`~
 - ~[J010002](#getjournalProcessingStatus) - `GET /company/:companyId/journals/document/status/:resultId` - `ISFMK00015` `ISFMK00035`~
-- [J010001](#listJournal) - `GET /company/:companyId/journal` - `ISFMK00038` 
-- ~[J010002](#createAJournal) - `POST /company/:companyId/journal` - `ISFMK00050右邊`~
-- [J011001](#getProcessedJournalData) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00024` 
-- [J011002](#deleteAJournalById) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
+- [J010001](#listjournal) - `GET /company/:companyId/journal` - `ISFMK00038`
+- ~[J010002](#createajournal) - `POST /company/:companyId/journal` - `ISFMK00050右邊`~
+- [J011001](#getprocessedjournaldata) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00024`
+- [J011002](#deleteajournalbyid) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
 
-- ~[J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/` - `ISFMK00015` `ISFMK00035`~ 
-- [K010001](#companyKYC) - `POST /company/:companyId/kyc`
+- ~[J020001](#createIncomeExpenseJournal) - `POST /company/:companyId/journals/` - `ISFMK00015` `ISFMK00035`~
+- [K010001](#companykyc) - `POST /company/:companyId/kyc`
 - ~[K011001](#authorityKYC) - `POST /company/:companyId/kyc/authority`~
 - ~[K012001](#entityKYC) - `POST /company/:companyId/kyc/entity`~
-- ~[L010001](#listAllLineItems) - `GET /company/:companyId/line_items`~
+- ~[L010001](#listalllineitems) - `GET /company/:companyId/line_items`~
 - ~[L011001](#getlineitemsbylineitemid) - `GET /company/:companyId/line_items/:lineItemId`~
 
-- [L020001](#getLaborCostChart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
+- [L020001](#getlaborcostchart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
 
-- [O011001](#createOCRAnalyzingProcess) - `POST /company/:companyId/ocr`
-- ~[O011002](#getOCRResult) - `GET /company/:companyId/ocr/:resultId`~
-- [O011003](#getUnprocessedOCR) - `GET /company/:companyId/ocr`
-- [O011004](#deleteOCRbyResultId) - `DELETE /company/:companyId/ocr/:resultId`
-- [P020001](#listProject) - `GET /company/:companyId/project` - `ISFMK00017`
-- [P020002](#createNewProject) - `POST /company/:companyId/project`
-- [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
-- [P021002](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`
-- ~[P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`~
-- ~[P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`~
-- ~[P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`~
-- [P024001](#getMilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
-- [P024002](#updateMilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, `ISFMK00061`
-- [P025001](#getProgress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
-- [P026001](#getSale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
+- [O011001](#createocranalyzingprocess) - `POST /company/:companyId/ocr`
+- ~[O011002](#getocrresult) - `GET /company/:companyId/ocr/:resultId`~
+- [O011003](#getunprocessedocr) - `GET /company/:companyId/ocr`
+- [O011004](#deleteocrbyresultid) - `DELETE /company/:companyId/ocr/:resultId`
+- [P020001](#listproject) - `GET /company/:companyId/project` - `ISFMK00017`
+- [P020002](#createnewproject) - `POST /company/:companyId/project`
+- [P021001](#getaproject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006`
+- [P021002](#updateaproject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`
+- ~[P021003](#deleteaproject) - `DELETE /company/:companyId/project/:projectId`~
+- ~[P022001](#getprojectcontracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`~
+- ~[P023001](#getprojectvouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`~
+- [P024001](#getmilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
+- [P024002](#updatemilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, `ISFMK00061`
+- [P025001](#getprogress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
+- [P026001](#getsale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
 - [P027001](#getvalue) - `GET /company/:companyId/project/:projectId/value` - `ISFMK00033`
-- [P028001](#getWorkRate) - `GET /company/:companyId/project/:projectId/work_rate` - `ISFMK00033`
-- ~[P030001](#getPeriodProfitTrend) - `GET /company/:companyId/profit_trend` - `ISFMK00006 左下角`~
-- [P040001](#getProfitComparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
-- [P050001](#getProjectProgress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
-- ~[P060001](#getPeriodProfitValue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
-- [P070001](#getProfitInsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
-- [R010001](#createReport) - `POST /company/:companyId/report`
-- [R010002](#listReport) - `GET /company/:companyId/report` - `ISFMK00066`
-- [R011001](#getReportById) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
+- [P028001](#getworkrate) - `GET /company/:companyId/project/:projectId/work_rate` - `ISFMK00033`
+- ~[P030001](#getperiodprofittrend) - `GET /company/:companyId/profit_trend` - `ISFMK00006 左下角`~
+- [P040001](#getprofitcomparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
+- [P050001](#getprojectprogress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
+- ~[P060001](#getperiodprofitvalue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
+- [P070001](#getprofitinsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
+- [R010001](#createreport) - `POST /company/:companyId/report`
+- [R010002](#listreport) - `GET /company/:companyId/report` - `ISFMK00066`
+- [R011001](#getreportbyid) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
 
-- [R040001](#listRoles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
-- [R040002](#createRole) - `POST /company/:companyId/role` - `ISFMK00040`
-- [R041001](#getRoleById) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
-- [R041002](#updateRoleById) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
-- [R041003](#deleteRoleById) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
+- [R040001](#listroles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
+- [R040002](#createrole) - `POST /company/:companyId/role` - `ISFMK00040`
+- [R041001](#getrolebyid) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
+- [R041002](#updaterolebyid) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
+- [R041003](#deleterolebyid) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
 
-- ~[S010001](#listSubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`~
-- ~[S010002](#createSubscription) - `POST /company/:companyId/subscription` - `ISFMK00053 `~
-- ~[S011001](#updateSubscriptionById) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`~
-- ~[S011002](#deleteSubscriptionById) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`~
-- ~[S012001](#getSubscriptionReceiptById) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`~
+- ~[S010001](#listsubscription) - `GET /company/:companyId/subscription` - `ISFMK00036`~
+- ~[S010002](#createsubscription) - `POST /company/:companyId/subscription` - `ISFMK00053`~
+- ~[S011001](#updatesubscriptionbyid) - `PUT /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`~
+- ~[S011002](#deletesubscriptionbyid) - `DELETE /company/:companyId/subscription/:subscriptionId` - `ISFMK00036`~
+- ~[S012001](#getsubscriptionreceiptbyid) - `GET /company/:companyId/subscription/:subscriptionId/receipt` - `ISFMK00020`~
 
-- [S020001](#getAllSalaryRecords) - `GET /company/:companyId/salary` - `ISFMK00067` 
-- [S020002](#createSalaryRecords) - `POST /company/:companyId/salary` - `ISFMK00067` 
-- [S020003](#updateSalaryRecords) - `PUT /company/:companyId/salary` - `ISFMK00067` 
-- [S020004](#getASalaryRecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
-- [S020005](#updateASalaryRecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
-- [S021001](#createASalaryVoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊` 
-- [S022001](#getAllSalaryVoucherFolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
-- [S022002](#getASalaryVoucherFolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
-- [S022003](#updateASalaryVoucherFolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
+- [S020001](#getallsalaryrecords) - `GET /company/:companyId/salary` - `ISFMK00067`
+- [S020002](#createsalaryrecords) - `POST /company/:companyId/salary` - `ISFMK00067`
+- [S020003](#updatesalaryrecords) - `PUT /company/:companyId/salary` - `ISFMK00067`
+- [S020004](#getasalaryrecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- [S020005](#updateasalaryrecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- [S021001](#createasalaryvoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊`
+- [S022001](#getallsalaryvoucherfolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
+- [S022002](#getasalaryvoucherfolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
+- [S022003](#updateasalaryvoucherfolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
 
-- ~[S020001](#getEmployeesNamesByDepartments) - `GET /company/:companyId/salary` - `ISFMK00023 `~
-- ~[S021001](#createAnSalaryBookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023 `~
-- [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 ` [不需驗證登入]
-- [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 ` [不需驗證登入]
-- [S050001](#signOut) - `POST /sign-out` [不需驗證登入]
-- [S060001](#getSession) - `GET /session` - `ISFMK00001` [不需驗證登入]
-- [U010001](#getAllUsers) - `GET /user`
-- [U011001](#getAnUser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
-- [U011002](#updateAnUser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
-- ~[U011003](#deleteAnUser) - `DELETE /user/:userId`~
-- ~[U020001](#getUnprocessJournal) - `GET /unprocess_journal`~
-- [U030001](#updateInvitation) - `PUT /user/:userId/invitation`
-- ~[V010001](#listAllVouchers) - `GET /company/:companyId/vouchers`~
-- [V010001](#createAVoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
-- ~[V011001](#getVoucherById) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`~
-- [V011002](#updateAVoucherById) - `PUT /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
+- ~[S020001](#getemployeesnamesbydepartments) - `GET /company/:companyId/salary` - `ISFMK00023`~
+- ~[S021001](#createansalarybookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023`~
+- [S030001](#signin) - `POST /sign-in` - `ISFMK00001` [不需驗證登入]
+- [S040001](#signup) - `POST /sign-up` - `ISFMK00001` [不需驗證登入]
+- [S050001](#signout) - `POST /sign-out` [不需驗證登入]
+- [S060001](#getsession) - `GET /session` - `ISFMK00001` [不需驗證登入]
+- [U010001](#getallusers) - `GET /user`
+- [U011001](#getanuser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
+- [U011002](#updateanuser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
+- ~[U011003](#deleteanuser) - `DELETE /user/:userId`~
+- [U012001](#createuseragreement) - `POST /user/:userId/agreement`
+- ~[U020001](#getunprocessjournal) - `GET /unprocess_journal`~
+- [U030001](#updateinvitation) - `PUT /user/:userId/invitation`
+- ~[V010001](#listallvouchers) - `GET /company/:companyId/vouchers`~
+- [V010001](#createavoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
+- ~[V011001](#getvoucherbyid) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`~
+- [V011002](#updateavoucherbyid) - `PUT /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
 - ~[V012001](#vouchergetpreviewcreatingprocessstatebyresultid) - `GET /company/:companyId/voucher/:voucherId/process_statue` - `ISFMK00034`~
 - ~[V013002](#vouchergetpreviewvoucherbyresultid) - `GET /company/:companyId/voucher/:voucherId` - `ISFMK00034`~
-
 
 # Format
 
 ## BaseUrl = /api/v1
 
 # API Example
+
 - description: some description
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET /example
 ```
+
 ### Parameters
+
 | name | type | description | required | default |
 | ---- | ---- | ----------- | -------- | ------- |
 
@@ -166,6 +175,7 @@ GET /example
 ```typescript
 GET /example
 ```
+
 ## Response
 
 ### Response Parameters
@@ -179,7 +189,9 @@ GET /example
 | payload | string  | response data                |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -189,7 +201,9 @@ GET /example
     "payload": "example",
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -201,24 +215,32 @@ GET /example
 ```
 
 # listAllLineItems
-- Description: List all Line Items 
+
+- Description: List all Line Items
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/line_items
 ```
+
 ### Query
+
 | name  | type   | description                                     | require | default |
 | ----- | ------ | ----------------------------------------------- | ------- | ------- |
 | page  | number | which page of line items you want to get        | false   | 1       |
 | limit | number | how many line items you want to get in one page | false   | 10      |
 
 ### Request Example
+
 ```
 GET /company/1/line_items?page=1&limit=10
 ```
+
 ## Response
+
 ### Response Parameters
 
 | name    | type          | description                                                              |
@@ -240,6 +262,7 @@ ILineItem
 | amount        | number              | amounts of money a line item has                  |
 
 ### Response Example
+
 - 成功的回傳
 
 ```json
@@ -279,23 +302,31 @@ ILineItem
 ```
 
 # getLineItemsByLineItemId
+
 - Description: Get line item by providing `[lineItemId]`
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/line_items/:lineItemId
 ```
+
 ### Parameters
+
 | name       | type   | description     | require | default   |
 | ---------- | ------ | --------------- | ------- | --------- |
 | lineItemId | string | id of line item | true    | undefined |
 
 ### Request Example
+
 ```
 GET /company/1/line_items/1229001001
 ```
+
 ## Response
+
 ### Response Parameters
 
 | name    | type      | description                                                             |
@@ -318,6 +349,7 @@ ILineItem
 | amount        | number              | amounts of money a line item has                  |
 
 ### Response Example
+
 - 成功的回傳
 
 ```json
@@ -349,9 +381,13 @@ ILineItem
 ```
 
 # listClient
+
 - description: list all clients
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId/client
 ```
@@ -361,6 +397,7 @@ GET /company/:companyId/client
 ```typescript
 GET /company/1/client
 ```
+
 ## Response
 
 ### Response Parameters
@@ -386,7 +423,9 @@ GET /company/1/client
 | updatedAt | number  | update time                                   |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -415,7 +454,9 @@ GET /company/1/client
      ],
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -431,7 +472,9 @@ GET /company/1/client
 - description: get client by code
 
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId/client/:clientId
 ```
@@ -441,6 +484,7 @@ GET /company/:companyId/client/:clientId
 ```typescript
 GET /company/1/client/1
 ```
+
 ## Response
 
 ### Response Parameters
@@ -466,7 +510,9 @@ GET /company/1/client/1
 | updatedAt | number  | update time                                   |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -484,7 +530,9 @@ GET /company/1/client/1
        },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -500,11 +548,15 @@ GET /company/1/client/1
 - description: create client
 
 ## Request
+
 ### Request url
+
 ```typescript
 POST /company/:companyId/client
 ```
+
 ### body
+
 | name     | type    | description     | required | default |
 | -------- | ------- | --------------- | -------- | ------- |
 | name     | string  | client's name   | true     | -       |
@@ -522,6 +574,7 @@ const body = {
           "favorite": false,
        }
 ```
+
 ## Response
 
 ### Response Parameters
@@ -547,7 +600,9 @@ const body = {
 | updatedAt | number  | update time                                   |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -565,7 +620,9 @@ const body = {
        },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -577,13 +634,19 @@ const body = {
 ```
 
 # updateClientById
+
 - description: update client by id
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT /company/:companyId/client/:clientId
 ```
+
 ### body
+
 | name     | type    | description     | required | default |
 | -------- | ------- | --------------- | -------- | ------- |
 | name     | string  | client's name   | true     | -       |
@@ -601,10 +664,10 @@ const body = {
         favorite: false,
 }
 ```
+
 ## Response
 
 ### Response Parameters
-
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
@@ -627,7 +690,9 @@ const body = {
 | updatedAt | number  | update time                                   |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -645,7 +710,9 @@ const body = {
        },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -657,21 +724,26 @@ const body = {
 ```
 
 # deleteClientById
+
 - description: delete client by id
+
 ## Request
+
 ### Request url
+
 ```typescript
 DELETE /company/:companyId/client/:clientId
 ```
+
 ### Request Example
 
 ```typescript
 DELETE /company/1/client/2
 ```
+
 ## Response
 
 ### Response Parameters
-
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
@@ -694,7 +766,9 @@ DELETE /company/1/client/2
 | updatedAt | number  | update time                                   |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -712,7 +786,9 @@ DELETE /company/1/client/2
        },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -726,10 +802,13 @@ DELETE /company/1/client/2
 # getCertificate
 
 ## Description
+
 Retrieve an image of a specific certificate （會計憑證等).
 
 ## Request
+
 ### URL
+
 ```
 GET /company/:companyId/certificate/:id
 ```
@@ -741,18 +820,23 @@ GET /company/:companyId/certificate/:id
 | id   | string | Unique identifier for the certificate | true     |
 
 ### Request Example
+
 ```
 GET /company/1/certificate/1
 ```
 
 ## Response
+
 ### Headers
+
 The response will have the Content-Type header set to an image MIME type (like `image/jpeg` or `image/png`) to indicate that an image is being returned.
 
 ### Response Body
+
 The body of the response will be the binary data of the image.
 
 ### Response Example
+
 The response will be the image file itself, not a JSON object.
 
 # listContract
@@ -760,6 +844,7 @@ The response will be the image file itself, not a JSON object.
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
 ## Request
+
 ### Request URL
 
 ```
@@ -782,6 +867,7 @@ GET /company/1/contracts?page=2&limit=5&status=designing&sort=asc
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type       | description                                                   |
@@ -898,7 +984,7 @@ PageMeta
       // ... additional contracts
     ]
     "pageMeta": {
-	  "currentPage": 2,
+   "currentPage": 2,
       "totalPages": 20,
       "totalItems": 85
     }
@@ -1001,7 +1087,9 @@ IPayment
 | progress          | number  | Progress percentage of the payment          |
 
 ### Response Example
+
 - Success Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -1052,6 +1140,7 @@ IPayment
 ```
 
 - Failure Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -1229,7 +1318,9 @@ IPayment
 | progress          | number  | Progress percentage of the payment          |
 
 ### Response Example
+
 - Success Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -1280,6 +1371,7 @@ IPayment
 ```
 
 - Failure Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -1463,7 +1555,9 @@ IPayment
 | progress          | number  | Progress percentage of the payment          |
 
 ### Response Example
+
 - Success Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -1514,6 +1608,7 @@ IPayment
 ```
 
 - Failure Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -1524,16 +1619,20 @@ IPayment
 ```
 
 # listCompanies
+
 - description: list all companies
 - request url
+
 ```typescript
 GET /company
 ```
+
 ### Request Example
 
 ```typescript
 GET /company
 ```
+
 ## Response
 
 ### Response Parameters
@@ -1568,9 +1667,10 @@ GET /company
 | name      | string  | name of the role                 |
 | permissions      | string[]  | permission list                 |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1605,7 +1705,9 @@ GET /company
   ]
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1617,17 +1719,23 @@ GET /company
 ```
 
 # getCompanyById
+
 - description: get company by id
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId
 ```
+
 ### Request Example
 
 ```typescript
 GET /company/1
 ```
+
 ## Response
 
 ### Response Parameters
@@ -1641,12 +1749,14 @@ GET /company/1
 | payload | CompanyAndRole | response data                |
 
 #### CompanyAndRole
+
 | name            | type   | description                     |
 | --------------- | ------ | ------------------------------- |
 | company              | CompanyDetail | company detail                   |
 | role            | Role | role                 |
 
 #### CompanyDetail
+
 | name            | type   | description                     |
 | --------------- | ------ | ------------------------------- |
 | id              | number | id of company                   |
@@ -1662,15 +1772,17 @@ GET /company/1
 | kycStatusDetail | string | kyc status detail of company    |
 
 #### Role
+
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
 | id          | string   | role's id              |
 | name        | string   | role's name            |
 | permissions | string[] | permission of the role |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1705,7 +1817,9 @@ GET /company/1
   }
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1717,12 +1831,17 @@ GET /company/1
 ```
 
 # createCompany
+
 - description: create company
+
 ## Request
+
 ### Request url
+
 ```typescript
 POST /company
 ```
+
 ### Request Example
 
 ```typescript
@@ -1736,6 +1855,7 @@ const body = {
 ```
 
 ### Body
+
 | name     | type   | description        |
 | -------- | ------ | ------------------ |
 | name     | string | company's name     |
@@ -1777,7 +1897,9 @@ const body = {
 | permissions      | string[]  | permission list                 |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1812,7 +1934,9 @@ const body = {
   ]
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1824,9 +1948,13 @@ const body = {
 ```
 
 # updateCompany
+
 - description: update company
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT /company/:companyId
 ```
@@ -1882,6 +2010,7 @@ PUT /company/1
 ### Response Example
 
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1903,6 +2032,7 @@ PUT /company/1
 ```
 
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1914,9 +2044,13 @@ PUT /company/1
 ```
 
 # deleteCompany
+
 - description: delete company
+
 ## Request
+
 ### Request url
+
 ```typescript
 DELETE /company/:companyId
 ```
@@ -1956,6 +2090,7 @@ DELETE /company/1
 ### Response Example
 
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1977,6 +2112,7 @@ DELETE /company/1
 ```
 
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -1988,17 +2124,23 @@ DELETE /company/1
 ```
 
 # listRoles
+
 - description: list all roles
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId/role
 ```
+
 ### Request Example
 
 ```typescript
 GET /company/1/role
 ```
+
 ## Response
 
 ### Response Parameters
@@ -2019,9 +2161,10 @@ GET /company/1/role
 | name        | string   | role's name            |
 | permissions | string[] | permission of the role |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2042,7 +2185,9 @@ GET /company/1/role
     ],
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2054,12 +2199,17 @@ GET /company/1/role
 ```
 
 # getRoleById
+
 - description: get role by id
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId/role/:roleId
 ```
+
 ### Request Example
 
 ```typescript
@@ -2067,6 +2217,7 @@ GET /company/1/role/1
 ```
 
 ### Parameters
+
 | name   | type   | description | require | default |
 | ------ | ------ | ----------- | ------- | ------- |
 | roleId | string | role id     | true    | -       |
@@ -2091,9 +2242,10 @@ GET /company/1/role/1
 | name        | string   | role's name            |
 | permissions | string[] | permission of the role |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2109,7 +2261,9 @@ GET /company/1/role/1
     ],
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2121,12 +2275,17 @@ GET /company/1/role/1
 ```
 
 # createRole
+
 - description: create role
+
 ## Request
+
 ### Request url
+
 ```typescript
 POST /company/:companyId/role
 ```
+
 ### Request Example
 
 ```typescript
@@ -2138,10 +2297,10 @@ const body = {
 ```
 
 ### Body
+
 | name | type   | description |
 | ---- | ------ | ----------- |
 | name | string | role's name |
-
 
 ## Response
 
@@ -2163,9 +2322,10 @@ const body = {
 | name        | string   | role's name            |
 | permissions | string[] | permission of the role |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2181,7 +2341,9 @@ const body = {
     ],
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2193,12 +2355,17 @@ const body = {
 ```
 
 # updateRoleById
+
 - description: update role by id
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT /company/:companyId/role/:roleId
 ```
+
 ### Request Example
 
 ```typescript
@@ -2211,11 +2378,13 @@ const body = {
 ```
 
 ### Parameters
+
 | name   | type   | description | require | default |
 | ------ | ------ | ----------- | ------- | ------- |
 | roleId | string | role id     | true    | -       |
 
 ### Body
+
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
 | name        | string   | role's name            |
@@ -2241,9 +2410,10 @@ const body = {
 | name        | string   | role's name            |
 | permissions | string[] | permission of the role |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2259,7 +2429,9 @@ const body = {
     ],
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2271,12 +2443,17 @@ const body = {
 ```
 
 # deleteRoleById
+
 - description: delete role
+
 ## Request
+
 ### Request url
+
 ```typescript
 DELETE /company/:companyId/role/:roleId
 ```
+
 ### Request Example
 
 ```typescript
@@ -2284,6 +2461,7 @@ DELETE /company/1/role/1
 ```
 
 ### Parameters
+
 | name   | type   | description | require | default |
 | ------ | ------ | ----------- | ------- | ------- |
 | roleId | string | role id     | true    | -       |
@@ -2308,9 +2486,10 @@ DELETE /company/1/role/1
 | name        | string   | role's name            |
 | permissions | string[] | permission of the role |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2326,7 +2505,9 @@ DELETE /company/1/role/1
     ],
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -2340,15 +2521,19 @@ DELETE /company/1/role/1
 # uploadJournalDocumentImage (ISFMK00015) (ISFMK00035)
 
 ## Description
+
 Upload a document or image for an event, which will be processed to extract necessary information. The API will return a `resultId` and `status` to track the OCR processing.
 
 ## Request
+
 ### URL
+
 ```
 POST /company/:companyId/journals/document/upload
 ```
 
 ### Headers
+
 | name         | type   | description                          | required | default |
 | ------------ | ------ | ------------------------------------ | -------- | ------- |
 | Content-Type | string | Should be set to multipart/form-data | true     | -       |
@@ -2360,7 +2545,9 @@ POST /company/:companyId/journals/document/upload
 | document | file | The document or image file to be processed | true     | -       |
 
 ## Response
+
 ### Response Parameters
+
 | name    | type                | description                                    |
 | ------- | ------------------- | ---------------------------------------------- |
 | powerby | string              | The version of the API                         |
@@ -2375,7 +2562,9 @@ AccountResultStatus
 | -------- | --------------------- | ---------------------------------------------------------------------------------------------------------- |
 | resultId | string                | resultId for analyzing event                                                                               |
 | status   | ProgressStatus (enum) | "success" \| "inProgress"\| "notFound" \| "alreadyUpload" \| "invalidInput" \| "llmError" \| "systemError" |
+
 ### Response Example
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -2392,21 +2581,27 @@ AccountResultStatus
 # getJournalProcessingStatus (ISFMK00015) (ISFMK00035)
 
 ## Description
+
 Check the current status of the OCR processing for a given `resultId`.
 
 ## Request
+
 ### URL
+
 ```
 GET /company/:companyId/journals/document/status/:resultId
 ```
 
 ### Parameters
+
 | name     | type   | description                                       | required | default |
 | -------- | ------ | ------------------------------------------------- | -------- | ------- |
 | resultId | string | The unique identifier for the OCR processing task | true     | -       |
 
 ## Response
+
 ### Response Parameters
+
 | name    | type                  | description                                                                                                |
 | ------- | --------------------- | ---------------------------------------------------------------------------------------------------------- |
 | powerby | string                | The version of the API                                                                                     |
@@ -2414,7 +2609,9 @@ GET /company/:companyId/journals/document/status/:resultId
 | code    | string                | The response code                                                                                          |
 | message | string                | A message about the processing status                                                                      |
 | payload | ProgressStatus (enum) | "success" \| "inProgress"\| "notFound" \| "alreadyUpload" \| "invalidInput" \| "llmError" \| "systemError" |
+
 ### Response Example
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -2426,22 +2623,29 @@ GET /company/:companyId/journals/document/status/:resultId
 ```
 
 # getProcessedJournalData
+
 ## Description
+
 Retrieve the data processed from the document/image upload, which can be used to create a new income or expense line item.
 
 ## Request
+
 ### URL
+
 ```
 GET /company/:companyId/journal/:journalId
 ```
 
 ### Parameters
+
 | name      | type   | description                                          | required | default |
 | --------- | ------ | ---------------------------------------------------- | -------- | ------- |
 | journalId | string | The unique identifier for the processed journal data | true     | -       |
 
 ## Response
+
 ### Response Parameters
+
 | name    | type        | description                           |
 | ------- | ----------- | ------------------------------------- |
 | powerby | string      | iSunFA v0.1.2+50                      |
@@ -2451,6 +2655,7 @@ GET /company/:companyId/journal/:journalId
 | payload | Journal | The data processed from the document  |
 
 ### Journal
+
 | name          | type               | description                                         |
 | ------------- | ------------------ | --------------------------------------------------- |
 | id            | number             | Unique identifier for the journal.                  |
@@ -2465,6 +2670,7 @@ GET /company/:companyId/journal/:journalId
 | voucher       | VoucherDataForSavingToDB             | voucher info.                  |
 
 ### JOURNAL_EVENT
+
 ```
 JOURNAL_EVENT {
   UPLOADED = 'JOURNAL.UPLOADED',
@@ -2473,6 +2679,7 @@ JOURNAL_EVENT {
 ```
 
 #### Invoice
+
 | name             | type           | description                                              |
 | ---------------- | -------------- | -------------------------------------------------------- |
 | journalId        | number / null           | this value is not required, just use null                |
@@ -2488,6 +2695,7 @@ JOURNAL_EVENT {
 | payment          | Payment        | A object containing payment details.                     |
 
 #### Payment
+
 | name              | type                     | description                                                                                    |
 | ----------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
 | isRevenue         | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -2503,7 +2711,6 @@ JOURNAL_EVENT {
 | status            | PaymentStatusType(enum)  | The status of the payment.  "paid" or "unpaid" or "partial                                     |
 | progress          | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
 
-
 ### VoucherDataForSavingToDB
 
 | name      | type          | description                                                                                                                                                      |
@@ -2512,6 +2719,7 @@ JOURNAL_EVENT {
 | lineItem  | LineItem\[\] | Line items of voucher, each line item represent each line in url voucher                                                                                         |
 
 ### LineItem
+
 | name          | type    | description                                                                                                                                     |
 | ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry. But this has no actual meaning, just random response from aich, real id will be number and store in db |
@@ -2519,7 +2727,7 @@ JOURNAL_EVENT {
 | description   | string  | A detailed description of the line item.                                                                                                        |
 | debit         | boolean | Indicates if the item is a debit (true) or credit (false).                                                                                      |
 | amount        | number  | The monetary amount of the line item.                                                                                                           |
-| accountId     | number  | The account id of the line item.                                                                                                           |	
+| accountId     | number  | The account id of the line item.                                                                                                           |
 
 ### Response Example
 
@@ -2603,22 +2811,24 @@ JOURNAL_EVENT {
 }
 ```
 
-
-
 # createIncomeExpenseJournal  (ISFMK00015) (ISFMK00035)
 
 > 這邊很怪
 
 ## Description
+
 Create a new Income or Expense event based on the user-adjusted data from the OCR-processed document.
 
 ## Request
+
 ### URL
+
 ```
 POST /company/:companyId/journals/add
 ```
 
 ### Headers
+
 | name         | type   | description                     | required |
 | ------------ | ------ | ------------------------------- | -------- |
 | Content-Type | string | Must be set to application/json | true     |
@@ -2650,6 +2860,7 @@ POST /company/:companyId/journals/add
 | lineItem     | ILineItem\[\]      | Line items of voucher, each line item represent each line in irl voucher |
 
 ### IVoucherMetaData
+
 | name        | type        | description                                      |
 | ----------- | ----------- | ------------------------------------------------ |
 | date        | number      | The date of the voucher.                         |
@@ -2664,14 +2875,14 @@ POST /company/:companyId/journals/add
 | contract    | string      | The name or description of the related contract. |
 | payment     | Payment     | The payment details of the voucher.              |
 
-
 ### VoucherType(enum)
+
 | name        | type         | description                      |
 | ----------- | ------------ | -------------------------------- |
 | VoucherType | string(enum) | 'receive', 'expense', 'transfer' |
 
-
 ### Payment
+
 | name               | type                    | description                                                                                    |
 | ------------------ | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | isRevenue          | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -2688,16 +2899,19 @@ POST /company/:companyId/journals/add
 | progress           | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
+
 | name              | type   | description             |
 | ----------------- | ------ | ----------------------- |
 | PaymentPeriodType | string | 'atOnce', 'installment' |
 
 ### PaymentStatusType
+
 | name              | type   | description                 |
 | ----------------- | ------ | --------------------------- |
 | PaymentPeriodType | string | "paid", "unpaid", "partial" |
 
 ### ILineItem
+
 | name          | type    | description                                                |
 | ------------- | ------- | ---------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry.                   |
@@ -2707,7 +2921,9 @@ POST /company/:companyId/journals/add
 | amount        | number  | The monetary amount of the line item.                      |
 
 ## Response
+
 ### Response Parameters
+
 | name    | type    | description                               |
 | ------- | ------- | ----------------------------------------- |
 | powerby | string  | The version of the API                    |
@@ -2717,6 +2933,7 @@ POST /company/:companyId/journals/add
 | payload | string  | success                                   | error |
 
 ### Response Example
+
 - Success Response
 
 ```json
@@ -2743,10 +2960,13 @@ POST /company/:companyId/journals/add
 # getInvoice
 
 ## Description
+
 Retrieve an image of a specific invoice.
 
 ## Request
+
 ### URL
+
 ```
 GET /company/:companyId/invoice/:id
 ```
@@ -2756,36 +2976,44 @@ GET /company/:companyId/invoice/:id
 | name | type   | description                       | required |
 | ---- | ------ | --------------------------------- | -------- |
 | id   | string | Unique identifier for the invoice | true     |
+
 ### Request Example
+
 ```
 GET /company/1/invoice/1
 ```
 
 ## Response
+
 ### Headers
+
 The response will have the Content-Type header set to an image MIME type (like `image/jpeg` or `image/png`) to indicate that an image is being returned.
 
 ### Response Body
+
 The body of the response will be the binary data of the image.
 
 ### Response Example
+
 The response will be the image file itself, not a JSON object.
 
 # createOCRAnalyzingProcess
 
-- description: 
-	- Post an image or multiples images in formData (all image need to use the key "image" and append to formData), will return a list of OCR `resultId` and `status` of OCR analyzed. 
-    - If you want to get all status of the uploaded image of certain company, you need to get from `GET /OCR` API.
+- description:
+  - Post an image or multiples images in formData (all image need to use the key "image" and append to formData), will return a list of OCR `resultId` and `status` of OCR analyzed.
+  - If you want to get all status of the uploaded image of certain company, you need to get from `GET /OCR` API.
 
 - logic flow:
-    - 1. Post image to AICH for OCR analyzing
-    - 2. Retrieve the resultId and status of OCR analyzed from AICH
-    - 3. Create a row in `OCR` table in database to store the resultId, status of OCR analyzed and image related information
-    - 4. Return a list of `resultId` and `status` of OCR analyzed
-    - 5. **Warning**: this api won't create journal
+  - 1. Post image to AICH for OCR analyzing
+  - 2. Retrieve the resultId and status of OCR analyzed from AICH
+  - 3. Create a row in `OCR` table in database to store the resultId, status of OCR analyzed and image related information
+  - 4. Return a list of `resultId` and `status` of OCR analyzed
+  - 5. **Warning**: this api won't create journal
+
 ## Request
 
 ### Request url
+
 ```
 POST /company/:companyId/ocr
 ```
@@ -2803,6 +3031,7 @@ formData內包含
 | image | File\[\] | An array of Image To be analyze by ocr (請所有的image在formData的key都是"image", 或著直接上傳一個array) | true    | -       |
 
 ### Request Example
+
 ```ts
   const formData = new FormData()
   formData.append('image', [圖片1, 圖片2])
@@ -2815,6 +3044,7 @@ formData內包含
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type                     | description                                                  |
@@ -2833,6 +3063,7 @@ AccountResultStatus
 | status  | ProgressStatus Enum | status of current OCR ResultId |
 
 ### ProgressStatus
+
 ```typescript
 export enum ProgressStatus {
   SUCCESS = 'success',
@@ -2871,6 +3102,7 @@ export enum ProgressStatus {
 ```
 
 如果上傳的invoice還存在AICH 則是alreadyUploaded
+
 ```json
 {
     "powerby": "iSunFA v0.1.4+4",
@@ -2903,6 +3135,7 @@ export enum ProgressStatus {
 ```
 
 如果出現像是下面的 **Bad gateway** 的話則是AICH的問題
+
 ```json
 {
   "powerby": "iSunFA v1.0.0",
@@ -2914,23 +3147,30 @@ export enum ProgressStatus {
 ```
 
 # getUnprocessedOCR
-## description:
+
+## description
+
 - This API is mean to replace `/unprocess_journal`, it has same shape of response, but the Interface changed to `Ocr[]`
 - This API can return all OCR process that are not yet bond to certain invoice, which means it will return the OCR that contain aichResultId, but have null value on `journalId` in database
 
-- 
+-
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/ocr`
 ```
 
 ### Query
+
 | name      | type   | description                                          | required | default |
 | --------- | ------ | ---------------------------------------------------- | -------- | ------- |
 | companyId | string | specific company number, will be used on query to db | yes      | -       |
 
 ### Request Example
+
 ```typescript
 GET `/company/1/ocr`
 ```
@@ -2948,6 +3188,7 @@ GET `/company/1/ocr`
 | payload | Ocr\[\] | response data or \[\]        |
 
 ### Ocr
+
 | name         | type           | description                                                                                                                    |
 | ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | id           | number         | the unique identifier for the **journal**                                                                                      |
@@ -2958,7 +3199,6 @@ GET `/company/1/ocr`
 | progress    | number         | 0~100 Integer, is count by (time already consumed)/(default average Ocr process time), will be set to 100 if status is success |
 | status       | ProgressStatus | the status of OCR analyzing                                                                                                    |
 | createdAt    | number            | timestamp in second                                                                                                            |
-
 
 ```ts
 export interface IOCR {
@@ -2973,9 +3213,10 @@ export interface IOCR {
 }
 ```
 
-
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.4+78",
@@ -2996,7 +3237,9 @@ export interface IOCR {
     ]
 }
 ```
+
 - 失敗的回傳
+
   ```json
   {
     "powerby": "iSunFA v0.1.2+50",
@@ -3009,11 +3252,14 @@ export interface IOCR {
 
 # getOCRResult
 
->  (This api need to migrate to microservice)
+> (This api need to migrate to microservice)
+
 - Description Get Result of Invoice data processed by OCR recognition. Return single IInvoiceDataForSavingToDB
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/ocr/:resultId
 ```
@@ -3025,11 +3271,13 @@ GET /company/:companyId/ocr/:resultId
 | resultId | string | resultId    | true    | undedined |
 
 ### Request Example
+
 ```
 GET /company/1/ocr/b6e8a6c6e7
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type                      | description                  |
@@ -3041,6 +3289,7 @@ GET /company/1/ocr/b6e8a6c6e7
 | payload | IInvoiceDataForSavingToDB | result of ocr analyzing      |
 
 ### IInvoiceDataForSavingToDB
+
 | name             | type                      | description                                                                                                                               |
 | ---------------- | ------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
 | journalId        | null                      | The unique identifier for the journal that invoice belongs to. (But when ocr return, it doesn't know which journal it belong, so is null) |
@@ -3056,6 +3305,7 @@ GET /company/1/ocr/b6e8a6c6e7
 | payment          | Payment                   | A object containing payment details.                                                                                                      |
 
 ### Payment
+
 | name               | type                     | description                                                                                    |
 | ------------------ | ------------------------ | ---------------------------------------------------------------------------------------------- |
 | isRevenue          | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -3086,7 +3336,6 @@ export interface IInvoiceDataForSavingToDB {
   payment: IPayment;
 }
 ```
-
 
 ### Response Example
 
@@ -3139,10 +3388,13 @@ export interface IInvoiceDataForSavingToDB {
 ```
 
 # deleteOCRbyResultId
+
 - description: delete OCR by resultId
 
 ## Request
+
 ### Request url
+
 ```typescript
 DELETE /company/:companyId/ocr/:resultId
 ```
@@ -3166,6 +3418,7 @@ DELETE /company/1/ocr/b6e8a6c6e7
 | payload | OCR    | response data                |
 
 ### OCR
+
 | name         | type           | description                                                                                                                    |
 | ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------ |
 | id           | number         | the unique identifier for the **journal**                                                                                      |
@@ -3178,7 +3431,9 @@ DELETE /company/1/ocr/b6e8a6c6e7
 | createdAt    | number            | timestamp in second                                                                                                            |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3197,7 +3452,9 @@ DELETE /company/1/ocr/b6e8a6c6e7
     }
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3208,23 +3465,27 @@ DELETE /company/1/ocr/b6e8a6c6e7
 }
 ```
 
-
 # listCard
+
 - description: list all card
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId/card
 ```
+
 ### Request Example
 
 ```typescript
 GET /company/1/card
 ```
+
 ## Response
 
 ### Response Parameters
-
 
 | name    | type    | description                  |
 | ------- | ------- | ---------------------------- |
@@ -3247,7 +3508,9 @@ GET /company/1/card
 | name        | string | card name     |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3276,7 +3539,9 @@ GET /company/1/card
     ],
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3292,7 +3557,9 @@ GET /company/1/card
 - description: get card by id
 
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId/card/:id
 ```
@@ -3302,6 +3569,7 @@ GET /company/:companyId/card/:id
 ```typescript
 GET /company/1/card/1
 ```
+
 ## Response
 
 ### Response Parameters
@@ -3327,7 +3595,9 @@ GET /company/1/card/1
 | name        | string | card name     |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3345,7 +3615,9 @@ GET /company/1/card/1
         },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3361,11 +3633,15 @@ GET /company/1/card/1
 - description: create card in ISF
 
 ## Request
+
 ### Request url
+
 ```typescript
 POST /company/:companyId/card
 ```
+
 ### body
+
 | name        | type   | description   | required | default |
 | ----------- | ------ | ------------- | -------- | ------- |
 | type        | string | card's type   | true     | -       |
@@ -3389,6 +3665,7 @@ const body = {
         name: 'Taiwan Bank',
         }
 ```
+
 ## Response
 
 ### Response Parameters
@@ -3414,7 +3691,9 @@ const body = {
 | name        | string | card name     |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3432,7 +3711,9 @@ const body = {
         },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3448,6 +3729,7 @@ const body = {
 - description: delete card by id
 
 ## Request
+
 ### Request url
 
 ```typescript
@@ -3485,7 +3767,9 @@ DELETE /company/1/card/1
 | name        | string | card name     |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3503,7 +3787,9 @@ DELETE /company/1/card/1
         },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -3519,6 +3805,7 @@ DELETE /company/1/card/1
 - Description: Create a new project with the specified details including the project name, stage, and team members.
 
 ## Request
+
 ### Request URL
 
 ```
@@ -3526,6 +3813,7 @@ POST /company/:companyId/project
 ```
 
 ### Body
+
 | name         | type     | description                          |
 | ------------ | -------- | ------------------------------------ |
 | name         | string   | name of the project                  |
@@ -3545,6 +3833,7 @@ const body = {
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type             | description                              |
@@ -3556,6 +3845,7 @@ const body = {
 | payload | Project \| null | project object or null                     |
 
 ### Project
+
 | name           | type     | description                           |
 | -------------- | -------- | ------------------------------------- |
 | id             | number   | unique identifier for the project     |
@@ -3573,6 +3863,7 @@ const body = {
 | updatedAt      | number   | timestamp for the project last update |
 
 ### Member
+
 | name    | type   | description               |
 | ------- | ------ | ------------------------- |
 | name    | string | name of the member        |
@@ -3628,6 +3919,7 @@ const body = {
 - Description: Retrieve a list of contracts associated with a specific project, with pagination support.
 
 ## Request
+
 ### Request URL
 
 ```
@@ -3658,6 +3950,7 @@ GET /company/1/project/baifa/contracts?page=2&limit=5&status=designing&sort=asc
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type               | description                                                   |
@@ -3667,7 +3960,6 @@ GET /company/1/project/baifa/contracts?page=2&limit=5&status=designing&sort=asc
 | code    | string             | HTTP response code                                            |
 | message | string             | Description of the response                                   |
 | payload | contractGetAllType | Object containing the list of contracts and meta of page info |
-
 
 contractGetAllType
 
@@ -3728,7 +4020,7 @@ PageMeta
       // ... additional contracts
     ]
     "pageMeta": {
-	  "currentPage": 2,
+   "currentPage": 2,
       "totalPages": 20,
       "totalItems": 85
     }
@@ -3752,6 +4044,7 @@ PageMeta
 - Description: Retrieve a paginated list of vouchers associated with a specific project, with various filtering and search capabilities. **This api only provide information for Uploaded/ Upcoming Events, not all voucher information will be provided**
 
 ## Request
+
 ### Request URL
 
 ```
@@ -3783,6 +4076,7 @@ GET /company/1/project/baifa/vouchers?page=2&limit=5&type=payment&contract=Contr
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type               | description                                                           |
@@ -3792,7 +4086,6 @@ GET /company/1/project/baifa/vouchers?page=2&limit=5&type=payment&contract=Contr
 | code    | string             | HTTP response code                                                    |
 | message | string             | Description of the response                                           |
 | payload | contractGetAllType | Object containing the list of accounting events and meta data of page |
-
 
 Payload
 
@@ -3846,9 +4139,9 @@ PageMeta
     ]
 
     "pageMeta": {
-	  "currentPage": 2,
-	  "totalPages": 17,
-	  "totalItems": 85
+   "currentPage": 2,
+   "totalPages": 17,
+   "totalItems": 85
     }
   },
 }
@@ -3868,15 +4161,19 @@ PageMeta
 # createAsset
 
 ## Description
+
 Create a new asset that will automatically depreciate over time and generate the appropriate accounting vouchers.
 
 ## Request
+
 ### URL
+
 ```
 POST /company/:companyId/asset
 ```
 
 ### Headers
+
 | name         | type   | description                     | required |
 | ------------ | ------ | ------------------------------- | -------- |
 | Content-Type | string | Must be set to application/json | true     |
@@ -3900,8 +4197,8 @@ POST /company/:companyId/asset
 | depreciationMethod  | string | The method of depreciation                           | true     | -       |
 | estimatedUsefulLife | number | The estimated useful life in months                  | true     | -       |
 
-
 ### Request Example
+
 ```json
 {
     "voucherId": 123456,
@@ -3919,8 +4216,11 @@ POST /company/:companyId/asset
     "estimatedUsefulLife": 36
   }
 ```
+
 ## Response
+
 ### Response Parameters
+
 | name    | type    | description                               |
 | ------- | ------- | ----------------------------------------- |
 | powerby | string  | The version of the API                    |
@@ -3951,10 +4251,10 @@ Asset
 | createdAt           | number | The timestamp representing the date and time the asset was created      |
 | updatedAt           | number | The timestamp representing the date and time the asset was last updated |
 
-
-
 ### Response Example
+
 - Success Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -3984,6 +4284,7 @@ Asset
 ```
 
 - Failure Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -3992,23 +4293,29 @@ Asset
   "message": "Failed to create asset. Invalid data provided.",
 }
 ```
+
 # listAsset
 
 - Description: Retrieve a list of assets associated with a specific project, with pagination support.
 
 ## Request
+
 ### URL
+
 ```
 GET /company/:companyId/asset
 ```
 
 ### Headers
+
 | name         | type   | description                     | required |
 | ------------ | ------ | ------------------------------- | -------- |
 | Content-Type | string | Must be set to application/json | true     |
 
 ## Response
+
 ### Response Parameters
+
 | name    | type    | description                               |
 | ------- | ------- | ----------------------------------------- |
 | powerby | string  | The version of the API                    |
@@ -4040,7 +4347,9 @@ Asset
 | updatedAt           | number | The timestamp representing the date and time the asset was last updated |
 
 ### Response Example
+
 - Success Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -4069,6 +4378,7 @@ Asset
 ```
 
 - Failure Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -4081,10 +4391,13 @@ Asset
 # getAsset
 
 ## Description
+
 Retrieve the details of a specific asset for review or editing.
 
 ## Request
+
 ### URL
+
 ```
 GET /company/:companyId/asset/:assetId
 ```
@@ -4096,6 +4409,7 @@ GET /company/:companyId/asset/:assetId
 | id   | string | Unique identifier for the asset | true     |
 
 ## Response
+
 ### Response Parameters
 
 | name    | type    | description                          |
@@ -4109,7 +4423,9 @@ GET /company/:companyId/asset/:assetId
 Asset (as defined in POST)
 
 ## Response Example
+
 - Success Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -4139,6 +4455,7 @@ Asset (as defined in POST)
 ```
 
 - Failure Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -4151,10 +4468,13 @@ Asset (as defined in POST)
 # updateAsset
 
 ## Description
+
 Update the details of an existing asset.
 
 ## Request
+
 ### URL
+
 ```
 PUT /company/:companyId/asset/:id
 ```
@@ -4187,6 +4507,7 @@ PUT /company/:companyId/asset/:id
 | estimatedUsefulLife | number | The estimated useful life in months                  | true     | -       |
 
 ### Request Example
+
 ```json
 {
     "voucherId": 123456,
@@ -4206,12 +4527,15 @@ PUT /company/:companyId/asset/:id
 ```
 
 ## Response
+
 ### Response Parameters
 
 Same as the POST response parameters.
 
 ### Response Example
+
 - Success Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -4241,6 +4565,7 @@ Same as the POST response parameters.
 ```
 
 - Failure Response
+
 ```json
 {
   "powerby": "ISunFa API v1.0.0",
@@ -4251,30 +4576,37 @@ Same as the POST response parameters.
 ```
 
 # askAiStatus
+
 - description: `GET voucher/status` now has been integrated into this api, by providing query of `aiApi=vouchers`, it will return ProgressStatus of voucher
 
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId/ask_ai/:resultId/status?aiApi=
 ```
 
 ### Params
+
 | name     | type   | description          | required |
 | -------- | ------ | -------------------- | -------- |
 | resultId | string | the id of the result | true     |
 
-### Query 
+### Query
+
 | name   | type   | description                                             | required |
 | ------ | ------ | ------------------------------------------------------- | -------- |
 | aiApi  | string | the api that will call AICH, use `vouchers` for voucher | true     |
 
 ### Request Example
+
 ```
 GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
 ```
 
 ### Response
+
 | name    | type           | description                                   |
 | ------- | -------------- | --------------------------------------------- |
 | powerby | string         | iSunFA v0.1.2+50                              |
@@ -4284,6 +4616,7 @@ GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
 | payload | ProgressStatus | array of id and progress status of the result |
 
 ### ProgressStatus
+
 | name                 | type   | description                                                                                     |
 | -------------------- | ------ | ----------------------------------------------------------------------------------------------- |
 | ProgressStatus(enum) | string | 'success', 'inProgress', 'notFound', 'alreadyUpload', 'invalidInput', 'llmError', 'systemError', 'paused', 'hasBeenUsed' |
@@ -4304,6 +4637,7 @@ GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
 
 - 失敗的回傳
 如果 `aiApi` 填入的值 aich沒有相對應的api就會出現下面的樣子
+
 ```json
 {
     "powerby": "iSunFA v0.1.4+10",
@@ -4313,31 +4647,39 @@ GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
     "payload": {}
 }
 ```
+
 # askAiResult
+
 - description: integrate `/voucher/:voucherId` into this api, by providing query of `aiApi=vouchers`, it will return IVoucherDataForSavingToDB
 
 ## Request
+
 ### Request url
+
 ```typescript
 GET /company/:companyId/ask_ai/:resultId?aiApi=
 ```
 
 ### Params
+
 | name     | type   | description          | required |
 | -------- | ------ | -------------------- | -------- |
 | resultId | string | the id of the result | true     |
 
-### Query 
+### Query
+
 | name   | type   | description                                             | required |
 | ------ | ------ | ------------------------------------------------------- | -------- |
 | aiApi  | string | the api that will call AICH, use `vouchers` for voucher | true     |
 
 ### Request Example
+
 ```
 GET /api/v1/company/:companyId/ask_ai/:resultId?aiApi=vouchers
 ```
 
 ### Response
+
 | name    | type    | description                                                                         |
 | ------- | ------- | ----------------------------------------------------------------------------------- |
 | powerby | string  | iSunFA v0.1.2+50                                                                    |
@@ -4348,13 +4690,13 @@ GET /api/v1/company/:companyId/ask_ai/:resultId?aiApi=vouchers
 
 ### IVoucherDataForSavingToDB
 
-
 | name      | type          | description                                                                                                                                                      |
 | --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | journalId | null          | this value will be return in this api, since `IVoucherDataForSavingToDB` is both using in POST and GET voucher, journalId will only be used when POSTing voucher |
 | lineItem  | ILineItem\[\] | Line items of voucher, each line item represent each line in url voucher                                                                                         |
 
 ### ILineItem
+
 | name          | type    | description                                                                                                                                     |
 | ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry. But this has no actual meaning, just random response from aich, real id will be number and store in db |
@@ -4366,7 +4708,7 @@ GET /api/v1/company/:companyId/ask_ai/:resultId?aiApi=vouchers
 
 ### Response Example
 
-- 成功的回傳 
+- 成功的回傳
 If providing `aiApi=voucher`:
 
 ```json
@@ -4408,6 +4750,7 @@ If providing `aiApi=voucher`:
 
 - 失敗的回傳
 如果 `aiApi` 填入的值 aich沒有相對應的api就會出現下面的樣子
+
 ```json
 {
     "powerby": "iSunFA v0.1.4+10",
@@ -4418,25 +4761,27 @@ If providing `aiApi=voucher`:
 }
 ```
 
-
 # listSubscription
-- description: list subscription
-## Request
-### Request url
 
+- description: list subscription
+
+## Request
+
+### Request url
 
 ```typescript
 GET /company/:companyId/subscription
 ```
+
 ### Request Example
 
 ```typescript
 GET /company/1/subscribe
 ```
+
 ## Response
 
 ### Response Parameters
-
 
 | name    | type           | description                  |
 | ------- | -------------- | ---------------------------- |
@@ -4460,7 +4805,9 @@ GET /company/1/subscribe
 | status     | boolean | subscription's status      |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4481,7 +4828,9 @@ GET /company/1/subscribe
     ],
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4497,11 +4846,15 @@ GET /company/1/subscribe
 - description: create subscription in ISF
 
 ## Request
+
 ### Request url
+
 ```typescript
 POST /company/:companyId/subscription
 ```
+
 ### body
+
 | name        | type    | description             | required | default |
 | ----------- | ------- | ----------------------- | -------- | ------- |
 | plan        | string  | subscription's plan     | true     | -       |
@@ -4519,6 +4872,7 @@ const body = {
         autoRenewal: true,
         }
 ```
+
 ## Response
 
 ### Response Parameters
@@ -4545,7 +4899,9 @@ const body = {
 | status     | boolean | subscription's status      |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4564,7 +4920,9 @@ const body = {
         },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4580,11 +4938,15 @@ const body = {
 - description: update subscription by id
 
 ## Request
+
 ### Request url
+
 ```typescript
 PUT /company/:companyId/subscription/:id
 ```
+
 ### body
+
 | name        | type    | description             | required | default |
 | ----------- | ------- | ----------------------- | -------- | ------- |
 | plan        | string  | subscription's plan     | true     | -       |
@@ -4602,6 +4964,7 @@ const body = {
         autoRenewal: true,
         }
 ```
+
 ## Response
 
 ### Response Parameters
@@ -4628,7 +4991,9 @@ const body = {
 | status     | boolean | subscription's status      |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4647,7 +5012,9 @@ const body = {
         },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4663,6 +5030,7 @@ const body = {
 - description: delete subscription by id
 
 ## Request
+
 ### Request url
 
 ```typescript
@@ -4701,7 +5069,9 @@ DELETE /company/1/subscription/1
 | status     | boolean | subscription's status      |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4720,7 +5090,9 @@ DELETE /company/1/subscription/1
         },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4736,6 +5108,7 @@ DELETE /company/1/subscription/1
 - description: get subscription receipt by id
 
 ## Request
+
 ### Request url
 
 ```typescript
@@ -4766,9 +5139,10 @@ GET /company/1/subscription/1/receipt
 | ------- | ---- | ---------------------- |
 | receipt | file | subscription's receipt |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4780,7 +5154,9 @@ GET /company/1/subscription/1/receipt
         },
 }
 ```
+
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -4796,16 +5172,21 @@ GET /company/1/subscription/1/receipt
 - description: KYC for entity
 
 ## Request
+
 ### Request url
+
 ```typescript
 POST /company/:companyId/kyc
 ```
+
 ### body
+
 | name     | type     | description          | required | default |
 | -------- | -------- | -------------------- | -------- | ------- |
 | companyKYCForm | CompanyKYCForm | company kyc info | true     | -       |
 
 ### CompanyKYCForm
+
 | name                    | type   | description              | required | default |
 | ----------------------- | ------ | ------------------------ | -------- | ------- |
 | legalName               | string | entity's name            | true     | -       |
@@ -4828,6 +5209,7 @@ POST /company/:companyId/kyc
 | representativeIdCardId    | string   | representative id card        | true     | -       |
 
 ### CountryOptions
+
 ```typescript
 export enum CountryOptions {
   DEFAULT = '',
@@ -4839,6 +5221,7 @@ export enum CountryOptions {
 ```
 
 ### LegalStructureOptions
+
 ```typescript
 export enum LegalStructureOptions {
   DEFAULT = '', 
@@ -4850,6 +5233,7 @@ export enum LegalStructureOptions {
 ```
 
 ### IndustryOptions
+
 ```typescript
 export enum IndustryOptions {
   DEFAULT = '',
@@ -4879,6 +5263,7 @@ export enum IndustryOptions {
 ```
 
 ### RepresentativeIDType
+
 ```typescript
 export enum RepresentativeIDType {
   PASSPORT = 'PASSPORT',
@@ -4913,6 +5298,7 @@ const companyKYCForm = {
   "representativeIdCardId": "A123456789"
 }
 ```
+
 ## Response
 
 ### Response Parameters
@@ -4957,10 +5343,10 @@ const companyKYCForm = {
 | updatedAt                 | number | update time                 |
 | deletedAt                 | number | deleted time                 |
 
-
 ### Response Example
 
 - 成功的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -5000,6 +5386,7 @@ const companyKYCForm = {
 ```
 
 - 失敗的回傳
+
 ```json
 {
     "powerby": "ISunFa api 1.0.0",
@@ -5010,15 +5397,20 @@ const companyKYCForm = {
 }
 ```
 
-
 # getAuditReports
+
 - description: This API provides the functionality to query financial reports information of various companies.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET /audit_report
 ```
+
 ### Query
+
 | name   | type   | description                                         | required | default |
 | ------ | ------ | --------------------------------------------------- | -------- | ------- |
 | region | string | only return results for a specific region           | no       | -       |
@@ -5029,14 +5421,19 @@ GET /audit_report
 | search | string | only return results that include a specific keyword | no       | -       |
 
 ### Request Example
+
 - example 1
+
 ```typescript
 GET `/audit_report`
 ```
+
 - example 2
+
 ```typescript
 GET `/audit_report?&begin=1713755682&search=DA 1175`
 ```
+
 ## Response
 
 ### Response Parameters
@@ -5050,6 +5447,7 @@ GET `/audit_report?&begin=1713755682&search=DA 1175`
 | payload | AuditReports[] \| null | array of response data       |
 
 ### AuditReports
+
 | name                | type   | description                    |
 | ------------------- | ------ | ------------------------------ |
 | id                  | number | unique id of the report        |
@@ -5063,10 +5461,11 @@ GET `/audit_report?&begin=1713755682&search=DA 1175`
 | dateOfUpload        | string | date of upload                 |
 | link                | string | URL link                       |
 
-
 ### Response Example
+
 - example 2
-    - 成功的回傳
+  - 成功的回傳
+
 ```json
   {
   "powerby": "iSunFA v0.1.5+19",
@@ -5137,6 +5536,7 @@ GET `/audit_report?&begin=1713755682&search=DA 1175`
    ]
   }
 ```
+
     - 失敗的回傳
 
     ```json
@@ -5150,20 +5550,27 @@ GET `/audit_report?&begin=1713755682&search=DA 1175`
     ```
 
 # getPeriodProfitTrend
+
 - description: This API provides the functionality to query % of total income, expenses and profit within the designed period.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/profit_trend`
 ```
+
 ### Query
+
 | name   | type   | description          | required | default |
 | ------ | ------ | -------------------- | -------- | ------- |
 | period | string | the period displayed | no       | week    |
 
-
 ### Request Example
+
 - example
+
 ```typescript
 GET `/company/1/profit_trend?period=week`
 ```
@@ -5181,6 +5588,7 @@ GET `/company/1/profit_trend?period=week`
 | payload | ProfitPercent[] \| null | array of response data       |
 
 ### ProfitPercent
+
 | name     | type   | description                       |
 | -------- | ------ | --------------------------------- |
 | income   | number | % of the income within the date   |
@@ -5189,7 +5597,9 @@ GET `/company/1/profit_trend?period=week`
 | profit   | number | % of the profit within the date   |
 
 ### Response Example
+
 - 成功的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -5242,6 +5652,7 @@ GET `/company/1/profit_trend?period=week`
         ]
     }
     ```
+
 - 失敗的回傳
 
     ```json
@@ -5255,24 +5666,32 @@ GET `/company/1/profit_trend?period=week`
     ```
 
 # listAllVouchers
+
 - Description: List all vouchers that have been created
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/vouchers`
 ```
+
 ### Query
+
 | name  | type   | description                                  | require | default |
 | ----- | ------ | -------------------------------------------- | ------- | ------- |
 | page  | number | which page of voucher you want to get        | false   | 1       |
 | limit | number | how many voucher you want to get in one page | false   | 10      |
 
 ### Request Example
+
 ```
 GET /company/1/voucher?page=1&limit=10
 ```
+
 ## Response
+
 ### Response Parameters
 
 | name    | type       | description                  |
@@ -5293,6 +5712,7 @@ GET /company/1/voucher?page=1&limit=10
 | lineItem     | ILineItem\[\]      | Line items of voucher, each line item represent each line in irl voucher |
 
 ### IVoucherMetaData
+
 | name        | type        | description                                      |
 | ----------- | ----------- | ------------------------------------------------ |
 | date        | number      | The date of the voucher.                         |
@@ -5307,14 +5727,14 @@ GET /company/1/voucher?page=1&limit=10
 | contract    | string      | The name or description of the related contract. |
 | payment     | Payment     | The payment details of the voucher.              |
 
-
 ### VoucherType(enum)
+
 | name        | type         | description                      |
 | ----------- | ------------ | -------------------------------- |
 | VoucherType | string(enum) | 'receive', 'expense', 'transfer' |
 
-
 ### Payment
+
 | name               | type                    | description                                                                                    |
 | ------------------ | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | isRevenue          | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -5331,16 +5751,19 @@ GET /company/1/voucher?page=1&limit=10
 | progress           | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
+
 | name              | type   | description             |
 | ----------------- | ------ | ----------------------- |
 | PaymentPeriodType | string | 'atOnce', 'installment' |
 
 ### PaymentStatusType
+
 | name              | type   | description                 |
 | ----------------- | ------ | --------------------------- |
 | PaymentPeriodType | string | "paid", "unpaid", "partial" |
 
 ### ILineItem
+
 | name          | type    | description                                                |
 | ------------- | ------- | ---------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry.                   |
@@ -5349,8 +5772,8 @@ GET /company/1/voucher?page=1&limit=10
 | debit         | boolean | Indicates if the item is a debit (true) or credit (false). |
 | amount        | number  | The monetary amount of the line item.                      |
 
-
 ### Response Example
+
 - 成功的回傳
 
 ```json
@@ -5410,12 +5833,14 @@ GET /company/1/voucher?page=1&limit=10
 }
 ```
 
-
 # getVoucherById
+
 - Description: Get voucher by providing `[voucherId]`
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/voucher/:voucherId
 ```
@@ -5427,11 +5852,13 @@ GET /company/:companyId/voucher/:voucherId
 | voucherId | string | voucher id  | true    | -       |
 
 ### Request Example
+
 ```
 GET /company/1/voucher/1229001
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type     | description                           |
@@ -5452,6 +5879,7 @@ GET /company/1/voucher/1229001
 | lineItem     | ILineItem\[\]      | Line items of voucher, each line item represent each line in irl voucher |
 
 ### IVoucherMetaData
+
 | name        | type        | description                                      |
 | ----------- | ----------- | ------------------------------------------------ |
 | date        | number      | The date of the voucher.                         |
@@ -5466,14 +5894,14 @@ GET /company/1/voucher/1229001
 | contract    | string      | The name or description of the related contract. |
 | payment     | Payment     | The payment details of the voucher.              |
 
-
 ### VoucherType(enum)
+
 | name        | type         | description                      |
 | ----------- | ------------ | -------------------------------- |
 | VoucherType | string(enum) | 'receive', 'expense', 'transfer' |
 
-
 ### Payment
+
 | name               | type                    | description                                                                                    |
 | ------------------ | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | isRevenue          | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -5490,16 +5918,19 @@ GET /company/1/voucher/1229001
 | progress           | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
+
 | name              | type   | description             |
 | ----------------- | ------ | ----------------------- |
 | PaymentPeriodType | string | 'atOnce', 'installment' |
 
 ### PaymentStatusType
+
 | name              | type   | description                 |
 | ----------------- | ------ | --------------------------- |
 | PaymentPeriodType | string | "paid", "unpaid", "partial" |
 
 ### ILineItem
+
 | name          | type    | description                                                |
 | ------------- | ------- | ---------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry.                   |
@@ -5509,6 +5940,7 @@ GET /company/1/voucher/1229001
 | amount        | number  | The monetary amount of the line item.                      |
 
 ### Response Example
+
 - 成功的回傳
 
 ```json
@@ -5582,15 +6014,16 @@ GET /company/1/voucher/1229001
 
 # createAVoucher
 
--  Description:
-    - Save voucher data into database, POST body need to be  `IVoucherDataForSavingToDB` Type, It will create voucher and related line items in database, and return the created result.
-    - logic flow:
-        - 1. Check and Format Body to IVoucherDataForSavingToDB
-        - 2. Create a new voucher
-        - 3. Create a new line item for the voucher, and connect to the voucher
-        - 4. Return voucher (type will be Prisma.voucher)
+- Description:
+  - Save voucher data into database, POST body need to be  `IVoucherDataForSavingToDB` Type, It will create voucher and related line items in database, and return the created result.
+  - logic flow:
+    - 1. Check and Format Body to IVoucherDataForSavingToDB
+    - 2. Create a new voucher
+    - 3. Create a new line item for the voucher, and connect to the voucher
+    - 4. Return voucher (type will be Prisma.voucher)
 
 ## Request
+
 ### Request url
 
 ```
@@ -5598,24 +6031,26 @@ POST /company/:companyId/voucher
 ```
 
 ### Body
+
 | name    | type                      | description                                                     | require |
 | ------- | ------------------------- | --------------------------------------------------------------- | ------- |
 | voucher | IVoucherDataForSavingToDB | read down below, this combine two data, journalId and lineItems | true    |
 
 #### IVoucherDataForSavingToDB
+
 | name      | type        | description                                                       | require  |
 | --------- | ----------- | ----------------------------------------------------------------- | -------- |
 | journalId | number      | the index of journal that will be connect to new voucher          | **true** |
 | lineItems | ILineItem[] | the line items of the voucher (ILineItems need to have accountId) | true     |
 
-
-
 ### Request Example
+
 ```
 POST /company/1/voucher
 ```
 
 Body: JSON type
+
 ```json
 {
     "voucher": {
@@ -5651,7 +6086,9 @@ Body: JSON type
 ```
 
 ## Response
+
 ### Response Parameters
+
 | name    | type                | description                                                      |
 | ------- | ------------------- | ---------------------------------------------------------------- |
 | powerby | string              | iSunFA v0.1.2+50                                                 |
@@ -5661,6 +6098,7 @@ Body: JSON type
 | payload | Custom type \| null | the shape of data has no interface, but it follows Prisma.voucher |
 
 #### payload custom type
+
 | name      | type                      | description                                                                          |
 | --------- | ------------------------- | ------------------------------------------------------------------------------------ |
 | id        | number                    | the id of the **voucher** that was created                                           |
@@ -5672,6 +6110,7 @@ Body: JSON type
 | lineItems | Prisma.LineItem[] \| null | the lineItems that was created                                                       |
 
 #### Prisma.LineItem
+
 | name        | type    | description                                                 |
 | ----------- | ------- | ----------------------------------------------------------- |
 | id          | number  | the id of the lineItem                                      |
@@ -5766,6 +6205,7 @@ Body: JSON type
 ```
 
 ## Request
+
 ### Request url
 
 ```
@@ -5779,11 +6219,13 @@ GET /company/:companyId/voucher/:voucherId/process_statue
 | resultId | string | resultId    | true    | undedined |
 
 ### Request Example
+
 ```
 GET /company/1/voucher/1229001/process_statue
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type                  | description                                                                                                |
@@ -5822,10 +6264,13 @@ GET /company/1/voucher/1229001/process_statue
 # voucherGetPreviewVoucherByResultId
 
 > (This api need to and will be migrate to microservice)
+
 - Description Get Preview Voucher by providing `[resultId]`, this preview data need to be checked by user then POST to `/voucher` and create real voucher
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/voucher/:voucherId
 ```
@@ -5835,12 +6280,15 @@ GET /company/:companyId/voucher/:voucherId
 | name     | type   | description | require | default   |
 | -------- | ------ | ----------- | ------- | --------- |
 | resultId | string | resultId    | true    | undefined |
+
 ### Request Example
+
 ```
 GET /company/1/ocr/1229001/result
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type     | description                  |
@@ -5850,7 +6298,6 @@ GET /company/1/ocr/1229001/result
 | code    | string   | response code                |
 | message | string   | description of response data |
 | payload | IVoucher | voucher review               |
-
 
 ### IVoucher
 
@@ -5862,6 +6309,7 @@ GET /company/1/ocr/1229001/result
 | lineItem     | ILineItem\[\]      | Line items of voucher, each line item represent each line in irl voucher |
 
 ### IVoucherMetaData
+
 | name        | type        | description                                      |
 | ----------- | ----------- | ------------------------------------------------ |
 | date        | number      | The date of the voucher.                         |
@@ -5876,14 +6324,14 @@ GET /company/1/ocr/1229001/result
 | contract    | string      | The name or description of the related contract. |
 | payment     | Payment     | The payment details of the voucher.              |
 
-
 ### VoucherType(enum)
+
 | name        | type         | description                      |
 | ----------- | ------------ | -------------------------------- |
 | VoucherType | string(enum) | 'receive', 'expense', 'transfer' |
 
-
 ### Payment
+
 | name               | type                    | description                                                                                    |
 | ------------------ | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | isRevenue          | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -5900,16 +6348,19 @@ GET /company/1/ocr/1229001/result
 | progress           | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
+
 | name              | type   | description             |
 | ----------------- | ------ | ----------------------- |
 | PaymentPeriodType | string | 'atOnce', 'installment' |
 
 ### PaymentStatusType
+
 | name              | type   | description                 |
 | ----------------- | ------ | --------------------------- |
 | PaymentPeriodType | string | "paid", "unpaid", "partial" |
 
 ### ILineItem
+
 | name          | type    | description                                                |
 | ------------- | ------- | ---------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry.                   |
@@ -5997,7 +6448,6 @@ GET /company/1/ocr/1229001/result
 }
 ```
 
-
 # createReport
 
 - description: Create a report based on the given date and financial statement name. Base on
@@ -6040,7 +6490,6 @@ POST /company/:companyId/report
 | name | type   | description                             |
 | ---- | ------ | --------------------------------------- |
 | id   | number | the id of the report generated or found |
-
 
 ### Success Response
 
@@ -6207,6 +6656,7 @@ GET /company/1/report/1
 | freeCash          | number | 自由現金流量                         |
 
 ### Response example
+
 ```json
 {
   "powerby": "iSunFA v0.1.8+101",
@@ -6339,13 +6789,19 @@ GET /company/1/report/1
 ```
 
 # getPublicAccounts
+
 - description: This API provides the functionality to get all public accounting accounts.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/account_public`
 ```
+
 ### Query
+
 | name    | type   | description                                     | required | default |
 | ------- | ------ | ----------------------------------------------- | -------- | ------- |
 | code    | number | the unique number of the accounting account     | no       | -       |
@@ -6354,11 +6810,15 @@ GET `/account_public`
 | limit   | number | how many line items you want to get in one page | no       | 10      |
 
 ### Request Example
-- example 1 
+
+- example 1
+
 ```typescript
 GET `/account_public`
 ```
-- example 2 
+
+- example 2
+
 ```typescript
 GET `/account_public?code=1103&account="銀行存款"`
 ```
@@ -6376,15 +6836,17 @@ GET `/account_public?code=1103&account="銀行存款"`
 | payload | response data[] | array of response data                |
 
 ### Response Data
+
 | name    | type   | description                        |
 | ------- | ------ | ---------------------------------- |
 | code    | number | the number code of the account     |
 | account | string | the name of the accounting account |
 
-
 ### Response Example
+
 - example 1
   - 成功的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -6415,6 +6877,7 @@ GET `/account_public?code=1103&account="銀行存款"`
         ]
     }
     ```
+
   - 失敗的回傳
 
     ```json
@@ -6426,8 +6889,10 @@ GET `/account_public?code=1103&account="銀行存款"`
         "payload": null
     }
     ```
+
 - example 2
   - 成功的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -6442,6 +6907,7 @@ GET `/account_public?code=1103&account="銀行存款"`
         ]
     }
     ```
+
   - 失敗的回傳
 
     ```json
@@ -6455,13 +6921,19 @@ GET `/account_public?code=1103&account="銀行存款"`
     ```
 
 # getAllAccounts
+
 - description: This API provides the functionality to get all accounting accounts with pagination.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/account`
 ```
+
 ### Query
+
 When `undefined` is provided (or not provided that query), that query will be ignored, which means all accounts will be provided
 
 | name                  | type    | description                       | required | default   |
@@ -6487,6 +6959,7 @@ When `undefined` is provided (or not provided that query), that query will be ig
   - stock, capitalSurplus, retainedEarnings, otherEquity
 
 ### Request Example
+
 ```typescript
 GET `/company/1/account?limit=2`
 ```
@@ -6504,6 +6977,7 @@ GET `/company/1/account?limit=2`
 | payload | IPaginatedAccount \| null | response data                |
 
 ### IPaginatedAccount
+
 | name            | type                                     | description                      |
 | --------------- | ---------------------------------------- | -------------------------------- |
 | data            | IAccount[]                               | the data of the current page     |
@@ -6515,8 +6989,8 @@ GET `/company/1/account?limit=2`
 | hasPreviousPage | boolean                                  | whether there is a previous page |
 | sort            | { sortBy: string; sortOrder: string; }[] | the sorting criteria             |
 
-
 ### IAccount
+
 | name      | type           | description                                         |
 | --------- | -------------- | --------------------------------------------------- |
 | id        | number         | the unique id of the updated account                |
@@ -6532,6 +7006,7 @@ GET `/company/1/account?limit=2`
 | deletedAt | number or null | the deletion timestamp                              |
 
 ### AccountType
+
 - 'asset'
 - 'liability'
 - 'equity'
@@ -6546,7 +7021,9 @@ GET `/company/1/account?limit=2`
 - 'other'                                                           |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.8+103",
@@ -6597,7 +7074,9 @@ GET `/company/1/account?limit=2`
   }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -6610,28 +7089,34 @@ GET `/company/1/account?limit=2`
 
 # getAccountById
 
-- description: 
-    - Get one account (會計科目) of certain companyId or that is regulated by government (which companyId is 1002), and return the account data in the response, can not get the account that is customized by other company
+- description:
+  - Get one account (會計科目) of certain companyId or that is regulated by government (which companyId is 1002), and return the account data in the response, can not get the account that is customized by other company
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/account/:accountId
 ```
 
 #### Query
+
 | name                  | type    | description                       | required | default   |
 | --------------------- | ------- | --------------------------------- | -------- | --------- |
 | companyId             | number  | specific id of the company        | yes      | -         |
 | accountId             | number  | specific id of the account        | yes      | -         |
 
 ### Request Example
+
 ```
 GET /company/1/account/1
 ```
 
 ## Response
+
 ### Response Parameters
+
 | name    | type     | description                           |
 | ------- | -------- | ------------------------------------- |
 | powerby | string   | iSunFA v0.1.2+50                      |
@@ -6641,6 +7126,7 @@ GET /company/1/account/1
 | payload | IAccount | check below                           |
 
 #### IAccount
+
 | name      | type        | description                                                                                                              |
 | --------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
 | id        | number      | the id of the account                                                                                                    |
@@ -6656,7 +7142,9 @@ GET /company/1/account/1
 | deletedAt | number      | the timestamp of the account deleted (timestamp in second)                                                               |
 
 ### Response example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.5+1",
@@ -6680,6 +7168,7 @@ GET /company/1/account/1
 ```
 
 - 失敗的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.2+50",
@@ -6691,19 +7180,26 @@ GET /company/1/account/1
 ```
 
 # createNewSubAccountingAccount
+
 - description: This API provides the functionality to create a new sub accounting account.
+
 ## Request
+
 ### Request url
+
 ```typescript
 POST `/company/:companyId/account`
 ```
+
 ### Body
+
 | name      | type   | description                                        | required | default |
 | --------- | ------ | -------------------------------------------------- | -------- | ------- |
 | accountId | number | the unique number of the parent accounting account | yes      | -       |
 | name      | string | the name / note of the accounting account          | yes      | -       |
 
 ### Request Example
+
 ```typescript
 POST `/company/1/account`
 
@@ -6726,6 +7222,7 @@ const body = {
 | payload | Account | response data                     |
 
 ### Account
+
 | name      | type    | description                                         |
 | --------- | ------- | --------------------------------------------------- |
 | id        | number  | the unique id of the updated account                |
@@ -6741,6 +7238,7 @@ const body = {
 | deletedAt | number  | the deletion timestamp                              |
 
 ### AccountType
+
 - 'asset'
 - 'liability'
 - 'equity'
@@ -6755,7 +7253,9 @@ const body = {
 - 'other'
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.6+11",
@@ -6781,7 +7281,9 @@ const body = {
     }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -6793,24 +7295,31 @@ const body = {
     ```
 
 # updateOwnAccountInfoById
+
 - description: This API provides the functionality to update the information(name) of owned account.
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT `/company/:companyId/account/:accountId`
 ```
 
 ### Param
+
 | name      | type   | description                                | required | default |
 | --------- | ------ | ------------------------------------------ | -------- | ------- |
 | accountId | string | the unique id of the account to be updated | yes      | -       |
 
 ### Body
+
 | name | type   | description                               | required | default |
 | ---- | ------ | ----------------------------------------- | -------- | ------- |
 | name | string | the name / note of the accounting account | yes      | -       |
 
 ### Request Example
+
 ```typescript
 PUT `/company/99999991/account/1474`
 
@@ -6831,8 +7340,8 @@ const body = {
 | message | string  | description the status of the put |
 | payload | Account | response data                     |
 
-
 ### Account
+
 | name      | type    | description                                         |
 | --------- | ------- | --------------------------------------------------- |
 | id        | number  | the unique id of the updated account                |
@@ -6848,6 +7357,7 @@ const body = {
 | deletedAt | number  | the deletion timestamp                              |
 
 ### AccountType
+
 - 'asset'
 - 'liability'
 - 'equity'
@@ -6862,7 +7372,9 @@ const body = {
 - 'other'
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.6+9",
@@ -6884,7 +7396,9 @@ const body = {
     }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -6896,18 +7410,25 @@ const body = {
     ```
 
 # deleteOwnAccountById
+
 - description: This API provides the functionality to delete an owned account by update deleted time.
+
 ## Request
+
 ### Request url
+
 ```typescript
 DELETE `/company/:companyId/account/:accountId`
 ```
+
 ### Param
+
 | name      | type   | description                                | required | default |
 | --------- | ------ | ------------------------------------------ | -------- | ------- |
 | accountId | string | the unique id of the account to be deleted | yes      | -       |
 
 ### Request Example
+
 ```typescript
 DELETE `/company/99999991/account/1474`
 ```
@@ -6925,6 +7446,7 @@ DELETE `/company/99999991/account/1474`
 | payload | Account | response data                     |
 
 ### Account
+
 | name      | type    | description                                         |
 | --------- | ------- | --------------------------------------------------- |
 | id        | number  | the unique id of the updated account                |
@@ -6940,6 +7462,7 @@ DELETE `/company/99999991/account/1474`
 | deletedAt | number  | the deletion timestamp                              |
 
 ### AccountType
+
 - 'asset'
 - 'liability'
 - 'equity'
@@ -6954,7 +7477,9 @@ DELETE `/company/99999991/account/1474`
 - 'other'
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.6+9",
@@ -6976,7 +7501,9 @@ DELETE `/company/99999991/account/1474`
     }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -6988,14 +7515,19 @@ DELETE `/company/99999991/account/1474`
     ```
 
 # getAllEmployees
+
 - description: This API provides the functionality to get all employees information.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/employee`
 ```
 
 ### Query
+
 | name        | type   | description                                        | required | default |
 | ----------- | ------ | -------------------------------------------------- | -------- | ------- |
 | companyId   | string | specific id of the company                         | yes      | -       |
@@ -7003,8 +7535,8 @@ GET `/company/:companyId/employee`
 | pageSize    | string | the number of items per page                       | false    | 10      |
 | searchQuery | string | the query string used to search for specific items | false    | ""      |
 
-
 ### Request Example
+
 ```typescript
 GET `/company/10000000/employee?targetPage=2&pageSize=2`
 ```
@@ -7022,6 +7554,7 @@ GET `/company/10000000/employee?targetPage=2&pageSize=2`
 | payload | IEasyEmployeeWithPagination \| null | response data                |
 
 ### IEasyEmployeeWithPagination
+
 | name            | type            | description                           |
 | --------------- | --------------- | ------------------------------------- |
 | data            | IEasyEmployee[] | an array of employee data             |
@@ -7033,6 +7566,7 @@ GET `/company/10000000/employee?targetPage=2&pageSize=2`
 | hasPreviousPage | boolean         | indicates if there is a previous page |
 
 ### IEasyEmployee
+
 | name         | type   | description                            |
 | ------------ | ------ | -------------------------------------- |
 | id           | number | the unique identifier for the employee |
@@ -7042,7 +7576,9 @@ GET `/company/10000000/employee?targetPage=2&pageSize=2`
 | payFrequency | string | the frequency of salary payment        |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.8+52",
@@ -7075,7 +7611,8 @@ GET `/company/10000000/employee?targetPage=2&pageSize=2`
   }
 }
 ```
-  - 失敗的回傳
+
+- 失敗的回傳
 
     ```json
     {
@@ -7088,20 +7625,26 @@ GET `/company/10000000/employee?targetPage=2&pageSize=2`
     ```
 
 # getAnEmployee
+
 - description: This API provides the functionality to query specific employee information.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/employee/:employeeId`
 ```
+
 ### Query
+
 | name       | type   | description                | required | default |
 | ---------- | ------ | -------------------------- | -------- | ------- |
 | companyId  | string | specific id of the company | yes      | -       |
 | employeeId | string | specific employee number   | yes      | -       |
 
-
 ### Request Example
+
 ```typescript
 GET `/company/1/employee/3`
 ```
@@ -7119,6 +7662,7 @@ GET `/company/1/employee/3`
 | payload | IEmployeeData \| {} | response data                |
 
 ### IEmployeeData
+
 | name                | type                           | description                                                    |
 | ------------------- | ------------------------------ | -------------------------------------------------------------- |
 | id                  | number                         | the unique identifier of the employee                          |
@@ -7133,9 +7677,10 @@ GET `/company/1/employee/3`
 | insurance_payments  | number                         | the employee insurance paid by the employer                    |
 | additionalOfTotal   | number                         | the additional amount of salary, bonus, and insurance_payments |
 
-
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.8+52",
@@ -7162,7 +7707,8 @@ GET `/company/1/employee/3`
   }
 }
 ```
-  - 失敗的回傳
+
+- 失敗的回傳
 
     ```json
     {
@@ -7175,14 +7721,19 @@ GET `/company/1/employee/3`
     ```
 
 # getAllDepartments
+
 - description: This API provides the functionality to get all departments information.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/department`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/department`
 ```
@@ -7200,7 +7751,9 @@ GET `/company/1/department`
 | payload | string[] \| null | array of departments         |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -7210,7 +7763,8 @@ GET `/company/1/department`
         "payload": ["Marketing", "Accounting", "Human Resource", "UI/UX", "PM", "Develop"]
     }
     ```
-  - 失敗的回傳
+
+- 失敗的回傳
 
     ```json
     {
@@ -7223,19 +7777,25 @@ GET `/company/1/department`
     ```
 
 # createAnEmployee
+
 - description: This API provides the functionality to create a new employee information.
+
 ## Request
+
 ### Request url
+
 ```typescript
 POST `/company/:companyId/employee`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | string | specific id of the company | yes      | -       |
 
-
 ### Body
+
 | name          | type   | description                            |
 | ------------- | ------ | -------------------------------------- |
 | name          | string | the employee's name                    |
@@ -7245,13 +7805,14 @@ POST `/company/:companyId/employee`
 | salaryPayMode | string | method of salary payment               |
 | payFrequency  | string | frequency of salary payment            |
 
-
 ### Request Example
+
 ```typescript
 POST `/company/1/employee`
 ```
 
 - Body
+
 ```json
 {   
     "name": "bee",
@@ -7276,6 +7837,7 @@ POST `/company/1/employee`
 | payload | IEmployee \| null | response data                      |
 
 ### IEmployee
+
 | name             | type                | description                                                   |
 | ---------------- | ------------------- | ------------------------------------------------------------- |
 | id               | number              | the unique identifier for the employee                        |
@@ -7294,7 +7856,9 @@ POST `/company/1/employee`
 | updatedAt        | number              | the timestamp when the employee record was last updated       |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+52",
@@ -7317,6 +7881,7 @@ POST `/company/1/employee`
     }
 }
 ```
+
 - 失敗的回傳
 
     ```json
@@ -7330,19 +7895,26 @@ POST `/company/1/employee`
     ```
 
 # DeleteAnEmployee
+
 - description: This API provides the functionality to mark an resigned employee by updating end date.
+
 ## Request
+
 ### Request url
+
 ```typescript
 DELETE `/company/:companyId/employee/:employeeId`
 ```
+
 ### Query
+
 | name       | type   | description                | required | default |
 | ---------- | ------ | -------------------------- | -------- | ------- |
 | companyId  | string | specific id of the company | yes      | -       |
 | employeeId | string | specific employee number   | yes      | -       |
 
 ### Request Example
+
 ```typescript
 DELETE `/company/1/employee/3`
 ```
@@ -7360,7 +7932,9 @@ DELETE `/company/1/employee/3`
 | payload | {}      | -                                    |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+52",
@@ -7370,6 +7944,7 @@ DELETE `/company/1/employee/3`
     "payload": {}
 }
 ```
+
 - 失敗的回傳
 
     ```json
@@ -7383,19 +7958,26 @@ DELETE `/company/1/employee/3`
     ```
 
 # UpdateAnEmployee
+
 - description: This API provides the functionality to update specific employee information.
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT `/company/:companyId/employee/:employeeId`
 ```
+
 ### Query
+
 | name       | type   | description                | required | default |
 | ---------- | ------ | -------------------------- | -------- | ------- |
 | companyId  | string | specific id of the company | yes      | -       |
 | employeeId | string | specific employee number   | yes      | -       |
 
 ### Body
+
 | name             | type                           | description                                 |
 | ---------------- | ------------------------------ | ------------------------------------------- |
 | insurancePayment | number                         | the employee insurance paid by the employer |
@@ -7405,12 +7987,14 @@ PUT `/company/:companyId/employee/:employeeId`
 | salaryPayMode    | string                         | method of salary payment                    |
 | payFrequency     | string                         | frequency of salary payment                 |
 
-
 ### Request Example
+
 ```typescript
 PUT `/company/1/employee/3`
 ```
+
 - Body
+
 ```json
 {   
     "insurancePayment": 1000,
@@ -7444,6 +8028,7 @@ PUT `/company/1/employee/3`
 | payload | IEmployeeData \| {} | response data                 |
 
 ### IEmployeeData
+
 | name                | type                           | description                                                    |
 | ------------------- | ------------------------------ | -------------------------------------------------------------- |
 | id                  | number                         | the unique identifier of the employee                          |
@@ -7458,10 +8043,10 @@ PUT `/company/1/employee/3`
 | insurance_payments  | number                         | the employee insurance paid by the employer                    |
 | additionalOfTotal   | number                         | the additional amount of salary, bonus, and insurance_payments |
 
-
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+52",
@@ -7492,7 +8077,9 @@ PUT `/company/1/employee/3`
     }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -7504,14 +8091,19 @@ PUT `/company/1/employee/3`
     ```
 
 # getEmployeesNamesByDepartments
+
 - description: This API provides the functionality to get all employees' names and ids by departments.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/salary`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/salary`
 ```
@@ -7529,13 +8121,16 @@ GET `/company/1/salary`
 | payload | Salary[] \| {} | array of response data       |
 
 ### Salary
+
 | name       | type                           | description                             |
 | ---------- | ------------------------------ | --------------------------------------- |
 | department | string                         | the department the employees belongs to |
 | names_ids  | { name: string; id: number }[] | the employees' names  and ids           |
 
 ### Response Example
+
 - 成功的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -7570,7 +8165,9 @@ GET `/company/1/salary`
         ]
     }
     ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -7582,26 +8179,33 @@ GET `/company/1/salary`
     ```
 
 # CreateAnSalaryBookkeeping
+
 - description: This API provides the functionality to create an employee salary bookkeeping.
+
 ## Request
+
 ### Request url
+
 ```typescript
 POST `/company/:companyId/salary/:employeeId`
 ```
+
 ### Query
+
 | name       | type   | description              | required | default |
 | ---------- | ------ | ------------------------ | -------- | ------- |
 | employeeId | number | specific employee number | yes      | -       |
 
 ### Body
+
 | name        | type   | description                     |
 | ----------- | ------ | ------------------------------- |
 | start_date  | date   | start date of the salary period |
 | end_Date    | date   | end date of the salary period   |
 | description | string | salary description              |
 
-
 ### Request Example
+
 ```typescript
 POST `/company/1/salary/3`
 
@@ -7624,7 +8228,9 @@ const body = {
 | message | string  | description the status of create salary bookkeeping |
 
 ### Response Example
+
 - 成功的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -7633,7 +8239,9 @@ const body = {
         "message": "create salary bookkeeping successful",
     }
     ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -7644,14 +8252,19 @@ const body = {
     ```
 
 # getAllUsers
+
 - description: This API provides the functionality to get all users.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/user`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/user`
 ```
@@ -7669,22 +8282,23 @@ GET `/user`
 | payload | User[] \| {} | array of response data or {}      |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | number | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| createdAt      | number | timestamp of creating                  |
-| updatedAt      | number | timestamp of updateing                  |
-| deletedAt      | number | timestamp of deleting                  |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -7698,13 +8312,10 @@ GET `/user`
             "fullName": "John Doe",
             "email": "john@mermer.cc",
             "phone": "12345678",
-            "credentialId": "1",
-            "publicKey": "public-key",
-            "algorithm": "ES256",
-            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "agreementList": ["agreement1", "agreement2"],
             "createdAt": 1723538422,
-            "updatedAt": 1723538422,
-            "deletedAt": null
+            "updatedAt": 1723538422
           },
           {
             "id": 2,
@@ -7712,19 +8323,17 @@ GET `/user`
             "fullName": "Jane Higher",
             "email": "jane@mermer.cc",
             "phone": "12765878",
-            "credentialId": "2",
-            "publicKey": "public-key",
-            "algorithm": "ES256",
-            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "agreementList": ["agreement1", "agreement2"],
             "createdAt": 1723538422,
-            "updatedAt": 1723538422,
-            "deletedAt": null
+            "updatedAt": 1723538422
           }
         ]
     }
 ```
 
 - Unsuccessful Response
+
 ```json
  {
     "powerby": "iSunFA v0.8.0+5",
@@ -7735,18 +8344,25 @@ GET `/user`
 ```
 
 # signIn
+
 - description: This API provides user authentication functionality through WebAuth.
+
 ## Request
+
 ### Request URL
+
 ```typescript
 POST `/sign-in`
 ```
+
 ### Body Parameters
+
 | name                 | type   | description                                      | required | default |
 | -------------------- | ------ | ------------------------------------------------ | -------- | ------- |
 | authentication       | AuthenticationEncoded | object containing the authentication information | yes      | -       |
 
 ### AuthenticationEncoded
+
 | name              | type    | description                                                                 |
 | ----------------- | ------- | --------------------------------------------------------------------------- |
 | credentialId      | string  | The unique identifier for the credential.                                   |
@@ -7756,6 +8372,7 @@ POST `/sign-in`
 | userHandle        | string  | An optional identifier for the user, used to identify the user account.     |
 
 ### Request Example
+
 ```typescript
 POST `/sign-in`
 
@@ -7784,24 +8401,23 @@ const body = {
 | payload | User or null | response data or null |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | number | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-| createdAt      | number | timestamp of creating                  |
-| updatedAt      | number | timestamp of updateing                  |
-| deletedAt      | number | timestamp of deleting                  |
 
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
  {
     "powerby": "iSunFA v0.8.0+5",
@@ -7814,17 +8430,16 @@ const body = {
         "fullName": "",
         "email": "",
         "phone": "",
-        "credentialId": "R6aDz6fregySJ0F8acGIaplNDc8",
-        "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPUsCYcM_XtlNp2zgbAs3kupP98Q7eagZw4qLGqogl3CovKNCqotnZl2FR9iXkzT0YDg4pukBwdPWIZdmvuY57A==",
-        "algorithm": "ES256",
-        "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+        "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+        "agreementList": ["agreement1", "agreement2"],
         "createdAt": 1723538422,
-        "updatedAt": 1723538422,
-        "deletedAt": null
+        "updatedAt": 1723538422
     }
 }
 ```
+
 - Unsuccessful Response
+
 ```json
  {
     "powerby": "iSunFA v0.8.0+5",
@@ -7835,18 +8450,25 @@ const body = {
 ```
 
 # signUp
+
 - description: This API is used to register an user through WebAuthn.
+
 ## Request
+
 ### Request URL
+
 ```typescript
 POST `/sign-up`
 ```
+
 ### Body Parameters
+
 | name         | type   | description                                | required | default |
 | ------------ | ------ | ------------------------------------------ | -------- | ------- |
 | registration | RegistrationEncoded | object containing the registration details | yes      | -       |
 
 ### RegistrationEncoded
+
 | name              | type           | description                                                                 |
 | ----------------- | -------------- | --------------------------------------------------------------------------- |
 | username          | string         | The name of the user registering the credential.                            |
@@ -7856,6 +8478,7 @@ POST `/sign-up`
 | attestationData   | string         | Optional data that provides evidence of the authenticator's capabilities.   |
 
 ### CredentialKey
+
 | name      | type     | description                                                      |
 | --------- | -------- | ---------------------------------------------------------------- |
 | id        | string   | The unique identifier for the credential.                        |
@@ -7863,6 +8486,7 @@ POST `/sign-up`
 | algorithm | string   | The cryptographic algorithm used, with possible values 'RS256' or 'ES256'. |
 
 ### Request Example
+
 ```typescript
 POST `/sign-up`
 
@@ -7891,23 +8515,23 @@ const body = {
 | payload | User or null | response data or null |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | number | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-| createdAt      | number | timestamp of creating                  |
-| updatedAt      | number | timestamp of updateing                  |
-| deletedAt      | number | timestamp of deleting                  |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -7921,17 +8545,16 @@ const body = {
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
-          "credentialId": "1",
-          "publicKey": "public-key",
-          "algorithm": "ES256",
-          "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "agreementList": ["agreement1", "agreement2"],
           "createdAt": 1723538422,
-          "updatedAt": 1723538422,
-          "deletedAt": null
+          "updatedAt": 1723538422
         },
     }
 ```
+
 - Unsuccessful Response
+
 ```json
  {
     "powerby": "iSunFA v0.8.0+5",
@@ -7942,14 +8565,19 @@ const body = {
 ```
 
 # signOut
+
 - description: This API is used to sign out an user by clearing the FIDO2 cookie.
+
 ## Request
+
 ### Request URL
+
 ```typescript
 POST `/sign-out`
 ```
 
 ### Request Example
+
 ```typescript
 POST `/sign-out`
 ```
@@ -7962,17 +8590,20 @@ POST `/sign-out`
 | ------- | ------- | ---------------------------------------------------------------------- |
 | success | boolean | indicates whether the operation was successful                         |
 | message | string  | provides a message related to the success or failure of the operation. |
-		
-	
+  
 ### Response Example
+
 - Successful Response
+
     ```json
     {
       "success": true,
       "message": "Successfully signed out"
     }
     ```
+
 - Unsuccessful Response
+
     ```json
     {
       "success": false,
@@ -7981,14 +8612,19 @@ POST `/sign-out`
     ```
 
 # getSession
+
 - description: This API provides the functionality to get the session information.
+
 ## Request
+
 ### Request URL
+
 ```typescript
 GET `/session`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/session`
 ```
@@ -8021,22 +8657,22 @@ GET `/session`
 
 #### User
 
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | number | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name      |
-| email        | string | the user's email address |
-| phone        | string | the user's phone number   |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-| createdAt | number  | create timestamp of the user |
-| updatedAt | number  | update timestamp of the user |
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.8.0+5",
@@ -8050,13 +8686,10 @@ GET `/session`
             "fullName": null,
             "email": null,
             "phone": null,
-            "credentialId": "R6aDz6fregySJ0F8acGIaplNDc8",
-            "publicKey": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEPUsCYcM_XtlNp2zgbAs3kupP98Q7eagZw4qLGqogl3CovKNCqotnZl2FR9iXkzT0YDg4pukBwdPWIZdmvuY57A==",
-            "algorithm": "ES256",
-            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "agreementList": ["agreement1", "agreement2"],
             "createdAt": 1723538422,
-            "updatedAt": 1723538422,
-            "deletedAt": null
+            "updatedAt": 1723538422
         },
         "company": {
             "id": 10000002,
@@ -8073,7 +8706,9 @@ GET `/session`
     }
 }
 ```
+
 - 失敗的回傳
+
 ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -8085,18 +8720,25 @@ GET `/session`
 ```
 
 # selectCompany
+
 - description: This API provides the functionality to select a company.
+
 ## Request
+
 ### Request URL
+
 ```typescript
 PUT `/company/:companyId/select`
 ```
+
 ### Query
+
 | name      | type   | description             | required | default |
 | --------- | ------ | ----------------------- | -------- | ------- |
 | companyId | string | specific company number | yes      | -       |
 
 ### Request Example
+
 ```typescript
 PUT `/company/1/select`
 ```
@@ -8128,7 +8770,9 @@ PUT `/company/1/select`
 | updatedAt | number  | update timestamp of the company |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
     ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -8148,7 +8792,9 @@ PUT `/company/1/select`
     }
     }
     ```
+
 - 失敗的回傳
+
     ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -8160,18 +8806,25 @@ PUT `/company/1/select`
     ```
 
 # getAnUser
+
 - description: This API provides the functionality to get an user.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/user/:userId`
 ```
+
 ### Query
+
 | name   | type   | description          | required | default |
 | ------ | ------ | -------------------- | -------- | ------- |
 | userId | string | specific user number | yes      | -       |
 
 ### Request Example
+
 ```typescript
 GET `/user/1`
 ```
@@ -8189,22 +8842,23 @@ GET `/user/1`
 | payload | User or null | response data or null |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | number | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| createdAt      | number | timestamp of creating                  |
-| updatedAt      | number | timestamp of updateing                  |
-| deletedAt      | number | timestamp of deleting                  |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
     ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -8218,16 +8872,16 @@ GET `/user/1`
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
-          "credentialId": "1",
-          "publicKey": "public-key",
-          "algorithm": "ES256",
+          "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "agreementList": ["agreement1", "agreement2"],
           "createdAt": 1723538422,
-          "updatedAt": 1723538422,
-          "deletedAt": null
+          "updatedAt": 1723538422
         },
     }
     ```
+
 - 失敗的回傳
+
   ```json
   {
     "powerby": "iSunFA v0.1.2+50",
@@ -8239,18 +8893,25 @@ GET `/user/1`
   ```
 
 # deleteAnUser
+
 - description: This API provides the functionality to delete an user.
+
 ## Request
+
 ### Request url
+
 ```typescript
 DELETE `/user/:userId`
 ```
+
 ### Query
+
 | name   | type   | description          | required | default |
 | ------ | ------ | -------------------- | -------- | ------- |
 | userId | string | specific user number | yes      | -       |
 
 ### Request Example
+
 ```typescript
 DELETE `/user/1`
 ```
@@ -8267,21 +8928,24 @@ DELETE `/user/1`
 | message | string  | description of response data |
 | payload | user    |                              | {} | response data or {} |
 
-### user
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
+### User
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
     ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -8295,13 +8959,16 @@ DELETE `/user/1`
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
-          "credentialId": "1",
-          "publicKey": "public-key",
-          "algorithm": "ES256"
+          "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "agreementList": ["agreement1", "agreement2"],
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422
         },
     }
     ```
+
 - 失敗的回傳
+
   ```json
   {
     "powerby": "iSunFA v0.1.2+50",
@@ -8313,18 +8980,25 @@ DELETE `/user/1`
   ```
 
 # updateAnUser
+
 - description: This API provides the functionality to update an user.
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT `/user/:userId`
 ```
+
 ### Query
+
 | name   | type   | description          | required | default |
 | ------ | ------ | -------------------- | -------- | ------- |
 | userId | string | specific user number | yes      | -       |
 
 ### Body
+
 | name     | type   | description           |
 | -------- | ------ | --------------------- |
 | name     | string | name of the user      |
@@ -8334,6 +9008,7 @@ PUT `/user/:userId`
 | imageId  | string | imageId of the user   |
 
 ### Request Example
+
 ```typescript
 PUT `/user/1`
 
@@ -8359,22 +9034,23 @@ const body = {
 | payload | User    | response data |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | number | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| createdAt      | number | timestamp of creating                  |
-| updatedAt      | number | timestamp of updateing                  |
-| deletedAt      | number | timestamp of deleting                  |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -8388,16 +9064,16 @@ const body = {
           "fullName": "John Doe",
           "email": "john@mermer.cc",
           "phone": "12345678",
-          "credentialId": "1",
-          "publicKey": "public-key",
-          "algorithm": "ES256",
+          "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "agreementList": ["agreement1", "agreement2"],
           "createdAt": 1723538422,
-          "updatedAt": 1723538422,
-          "deletedAt": null
+          "updatedAt": 1723538422
         },
     }
 ```
+
 - 失敗的回傳
+
   ```json
   {
     "powerby": "iSunFA v0.1.2+50",
@@ -8409,22 +9085,30 @@ const body = {
   ```
 
 # getUnprocessJournal
-## description:
+
+## description
+
 - This API can return all Journal process that are not yet bond to certain invoice, which means it will return the journal that contain aichResultId, but have null value on "invoiceId" and "voucherId"
 - need to provide "companyId"
 
-- 
+-
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/unprocess_journal`
 ```
+
 ### Query
+
 | name      | type   | description                                          | required | default |
 | --------- | ------ | ---------------------------------------------------- | -------- | ------- |
 | companyId | string | specific company number, will be used on query to db | yes      | -       |
 
 ### Request Example
+
 ```typescript
 GET `/company/1/unprocess_journal`
 ```
@@ -8442,6 +9126,7 @@ GET `/company/1/unprocess_journal`
 | payload | IUnprocessedJournal\[\] | response data or \[\]        |
 
 ### IUnprocessedJournal
+
 | name         | type           | description                                                                                                                     |
 | ------------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------- |
 | id           | number         | the unique identifier for the **journal**                                                                                       |
@@ -8466,9 +9151,10 @@ export interface IUnprocessedJournal {
 }
 ```
 
-
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.4+9",
@@ -8499,7 +9185,9 @@ export interface IUnprocessedJournal {
     ]
 }
 ```
+
 - 失敗的回傳
+
   ```json
   {
     "powerby": "iSunFA v0.1.2+50",
@@ -8511,20 +9199,25 @@ export interface IUnprocessedJournal {
   ```
 
 # listProject
+
 - description: This API provides the functionality to list all projects.
 
 ## Request
+
 ### Request URL
+
 ```typescript
 GET `/company/:companyId/project`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/project`
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type            | description                              |
@@ -8536,6 +9229,7 @@ GET `/company/1/project`
 | payload | Project[] \| null | project array or null                     |
 
 ### Project
+
 | name           | type     | description                           |
 | -------------- | -------- | ------------------------------------- |
 | id             | number   | unique identifier for the project     |
@@ -8553,6 +9247,7 @@ GET `/company/1/project`
 | updatedAt      | number   | timestamp for the project last update |
 
 ### Member
+
 | name    | type   | description               |
 | ------- | ------ | ------------------------- |
 | name    | string | name of the member        |
@@ -8625,11 +9320,12 @@ GET `/company/1/project`
 }
 ```
 
-
 # getAProject
+
 - Description: Retrieve a project with the specified details including the project name, stage, and team members...
 
 ## Request
+
 ### Request URL
 
 ```
@@ -8637,11 +9333,11 @@ GET /company/:companyId/project/:projectId
 ```
 
 ### Query
+
 | name      | type   | description                       | required |
 | --------- | ------ | --------------------------------- | -------- |
 | companyId | string | Unique identifier for the company | true     |
 | projectId | string | Unique identifier for the project | true     |
-
 
 ### Request Example
 
@@ -8650,6 +9346,7 @@ GET /company/1/project/3
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type          | description                              |
@@ -8661,6 +9358,7 @@ GET /company/1/project/3
 | payload | Project \| null | project object or null                     |
 
 ### Project
+
 | name           | type     | description                           |
 | -------------- | -------- | ------------------------------------- |
 | id             | number   | unique identifier for the project     |
@@ -8678,6 +9376,7 @@ GET /company/1/project/3
 | updatedAt      | number   | timestamp for the project last update |
 
 ### Member
+
 | name    | type   | description               |
 | ------- | ------ | ------------------------- |
 | name    | string | name of the member        |
@@ -8733,19 +9432,22 @@ GET /company/1/project/3
 - Description: Update a project with the specified details including the project name, stage, and team members.
 
 ## Request
+
 ### Request URL
 
 ```
 PUT /company/:companyId/project/:projectId
 ```
+
 ### Query
+
 | name      | type   | description                       | required |
 | --------- | ------ | --------------------------------- | -------- |
 | companyId | string | Unique identifier for the company | true     |
 | projectId | string | Unique identifier for the project | true     |
 
-
 ### Body
+
 | name    | type     | description                          |
 | ------- | -------- | ------------------------------------ |
 | name    | string   | name of the project                  |
@@ -8767,6 +9469,7 @@ const body = {
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type          | description                              |
@@ -8778,6 +9481,7 @@ const body = {
 | payload | Project \| null | project object or null                     |
 
 ### Project
+
 | name           | type     | description                           |
 | -------------- | -------- | ------------------------------------- |
 | id             | number   | unique identifier for the project     |
@@ -8795,6 +9499,7 @@ const body = {
 | updatedAt      | number   | timestamp for the project last update |
 
 ### Member
+
 | name    | type   | description               |
 | ------- | ------ | ------------------------- |
 | name    | string | name of the member        |
@@ -8849,12 +9554,15 @@ const body = {
 - Description: delete a project
 
 ## Request
+
 ### Request URL
 
 ```
 DELETE /company/:companyId/project/:projectId
 ```
+
 ### Query
+
 | name      | type   | description                       | required |
 | --------- | ------ | --------------------------------- | -------- |
 | projectId | string | Unique identifier for the project | yes      |
@@ -8866,6 +9574,7 @@ DELETE /company/1/project/3
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type          | description                              |
@@ -8877,6 +9586,7 @@ DELETE /company/1/project/3
 | payload | Project \| {} | project object or {}                     |
 
 ### Project
+
 | name           | type     | description                           |
 | -------------- | -------- | ------------------------------------- |
 | id             | string   | unique identifier for the project     |
@@ -8893,11 +9603,11 @@ DELETE /company/1/project/3
 | updatedAt      | number   | timestamp for the project last update |
 
 ### Member
+
 | name    | type   | description               |
 | ------- | ------ | ------------------------- |
 | name    | string | name of the member        |
 | imageId | string | id for the member's image |
-
 
 ### Response Example
 
@@ -8944,26 +9654,32 @@ DELETE /company/1/project/3
 ```
 
 # getMilestone
+
 - description: This API provides the functionality to get the milestone information.
 
 ## Request
+
 ### Request URL
+
 ```typescript
 GET `/company/:companyId/project/:projectId/milestone`
 ```
 
 ### Query
+
 | name      | type   | description                       | required |
 | --------- | ------ | --------------------------------- | -------- |
 | companyId | string | Unique identifier for the company | yes      |
 | projectId | string | Unique identifier for the project | yes      |
 
 ### Request Example
+
 ```typescript
 GET `/company/1/project/1/milestone`
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type              | description                              |
@@ -9032,27 +9748,33 @@ GET `/company/1/project/1/milestone`
 ```
 
 # updateMilestone
+
 - description: This API provides the functionality to update the milestone information.
 
 ## Request
+
 ### Request URL
+
 ```typescript
 PUT `/company/:companyId/project/:projectId/milestone`
 ```
 
 ### Query
+
 | name      | type   | description                       | required |
 | --------- | ------ | --------------------------------- | -------- |
 | companyId | string | Unique identifier for the company | yes      |
 | projectId | string | Unique identifier for the project | yes      |
 
 ### Body
+
 | name      | type   | description                 |
 | --------- | ------ | --------------------------- |
 | startDate | string | start date of the milestone(timestamp) |
 | stage     | string | stage of the milestone   |
 
 ### Request Example
+
 ```typescript
 PUT `/company/1/project/1/milestone`
 
@@ -9063,6 +9785,7 @@ const body = {
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type            | description                              |
@@ -9120,15 +9843,19 @@ const body = {
 ```
 
 # getProgress
+
 - description: This API provides the functionality to get the progress information.
 
 ## Request
+
 ### Request URL
+
 ```typescript
 GET `/company/:companyId/project/:projectId/progress`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/project/1/progress`
 ```
@@ -9171,22 +9898,26 @@ GET `/company/1/project/1/progress`
 }
 ```
 
-
 # getSale
+
 - description: This API provides the functionality to get the sale information.
 
 ## Request
+
 ### Request URL
+
 ```typescript
 GET `/company/:companyId/project/:projectId/sale`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/project/1/sale`
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type         | description                              |
@@ -9243,23 +9974,26 @@ GET `/company/1/project/1/sale`
 }
 ```
 
-
 # getValue
+
 - description: This API provides the functionality to get the value information.
 
 ## Request
 
 ### Request URL
+
 ```typescript
 GET `/company/:companyId/project/:projectId/value`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/project/1/value`
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type        | description                              |
@@ -9323,20 +10057,25 @@ GET `/company/1/project/1/value`
 ```
 
 # getWorkRate
+
 - description: This API provides the functionality to get the work rate information.
 
 ## Request
+
 ### Request URL
+
 ```typescript
 GET `/company/:companyId/project/:projectId/workrate`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/project/1/workrate`
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type           | description                              |
@@ -9406,16 +10145,21 @@ GET `/company/1/project/1/workrate`
 ```
 
 # listJournal
+
 ## Description
+
 Retrieve all journal data.
 
 ## Request
+
 ### URL
+
 ```
 GET /company/:companyId/journal
 ```
 
 ## Query
+
 | name        | type    | description                          | required |
 | ----------- | ------- | ------------------------------------ | -------- |
 | page        | number  | The page number                      | no       |
@@ -9428,12 +10172,15 @@ GET /company/:companyId/journal
 | searchQuery | string  | The search query                     | no       |
 
 ### Request Example
+
 ```
 GET /company/1/journal?page=1&pageSize=10&eventType=expense&sortBy=createdAt&sortOrder=desc&startDate=1630000000&endDate=1630000000&searchQuery=journal
 ```
 
 ## Response
+
 ### Response Parameters
+
 | name    | type                                                | description                             |
 | ------- | --------------------------------------------------- | --------------------------------------- |
 | powerby | string                                              | iSunFA v0.1.2+50                        |
@@ -9443,13 +10190,16 @@ GET /company/1/journal?page=1&pageSize=10&eventType=expense&sortBy=createdAt&sor
 | payload | {[key: string]: IPaginatedData<IJournalListItem[]>} | both uploaded and upcoming journal data |
 
 ### JOURNAL_EVENT
+
 ```
 JOURNAL_EVENT {
   UPLOADED = 'JOURNAL.UPLOADED',
   UPCOMING = 'JOURNAL.UPCOMING',
 }
 ```
+
 ### IPaginatedData
+
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
 | data            | IJournalListItem[] | The journal data                      |
@@ -9462,6 +10212,7 @@ JOURNAL_EVENT {
 | sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
 ### IJournalListItem
+
 | name           | type       | description                          |
 | -------------- | ---------- | ------------------------------------ |
 | id             | number     | The unique identifier of the journal |
@@ -9576,16 +10327,21 @@ JOURNAL_EVENT {
 ```
 
 # createAJournal
+
 ## Description
+
 Create a journal.
 
 ## Request
+
 ### URL
+
 ```
 POST /company/:companyId/journal
 ```
 
 ### Body
+
 | name         | type               | description                                                              |
 | ------------ | ------------------ | ------------------------------------------------------------------------ |
 | voucherIndex | string             | Index of the voucher within a collection or series.                      |
@@ -9594,6 +10350,7 @@ POST /company/:companyId/journal
 | lineItems    | LineItem[]         | Array of line items detailed in the voucher. (ref. response data type)   |
 
 ## Request Example
+
 ```
 POST /company/:companyId/journal
 ```
@@ -9650,7 +10407,9 @@ POST /company/:companyId/journal
 ```
 
 ## Response
+
 ### Response Parameters
+
 | name    | type        | description                           |
 | ------- | ----------- | ------------------------------------- |
 | powerby | string      | iSunFA v0.1.2+50                      |
@@ -9660,6 +10419,7 @@ POST /company/:companyId/journal
 | payload | JournalData | journal data                          |
 
 ### JournalData
+
 | name          | type               | description                                         |
 | ------------- | ------------------ | --------------------------------------------------- |
 | id            | string             | Unique identifier for the journal.                  |
@@ -9671,6 +10431,7 @@ POST /company/:companyId/journal
 | lineItems     | LineItem[]         | Array of line items detailed in the voucher.        |
 
 ### IVoucherMetaData
+
 | name        | type        | description                                      |
 | ----------- | ----------- | ------------------------------------------------ |
 | date        | number      | The date of the voucher.                         |
@@ -9685,14 +10446,14 @@ POST /company/:companyId/journal
 | contract    | string      | The name or description of the related contract. |
 | payment     | Payment     | The payment details of the voucher.              |
 
-
 ### VoucherType
+
 | name        | type   | description                      |
 | ----------- | ------ | -------------------------------- |
 | VoucherType | string | 'receive', 'expense', 'transfer' |
 
-
 ### Payment
+
 | name               | type                    | description                                                                                    |
 | ------------------ | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | isRevenue          | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -9709,11 +10470,13 @@ POST /company/:companyId/journal
 | progress           | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### PaymentPeriodType
+
 | name              | type   | description             |
 | ----------------- | ------ | ----------------------- |
 | PaymentPeriodType | string | 'atOnce', 'installment' |
 
 ### LineItem
+
 | name          | type    | description                                                |
 | ------------- | ------- | ---------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry.                   |
@@ -9798,24 +10561,29 @@ POST /company/:companyId/journal
   "payload": {}
 }
 ```
+
 # createInvoice
-- description: 
-    - Upload Invoice Data in `ISFMK00052`，body need to match `IInvoice` when POSTing.
-    - If ocrId is provided, meaning that the invoice data is coming from AICH, and ocr data already exist in database, by providing ocrId, the ocr data will be connected to Journal.
-    - logic flow:
-        - 1. Format Body to IInvoice
-        - 2. Format ocrId, it can be rather null or **number** (need to provided in body)
-        - 3. upload IInvoice to AICH
-        - 4. If journalId is null, create a new journal than create a new invoice, connect journalId to invoice, otherwise update the invoice that has certain journalId
-        - 5. Return the resultId and status of the invoice (IAccountResultStatus)
+
+- description:
+  - Upload Invoice Data in `ISFMK00052`，body need to match `IInvoice` when POSTing.
+  - If ocrId is provided, meaning that the invoice data is coming from AICH, and ocr data already exist in database, by providing ocrId, the ocr data will be connected to Journal.
+  - logic flow:
+    - 1. Format Body to IInvoice
+    - 2. Format ocrId, it can be rather null or **number** (need to provided in body)
+    - 3. upload IInvoice to AICH
+    - 4. If journalId is null, create a new journal than create a new invoice, connect journalId to invoice, otherwise update the invoice that has certain journalId
+    - 5. Return the resultId and status of the invoice (IAccountResultStatus)
 
 ## Request
+
 ### Request url
+
 ```
 POST /company/:companyId/invoice
 ```
 
 ### Body
+
 - Body should include `invoice: IInvoice` interface
 - `ocrId` is optional, if provided, it need to be a string of number
 
@@ -9825,6 +10593,7 @@ POST /company/:companyId/invoice
 | invoice           | IInvoice       | The invoice data that need to be upload to AICH, and create a new journal in database.                                                                                                                                                 |
 
 ex:
+
 ```
 {
     "invoice": IInvoice
@@ -9832,6 +10601,7 @@ ex:
 ```
 
 or
+
 ```
 {
     "ocrId": 123456
@@ -9839,8 +10609,8 @@ or
 }
 ```
 
-
 #### IInvoice
+
 | name             | type           | description                                              |
 | ---------------- | -------------- | -------------------------------------------------------- |
 | journalId        | null           | this value is not required, just use null                |
@@ -9856,6 +10626,7 @@ or
 | payment          | Payment        | A object containing payment details.                     |
 
 #### Payment
+
 | name              | type                     | description                                                                                    |
 | ----------------- | ------------------------ | ---------------------------------------------------------------------------------------------- |
 | isRevenue         | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -9888,6 +10659,7 @@ export interface IInvoice {
 ```
 
 ### Body example
+
 ```json
 {
     "ocrId": 2,
@@ -9922,6 +10694,7 @@ export interface IInvoice {
 ```
 
 or
+
 ```json
 {
     "invoice": {
@@ -9954,8 +10727,8 @@ or
 }
 ```
 
-
 ### Response
+
 ### Response Parameters
 
 | name    | type                 | description                           |
@@ -9967,23 +10740,27 @@ or
 | payload | payload(check below) | -                                     |
 
 ### payload
+
 | name         | type                 | description                                                                                          |
 | ------------ | -------------------- | ---------------------------------------------------------------------------------------------------- |
 | journalId    | number               | the unique index for the journal in the database,  it's the journal that has been updated or created |
 | resultStatus | IAccountResultStatus | the result status of AICH of the invoice                                                             |
 
 ### IAccountResultStatus
+
 | name     | type           | description                       |
 | -------- | -------------- | --------------------------------- |
 | resultId | string         | the id of the result              |
 | status   | ProgressStatus | the progress status of the result |
 
 ### ProgressStatus
+
 | name                 | type   | description                                  |
 | -------------------- | ------ | -------------------------------------------- |
 | ProgressStatus(enum) | string | 'inProgress','alreadyUpload', 'invalidInput' |
 
 - 成功的回傳：
+
 ```json
 {
     "powerby": "iSunFA v0.1.4+78",
@@ -10014,26 +10791,33 @@ Due to the fact that aichResultId has `@unique` constrain, if same aichResultId 
 ```
 
 # getAnInvoice
+
 ## Description
+
 Get an invoice data.
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/invoice/:invoiceId
 ```
 
 ### Param
+
 | name      | type   | description | require | default |
 | --------- | ------ | ----------- | ------- | ------- |
 | invoiceId | string | invoice id  | true    | -       |
 
 ### Request Example
+
 ```
 GET /company/1/invoice/1
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type    | description                           |
@@ -10045,6 +10829,7 @@ GET /company/1/invoice/1
 | payload | Invoice | invoice data                          |
 
 ### Invoice
+
 | name             | type      | description                                              |
 | ---------------- | --------- | -------------------------------------------------------- |
 | journalId        | number    | the unique id of the journal                             |
@@ -10059,8 +10844,8 @@ GET /company/1/invoice/1
 | contractId       | number    | the id of related contract                               |
 | payment          | Payment   | the payment information                                  |
 
-
 ### Payment
+
 | name              | type                    | description                                                                                    |
 | ----------------- | ----------------------- | ---------------------------------------------------------------------------------------------- |
 | isRevenue         | boolean                 | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -10076,10 +10861,10 @@ GET /company/1/invoice/1
 | status            | PaymentStatusType(enum) | The status of the payment.  'paid' or 'unpaid' or 'partial'                                    |
 | progress          | number                  | The actual work completion percentage for a contract, not referring to payment progress.       |
 
-
 ### Response Example
 
 - 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.5+28",
@@ -10126,7 +10911,6 @@ GET /company/1/invoice/1
 ```
 
 # updateAnInvoice
-
 
 - description:
   - Update an invoice in `ISFMK00052`，body need to match IInvoice when POSTing and name it
@@ -10273,6 +11057,7 @@ ex:
 ```
 
 - 失敗的回傳：
+
 ```json
 {
     "powerby": "iSunFA v0.1.4+10",
@@ -10283,29 +11068,34 @@ ex:
 }
 ```
 
-
 # getAnInvoiceImage
 
 ## Description
+
 Get an invoice upload image.
 
 ## Request
+
 ### Request url
+
 ```
 GET /company/:companyId/invoice/:invoiceId/image
 ```
 
 ### Param
+
 | name      | type   | description | require | default |
 | --------- | ------ | ----------- | ------- | ------- |
 | invoiceId | string | invoice id  | true    | -       |
 
 ### Request Example
+
 ```
 GET /company/1/invoice/1/image
 ```
 
 ## Response
+
 ### Response Parameters
 
 | name    | type    | description                           |
@@ -10315,7 +11105,6 @@ GET /company/1/invoice/1/image
 | code    | string  | response code                         |
 | message | string  | description the status of the request |
 | payload | Buffer  | the buffer of the image               |
-
 
 ### Response Example
 
@@ -10344,13 +11133,19 @@ GET /company/1/invoice/1/image
 ```
 
 # getProfitComparison
+
 - description: This API provides the functionality to query income, expenses of each project within the designed period.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/profit_comparison`
 ```
+
 ### Query
+
 | name         | type   | description                                   | required | default |
 | ------------ | ------ | --------------------------------------------- | -------- | ------- |
 | startDate    | string | the start date of the period, timestamp       | yes      | -       |
@@ -10358,9 +11153,10 @@ GET `/company/:companyId/profit_comparison`
 | currentPage  | string | which page of projects you want to get        | no       | 1       |
 | itemsPerPage | string | how many projects you want to get in one page | no       | 10      |
 
-
 ### Request Example
+
 - example
+
 ```typescript
 GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
 ```
@@ -10377,7 +11173,8 @@ GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
 | message | string                                            | description of response data |
 | payload | ProjectROIComparisonChartDataWithPagination \| {} | response data                |
 
-###  ProjectROIComparisonChartDataWithPaginationAndDate
+### ProjectROIComparisonChartDataWithPaginationAndDate
+
 | name        | type       | description                                   |
 | ----------- | ---------- | --------------------------------------------- |
 | startDate   | number     | timestamp, the start date of the period       |
@@ -10389,7 +11186,9 @@ GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
 | empty       | boolean    | check if categories is empty                  |
 
 ### Response Example
+
 - 成功的回傳
+
     ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -10416,6 +11215,7 @@ GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
       },
     }
     ```
+
 - 失敗的回傳
 
     ```json
@@ -10429,20 +11229,27 @@ GET `/company/1/profit_comparison?startDate=1717171200&endDate=1718294399`
     ```
 
 # getProjectProgress
+
 - description: This API provides the functionality to query numbers of how many projects within each progress status.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/project_progress`
 ```
+
 ### Query
+
 | name | type   | description                | required | default |
 | ---- | ------ | -------------------------- | -------- | ------- |
 | date | string | the date you want to query | yes      | -       |
 
-
 ### Request Example
+
 - example
+
 ```typescript
 GET `/company/1/project_progress?date=2024-03-01`
 ```
@@ -10459,7 +11266,8 @@ GET `/company/1/project_progress?date=2024-03-01`
 | message | string                         | description of response data |
 | payload | ProjectProgressChartData \| {} | response data                |
 
-###  ProjectProgressChartData
+### ProjectProgressChartData
+
 | name       | type     | description                                                                     |
 | ---------- | -------- | ------------------------------------------------------------------------------- |
 | date       | number   | timestamp, the date you  query                                                  |
@@ -10468,7 +11276,9 @@ GET `/company/1/project_progress?date=2024-03-01`
 | empty      | boolean  | check if series number is empty                                                 |
 
 ### Response Example
+
 - 成功的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -10488,6 +11298,7 @@ GET `/company/1/project_progress?date=2024-03-01`
         }
     }
     ```
+
 - 失敗的回傳
 
     ```json
@@ -10501,20 +11312,27 @@ GET `/company/1/project_progress?date=2024-03-01`
     ```
 
 # getPeriodProfitValue
+
 - description: This API provides the functionality to query total income, expenses and profit within the designed period.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/profit_value`
 ```
+
 ### Query
+
 | name   | type   | description          | required | default |
 | ------ | ------ | -------------------- | -------- | ------- |
 | period | string | the period displayed | no       | week    |
 
-
 ### Request Example
+
 - example
+
 ```typescript
 GET `/company/1/profit_value?period=week`
 ```
@@ -10532,6 +11350,7 @@ GET `/company/1/profit_value?period=week`
 | payload | ProfitValue[] \| null | array of response data       |
 
 ### ProfitValue
+
 | name     | type   | description                  |
 | -------- | ------ | ---------------------------- |
 | income   | number | the income within the date   |
@@ -10540,7 +11359,9 @@ GET `/company/1/profit_value?period=week`
 | profit   | number | the profit within the date   |
 
 ### Response Example
+
 - 成功的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -10593,6 +11414,7 @@ GET `/company/1/profit_value?period=week`
         ]
     }
     ```
+
 - 失敗的回傳
 
     ```json
@@ -10606,15 +11428,21 @@ GET `/company/1/profit_value?period=week`
     ```
 
 # getProfitInsight
+
 - description: This API provides the functionality to query overview of total profit growth rate, ROI of top project, numbers of projects which are going to be online.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/profit_insight`
 ```
 
 ### Request Example
+
 - example
+
 ```typescript
 GET `/company/1/profit_insight`
 ```
@@ -10631,7 +11459,8 @@ GET `/company/1/profit_insight`
 | message | string              | description of response data |
 | payload | ProfitInsight \| {} | response data                |
 
-###  ProfitInsight
+### ProfitInsight
+
 | name                  | type    | description                                                              |
 | --------------------- | ------- | ------------------------------------------------------------------------ |
 | profitChange          | number  | total profit growth rate of all projects compared to previous day        |
@@ -10642,7 +11471,9 @@ GET `/company/1/profit_insight`
 | emptyPreLaunchProject | boolean | check if pre launch project is empty                                     |
 
 ### Response Example
+
 - 成功的回傳
+
     ```json
     {
       "powerby": "iSunFA v0.1.2+50",
@@ -10659,6 +11490,7 @@ GET `/company/1/profit_insight`
       },
     }
     ```
+
 - 失敗的回傳
 
     ```json
@@ -10670,7 +11502,6 @@ GET `/company/1/profit_insight`
         "payload": {}
     }
     ```
-
 
 # listReport
 
@@ -10754,6 +11585,7 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
 | updatedAt              | number                                             | the update date of the report                    |
 
 ### IAccountReadyForFrontend
+
 | name                   | type    | description                                      |
 | ---------------------- | ------- | ------------------------------------------------ |
 | code                   | string  | The unique identifier for the account.           |
@@ -10880,19 +11712,25 @@ GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=cr
   ```
 
 # getLaborCostChart
+
 - description: This API provides the functionality to get data about labor cost chart.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/labor_cost_chart`
 ```
 
 ### Query
+
 | name | type   | description                | required | default |
 | ---- | ------ | -------------------------- | -------- | ------- |
 | date | string | the date you want to query | yes      | -       |
 
 ### Request Example
+
 ```typescript
 GET `/company/1/labor_cost_chart?date=2024-06-19`
 ```
@@ -10910,6 +11748,7 @@ GET `/company/1/labor_cost_chart?date=2024-06-19`
 | payload | LaborCostChartData \| {} | object of labor cost chart data or {} |
 
 ### LaborCostChartData
+
 | Name       | Type     | Description                                                                       |
 | ---------- | -------- | --------------------------------------------------------------------------------- |
 | date       | number   | The date you request, typically represented as a timestamp.                       |
@@ -10917,9 +11756,10 @@ GET `/company/1/labor_cost_chart?date=2024-06-19`
 | series     | number[] | An array of numerical values, each representing the labor costs for each project. |
 | empty      | boolean  | check if any cost happened                                                        |
 
-
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
    ```json
    {
     "powerby": "iSunFA v0.1.5+7",
@@ -10940,7 +11780,8 @@ GET `/company/1/labor_cost_chart?date=2024-06-19`
     }
    }
    ```
-  - 失敗的回傳
+
+- 失敗的回傳
 
     ```json
     {
@@ -10953,18 +11794,25 @@ GET `/company/1/labor_cost_chart?date=2024-06-19`
     ```
 
 # getIncomeExpenseTrendChart
+
 - description: This API provides the functionality to query value of total income, expenses and profit within 12 months or years.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/income_expense_trend`
 ```
+
 ### Query
+
 | name   | type   | description                         | required | default |
 | ------ | ------ | ----------------------------------- | -------- | ------- |
 | period | string | the period displayed, month or year | no       | month   |
 
 ### Request Example
+
 ```typescript
 GET `/company/1/income_expense_trend?period=month`
 ```
@@ -10982,6 +11830,7 @@ GET `/company/1/income_expense_trend?period=month`
 | payload | IncomeExpenseTrendChartData \| {} | object of income expense trend chart data or {} |
 
 ### IncomeExpenseTrendChartData
+
 | name        | type                                               | description                                                                                                                                                                |
 | ----------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | categories  | string[]                                           | An array of months or years used in the chart.                                                                                                                             |
@@ -10990,7 +11839,9 @@ GET `/company/1/income_expense_trend?period=month`
 | empty       | boolean                                            | check if series or categories is empty                                                                                                                                     |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
  {
   "powerby": "iSunFA v0.1.4+37",
@@ -11193,7 +12044,8 @@ GET `/company/1/income_expense_trend?period=month`
     "empty": false
  }
 ```
-  - 失敗的回傳
+
+- 失敗的回傳
 
     ```json
     {
@@ -11340,6 +12192,7 @@ const body = {
 | payload | Admin or null | admin info or null            |
 
 #### Admin
+
 | name      | type     | description                                                      |
 | --------- | -------- | ---------------------------------------------------------------- |
 | id        | number   | The unique identifier for the admin.                             |
@@ -11354,21 +12207,21 @@ const body = {
 | updatedAt | number   | The timestamp when the admin record was last updated.            |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | number | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| createdAt      | number | timestamp of creating                  |
-| updatedAt      | number | timestamp of updateing                  |
-| deletedAt      | number | timestamp of deleting                  |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 #### Company
+
 | name      | type    | description                     |
 | --------- | ------- | ------------------------------- |
 | id        | number  | id of company                   |
@@ -11382,6 +12235,7 @@ const body = {
 | updatedAt | number  | update timestamp of the company |
 
 #### Role
+
 | name        | type     | description            |
 | ----------- | -------- | ---------------------- |
 | id          | number   | role's id              |
@@ -11413,12 +12267,10 @@ const body = {
                 "fullName": null,
                 "email": "test_PUT_INVITATION@test",
                 "phone": null,
-                "credentialId": "test_PUT_INVITATION",
-                "publicKey": "",
-                "algorithm": "",
-                "imageId": null,
-                "createdAt": 1717565772,
-                "updatedAt": 1717565772
+                "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+                "agreementList": ["agreement1", "agreement2"],
+                "createdAt": 1723538422,
+                "updatedAt": 1723538422
             },
             "company": {
                 "id": 24,
@@ -11453,14 +12305,19 @@ const body = {
 ```
 
 # listAdmin
+
 - description: This API provides the functionality to get all admins of a company.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/admin`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/admin`
 ```
@@ -11493,19 +12350,18 @@ GET `/company/1/admin`
 | updateAt  | number  | update timestamp of the admin |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-| createAt     | number  | create timestamp of the user |
-| updateAt     | number  | update timestamp of the user |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 #### Company
 
@@ -11530,7 +12386,9 @@ GET `/company/1/admin`
 | permissions | string[] | permission of the role |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.4+46",
@@ -11556,12 +12414,10 @@ GET `/company/1/admin`
                 "fullName": null,
                 "email": "test_PUT_INVITATION@test",
                 "phone": null,
-                "credentialId": "test_PUT_INVITATION",
-                "publicKey": "",
-                "algorithm": "",
-                "imageId": null,
-                "createdAt": 1717565772,
-                "updatedAt": 1717565772
+                "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+                "agreementList": ["agreement1", "agreement2"],
+                "createdAt": 1723538422,
+                "updatedAt": 1723538422
             },
             "company": {
                 "id": 24,
@@ -11625,7 +12481,8 @@ GET `/company/1/admin`
 }
 
 ```
-  - 失敗的回傳
+
+- 失敗的回傳
 
 ```json
   {
@@ -11638,18 +12495,25 @@ GET `/company/1/admin`
 ```
 
 # getAdminById
+
 - description: This API provides the functionality to get an admin by id.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/admin/:adminId`
 ```
 
 ### Request Example
+
 ```typescript
 GET `/company/1/admin/1`
 ```
+
 ## Param
+
 | name    | type   | description | required | default |
 | ------- | ------ | ----------- | -------- | ------- |
 | adminId | string | id of admin | yes      | -       |
@@ -11682,20 +12546,18 @@ GET `/company/1/admin/1`
 | updateAt  | number  | update timestamp of the admin |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-| createAt     | number  | create timestamp of the user |
-| updateAt     | number  | update timestamp of the user |
 
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 #### Company
 
@@ -11720,7 +12582,9 @@ GET `/company/1/admin/1`
 | permissions | string[] | permission of the role |
 
 ### Response Example
-  - 成功的回傳
+
+- 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.4+46",
@@ -11745,12 +12609,10 @@ GET `/company/1/admin/1`
                 "fullName": null,
                 "email": "test_PUT_INVITATION@test",
                 "phone": null,
-                "credentialId": "test_PUT_INVITATION",
-                "publicKey": "",
-                "algorithm": "",
-                "imageId": null,
-                "createdAt": 1717565772,
-                "updatedAt": 1717565772
+                "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+                "agreementList": ["agreement1", "agreement2"],
+                "createdAt": 1723538422,
+                "updatedAt": 1723538422
             },
             "company": {
                 "id": 24,
@@ -11771,7 +12633,8 @@ GET `/company/1/admin/1`
         },
 }
 ```
-  - 失敗的回傳
+
+- 失敗的回傳
 
 ```json
     {
@@ -11784,6 +12647,7 @@ GET `/company/1/admin/1`
 ```
 
 # updateAdminById
+
 - description: This API provides the functionality to update an admin by id.
 
 ## Request
@@ -11839,19 +12703,18 @@ const body = {
 | updateAt  | number  | update timestamp of the admin |
 
 ### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-| createdAt | number  | create timestamp of the user |
-| updatedAt | number  | update timestamp of the user |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 #### Company
 
@@ -11902,12 +12765,10 @@ const body = {
             "fullName": null,
             "email": "test_PUT_INVITATION@test",
             "phone": null,
-            "credentialId": "test_PUT_INVITATION",
-            "publicKey": "",
-            "algorithm": "",
-            "imageId": null,
-            "createdAt": 1717565772,
-            "updatedAt": 1717565772
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "agreementList": ["agreement1", "agreement2"],
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
         },
         "company": {
             "id": 24,
@@ -11942,6 +12803,7 @@ const body = {
 ```
 
 # transferOwner
+
 - description: This API provides the functionality to transfer the ownership of a company to another admin.
 
 ## Request
@@ -11957,7 +12819,6 @@ PUT `/company/:companyId/transfer_owner`
 | name       | type   | description | require | default |
 | ---------- | ------ | ----------- | ------- | ------- |
 | newOwnerId | string | newOwnerId  | true    | -       |
-
 
 ### Request Example
 
@@ -11996,19 +12857,18 @@ const body = {
 | updateAt  | number  | update timestamp of the admin |
 
 #### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-| createAt  | number  | create timestamp of the user |
-| updateAt  | number  | update timestamp of the user |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 #### Company
 
@@ -12059,12 +12919,10 @@ const body = {
             "fullName": null,
             "email": "test_PUT_INVITATION@test",
             "phone": null,
-            "credentialId": "test_PUT_INVITATION",
-            "publicKey": "",
-            "algorithm": "",
-            "imageId": null,
-            "createdAt": 1717565772,
-            "updatedAt": 1717565772
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "agreementList": ["agreement1", "agreement2"],
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
         },
         "company": {
             "id": 24,
@@ -12098,8 +12956,8 @@ const body = {
 }
 ```
 
-
 # deleteAdminById
+
 - description: This API provides the functionality to delete an admin by id by updating deletedAt timestamp.
 
 ## Request
@@ -12144,19 +13002,18 @@ DELETE `/company/1/admin/1`
 | updateAt  | number  | update timestamp of the admin |
 
 #### User
-| name         | type   | description                         |
-| ------------ | ------ | ----------------------------------- |
-| id           | string | the unique identifier for the user  |
-| name         | string | the user's name                     |
-| fullName     | string | the user's full name (optional)     |
-| email        | string | the user's email address (optional) |
-| phone        | string | the user's phone number (optional)  |
-| credentialId | string | the credential ID                   |
-| publicKey    | string | the public key                      |
-| algorithm    | string | the encryption algorithm used       |
-| imageId      | string | avatar of the user                  |
-| createAt  | number  | create timestamp of the user |
-| updateAt  | number  | update timestamp of the user |
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 #### Company
 
@@ -12207,12 +13064,10 @@ DELETE `/company/1/admin/1`
             "fullName": null,
             "email": "test_PUT_INVITATION@test",
             "phone": null,
-            "credentialId": "test_PUT_INVITATION",
-            "publicKey": "",
-            "algorithm": "",
-            "imageId": null,
-            "createdAt": 1717565772,
-            "updatedAt": 1717565772
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "agreementList": ["agreement1", "agreement2"],
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
         },
         "company": {
             "id": 24,
@@ -12303,19 +13158,25 @@ GET `/challenge`
 ```
 
 # getAllSalaryRecords
+
 - description: This API provides the functionality to get all salary records.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/salary`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 
-
 ### Request Example
+
 ```typescript
 GET `/company/1/salary`
 ```
@@ -12333,6 +13194,7 @@ GET `/company/1/salary`
 | payload | ISalaryRecord[] \| ISalaryRecord \| {} | response data                |
 
 ### ISalaryRecord
+
 | name               | type    | description                                        |
 | ------------------ | ------- | -------------------------------------------------- |
 | id                 | number  | unique number of the salary record                 |
@@ -12350,9 +13212,10 @@ GET `/company/1/salary`
 | createdAt          | number  | creation timestamp of the salary record            |
 | updatedAt          | number  | update timestamp of the salary record              |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
   {
     "powerby": "iSunFA v0.1.8+52",
@@ -12411,7 +13274,9 @@ GET `/company/1/salary`
     ]
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -12423,18 +13288,25 @@ GET `/company/1/salary`
     ```
 
 # createSalaryRecords
+
 - description: This API provides the functionality to post many salary records.
+
 ## Request
+
 ### Request url
+
 ```typescript
 POST `/company/:companyId/salary`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 
 ### Body
+
 | name           | type     | description                                        |
 | -------------- | -------- | -------------------------------------------------- |
 | type           | string   | type of the salary record("Salary" / "Bonus")      |
@@ -12445,11 +13317,13 @@ POST `/company/:companyId/salary`
 | description    | string   | description of salary records                      |
 
 ### Request Example
+
 ```typescript
 POST `/company/1/salary`
 ```
 
 - Body
+
 ```json
 {
     "type": "Salary",
@@ -12474,6 +13348,7 @@ POST `/company/1/salary`
 | payload | ISalaryRecord[] \| ISalaryRecord \| {} | response data                |
 
 ### ISalaryRecord
+
 | name               | type    | description                                        |
 | ------------------ | ------- | -------------------------------------------------- |
 | id                 | number  | unique number of the salary record                 |
@@ -12491,9 +13366,10 @@ POST `/company/1/salary`
 | createdAt          | number  | creation timestamp of the salary record            |
 | updatedAt          | number  | update timestamp of the salary record              |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+52",
@@ -12552,7 +13428,9 @@ POST `/company/1/salary`
     ]
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -12564,19 +13442,25 @@ POST `/company/1/salary`
     ```
 
 # updateSalaryRecords
+
 - description: This API provides the functionality to update unconfirmed salary records.
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT `/company/:companyId/salary`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 
-
 ### Request Example
+
 ```typescript
 PUT `/company/1/salary`
 ```
@@ -12594,6 +13478,7 @@ PUT `/company/1/salary`
 | payload | ISalaryRecord[] \| ISalaryRecord \| {} | response data                |
 
 ### ISalaryRecord
+
 | name               | type    | description                                        |
 | ------------------ | ------- | -------------------------------------------------- |
 | id                 | number  | unique number of the salary record                 |
@@ -12611,9 +13496,10 @@ PUT `/company/1/salary`
 | createdAt          | number  | creation timestamp of the salary record            |
 | updatedAt          | number  | update timestamp of the salary record              |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+52",
@@ -12720,7 +13606,9 @@ PUT `/company/1/salary`
     ]
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -12732,20 +13620,26 @@ PUT `/company/1/salary`
     ```
 
 # getASalaryRecord
+
 - description: This API provides the functionality to get a salary record.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/salary/:salaryId`
 ```
+
 ### Query
+
 | name      | type   | description                      | required | default |
 | --------- | ------ | -------------------------------- | -------- | ------- |
 | companyId | number | specific id of the company       | yes      | -       |
 | salaryId  | number | specific id of the salary record | yes      | -       |
 
-
 ### Request Example
+
 ```typescript
 GET `/company/1/salary/1`
 ```
@@ -12763,6 +13657,7 @@ GET `/company/1/salary/1`
 | payload | ISalaryRecordWithProjects \| {} | response data                |
 
 ### ISalaryRecordWithProjects
+
 | name               | type                           | description                                        |
 | ------------------ | ------------------------------ | -------------------------------------------------- |
 | id                 | number                         | unique number of the salary record                 |
@@ -12782,7 +13677,9 @@ GET `/company/1/salary/1`
 | projects           | { id: number; name: string }[] | involved projects of the salary record             |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.8+52",
@@ -12813,7 +13710,9 @@ GET `/company/1/salary/1`
   }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -12825,19 +13724,26 @@ GET `/company/1/salary/1`
     ```
 
 # updateASalaryRecord
+
 - description: This API provides the functionality to update a salary record.
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT `/company/:companyId/salary/:salaryId`
 ```
+
 ### Query
+
 | name      | type   | description                      | required | default |
 | --------- | ------ | -------------------------------- | -------- | ------- |
 | companyId | number | specific id of the company       | yes      | -       |
 | salaryId  | number | specific id of the salary record | yes      | -       |
 
 ### Body
+
 | name             | type                                          | description                                        |
 | ---------------- | --------------------------------------------- | -------------------------------------------------- |
 | department       | string                                        | department of the employee                         |
@@ -12851,13 +13757,14 @@ PUT `/company/:companyId/salary/:salaryId`
 | endDate          | number                                        | end duration of the salary record                  |
 | workingHours     | number                                        | working hours in the duration of the salary record |
 
-
 ### Request Example
+
 ```typescript
 PUT `/company/1/salary/1`
 ```
 
 - Body
+
 ```json
 {
     "name": "book",
@@ -12898,6 +13805,7 @@ PUT `/company/1/salary/1`
 | payload | ISalaryRecordWithProjectsAndHours \| {} | response data                |
 
 ### ISalaryRecordWithProjectsAndHours
+
 | name               | type                                          | description                                        |
 | ------------------ | --------------------------------------------- | -------------------------------------------------- |
 | id                 | number                                        | unique number of the salary record                 |
@@ -12917,7 +13825,9 @@ PUT `/company/1/salary/1`
 | projects           | { id: number; name: string; hours: number }[] | involved projects of the salary record             |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+52",
@@ -12954,7 +13864,9 @@ PUT `/company/1/salary/1`
     }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -12965,32 +13877,39 @@ PUT `/company/1/salary/1`
     }
     ```
 
-
 # createASalaryVoucher
+
 - description: This API provides the functionality to post a voucher for salary records.
+
 ## Request
+
 ### Request url
+
 ```typescript
 POST `/company/:companyId/salary/voucher`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 
 ### Body
+
 | name                 | type     | description                      |
 | -------------------- | -------- | -------------------------------- |
 | salaryRecordsIdsList | number[] | array of IDs of salary records   |
 | voucherType          | string   | voucher type("Salary" / "Bonus") |
 
-
 ### Request Example
+
 ```typescript
 POST `/company/1/salary/voucher`
 ```
 
 - Body
+
 ```json
 {
     "salaryRecordsIdsList": [10000000,10000001,10000002],
@@ -13011,6 +13930,7 @@ POST `/company/1/salary/voucher`
 | payload | voucherFolder \| {} | response data                |
 
 ### voucherFolder
+
 | name      | type   | description                      |
 | --------- | ------ | -------------------------------- |
 | id        | number | unique number of the folder      |
@@ -13019,9 +13939,10 @@ POST `/company/1/salary/voucher`
 | updatedAt | number | update timestamp of the folder   |
 | companyId | number | unique number of the company     |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+52",
@@ -13037,7 +13958,9 @@ POST `/company/1/salary/voucher`
     }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -13049,19 +13972,25 @@ POST `/company/1/salary/voucher`
     ```
 
 # getAllSalaryVoucherFolders
+
 - description: This API provides the functionality to get all salary voucher folders.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/salary/folder`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 
-
 ### Request Example
+
 ```typescript
 GET `/company/1/salary/folder`
 ```
@@ -13079,15 +14008,17 @@ GET `/company/1/salary/folder`
 | payload | IFolder[] \| IFolder \| {} | response data                |
 
 ### IFolder
+
 | name      | type   | description                      |
 | --------- | ------ | -------------------------------- |
 | id        | number | unique number of the folder      |
 | name      | string | folder name                      |
 | createdAt | number | creation timestamp of the folder |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.8+52",
@@ -13108,7 +14039,9 @@ GET `/company/1/salary/folder`
   ]
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -13120,20 +14053,26 @@ GET `/company/1/salary/folder`
     ```
 
 # getASalaryVoucherFolder
+
 - description: This API provides the functionality to get a salary voucher folder with voucher and salary records.
+
 ## Request
+
 ### Request url
+
 ```typescript
 GET `/company/:companyId/salary/folder/:folderId`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 | folderId  | number | specific id of the folder  | yes      | -       |
 
-
 ### Request Example
+
 ```typescript
 GET `/company/10000000/salary/folder/10000000`
 ```
@@ -13151,6 +14090,7 @@ GET `/company/10000000/salary/folder/10000000`
 | payload | IFolderContent \| {} | response data                |
 
 ### IFolderContent
+
 | name             | type             | description                             |
 | ---------------- | ---------------- | --------------------------------------- |
 | id               | number           | unique number of the folder             |
@@ -13160,6 +14100,7 @@ GET `/company/10000000/salary/folder/10000000`
 | salaryRecordList | ISalaryRecord[]  | array of salary records for the voucher |
 
 ### IJournalListItem
+
 | name        | type                                                              | description                                                                                                                       |
 | ----------- | ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | id          | number                                                            | unique id of the voucher                                                                                                          |
@@ -13172,6 +14113,7 @@ GET `/company/10000000/salary/folder/10000000`
 | voucherNo   | string                                                            | number of the voucher                                                                                                             |
 
 ### ISalaryRecord
+
 | name               | type    | description                                        |
 | ------------------ | ------- | -------------------------------------------------- |
 | id                 | number  | unique number of the salary record                 |
@@ -13190,7 +14132,9 @@ GET `/company/10000000/salary/folder/10000000`
 | updatedAt          | number  | update timestamp of the salary record              |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
   "powerby": "iSunFA v0.1.8+52",
@@ -13277,7 +14221,9 @@ GET `/company/10000000/salary/folder/10000000`
   }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -13289,35 +14235,44 @@ GET `/company/10000000/salary/folder/10000000`
     ```
 
 # updateASalaryVoucherFolder
+
 - description: This API provides the functionality to update a name of a salary voucher folder.
+
 ## Request
+
 ### Request url
+
 ```typescript
 PUT `/company/:companyId/salary/folder/:folderId`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 | folderId  | number | specific id of the folder  | yes      | -       |
 
 ### Body
+
 | name | type   | description        |
 | ---- | ------ | ------------------ |
 | name | string | name of the folder |
 
-
 ### Request Example
+
 ```typescript
 PUT `/company/10000000/salary/folder/10000000`
 ```
 
 - Body
+
 ```json
 {
     "name": "薪資傳票七月"
 }
 ```
+
 ## Response
 
 ### Response Parameters
@@ -13331,15 +14286,17 @@ PUT `/company/10000000/salary/folder/10000000`
 | payload | IFolder \| {} | response data                |
 
 ### IFolder
+
 | name      | type   | description                      |
 | --------- | ------ | -------------------------------- |
 | id        | number | unique number of the folder      |
 | name      | string | folder name                      |
 | createdAt | number | creation timestamp of the folder |
 
-
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+52",
@@ -13353,7 +14310,9 @@ PUT `/company/10000000/salary/folder/10000000`
     }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -13365,20 +14324,26 @@ PUT `/company/10000000/salary/folder/10000000`
     ```
 
 # deleteAJournalById
+
 - description: This API provides the functionality to delete a journal by id through updating delete time for related payment, invoice, lineItem, voucher, journal data.
+
 ## Request
+
 ### Request url
+
 ```typescript
 DELETE `/company/:companyId/journal/:journalId`
 ```
+
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 | journalId | number | specific id of the journal | yes      | -       |
 
-
 ### Request Example
+
 ```typescript
 DELETE `/company/1/journal/10000035`
 ```
@@ -13396,6 +14361,7 @@ DELETE `/company/1/journal/10000035`
 | payload | Journal \| null | response data                |
 
 ### Journal
+
 | name          | type                      | description                       |
 | ------------- | ------------------------- | --------------------------------- |
 | id            | number                    | the id of the journal             |
@@ -13410,6 +14376,7 @@ DELETE `/company/1/journal/10000035`
 | voucher       | VoucherDataForSavingToDB | the voucher data for saving to DB |
 
 ### JOURNAL_EVENT
+
 ```typescript
 JOURNAL_EVENT {
   UPLOADED = 'JOURNAL.UPLOADED',
@@ -13418,6 +14385,7 @@ JOURNAL_EVENT {
 ```
 
 ### Invoice
+
 | name             | type           | description                                              |
 | ---------------- | -------------- | -------------------------------------------------------- |
 | journalId        | number         | the id of the journal                                    |
@@ -13433,12 +14401,14 @@ JOURNAL_EVENT {
 | payment          | Payment        | A object containing payment details.                     |
 
 ### VoucherDataForSavingToDB
+
 | name      | type          | description                                                              |
 | --------- | ------------- | ------------------------------------------------------------------------ |
 | journalId | number        | the id of the journal                                                    |
 | lineItems | LineItem\[\] | Line items of voucher, each line item represent each line in url voucher |
 
 ### LineItem
+
 | name          | type    | description                                                                                                                                     |
 | ------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | lineItemIndex | string  | The unique index of the line item entry. But this has no actual meaning, just random response from aich, real id will be number and store in db |
@@ -13449,6 +14419,7 @@ JOURNAL_EVENT {
 | accountId        | number  | account number.                                                                                                           |
 
 ### Payment
+
 | name               | type                     | description                                                                                    |
 | ------------------ | ------------------------ | ---------------------------------------------------------------------------------------------- |
 | isRevenue          | boolean                  | Indicates if the transaction will generate income. True: money is coming in; false: going out. |
@@ -13465,7 +14436,9 @@ JOURNAL_EVENT {
 | progress           | number                   | The actual work completion percentage for a contract, not referring to payment progress.       |
 
 ### Response Example
+
 - 成功的回傳
+
 ```json
 {
     "powerby": "iSunFA v0.1.8+103",
@@ -13531,7 +14504,9 @@ JOURNAL_EVENT {
     }
 }
 ```
+
 - 失敗的回傳
+
     ```json
     {
         "powerby": "iSunFA v0.1.2+50",
@@ -13543,38 +14518,45 @@ JOURNAL_EVENT {
     ```
 
 # updateAVoucherById
--  Description: This API provides the functionality to update a voucher info.
+
+- Description: This API provides the functionality to update a voucher info.
 
 ## Request
+
 ### Request url
+
 ```
 PUT /company/:companyId/voucher/:voucherId
 ```
 
 ### Query
+
 | name      | type   | description                | required | default |
 | --------- | ------ | -------------------------- | -------- | ------- |
 | companyId | number | specific id of the company | yes      | -       |
 | voucherId | number | specific id of the voucher | yes      | -       |
 
 ### Body
+
 | name    | type                      | description                                                     | require |
 | ------- | ------------------------- | --------------------------------------------------------------- | ------- |
 | voucher | IVoucherDataForSavingToDB | read down below, this combine two data, journalId and lineItems | true    |
 
 #### IVoucherDataForSavingToDB
+
 | name      | type        | description                                                       | require  |
 | --------- | ----------- | ----------------------------------------------------------------- | -------- |
 | journalId | number      | the index of journal that will be connect to new voucher          | **true** |
 | lineItems | ILineItem[] | the line items of the voucher (ILineItems need to have accountId) | true     |
 
-
 ### Request Example
+
 ```
 PUT /company/1/voucher/1
 ```
 
 Body: JSON type
+
 ```json
 {
     "voucher": {
@@ -13610,7 +14592,9 @@ Body: JSON type
 ```
 
 ## Response
+
 ### Response Parameters
+
 | name    | type                | description                                                      |
 | ------- | ------------------- | ---------------------------------------------------------------- |
 | powerby | string              | iSunFA v0.1.2+50                                                 |
@@ -13620,6 +14604,7 @@ Body: JSON type
 | payload | Custom type \| null | the shape of data has no interface, but it follow Prisma.voucher |
 
 #### payload custom type
+
 | name      | type                      | description                                                                          |
 | --------- | ------------------------- | ------------------------------------------------------------------------------------ |
 | id        | number                    | the id of the **voucher** that was created                                           |
@@ -13631,6 +14616,7 @@ Body: JSON type
 | lineItems | Prisma.LineItem[] \| null | the lineItems that was created                                                       |
 
 #### Prisma.LineItem
+
 | name        | type    | description                                                 |
 | ----------- | ------- | ----------------------------------------------------------- |
 | id          | number  | the id of the lineItem                                      |
@@ -13712,9 +14698,13 @@ Body: JSON type
 ```
 
 # createFile
+
 - description: post file for kyc or update image
+
 ## Request
+
 ### Request url
+
 ```typescript
 POST /company/:companyId/file
 ```
@@ -13726,6 +14716,7 @@ POST /company/1/file
 ```
 
 ### Query
+
 | name     | type       | description   | require | default |
 | -------- | ---------- | ------------- | ------- | ------- |
 | type     | UploadType | type of usage | true    | -       |
@@ -13753,69 +14744,103 @@ POST /company/1/file
 | PROJECT | string | project image | true    | -       |
 
 ### Request Example
+
 ```ts
   POST /company/1/file?type=company&?targetId=1
 
-  const formData = new FormData()
-  formData.append('file', [file])
+  const
+```
 
-  const body = formData
+# createUserAgreement
+
+- description: This API provides the functionality to create an agreement for user.
+
+## Request
+
+### Request url
+
+```typescript
+POST `/user/:userId/agreement`
+```
+
+### Body
+
+| name     | type   | description           |
+| -------- | ------ | --------------------- |
+| agreementHash | string | hash of the agreement |
+
+### Request Example
+
+```typescript
+POST `/user/1/agreement`
+```
+
+### Body
+
+```json
+{
+    "agreementHash": "0x1234567890"
+}
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | iSunFA v0.1.2+50             |
-| success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | File    | response data                |
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | IUser \| {} | response data                |
 
-#### File
+### User
 
-| name    | type    | description            |
-| ------- | ------- | ---------------------- |
-| id      | number  | the id of the file     |
-| size    | number  | the size of the file   |
-| existed | boolean | if the file is existed |
-
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
 
 - 成功的回傳
+
 ```json
 {
-    "powerby": "iSunFA v0.1.2+50",
+    "powerby": "iSunFA v0.1.8+52",
     "success": true,
-    "code":  "200",
-    "message": "Update successfully",
+    "code": "201ISF0000",
+    "message": "Created successfully",
     "payload": {
-        "id": 1,
-        "size": 100,
-        "existed": true
+        "id": 10000001,
+        "name": "book",
+        "fullName": "book",
+        "email": "book@email.com",
+        "phone": "0912345678",
+        "imageId": "0x1234567890",
+        "agreementList": ["0x1234567890"],
+        "createdAt": 1721635489,
+        "updatedAt": 1721635489
     }
 }
 ```
 
 - 失敗的回傳
-```json
-{
-    "powerby": "iSunFA v0.1.2+50",
-    "success": false,
-    "code":  "422",
-    "message": "Invalid input parameter",
-    "payload": {}
-}
-```
 
-# getFileById
-
-- description: get file by id
-
-## Request
-### Request url
-```typescript
-GET /company/:companyId/file/:fileI
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
