@@ -8607,6 +8607,7 @@ GET /company/:companyId/project/:projectId
 ### Query
 | name      | type   | description                       | required |
 | --------- | ------ | --------------------------------- | -------- |
+| companyId | string | Unique identifier for the company | true     |
 | projectId | string | Unique identifier for the project | true     |
 
 
@@ -8625,20 +8626,21 @@ GET /company/1/project/3
 | success | boolean       | Indicates if the API call was successful |
 | code    | string        | HTTP response code                       |
 | message | string        | Description of the response              |
-| payload | Project \| {} | project object or {}                     |
+| payload | Project \| null | project object or null                     |
 
 ### Project
 | name           | type     | description                           |
 | -------------- | -------- | ------------------------------------- |
-| id             | string   | unique identifier for the project     |
-| companyId      | string   | unique identifier for the company     |
-| imageId        | string   | unique identifier for the project     |
+| id             | number   | unique identifier for the project     |
+| companyId      | number   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the image     |
 | name           | string   | name of the project                   |
 | income         | number   | total income of the project           |
 | expense        | number   | total expenses of the project         |
 | profit         | number   | total profit of the project           |
 | contractAmount | number   | total contract amount of the project  |
 | stage          | string   | current stage of the project          |
+| completedPercent  | number | completed percent of the project  |
 | members        | Member[] | list of usernames of project members  |
 | createdAt      | number   | timestamp for the project creation    |
 | updatedAt      | number   | timestamp for the project last update |
@@ -8660,8 +8662,8 @@ GET /company/1/project/3
   "code": "200",
   "message": "get a project successfully",
   "payload": {
-    id: "3",
-    companyId: "1",
+    id: 3,
+    companyId: 1,
     imageId: "3",
     name: "Project 3",
     income: 1000,
@@ -8669,6 +8671,7 @@ GET /company/1/project/3
     profit: 500,
     contractAmount: 2000,
     stage: "Selling",
+    completedPercent: 90,
     members: [
       {
         name: "Eva",
@@ -8689,7 +8692,7 @@ GET /company/1/project/3
   "success": false,
   "code": "404",
   "message": "Resource not found",
-  "payload": {} 
+  "payload": null 
 }
 ```
 
@@ -8706,17 +8709,17 @@ PUT /company/:companyId/project/:projectId
 ### Query
 | name      | type   | description                       | required |
 | --------- | ------ | --------------------------------- | -------- |
-| projectId | string | Unique identifier for the project | yes      |
+| companyId | string | Unique identifier for the company | true     |
+| projectId | string | Unique identifier for the project | true     |
 
 
 ### Body
-
-### updateProject
 | name    | type     | description                          |
 | ------- | -------- | ------------------------------------ |
 | name    | string   | name of the project                  |
 | stage   | string   | current stage of the  project        |
-| members | string[] | list of usernames of project members |
+| memberIdList | number[] | list of ids of project members |
+| imageId   | string   | image id of the  project        |
 
 ### Request Example
 
@@ -8726,7 +8729,8 @@ PUT /company/1/project/3
 const body = {
   name: "Project 3A",
   stage: "Selling",
-  members: ["Eva"]
+  memberIdList: [3,4],
+  imageId: "2"
 }
 ```
 
@@ -8739,20 +8743,21 @@ const body = {
 | success | boolean       | Indicates if the API call was successful |
 | code    | string        | HTTP response code                       |
 | message | string        | Description of the response              |
-| payload | Project \| {} | project object or {}                     |
+| payload | Project \| null | project object or null                     |
 
 ### Project
 | name           | type     | description                           |
 | -------------- | -------- | ------------------------------------- |
-| id             | string   | unique identifier for the project     |
-| companyId      | string   | unique identifier for the company     |
-| imageId        | string   | unique identifier for the project     |
+| id             | number   | unique identifier for the project     |
+| companyId      | number   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the image     |
 | name           | string   | name of the project                   |
 | income         | number   | total income of the project           |
 | expense        | number   | total expenses of the project         |
 | profit         | number   | total profit of the project           |
 | contractAmount | number   | total contract amount of the project  |
 | stage          | string   | current stage of the project          |
+| completedPercent  | number | completed percent of the project  |
 | members        | Member[] | list of usernames of project members  |
 | createdAt      | number   | timestamp for the project creation    |
 | updatedAt      | number   | timestamp for the project last update |
@@ -8774,8 +8779,8 @@ const body = {
   "code": "200",
   "message": "update project",
   "payload": {
-    id: "3",
-    companyId: "1",
+    id: 3,
+    companyId: 1,
     imageId: "3",
     name: "Project 3A",
     income: 1000,
@@ -8803,7 +8808,7 @@ const body = {
   "success": false,
   "code": "404",
   "message": "Resource not found",
-  "payload": {} 
+  "payload": null 
 }
 ```
 
@@ -13798,4 +13803,4 @@ GET /company/1/file/1
 | ------- | ------- | ---------------------------- |
 | powerby | string  | iSunFA v0.1.2+50             |
 | success | boolean | true or false                |
-| code    | string  | response code      
+| code    | string  | response code    
