@@ -3526,13 +3526,11 @@ POST /company/:companyId/project
 ```
 
 ### Body
-
-### newProject
 | name         | type     | description                          |
 | ------------ | -------- | ------------------------------------ |
 | name         | string   | name of the project                  |
 | stage        | string   | current stage of the  project        |
-| memberIdList | number[] | list of usernames of project members |
+| memberIdList | number[] | list of ids of project members |
 
 ### Request Example
 
@@ -3555,14 +3553,30 @@ const body = {
 | success | boolean          | Indicates if the API call was successful |
 | code    | string           | HTTP response code                       |
 | message | string           | Description of the response              |
-| payload | newProject \| {} | project object or {}                     |
+| payload | Project \| null | project object or null                     |
 
-### newProject
-| name    | type     | description                          |
-| ------- | -------- | ------------------------------------ |
-| name    | string   | name of the project                  |
-| stage   | string   | current stage of the  project        |
-| members | string[] | list of usernames of project members |
+### Project
+| name           | type     | description                           |
+| -------------- | -------- | ------------------------------------- |
+| id             | number   | unique identifier for the project     |
+| companyId      | number   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the image     |
+| name           | string   | name of the project                   |
+| income         | number   | total income of the project           |
+| expense        | number   | total expenses of the project         |
+| profit         | number   | total profit of the project           |
+| contractAmount | number   | total contract amount of the project  |
+| stage          | string   | current stage of the project          |
+| completedPercent  | number | completed percent of the project  |
+| members        | Member[] | list of usernames of project members  |
+| createdAt      | number   | timestamp for the project creation    |
+| updatedAt      | number   | timestamp for the project last update |
+
+### Member
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| name    | string | name of the member        |
+| imageId | string | id for the member's image |
 
 ### Response Example
 
@@ -3573,12 +3587,27 @@ const body = {
   "powerby": "iSunFA v0.1.2+50",
   "success": true,
   "code": "200",
-  "message": "create project",
+  "message": "create project successfully",
   "payload": {
-    "name": "Project 3",
-    "stage": "Designing",
-    "members": ["Bob", "John"]     
-  }
+    id: 3,
+    companyId: 1,
+    imageId: "3",
+    name: "Project 3",
+    income: 1000,
+    expense: 500,
+    profit: 500,
+    contractAmount: 2000,
+    stage: "Designing",
+    completedPercent: 0,
+    members: [
+      {
+        name: "Eva",
+        imageId: "3"
+      }
+    ],
+    createdAt: 1630000000,
+    updatedAt: 1630000000
+  };
 }
 ```
 
@@ -3589,8 +3618,8 @@ const body = {
   "powerby": "iSunFA v0.1.2+50",
   "success": false,
   "code": "400",
-  "message": error.message,
-  "payload": {} 
+  "message": "create failed",
+  "payload": null 
 }
 ```
 
@@ -8504,20 +8533,21 @@ GET `/company/1/project`
 | success | boolean         | Indicates if the API call was successful |
 | code    | string          | HTTP response code                       |
 | message | string          | Description of the response              |
-| payload | Project[] \| {} | project object or {}                     |
+| payload | Project[] \| null | project array or null                     |
 
 ### Project
 | name           | type     | description                           |
 | -------------- | -------- | ------------------------------------- |
-| id             | string   | unique identifier for the project     |
-| companyId      | string   | unique identifier for the company     |
-| imageId        | string   | unique identifier for the project     |
+| id             | number   | unique identifier for the project     |
+| companyId      | number   | unique identifier for the company     |
+| imageId        | string   | unique identifier for the image     |
 | name           | string   | name of the project                   |
 | income         | number   | total income of the project           |
 | expense        | number   | total expenses of the project         |
 | profit         | number   | total profit of the project           |
 | contractAmount | number   | total contract amount of the project  |
 | stage          | string   | current stage of the project          |
+| completedPercent  | number | completed percent of the project  |
 | members        | Member[] | list of usernames of project members  |
 | createdAt      | number   | timestamp for the project creation    |
 | updatedAt      | number   | timestamp for the project last update |
@@ -8540,8 +8570,8 @@ GET `/company/1/project`
   "message": "List projects successfully",
   "payload": [
     {
-      id: "1",
-      companyId: "1",
+      id: 1,
+      companyId: 1,
       imageId: "1",
       name: "Project 1",
       income: 1000,
@@ -8549,6 +8579,7 @@ GET `/company/1/project`
       profit: 500,
       contractAmount: 2000,
       stage: "Selling",
+      completedPercent: 90,
       members: [
         {
           name: "John",
@@ -8559,8 +8590,8 @@ GET `/company/1/project`
       updatedAt: 1630000000
     },
     {
-      id: "2",
-      companyId: "1",
+      id: 2,
+      companyId: 1,
       imageId: "2",
       name: "Project 2",
       income: 2000,
@@ -8568,6 +8599,7 @@ GET `/company/1/project`
       profit: 1000,
       contractAmount: 3000,
       stage: "Designing",
+      completedPercent: 40,
       members: [
         {
           name: "Jane",
@@ -8589,7 +8621,7 @@ GET `/company/1/project`
   "success": false,
   "code": "404",
   "message": "Resource not found",
-  "payload": {} 
+  "payload": null 
 }
 ```
 
@@ -13786,21 +13818,4 @@ POST /company/1/file
 ## Request
 ### Request url
 ```typescript
-GET /company/:companyId/file/:fileId
-```
-
-### Request Example
-
-```typescript
-GET /company/1/file/1
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | iSunFA v0.1.2+50             |
-| success | boolean | true or false                |
-| code    | string  | response code    
+GET /company/:companyId/file/:fileI
