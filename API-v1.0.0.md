@@ -86,7 +86,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P020002](#createNewProject) - `POST /company/:companyId/project`
 - [P021001](#getAProject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006` 
 - [P021002](#updateAProject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`
-- [P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`
+- ~[P021003](#deleteAProject) - `DELETE /company/:companyId/project/:projectId`~
 - ~[P022001](#getProjectContracts) - `GET /company/:companyId/project/:projectId/contracts`-`ISFMK00048`~
 - ~[P023001](#getProjectVouchers) - `GET /company/:companyId/project/:projectId/vouchers`-`ISFMK00038, ISFMK00018`~
 - [P024001](#getMilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
@@ -13798,25 +13798,4 @@ GET /company/1/file/1
 | ------- | ------- | ---------------------------- |
 | powerby | string  | iSunFA v0.1.2+50             |
 | success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | File    | response data                |
-
-#### File
-
-| name    | type    | description            |
-| ------- | ------- | ---------------------- |
-| id      | number  | the id of the file     |
-| size    | number  | the size of the file   |
-| existed | boolean | if the file is existed |
-
-### Response Example
-
-- 成功的回傳
-```json
-{
-    "powerby": "iSunFA v0.1.2+50",
-    "success": true,
-    "code":  "200",
-    "message": "Get successfully",
-    "payload
+| code    | string  | response code      
