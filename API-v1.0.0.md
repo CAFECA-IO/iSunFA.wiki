@@ -8915,6 +8915,12 @@ DELETE /company/1/project/3
 GET `/company/:companyId/project/:projectId/milestone`
 ```
 
+### Query
+| name      | type   | description                       | required |
+| --------- | ------ | --------------------------------- | -------- |
+| companyId | string | Unique identifier for the company | yes      |
+| projectId | string | Unique identifier for the project | yes      |
+
 ### Request Example
 ```typescript
 GET `/company/1/project/1/milestone`
@@ -8929,7 +8935,7 @@ GET `/company/1/project/1/milestone`
 | success | boolean           | Indicates if the API call was successful |
 | code    | string            | HTTP response code                       |
 | message | string            | Description of the response              |
-| payload | Milestone[] \| {} | milestone object or {}                   |
+| payload | Milestone[] \| [] | milestone array or []                   |
 
 ### Milestone
 
@@ -8937,8 +8943,8 @@ GET `/company/1/project/1/milestone`
 | --------- | ------ | --------------------------------------- |
 | id        | number | unique identifier for the milestone     |
 | projectId | number | unique identifier for the project       |
-| startDate | number | start date of the milestone             |
-| endDate   | number | end date of the milestone               |
+| startDate | number | start date of the milestone(timestamp)             |
+| endDate   | number | end date of the milestone(timestamp)               |
 | status    | string | status of the milestone                 |
 | createdAt | number | timestamp for the milestone creation    |
 | updatedAt | number | timestamp for the milestone last update |
@@ -8965,7 +8971,7 @@ GET `/company/1/project/1/milestone`
     },
     {
       id: 2,
-      projectId: 1,
+      projectId: 2,
       startDate: 1630000000,
       endDate: 1630000000,
       status: "Completed",
@@ -8994,25 +9000,28 @@ GET `/company/1/project/1/milestone`
 ## Request
 ### Request URL
 ```typescript
-PUT `/company/:companyId/project/:projectId/milestone/:milestoneId`
+PUT `/company/:companyId/project/:projectId/milestone`
 ```
 
-### Body
+### Query
+| name      | type   | description                       | required |
+| --------- | ------ | --------------------------------- | -------- |
+| companyId | string | Unique identifier for the company | yes      |
+| projectId | string | Unique identifier for the project | yes      |
 
+### Body
 | name      | type   | description                 |
 | --------- | ------ | --------------------------- |
-| startDate | number | start date of the milestone |
-| endDate   | number | end date of the milestone   |
-| status    | string | status of the milestone     |
+| startDate | string | start date of the milestone(timestamp) |
+| stage     | string | stage of the milestone   |
 
 ### Request Example
 ```typescript
-PUT `/company/1/project/1/milestone/1`
+PUT `/company/1/project/1/milestone`
 
 const body = {
-  startDate: 1630000000,
-  endDate: 1630000000,
-  status: "In Progress"
+  startDate: "1630000000",
+  stage: "In Progress"
 }
 ```
 
@@ -9025,16 +9034,16 @@ const body = {
 | success | boolean         | Indicates if the API call was successful |
 | code    | string          | HTTP response code                       |
 | message | string          | Description of the response              |
-| payload | Milestone \| {} | milestone object or {}                   |
+| payload | Milestone[] \| [] | milestone array or []                   |
 
 ### Milestone
 
 | name      | type   | description                             |
 | --------- | ------ | --------------------------------------- |
-| id        | string | unique identifier for the milestone     |
-| projectId | string | unique identifier for the project       |
-| startDate | number | start date of the milestone             |
-| endDate   | number | end date of the milestone               |
+| id        | number | unique identifier for the milestone     |
+| projectId | number | unique identifier for the project       |
+| startDate | number | start date of the milestone(timestamp)             |
+| endDate   | number | end date of the milestone(timestamp)               |
 | status    | string | status of the milestone                 |
 | createdAt | number | timestamp for the milestone creation    |
 | updatedAt | number | timestamp for the milestone last update |
@@ -9050,8 +9059,8 @@ const body = {
   "code": "200",
   "message": "Update milestone successfully",
   "payload": {
-    id: "1",
-    projectId: "1",
+    id: 1,
+    projectId: 1,
     startDate: 1630000000,
     endDate: 1630000000,
     status: "In Progress",
@@ -13810,85 +13819,4 @@ GET /company/1/file/1
     "success": true,
     "code":  "200",
     "message": "Get successfully",
-    "payload": {
-        "id": 1,
-        "size": 100,
-        "existed": true
-    }
-}
-```
-
-- 失敗的回傳
-```json
-{
-    "powerby": "iSunFA v0.1.2+50",
-    "success": false,
-    "code":  "404",
-    "message": "Not found",
-    "payload": {}
-}
-```
-
-# deleteFileById
-
-- description: delete file by id
-
-## Request
-### Request url
-```typescript
-DELETE /company/:companyId/file/:fileId
-```
-
-### Request Example
-
-```typescript
-DELETE /company/1/file/1
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type    | description                  |
-| ------- | ------- | ---------------------------- |
-| powerby | string  | iSunFA v0.1.2+50             |
-| success | boolean | true or false                |
-| code    | string  | response code                |
-| message | string  | description of response data |
-| payload | File    | response data                |
-
-#### File
-
-| name    | type    | description            |
-| ------- | ------- | ---------------------- |
-| id      | number  | the id of the file     |
-| size    | number  | the size of the file   |
-| existed | boolean | if the file is existed |
-
-### Response Example
-
-- 成功的回傳
-```json
-{
-    "powerby": "iSunFA v0.1.2+50",
-    "success": true,
-    "code":  "200",
-    "message": "Delete successfully",
-    "payload": {
-        "id": 1,
-        "size": 100,
-        "existed": false
-    }
-}
-```
-
-- 失敗的回傳
-```json
-{
-    "powerby": "iSunFA v0.1.2+50",
-    "success": false,
-    "code":  "404",
-    "message": "Not found",
-    "payload": {}
-}
-```
+    "payload
