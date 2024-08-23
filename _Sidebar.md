@@ -92,7 +92,6 @@
 - [S022002](#getASalaryVoucherFolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
 - [S022003](#updateASalaryVoucherFolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
 
-- [S030001](#signIn) - `POST /sign-in` - `ISFMK00001 ` [不需驗證登入]
 - [S040001](#signUp) - `POST /sign-up` - `ISFMK00001 ` [不需驗證登入]
 - [S050001](#signOut) - `POST /sign-out` [不需驗證登入]
 - [S060001](#getSession) - `GET /session` - `ISFMK00001` [不需驗證登入]
