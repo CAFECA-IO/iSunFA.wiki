@@ -20,8 +20,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040002](#listasset) - `GET /company/:companyId/asset` - `ISFMK00052`
 - [A041001](#getasset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
 - [A041002](#updateasset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
-- [A050001](#askaistatus) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
-- [A050002](#askairesult) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
+- [A050001](#getAskAiResultStatusById) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
+- [A050002](#getAskAiResultById) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
 - [A060001](#listadmin) - `GET /company/:companyId/admin` - `ISFMK00005`
 - [A060002](#getadminbyid) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
 - [A060003](#updateadminbyid) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
@@ -4575,34 +4575,35 @@ Same as the POST response parameters.
 }
 ```
 
-# askAiStatus
+# getAskAiResultStatusById
 
-- description: `GET voucher/status` now has been integrated into this api, by providing query of `aiApi=vouchers`, it will return ProgressStatus of voucher
+- description: get the result status of the 'ask ai' by id
 
 ## Request
 
 ### Request url
 
 ```typescript
-GET /company/:companyId/ask_ai/:resultId/status?aiApi=
+GET /company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
 ```
 
 ### Params
 
-| name     | type   | description          | required |
-| -------- | ------ | -------------------- | -------- |
-| resultId | string | the id of the result | true     |
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+| resultId  | string | specific id of result of the ask ai | yes      | -        |
 
 ### Query
 
-| name   | type   | description                                             | required |
-| ------ | ------ | ------------------------------------------------------- | -------- |
-| aiApi  | string | the api that will call AICH, use `vouchers` for voucher | true     |
+| name   | type   | description                                             | required | default |
+| ------ | ------ | ------------------------------------------------------- | -------- | -------- |
+| aiApi  | string | the api that will call AICH, use `vouchers` for voucher | yes     | vouchers |
 
 ### Request Example
 
 ```
-GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
+GET /company/1/ask_ai/1/status?aiApi=vouchers
 ```
 
 ### Response
@@ -4613,7 +4614,7 @@ GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | description the status of the request         |
-| payload | ProgressStatus | array of id and progress status of the result |
+| payload | ProgressStatus enum | check below                           |
 
 ### ProgressStatus
 
@@ -4644,38 +4645,39 @@ GET /api/v1/company/:companyId/ask_ai/:resultId/status?aiApi=vouchers
     "success": false,
     "code": "404ISF0002",
     "message": "AICH API not found",
-    "payload": {}
+    "payload": null
 }
 ```
 
-# askAiResult
+# getAskAiResultById
 
-- description: integrate `/voucher/:voucherId` into this api, by providing query of `aiApi=vouchers`, it will return IVoucherDataForSavingToDB
+- description: get the result of the 'ask ai' by id if the status is 'success', others will return null
 
 ## Request
 
 ### Request url
 
 ```typescript
-GET /company/:companyId/ask_ai/:resultId?aiApi=
+GET /company/:companyId/ask_ai/:resultId?aiApi=vouchers
 ```
 
 ### Params
 
-| name     | type   | description          | required |
-| -------- | ------ | -------------------- | -------- |
-| resultId | string | the id of the result | true     |
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+| resultId  | string | specific id of result of the ask ai | yes      | -        |
 
 ### Query
 
-| name   | type   | description                                             | required |
-| ------ | ------ | ------------------------------------------------------- | -------- |
-| aiApi  | string | the api that will call AICH, use `vouchers` for voucher | true     |
+| name   | type   | description                                             | required | default  |
+| ------ | ------ | ------------------------------------------------------- | -------- | -------- |
+| aiApi  | string | the api that will call AICH, use `vouchers` for voucher | yes     | vouchers |
 
 ### Request Example
 
 ```
-GET /api/v1/company/:companyId/ask_ai/:resultId?aiApi=vouchers
+GET /company/1/ask_ai/1?aiApi=vouchers
 ```
 
 ### Response
@@ -4692,8 +4694,8 @@ GET /api/v1/company/:companyId/ask_ai/:resultId?aiApi=vouchers
 
 | name      | type          | description                                                                                                                                                      |
 | --------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| journalId | null          | this value will be return in this api, since `IVoucherDataForSavingToDB` is both using in POST and GET voucher, journalId will only be used when POSTing voucher |
-| lineItem  | ILineItem\[\] | Line items of voucher, each line item represent each line in url voucher                                                                                         |
+| journalId | null          | this value will not be return in this api, since `IVoucherDataForSavingToDB` is both using in POST and GET voucher, journalId will only be used when POSTing voucher |
+| lineItems  | ILineItem\[\] | Line items of voucher, each line item represent each line in url voucher                                                                                         |
 
 ### ILineItem
 
@@ -4720,25 +4722,25 @@ If providing `aiApi=voucher`:
     "payload": {
         "lineItems": [
             {
-                "lineItemIndex": "'20240426001'",
-                "account": "'電信費'",
-                "description": "'光世代電路月租費： 593, HiNet企業專案服務費: 1607'",
+                "lineItemIndex": "20240426001",
+                "account": "電信費",
+                "description": "光世代電路月租費： 593, HiNet企業專案服務費: 1607",
                 "debit": true,
                 "amount": 2210,
-                "accountId": 1234,
+                "accountId": 1234
             },
             {
-                "lineItemIndex": "'20240325002'",
-                "account": "'進項稅額'",
-                "description": "'WSTP會計師工作輔助幡: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300'",
+                "lineItemIndex": "20240325002",
+                "account": "進項稅額",
+                "description": "WSTP會計師工作輔助幡: 88,725, 文中網路版主機授權費用: 8,400, 文中工作站授權費用: 6,300",
                 "debit": true,
                 "amount": 110,
                 "accountId": 4321,
             },
             {
-                "lineItemIndex": "'20240426003'",
-                "account": "'銀行存款'",
-                "description": "'合庫銀行'",
+                "lineItemIndex": "20240426003",
+                "account": "銀行存款",
+                "description": "合庫銀行",
                 "debit": false,
                 "amount": 2310,
                 "accountId": 4424,
@@ -4757,7 +4759,7 @@ If providing `aiApi=voucher`:
     "success": false,
     "code": "404ISF0002",
     "message": "AICH API not found",
-    "payload": {}
+    "payload": null
 }
 ```
 
