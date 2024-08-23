@@ -14884,110 +14884,11 @@ GET /company/1/payment?orderId=ORDER00001
 
 ### Response Parameters
 
-| name    | type                      | description                           |
-| ------- | ------------------------- | ------------------------------------- |
-| powerby | string                    | iSunFA v0.1.2+50                      |
-| success | boolean                   | true or false                         |
-| code    | string                    | response code                         |
-| message | string                    | description the status of the request |
-| payload | string | redirectUrl                           |
-
-
-### Response example
-
-- 成功的回傳
-
-```json
-{
-    "powerby": "iSunFA v0.1.4+55",
-    "success": true,
-    "code": "200ISF0002",
-    "message": "Get successfully",
-    "payload":  "https://${merchantId}.testing.oen.tw/checkout/subscription/create/${id}"
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-        "powerby": "iSunFA v0.1.2+50",
-        "success": false,
-        "code":  "400",
-        "message": "bad request",
-        "payload": ''
-}
-```
-
-# createPayment
-
-- description:
-  - create payment
-
-## Request
-
-### Request url
-
-```
-POST /company/:companyId/payment
-```
-
-#### Param
-| name      | type   | description                         | required | default  |
-| --------- | ------ | ----------------------------------- | -------- | -------- |
-| companyId | string | specific id of the company          | yes      | -        |
-
-#### Body
-| name      | type   | description                         | required | default  |
-| --------- | ------ | ----------------------------------- | -------- | -------- |
-| token | string | specific id of the token          | yes      | -        |
-| customId | string | json stringify with orderId, subPlan, subPeriod          | yes      | -        |
-
-### Request Example
-
-```
-POST /company/1/payment
-{
-    "token": "2etM3aQSCMWv7OGYQ6gDWtcOJaR",
-    "customId": "{"orderId":1,"subPlan":"Trail","subPeriod":30}"
-}
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type                      | description                           |
-| ------- | ------------------------- | ------------------------------------- |
-| powerby | string                    | iSunFA v0.1.2+50                      |
-| success | boolean                   | true or false                         |
-| code    | string                    | response code                         |
-| message | string                    | description the status of the request |
-| payload | string | payment record status                           |
-
-
-### Response example
-
-- 成功的回傳
-
-```json
-{
-    "powerby": "iSunFA v0.1.4+55",
-    "success": true,
-    "code": "200ISF0002",
-    "message": "Create successfully",
-    "payload":  "success"
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-        "powerby": "iSunFA v0.1.2+50",
-        "success": false,
-        "code":  "400",
-        "message": "bad request",
-        "payload": ''
-}
-```
+| name    | type                      | description       |
+| name    | type                      | description       |
+| name    | type                      | description       |
+| name    | type                      | description       |
+| name    | type                      | description       |
+| name    | type                      | description       |
+| name    | type                      | description       |
+| name    | type                      | description       |
