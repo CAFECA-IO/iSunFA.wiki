@@ -7,7 +7,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 ### BaseUrl: `/api/v1`
 
-### 除 [A010001](#getauditreports), [C070001](#getchallenge), [S030001](#signin), [S040001](#signup), [S050001](#signout), [S060001](#getsession) API不驗證登入, 其餘API皆會驗證登入
+### 除 [A010001](#getauditreports), [C070001](#getchallenge), [S040001](#signup), [S050001](#signout), [S060001](#getsession) API不驗證登入, 其餘API皆會驗證登入
 
 - [A010001](#getauditreports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
 - [A020001](#getallaccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
