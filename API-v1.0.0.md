@@ -65,6 +65,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [O011001](#createocranalyzingprocess) - `POST /company/:companyId/ocr`
 - [O011003](#getunprocessedocr) - `GET /company/:companyId/ocr`
 - [O011004](#deleteocrbyresultid) - `DELETE /company/:companyId/ocr/:resultId`
+- [O020001](#getOrderList) - `GET /company/:companyId/order`
+- [O020002](#createAnOrder) - `POST /company/:companyId/order`
 - [P020001](#listproject) - `GET /company/:companyId/project` - `ISFMK00017`
 - [P020002](#createnewproject) - `POST /company/:companyId/project`
 - [P021001](#getaproject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006`
@@ -11594,3 +11596,168 @@ POST /company/1/payment
         "payload": ""
 }
 ```  
+
+# getOrderList
+
+- description:
+  - get order list
+
+## Request
+
+### Request url
+
+```
+GET /company/:companyId/order
+```
+
+#### Param
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+
+### Request Example
+
+```
+GET /company/1/order
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | Order[] | order list                           |
+
+### Order
+| name      | type   | description                           |
+|-----------|--------|---------------------------------------|
+| id        | number | Unique identifier for the order       |
+| companyId | number | Identifier for the associated company |
+| planId    | number | Identifier for the associated plan    |
+| status    | string | Current status of the order           |
+| createdAt | number | Timestamp when the order was created  |
+| updatedAt | number | Timestamp when the order was last updated |
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "list successfully",
+    "payload":  [
+        {
+            "id": 1,
+            "companyId": 1,
+            "planId": 1,
+            "status": "success",
+            "createdAt": 1630000000,
+            "updatedAt": 1630000000
+        }
+    ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+}
+```
+
+# createAnOrder
+
+- description:
+  - create an order
+
+## Request
+
+### Request url
+
+```
+POST /company/:companyId/order
+```
+
+#### Param
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+#### Body
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| planId | number | specific id of the plan          | yes      | -        |
+| status | string | status of the order          | yes      | -        |
+
+### Request Example
+
+```
+POST /company/1/order
+```
+```json
+{
+    "planId": 1,
+    "status": "active"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | Order | an order                            |
+
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Create successfully",
+    "payload": {
+      "id": 12345,
+      "companyId": 678,
+      "planId": 91011,
+      "status": "active",
+      "createdAt": 1627890123,
+      "updatedAt": 1627891123
+    }
+
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+}
+```
