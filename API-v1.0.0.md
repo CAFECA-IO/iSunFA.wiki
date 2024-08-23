@@ -103,6 +103,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P050001](#getprojectprogress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
 - ~[P060001](#getperiodprofitvalue) - `GET /company/:companyId/profit_value` - `ISFMK00006 左上角`~
 - [P070001](#getprofitinsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
+
+- [P080001](#getPaymentByOrderId) - `GET /company/:companyId/payment?orderId=`
+- [P080002](#createPayment) - `POST /company/:companyId/payment`
+
 - [R010001](#createreport) - `POST /company/:companyId/report`
 - [R010002](#listreport) - `GET /company/:companyId/report` - `ISFMK00066`
 - [R011001](#getreportbyid) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
@@ -14846,3 +14850,145 @@ POST `/user/1/agreement`
         "payload": {}
     }
     ```
+
+# getPaymentByOrderId
+
+- description:
+  - get payment by order id
+
+## Request
+
+### Request url
+
+```
+GET /company/:companyId/payment?orderId=
+```
+
+#### Param
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+#### Query
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| orderId | string | specific id of the order          | yes      | -        |
+
+
+### Request Example
+
+```
+GET /company/1/payment?orderId=1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | string | redirectUrl                           |
+
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload":  "https://${merchantId}.testing.oen.tw/checkout/subscription/create/${id}"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": ''
+}
+```
+
+# createPayment
+
+- description:
+  - create payment
+
+## Request
+
+### Request url
+
+```
+POST /company/:companyId/payment
+```
+
+#### Param
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+#### Body
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| token | string | specific id of the token          | yes      | -        |
+| customId | string | specific id of the custom          | yes      | -        |
+
+### Request Example
+
+```
+POST /company/1/payment
+{
+    "token": "1",
+    "customId": "1"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | string | payment record status                           |
+
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Create successfully",
+    "payload":  "success"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": ''
+}
+```
