@@ -131,7 +131,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - ~[S020001](#getemployeesnamesbydepartments) - `GET /company/:companyId/salary` - `ISFMK00023`~
 - ~[S021001](#createansalarybookkeeping) - `POST /company/:companyId/salary/:employeeId` - `ISFMK00023`~
-- [S030001](#signin) - `POST /sign-in` - `ISFMK00001` [不需驗證登入]
+- ~[S030001](#signin) - `POST /sign-in` - `ISFMK00001` [不需驗證登入]~
 - [S040001](#signup) - `POST /sign-up` - `ISFMK00001` [不需驗證登入]
 - [S050001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S060001](#getsession) - `GET /session` - `ISFMK00001` [不需驗證登入]
