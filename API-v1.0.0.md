@@ -11309,7 +11309,9 @@ Body: JSON type
 
 # createFile
 
-- description: post file for kyc or update image
+- description: post file for kyc, company, user, project, invoice, it can provide encrypted file
+  with symmetric key and iv, if encrypted file is provided, it will be save in encrypt and be
+  decrypted when get from image
 
 ## Request
 
@@ -11322,15 +11324,25 @@ POST /company/:companyId/file
 ### Request Example
 
 ```typescript
-POST /company/1/file
+POST / company / 1 / file;
 ```
 
 ### Query
 
-| name     | type       | description   | require | default |
-| -------- | ---------- | ------------- | ------- | ------- |
-| type     | UploadType | type of usage | true    | -       |
-| targetId | number     | target id     | true    | -       |
+| name     | type       | description                                                                                                                                                                                                                                                                                                                   | require | default |
+| -------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------- |
+| type     | UploadType | type of usage                                                                                                                                                                                                                                                                                                                 | true    | -       |
+| targetId | number     | target id, this will base on type, and change which table in database this file will connect to (only `company`, `user`, `project` will be connect, `kyc` and `invoice` will just create `File`) ex: if type is `UploadType.company` and targetId is `1000000`, new file created will be connect to company by id: `10000000` | true    | -       |
+
+#### UploadType
+
+| name    | type   | description     | require | default |
+| ------- | ------ | --------------- | ------- | ------- |
+| KYC     | string | kyc file        | true    | -       |
+| COMPANY | string | company image   | true    | -       |
+| USER    | string | user image      | true    | -       |
+| PROJECT | string | project image   | true    | -       |
+| INVOICE | string | invoice for ocr | true    | -       |
 
 ### Body
 
@@ -11340,26 +11352,25 @@ POST /company/1/file
 
 #### FormData
 
-| name | type     | description       | require | default |
-| ---- | -------- | ----------------- | ------- | ------- |
-| file | File\[\] | An array of Image | true    | -       |
+| name  | type                                                                                                                    | description                                                                                                      | require                                                   | default     |
+| ----- | ----------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ----------- |
+| file  | formidable.File\[\]                                                                                                     | An array of Image                                                                                                | true                                                      | -           |
+| field | formidable.Fields, it will be look like `{[string]: [ array of string data]}`, check below for what to put inside field | need to use `formData.append('fieldName', actual data)`to add data, like: `formData.append('isEncrypted', true)` | false (default value will be used if not append any data) | check below |
 
-#### UploadType
+#### Field
 
-| name    | type   | description   | require | default |
-| ------- | ------ | ------------- | ------- | ------- |
-| KYC     | string | kyc file      | true    | -       |
-| COMPANY | string | company image | true    | -       |
-| USER    | string | user image    | true    | -       |
-| PROJECT | string | project image | true    | -       |
+| name                  | type    | description                                                                                           | require | default |
+| --------------------- | ------- | ----------------------------------------------------------------------------------------------------- | ------- | ------- |
+| isEncrypted           | boolean | if the file is encrypted                                                                              | false   | false   |
+| encryptedSymmetricKey | string  | encrypted symmetric key                                                                               | false   | ''      |
+| iv                    | string  | initialization vector, it should be an Uint8Array than be join by ',' `Array.from(item.iv).join(',')` | false   | ''      |
 
 ### Request Example
 
 ```ts
   POST /company/1/file?type=company&?targetId=1
-
-  const
 ```
+
 
 # createUserAgreement
 
