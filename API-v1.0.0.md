@@ -54,7 +54,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [I010001](#createinvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
 - [I011001](#getaninvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)`
 - [I011002](#updateaninvoice) - `PUT /company/:companyId/invoice/:invoiceId`
-- [I011003](#getaninvoiceimage) - `GET /company/:companyId/image/[imageId]` - `ISFMK00015, ISFMK00024`
+- [I011003](#getanimage) - `GET /company/:companyId/image/[imageId]` - `ISFMK00015, ISFMK00024`
 - [I020001](#getincomeexpensetrendchart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
 - [I030001](#createinvitation) - `POST /company/:companyId/invitation` - `ISFMK00005`
 - [J010001](#listjournal) - `GET /company/:companyId/journal` - `ISFMK00038`
@@ -7794,11 +7794,11 @@ ex:
 }
 ```
 
-# getAnInvoiceImage
+# getAnImage
 
 ## Description
 
-Get an invoice upload image.
+Get an image and decrypt.
 
 ## Request
 
@@ -7812,12 +7812,12 @@ GET /company/:companyId/image/[imageId]
 
 | name      | type   | description | require | default |
 | --------- | ------ | ----------- | ------- | ------- |
-| invoiceId | string | invoice id  | true    | -       |
+| imageId | string | imageId can be id of "File" or it can be the name of File store in file table(if you know the name), use id will be faster  | true    | -       |
 
 ### Request Example
 
 ```
-GET /company/1/invoice/1/image
+GET /company/1/image/1
 ```
 
 ## Response
@@ -7830,7 +7830,7 @@ GET /company/1/invoice/1/image
 | success | boolean | true or false                         |
 | code    | string  | response code                         |
 | message | string  | description the status of the request |
-| payload | Buffer  | the buffer of the image               |
+| payload | Buffer \| null | the buffer of the image               |
 
 ### Response Example
 
@@ -7854,7 +7854,7 @@ GET /company/1/invoice/1/image
   "success": false,
   "code":  "404",
   "message": "Resource not found",
-  "payload": {}
+  "payload": null
 }
 ```
 
