@@ -54,7 +54,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [I010001](#createinvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
 - [I011001](#getaninvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)`
 - [I011002](#updateaninvoice) - `PUT /company/:companyId/invoice/:invoiceId`
-- [I011003](#getaninvoiceimage) - `GET /company/:companyId/invoice/:invoiceId/image` - `ISFMK00015, ISFMK00024`
+- [I011003](#getaninvoiceimage) - `GET /company/:companyId/image/[imageId]` - `ISFMK00015, ISFMK00024`
 - [I020001](#getincomeexpensetrendchart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
 - [I030001](#createinvitation) - `POST /company/:companyId/invitation` - `ISFMK00005`
 - [J010001](#listjournal) - `GET /company/:companyId/journal` - `ISFMK00038`
@@ -7805,7 +7805,7 @@ Get an invoice upload image.
 ### Request url
 
 ```
-GET /company/:companyId/invoice/:invoiceId/image
+GET /company/:companyId/image/[imageId]
 ```
 
 ### Param
