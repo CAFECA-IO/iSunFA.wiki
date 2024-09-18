@@ -14,6 +14,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [N010001](#getUserNormalSetting) - `GET user/:userId/normal_setting` - `user normal setting`
 - [N010002](#updateUserNormalSetting) - `PUT user/:userId/normal_setting` - `user normal setting`
 - [N010003](#deleteUserAccount) - `DELETE user/:userId/normal_setting` - `user normal setting`
+- [N011001](#getUserDeviceIP) - `GET user/:userId/normal_setting/device_ip` - `user normal setting`
 
 # listAllCustomersVendors
 
@@ -819,6 +820,85 @@ DELETE user/1/normal_setting
         "createdAt": 1633036800,
         "updatedAt": 1636854800,
         "deletedAt": 1637895200,
+       },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getUserDeviceIP
+
+- description: get the device and IP of the user
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/normal_setting/device_ip
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+
+### Request Example
+
+```typescript
+GET user/1/normal_setting/device_ip
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type     | description                                   |
+| ------- | -------- | --------------------------------------------- |
+| powerby | string   | the version of the API                        |
+| success | boolean  | true or false                                 |
+| code    | string   | response code                                 |
+| message | string   | a message detailing the result of the request |
+| payload | deviceIP | response data                                 |
+
+#### deviceIP
+
+| name          | type   | description                   |
+| ------------- | ------ | ----------------------------- |
+| device        | string | using device name of the user |
+| lastIpAddress | string | last IP address of the user   |
+| linkIpAddress | string | link IP address of the user   |
+| lastActivity  | number | last active time of the user  |
+| deletedAt     | number | delete time                   |                           |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get an user device and IP successfully",
+    "payload": 
+       {
+        "device": "iPhone 12",
+        "lastIpAddress": "192.168.1.1",
+        "linkIpAddress": "192.168.1.1",
+        "lastActivity": 1633036800,
+        "deletedAt": null,
        },
 }
 ```
