@@ -6,11 +6,13 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 ### BaseUrl: `/api/v2`
 
+- [A010001](#askAi) - `POST /ask_ai` - `ask AI for help`
 - [C010001](#listAllCustomersVendors) - `GET user/:userId/company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST user/:userId/company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C011001](#getACustomerVendorById) - `GET user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011002](#updateACustomerVendorById) - `PUT user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011003](#deleteACustomerVendorById) - `DELETE user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
 - [N010001](#getUserNormalSetting) - `GET user/:userId/normal_setting` - `user normal setting`
 - [N010002](#updateUserNormalSetting) - `PUT user/:userId/normal_setting` - `user normal setting`
 - [N010003](#deleteUserAccount) - `DELETE user/:userId/normal_setting` - `user normal setting`
@@ -20,6 +22,69 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [N012002](#getCompanies) - `GET user/:userId/normal_setting/company` - `user normal setting`
 - [N012003](#getACompany) - `GET user/:userId/normal_setting/company/:companyId` - `user normal setting`
 - [N012004](#updateACompany) - `PUT user/:userId/normal_setting/company/:companyId` - `user normal setting`
+- [N020001](#listNews) - `GET /news` - `list news`
+- [R010001](#createrole) - `POST user/:userId/role` - `select role`
+- [R010002](#listRole) - `GET user/:userId/role` - `list role`
+- [R020001](#getReportCount) - `GET /user/:userId/company/:companyId/report_count` - `get report count`
+- [V010001](#getVoucherCount) - `GET /user/:userId/company/:companyId/voucher_count` - `get voucher count`
+
+# askAi
+
+- description: ask AI for help
+
+## Request
+
+### Request url
+
+```typescript
+POST /askAi
+```
+
+### query
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| reason           | string | the reason for asking AI                                | true     | --      |
+
+### body
+
+#### voucher
+
+#### help
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| content  | string | the content for asking AI                               |
+
+### Request Example
+
+```typescript
+POST /askAi?reason=help
+
+const body = {
+          "content": "what is the meaning of life?"
+       }
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | AI | response data                                 |
+
+#### AI
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| reason    | string | the reason for asking AI                               |
+| content  | string | the content for asking AI                             |
+| answer    | string | the answer for asking AI                               |
 
 
 # listAllCustomersVendors
@@ -1326,6 +1391,218 @@ const body = {
         "website": "https://www.isunfa.com",
         "email": "isunfa@example.com"
     },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# createKYC
+
+- description: create a kyc
+
+## Request
+
+### Request url
+
+```typescript
+POST user/:userId/kyc
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+| type             | string | type of the kyc                                           | true     | --      |
+
+### body
+
+#### bookkeeper
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| name      | string | bookkeeper's name                                               |
+| birthday  | string | bookkeeper's birthday                                           |
+| email     | string | bookkeeper's email                                              |
+| phone     | string | bookkeeper's phone number                                       |
+| qualification | boolean | bookkeeper's qualification                                       |
+| certificationNumber | string | bookkeeper's certification number                               |
+| personalIdType | string | bookkeeper's personal id type                                    |
+| personalIdFileId | string | bookkeeper's personal id                                         |
+| certificationFileId | string | bookkeeper's certification file                                  |
+
+### Request Example
+
+```typescript
+POST user/1/kyc
+
+const body = {
+          "type": "bookkeeper",
+          "name": "isunfa",
+          "birthday": "1990-01-01",
+          "email": "isunfa@isunfa.com",
+            "phone": "0912345678",
+            "qualification": true,
+            "certificationNumber": "1234",
+            "personalIdType": "id",
+            "personalIdFileId": 1234,
+            "certificationFileId": 1234
+         }
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | KYC | response data                                 |
+
+#### KYC
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | kyc's id                                                 |
+| userId    | number | id of the user associated with the kyc                  |
+| type      | string | type of the kyc                                          |
+| content   | string | content of the kyc                                       |
+| status    | string | status of the kyc                                        |
+| reviewer | number | name of the reviewer                                       |
+| note     | string | note of the kyc                                           |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+| reviewedAt | number | review time                                              |
+| deletedAt | number | delete time                                              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a kyc successfully",
+    "payload": 
+       {
+          "id": 1,
+          "userId": 1,
+          "type": "bookkeeper",
+          "content": "isunfa",
+          "status": "pending",
+          "reviewer": null,
+          "note": null,
+          "createdAt": 1630000001,
+          "updatedAt": 1630000001,
+          "reviewedAt": null,
+          "deletedAt": null,
+       },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# createRole
+
+- description: create a role for user
+
+## Request
+
+### Request url
+
+```typescript
+POST user/:userId/role
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+
+### body
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| roleName      | string | role's name                                              |
+
+### Request Example
+
+```typescript
+POST user/1/role
+
+const body = {
+          "roleName": "bookkeeper"
+       }
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | userRole | response data                                 |
+
+#### userRole
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | userRole's id                                                 |
+| userId    | number | id of the user associated with the role                  |
+| roleId  | string | role's id                                               |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+| deletedAt | number | delete time                                              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a role successfully",
+    "payload": 
+       {
+          "id": 1,
+          "userId": 1,
+          "roleId": 1,
+          "createdAt": 1630000001,
+          "updatedAt": 1630000001,
+          "deletedAt": null,
+       },
 }
 ```
 
