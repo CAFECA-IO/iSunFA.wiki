@@ -19,90 +19,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [N012001](#createNewCompany) - `POST user/:userId/normal_setting/company` - `user normal setting`
 - [N012002](#getCompanies) - `GET user/:userId/normal_setting/company` - `user normal setting`
 - [N012003](#getACompany) - `GET user/:userId/normal_setting/company/:companyId` - `user normal setting`
+- [N012004](#updateACompany) - `PUT user/:userId/normal_setting/company/:companyId` - `user normal setting`
 
-# getACompany
-
-- description: get a company by id of the user
-
-## Request
-
-### Request url
-
-```typescript
-GET user/:userId/normal_setting/company/:companyId
-```
-
-### Parameters
-
-| name             | type   | description                                              | required | default |
-| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| userId           | string | id of the user                                           | true     | --      |
-| companyId        | string | id of the company                                        | true     | --      |
-
-
-### Request Example
-
-```typescript
-GET user/1/normal_setting/company/1
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type        | description                                   |
-| ------- | ----------- | --------------------------------------------- |
-| powerby | string      | the version of the API                        |
-| success | boolean     | true or false                                 |
-| code    | string      | response code                                 |
-| message | string      | a message detailing the result of the request |
-| payload | companyInfo | response data                                 |
-
-#### companyInfo
-| name              | type   | description                       |
-| ----------------- | ------ | --------------------------------- |
-| name              | string | name of the company               |
-| taxId             | string | tax Id of the company             |
-| responsiblePerson | string | responsible person of the company |
-| address           | string | address of the company            |
-| phone             | string | phone number of the company       |
-| website           | string | website of the company            |
-| email             | string | email of the company              |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Get a comapny info of the user successfully",
-    "payload": 
-    {
-        "name": "iSunFA",
-        "taxId": "12345678",
-        "responsiblePerson": "王大明",
-        "address": "台北市信義區225巷",
-        "phone": "02-29123466",
-        "website": "https://www.isunfa.com",
-        "email": "isunfa@example.com"
-    },
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": false,
-    "code":  "405",
-    "message": "Method not allowed",
-    "payload": {}
-}
-```
 
 # listAllCustomersVendors
 
@@ -1139,7 +1057,7 @@ const body = {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Create a new comapny successfully",
+    "message": "Create a new company successfully",
     "payload": 
        {
         "name": "iSunFA",
@@ -1218,6 +1136,196 @@ GET user/1/normal_setting/company
         }
     ]
     
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getACompany
+
+- description: get a company by id of the user
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/normal_setting/company/:companyId
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+| companyId        | string | id of the company                                        | true     | --      |
+
+
+### Request Example
+
+```typescript
+GET user/1/normal_setting/company/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type        | description                                   |
+| ------- | ----------- | --------------------------------------------- |
+| powerby | string      | the version of the API                        |
+| success | boolean     | true or false                                 |
+| code    | string      | response code                                 |
+| message | string      | a message detailing the result of the request |
+| payload | companyInfo | response data                                 |
+
+#### companyInfo
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the company                 |
+| name              | string | name of the company               |
+| taxId             | string | tax Id of the company             |
+| responsiblePerson | string | responsible person of the company |
+| address           | string | address of the company            |
+| phone             | string | phone number of the company       |
+| website           | string | website of the company            |
+| email             | string | email of the company              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get a company info of the user successfully",
+    "payload": 
+    {
+        "id": 1,
+        "name": "iSunFA",
+        "taxId": "12345678",
+        "responsiblePerson": "王大明",
+        "address": "台北市信義區225巷",
+        "phone": "02-29123466",
+        "website": "https://www.isunfa.com",
+        "email": "isunfa@example.com"
+    },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# updateACompany
+
+- description: update a company by id of the user
+
+## Request
+
+### Request url
+
+```typescript
+PUT user/:userId/normal_setting/company/:companyId
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+| companyId        | string | id of the company                                        | true     | --      |
+
+### body
+| name             | type   | description                                              |
+| ---------------- | ------ | -------------------------------------------------------- |
+| name             | string | name of the company                                      |
+| taxId            | string | tax Id of the company                                    |
+| responsiblePerson| string | responsible person of the company                        |
+| address          | string | address of the company                                   |
+| phone            | string | phone number of the company                              |
+| website          | string | website of the company                                   |
+| email            | string | email of the company                                     |
+
+
+### Request Example
+
+```typescript
+PUT user/1/normal_setting/company/1
+
+const body = {
+    "name": "iSunFAAAA",
+    "responsiblePerson": "王中明",
+    "address": "台北市信義區665巷23樓",
+    "phone": "02-29156667",
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type        | description                                   |
+| ------- | ----------- | --------------------------------------------- |
+| powerby | string      | the version of the API                        |
+| success | boolean     | true or false                                 |
+| code    | string      | response code                                 |
+| message | string      | a message detailing the result of the request |
+| payload | companyInfo | response data                                 |
+
+#### companyInfo
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the company                 |
+| name              | string | name of the company               |
+| taxId             | string | tax Id of the company             |
+| responsiblePerson | string | responsible person of the company |
+| address           | string | address of the company            |
+| phone             | string | phone number of the company       |
+| website           | string | website of the company            |
+| email             | string | email of the company              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update a company info of the user successfully",
+    "payload": 
+    {
+        "id": 1,
+        "name": "iSunFAAAA",
+        "taxId": "12345678",
+        "responsiblePerson": "王中明",
+        "address": "台北市信義區665巷23樓",
+        "phone": "02-29156667",
+        "website": "https://www.isunfa.com",
+        "email": "isunfa@example.com"
+    },
 }
 ```
 
