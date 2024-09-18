@@ -16,6 +16,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [N010003](#deleteUserAccount) - `DELETE user/:userId/normal_setting` - `user normal setting`
 - [N011001](#getUserDeviceIP) - `GET user/:userId/normal_setting/device_ip` - `user normal setting`
 - [N011002](#deleteUserDeviceIP) - `DELETE user/:userId/normal_setting/device_ip` - `user normal setting`
+- [N012001](#createNewCompany) - `POST user/:userId/normal_setting/company` - `user normal setting`
 
 # listAllCustomersVendors
 
@@ -979,6 +980,84 @@ DELETE user/1/normal_setting/device_ip
         "linkIpAddress": "192.168.1.1",
         "lastActivity": 1633036800,
         "deletedAt": 1637895200,
+       },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# createNewCompany
+
+- description: create a new company
+
+## Request
+
+### Request url
+
+```typescript
+POST user/:userId/normal_setting/company
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+
+### body
+| name  | type   | description           |
+| ----- | ------ | --------------------- |
+| name  | string | name of the company   |
+| taxId | string | tax Id of the company |
+
+
+### Request Example
+
+```typescript
+POST user/1/normal_setting/company
+
+const body = {
+        "name": "iSunFA",
+        "taxId": "1234"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | { name, taxId }  | response data                                 |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a new comapny successfully",
+    "payload": 
+       {
+        "name": "iSunFA",
+        "taxId": "1234"
        },
 }
 ```
