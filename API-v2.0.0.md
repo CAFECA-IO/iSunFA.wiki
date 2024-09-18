@@ -6,11 +6,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 ### BaseUrl: `/api/v2`
 
-- [C010001](#listAllCustomersVendors) - `GET user/:userId/company/:companyId/customerVendor` - `customer/vendor setting`
-- [C010002](#createACustomerVendor) - `POST user/:userId/company/:companyId/customerVendor` - `customer/vendor setting`
-- [C011001](#getACustomerVendorById) - `GET user/:userId/company/:companyId/customerVendor/:customerVendorId` - `customer/vendor setting`
-- [C011002](#updateACustomerVendorById) - `PUT user/:userId/company/:companyId/customerVendor/:customerVendorId` - `customer/vendor setting`
-- [C011003](#deleteACustomerVendorById) - `DELETE user/:userId/company/:companyId/customerVendor/:customerVendorId` - `customer/vendor setting`
+- [C010001](#listAllCustomersVendors) - `GET user/:userId/company/:companyId/customer_vendor_setting` - `customer/vendor setting`
+- [C010002](#createACustomerVendor) - `POST user/:userId/company/:companyId/customer_vendor_setting` - `customer/vendor setting`
+- [C011001](#getACustomerVendorById) - `GET user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C011002](#updateACustomerVendorById) - `PUT user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C011003](#deleteACustomerVendorById) - `DELETE user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 
 # listAllCustomersVendors
 
@@ -21,7 +21,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### Request url
 
 ```typescript
-GET user/:userId/company/:companyId/customerVendor
+GET user/:userId/company/:companyId/customer_vendor_setting
 ```
 
 ### Parameters
@@ -34,7 +34,7 @@ GET user/:userId/company/:companyId/customerVendor
 ### Request Example
 
 ```typescript
-GET user/1/company/1000/customerVendor
+GET user/1/company/1000/customer_vendor_setting
 ```
 
 ## Response
@@ -123,7 +123,7 @@ GET user/1/company/1000/customerVendor
 ### Request url
 
 ```typescript
-POST user/:userId/company/:companyId/customerVendor
+POST user/:userId/company/:companyId/customer_vendor_setting
 ```
 
 ### Parameters
@@ -147,7 +147,7 @@ POST user/:userId/company/:companyId/customerVendor
 ### Request Example
 
 ```typescript
-POST user/1/company/1000/customerVendor
+POST user/1/company/1000/customer_vendor_setting
 
 const body = {
           "name": "cafecaWW",
@@ -233,7 +233,7 @@ const body = {
 ### Request url
 
 ```typescript
-GET user/:userId/company/:companyId/customerVendor/:customerVendorId
+GET user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId
 ```
 
 ### Parameters
@@ -247,7 +247,7 @@ GET user/:userId/company/:companyId/customerVendor/:customerVendorId
 ### Request Example
 
 ```typescript
-GET user/1/company/1000/customerVendor/1
+GET user/1/company/1000/customer_vendor_setting/1
 ```
 
 ## Response
@@ -324,7 +324,7 @@ GET user/1/company/1000/customerVendor/1
 ### Request url
 
 ```typescript
-PUT user/:userId/company/:companyId/customerVendor/:customerVendorId
+PUT user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId
 ```
 
 ### Parameters
@@ -348,7 +348,7 @@ PUT user/:userId/company/:companyId/customerVendor/:customerVendorId
 ### Request Example
 
 ```typescript
-PUT user/1/company/1000/customerVendor/1
+PUT user/1/company/1000/customer_vendor_setting/1
 
 const body = {
           "name": "MOon",
@@ -434,7 +434,7 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE user/:userId/company/:companyId/customerVendor/:customerVendorId
+DELETE user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId
 ```
 
 ### Parameters
@@ -448,7 +448,7 @@ DELETE user/:userId/company/:companyId/customerVendor/:customerVendorId
 ### Request Example
 
 ```typescript
-DELETE user/1/company/1000/customerVendor/1
+DELETE user/1/company/1000/customer_vendor_setting/1
 ```
 
 ## Response
