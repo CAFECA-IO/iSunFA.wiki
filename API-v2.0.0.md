@@ -17,6 +17,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [N011001](#getUserDeviceIP) - `GET user/:userId/normal_setting/device_ip` - `user normal setting`
 - [N011002](#deleteUserDeviceIP) - `DELETE user/:userId/normal_setting/device_ip` - `user normal setting`
 - [N012001](#createNewCompany) - `POST user/:userId/normal_setting/company` - `user normal setting`
+- [N012002](#getCompanies) - `GET user/:userId/normal_setting/company` - `user normal setting`
 
 # listAllCustomersVendors
 
@@ -1059,6 +1060,79 @@ const body = {
         "name": "iSunFA",
         "taxId": "1234"
        },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getCompanies
+
+- description: get all companies of the user
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/normal_setting/company
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+
+
+### Request Example
+
+```typescript
+GET user/1/normal_setting/company
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | { name, tag }[]  | response data                                 |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get comapnies of the user successfully",
+    "payload": [
+        {
+            "name": "iSunFA",
+            "tag": "finance"
+        },
+        {
+            "name": "iSunFA2",
+            "tag": "tax"
+        }
+    ]
+    
 }
 ```
 
