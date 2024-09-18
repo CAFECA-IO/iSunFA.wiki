@@ -11,6 +11,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C011001](#getACustomerVendorById) - `GET user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011002](#updateACustomerVendorById) - `PUT user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011003](#deleteACustomerVendorById) - `DELETE user/:userId/company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [N010001](#getUserNormalSetting) - `GET user/:userId/normal_setting` - `user normal setting`
 
 # listAllCustomersVendors
 
@@ -500,6 +501,104 @@ DELETE user/1/company/1000/customer_vendor_setting/1
           "createdAt": 1630000001,
           "updatedAt": 1630000001,
           "deletedAt": 1630560002,
+       },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getUserNormalSetting
+
+- description: get the normal setting of the user
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/normal_setting
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+
+### Request Example
+
+```typescript
+GET user/1/normal_setting
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | normalSetting  | response data                                 |
+
+#### normalSetting
+
+| name                              | type    | description                                                              |
+| --------------------------------- | ------- | ------------------------------------------------------------------------ |
+| id                                | number  | id of the user                                                           |
+| name                              | string  | name of the user                                                         |
+| email                             | string  | email of the user                                                        |
+| phone                             | string  | phone number of the user                                                 |
+| country                           | string  | country of the user belongs to                                           |
+| lauguage                          | string  | using language of the user                                               |
+| device                            | string  | using device name of the user                                            |
+| IpAddress                         | string  | IP address of the user                                                   |
+| systemNotification                | boolean | whether receiving the notification about system                          |
+| updateAndSubscriptionNotification | boolean | whether receiving the notification about the update and the subscription |
+| emailNotification                 | boolean | whether sending the notification to email                                |
+| createdAt                         | number  | create time                                                              |
+| updatedAt                         | number  | update time                                                              |
+| deletedAt                         | number  | delete time                                                              |
+|                                   |         |                                                                          |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get an user normal setting successfully",
+    "payload": 
+       {
+        "id": 1,
+        "name": "王小明",
+        "email": "xiaoming.wang@example.com",
+        "phone": "+886912345678",
+        "country": "台湾",
+        "lauguage": "中文（台湾）",
+        "device": "iPhone 12",
+        "IpAddress": "192.168.1.1",
+        "systemNotification": true,
+        "updateAndSubscriptionNotification": false,
+        "emailNotification": true,
+        "createdAt": 1633036800,
+        "updatedAt": 1635724800,
+        "deletedAt": null,
        },
 }
 ```
