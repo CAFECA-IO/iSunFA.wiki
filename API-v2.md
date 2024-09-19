@@ -37,8 +37,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R010002](#listRole) - `GET user/:userId/role` - `list role`
 
 ??? 下面這兩支是什麼 ???
-- [R020001](#getReportCount) - `GET /user/:userId/company/:companyId/report_count` - `get report count`
-- [V010001](#getVoucherCount) - `GET /user/:userId/company/:companyId/voucher_count` - `get voucher count`
+- [R020001](#getReportCount) - `GET /company/:companyId/report_count` - `get report count`
+- [V010001](#getVoucherCount) - `GET /company/:companyId/voucher_count` - `get voucher count`
 
 # askAi
 
