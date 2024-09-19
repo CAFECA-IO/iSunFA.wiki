@@ -8,23 +8,24 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A010001](#askAi) - `POST /ask_ai` - `ask AI for help`
 
-- [C010001](#listAllCustomersVendors) - `GET company/:companyId/customer_vendor_setting` - `customer/vendor setting`
-- [C010002](#createACustomerVendor) - `POST company/:companyId/customer_vendor_setting` - `customer/vendor setting`
-- [C011001](#getACustomerVendorById) - `GET company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
-- [C011002](#updateACustomerVendorById) - `PUT company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
-- [C011003](#deleteACustomerVendorById) - `DELETE company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
+- [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
+- [C011001](#getACustomerVendorById) - `GET /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C011002](#updateACustomerVendorById) - `PUT /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C011003](#deleteACustomerVendorById) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 
 - [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
 
-- [N010001](#getUserNormalSetting) - `GET user/:userId/normal_setting` - `user normal setting`
-- [N010002](#updateUserNormalSetting) - `PUT user/:userId/normal_setting` - `user normal setting`
-- [N010003](#deleteUserAccount) - `DELETE user/:userId/normal_setting` - `user normal setting`
-- [N011001](#getUserDeviceIP) - `GET user/:userId/normal_setting/device_ip` - `user normal setting`
-- [N011002](#deleteUserDeviceIP) - `DELETE user/:userId/normal_setting/device_ip` - `user normal setting`
-- [N012001](#createNewCompany) - `POST user/:userId/normal_setting/company` - `user normal setting`
-- [N012002](#getCompanies) - `GET user/:userId/normal_setting/company` - `user normal setting`
-- [N012003](#getACompany) - `GET user/:userId/normal_setting/company/:companyId` - `user normal setting`
-- [N012004](#updateACompany) - `PUT user/:userId/normal_setting/company/:companyId` - `user normal setting`
+- [N010001](#getUserNormalSetting) - `GET /user/:userId/normal_setting` - `user normal setting`
+- [N010002](#updateUserNormalSetting) - `PUT /user/:userId/normal_setting` - `user normal setting`
+- [N010003](#deleteUserAccount) - `DELETE /user/:userId/normal_setting` - `user normal setting`
+- [N011001](#getUserDeviceIP) - `GET /user/:userId/normal_setting/device_ip` - `user normal setting`
+- [N011002](#deleteUserDeviceIP) - `DELETE /user/:userId/normal_setting/device_ip` - `user normal setting`
+
+- [N012001](#createNewCompany) - `POST /company` - `user normal setting`
+- [N012002](#getCompanies) - `GET /company` - `user normal setting`
+- [N012003](#getACompany) - `GET /company/:companyId` - `user normal setting`
+- [N012004](#updateACompany) - `PUT /company/:companyId` - `user normal setting`
 
 - [N020001](#listNews) - `GET /news` - `list news`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
@@ -100,7 +101,7 @@ const body = {
 ### Request url
 
 ```typescript
-GET company/:companyId/customer_vendor_setting
+GET /company/:companyId/customer_vendor_setting
 ```
 
 ### Parameters
@@ -112,7 +113,7 @@ GET company/:companyId/customer_vendor_setting
 ### Request Example
 
 ```typescript
-GET company/1000/customer_vendor_setting
+GET /company/1000/customer_vendor_setting
 ```
 
 ## Response
@@ -201,7 +202,7 @@ GET company/1000/customer_vendor_setting
 ### Request url
 
 ```typescript
-POST company/:companyId/customer_vendor_setting
+POST /company/:companyId/customer_vendor_setting
 ```
 
 ### Parameters
@@ -224,7 +225,7 @@ POST company/:companyId/customer_vendor_setting
 ### Request Example
 
 ```typescript
-POST company/1000/customer_vendor_setting
+POST /company/1000/customer_vendor_setting
 
 const body = {
           "name": "cafecaWW",
@@ -310,7 +311,7 @@ const body = {
 ### Request url
 
 ```typescript
-GET company/:companyId/customer_vendor_setting/:customerVendorId
+GET /company/:companyId/customer_vendor_setting/:customerVendorId
 ```
 
 ### Parameters
@@ -323,7 +324,7 @@ GET company/:companyId/customer_vendor_setting/:customerVendorId
 ### Request Example
 
 ```typescript
-GET company/1000/customer_vendor_setting/1
+GET /company/1000/customer_vendor_setting/1
 ```
 
 ## Response
@@ -400,7 +401,7 @@ GET company/1000/customer_vendor_setting/1
 ### Request url
 
 ```typescript
-PUT company/:companyId/customer_vendor_setting/:customerVendorId
+PUT /company/:companyId/customer_vendor_setting/:customerVendorId
 ```
 
 ### Parameters
@@ -423,7 +424,7 @@ PUT company/:companyId/customer_vendor_setting/:customerVendorId
 ### Request Example
 
 ```typescript
-PUT company/1000/customer_vendor_setting/1
+PUT /company/1000/customer_vendor_setting/1
 
 const body = {
           "name": "MOon",
@@ -509,7 +510,7 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE company/:companyId/customer_vendor_setting/:customerVendorId
+DELETE /company/:companyId/customer_vendor_setting/:customerVendorId
 ```
 
 ### Parameters
@@ -522,7 +523,7 @@ DELETE company/:companyId/customer_vendor_setting/:customerVendorId
 ### Request Example
 
 ```typescript
-DELETE company/1000/customer_vendor_setting/1
+DELETE /company/1000/customer_vendor_setting/1
 ```
 
 ## Response
@@ -599,7 +600,7 @@ DELETE company/1000/customer_vendor_setting/1
 ### Request url
 
 ```typescript
-GET user/:userId/normal_setting
+GET /user/:userId/normal_setting
 ```
 
 ### Parameters
@@ -611,7 +612,7 @@ GET user/:userId/normal_setting
 ### Request Example
 
 ```typescript
-GET user/1/normal_setting
+GET /user/1/normal_setting
 ```
 
 ## Response
@@ -697,7 +698,7 @@ GET user/1/normal_setting
 ### Request url
 
 ```typescript
-PUT user/:userId/normal_setting
+PUT /user/:userId/normal_setting
 ```
 
 ### Parameters
@@ -723,7 +724,7 @@ PUT user/:userId/normal_setting
 ### Request Example
 
 ```typescript
-PUT user/1/normal_setting
+PUT /user/1/normal_setting
 
 const body = {
         "name": "王大明",
@@ -817,7 +818,7 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE user/:userId/normal_setting
+DELETE /user/:userId/normal_setting
 ```
 
 ### Parameters
@@ -829,7 +830,7 @@ DELETE user/:userId/normal_setting
 ### Request Example
 
 ```typescript
-DELETE user/1/normal_setting
+DELETE /user/1/normal_setting
 ```
 
 ## Response
@@ -915,7 +916,7 @@ DELETE user/1/normal_setting
 ### Request url
 
 ```typescript
-GET user/:userId/normal_setting/device_ip
+GET /user/:userId/normal_setting/device_ip
 ```
 
 ### Parameters
@@ -927,7 +928,7 @@ GET user/:userId/normal_setting/device_ip
 ### Request Example
 
 ```typescript
-GET user/1/normal_setting/device_ip
+GET /user/1/normal_setting/device_ip
 ```
 
 ## Response
@@ -994,7 +995,7 @@ GET user/1/normal_setting/device_ip
 ### Request url
 
 ```typescript
-DELETE user/:userId/normal_setting/device_ip
+DELETE /user/:userId/normal_setting/device_ip
 ```
 
 ### Parameters
@@ -1006,7 +1007,7 @@ DELETE user/:userId/normal_setting/device_ip
 ### Request Example
 
 ```typescript
-DELETE user/1/normal_setting/device_ip
+DELETE /user/1/normal_setting/device_ip
 ```
 
 ## Response
@@ -1073,14 +1074,8 @@ DELETE user/1/normal_setting/device_ip
 ### Request url
 
 ```typescript
-POST user/:userId/normal_setting/company
+POST /company
 ```
-
-### Parameters
-
-| name             | type   | description                                              | required | default |
-| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| userId           | string | id of the user                                           | true     | --      |
 
 ### body
 | name  | type   | description           |
@@ -1092,7 +1087,7 @@ POST user/:userId/normal_setting/company
 ### Request Example
 
 ```typescript
-POST user/1/normal_setting/company
+POST /company
 
 const body = {
         "name": "iSunFA",
@@ -1151,20 +1146,13 @@ const body = {
 ### Request url
 
 ```typescript
-GET user/:userId/normal_setting/company
+GET /company
 ```
-
-### Parameters
-
-| name             | type   | description                                              | required | default |
-| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| userId           | string | id of the user                                           | true     | --      |
-
 
 ### Request Example
 
 ```typescript
-GET user/1/normal_setting/company
+GET /company
 ```
 
 ## Response
@@ -1224,21 +1212,20 @@ GET user/1/normal_setting/company
 ### Request url
 
 ```typescript
-GET user/:userId/normal_setting/company/:companyId
+GET /company/:companyId
 ```
 
 ### Parameters
 
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| userId           | string | id of the user                                           | true     | --      |
 | companyId        | string | id of the company                                        | true     | --      |
 
 
 ### Request Example
 
 ```typescript
-GET user/1/normal_setting/company/1
+GET /company/1
 ```
 
 ## Response
@@ -1310,14 +1297,13 @@ GET user/1/normal_setting/company/1
 ### Request url
 
 ```typescript
-PUT user/:userId/normal_setting/company/:companyId
+PUT /company/:companyId
 ```
 
 ### Parameters
 
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| userId           | string | id of the user                                           | true     | --      |
 | companyId        | string | id of the company                                        | true     | --      |
 
 ### body
@@ -1335,7 +1321,7 @@ PUT user/:userId/normal_setting/company/:companyId
 ### Request Example
 
 ```typescript
-PUT user/1/normal_setting/company/1
+PUT /company/1
 
 const body = {
     "name": "iSunFAAAA",
