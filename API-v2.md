@@ -11,6 +11,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A020001](#getAccountingSetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
 - [A020002](#updateAccountingSetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
 - [A021001](#getAccountingAccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
+- [A021002](#createSubAccountingAccount) - `POST /company/:companyId/accounting_setting/account` - `accounting setting`
 
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
@@ -1945,7 +1946,7 @@ GET /company/1/accounting_setting/account
 | success | boolean                       | true or false                                 |
 | code    | string                        | response code                                 |
 | message | string                        | a message detailing the result of the request |
-| payload | { code: int, name: string }[] | response data                                 |
+| payload | { code: string, name: string }[] | response data                                 |
 
 ### Response Example
 
@@ -1959,22 +1960,113 @@ GET /company/1/accounting_setting/account
     "message": "Get accounting accounts of the company successfully",
     "payload": [
         {
-            "code": 1755,
+            "code": "1755",
             "name": "Royalty assets"
         },
         {
-            "code": 1780,
+            "code": "1780",
             "name": "Intangible assets"
         },
         {
-            "code": 1920,
+            "code": "1920",
             "name": "Deposit of Margin"
         },
         {
-            "code": 1990,
-            "name": "Other non-curent assets"
+            "code": "1990",
+            "name": "Other non-current assets"
         }
     ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# createSubAccountingAccount
+
+- description: create a sub accounting account of the company
+
+## Request
+
+### Request url
+
+```typescript
+POST /company/:companyId/accounting_setting/account
+```
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| companyId | string | id of the company | true     | --      |
+
+### body
+
+| name | type   | description       |
+| ---- | ------ | ----------------- |
+| code | string | code of the account |
+| name | string | name of the account |
+
+### Request Example
+
+```typescript
+POST /company/1/accounting_setting/account
+
+const body = {
+    "code": "1755",
+    "name": "Sub royalty assets"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type       | description                                   |
+| ------- | ---------- | --------------------------------------------- |
+| powerby | string     | the version of the API                        |
+| success | boolean    | true or false                                 |
+| code    | string     | response code                                 |
+| message | string     | a message detailing the result of the request |
+| payload | subAccount | response data                                 |
+
+#### subAccount
+
+| name             | type   | description                                                  |
+| ---------------- | ------ | ------------------------------------------------------------ |
+| accountingType   | string | type of account, (e.g., Assets)                              |
+| assetType        | string | category type, (e.g., Non-Current Assets)                    |
+| currentAssetType | string | type of current Asset, (e.g., Consolidated financial assets) |
+| code             | string | sub account Code                                             |
+| name             | string | sub account name                                             |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a sub accounting account of the company successfully",
+    "payload": 
+    {
+        "accountingType": "Assets",
+        "assetType": "Non-Current Assets",
+        "currentAssetType": "Consolidated financial assets",
+        "code": "1755-01",
+        "name": "Sub royalty assets"
+    }
 }
 ```
 
