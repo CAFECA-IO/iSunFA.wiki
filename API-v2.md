@@ -10,6 +10,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A020001](#getAccountingSetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
 - [A020002](#updateAccountingSetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
+- [A021001](#getAccountingAccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
 
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
@@ -1895,6 +1896,85 @@ const body = {
             }
         }
     }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getAccountingAccounts
+
+- description: get the accounting accounts of the company
+
+## Request
+
+### Request url
+
+```typescript
+GET /company/:companyId/accounting_setting/account
+```
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| companyId | string | id of the company | true     | --      |
+
+### Request Example
+
+```typescript
+GET /company/1/accounting_setting/account
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                          | description                                   |
+| ------- | ----------------------------- | --------------------------------------------- |
+| powerby | string                        | the version of the API                        |
+| success | boolean                       | true or false                                 |
+| code    | string                        | response code                                 |
+| message | string                        | a message detailing the result of the request |
+| payload | { code: int, name: string }[] | response data                                 |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get accounting accounts of the company successfully",
+    "payload": [
+        {
+            "code": 1755,
+            "name": "Royalty assets"
+        },
+        {
+            "code": 1780,
+            "name": "Intangible assets"
+        },
+        {
+            "code": 1920,
+            "name": "Deposit of Margin"
+        },
+        {
+            "code": 1990,
+            "name": "Other non-curent assets"
+        }
+    ]
 }
 ```
 
