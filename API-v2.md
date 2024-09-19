@@ -9,6 +9,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A010001](#askAi) - `POST /ask_ai` - `ask AI for help`
 
 - [A020001](#getAccountingSetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
+- [A020002](#updateAccountingSetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
 
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
@@ -1715,6 +1716,182 @@ GET /company/1/accounting_setting
             "earlyPaymentDiscount": {
                 "discountIncome": "111302 Bank Temporary Account",
                 "discountLoss": "111302 Bank Temporary Account"
+            }
+        }
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# updateAccountingSetting
+
+- description: update the accounting setting of the company
+
+## Request
+
+### Request url
+
+```typescript
+PUT /company/:companyId/accounting_setting
+```
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| companyId | string | id of the company | true     | --      |
+
+### body
+| name                                                             | type   | description                             |
+| ---------------------------------------------------------------- | ------ | --------------------------------------- |
+| taxSettings.salesTax.taxable                                     | bool   | whether sales tax is applicable         |
+| taxSettings.salesTax.rate                                        | int    | sales tax rate                          |
+| taxSettings.purchaseTax.taxable                                  | bool   | whether purchase tax is applicable      |
+| taxSettings.purchaseTax.rate                                     | int    | purchase tax rate                       |
+| taxSettings.returnPeriodicity                                    | string | return periodicity (e.g., Month)        |
+| taxSettings.returnNoticeDays                                     | int    | return notice days                      |
+| currency                                                         | string | currency (e.g., New Taiwan Dollar, NTD) |
+| accountingPeriod.fiscalYearEndMonth                              | int    | fiscal year-end month                   |
+| accountingPeriod.fiscalYearEndDay                                | int    | fiscal year-end day                     |
+| defaultAccounts.bankTransactionsAndPayments.bankTemporary        | string | bank temporary account                  |
+| defaultAccounts.bankTransactionsAndPayments.unsettledReceivables | string | unsettled receivables account           |
+| defaultAccounts.bankTransactionsAndPayments.unsettledPayments    | string | unsettled payments account              |
+| defaultAccounts.bankTransactionsAndPayments.internalAccounts     | string | internal accounts                       |
+| defaultAccounts.earlyPaymentDiscount.discountIncome              | string | discount income account                 |
+| defaultAccounts.earlyPaymentDiscount.discountLoss                | string | discount loss account                   |
+
+### Request Example
+
+```typescript
+PUT /company/1/accounting_setting
+
+const body = {
+    "taxSettings": {
+        "salesTax": {
+            "taxable": true,
+            "rate": 7,
+        },
+        "purchaseTax": {
+            "taxable": true,
+            "rate": 7,
+        },
+        "returnPeriodicity": "Month",
+        "returnNoticeDays": 10
+    },
+    "currency": "USD",
+    "accountingPeriod": {
+        "fiscalYearEndMonth": 6,
+        "fiscalYearEndDay": 30,
+    },
+    "defaultAccounts": {
+        "bankTransactionsAndPayments": {
+            "bankTemporary": "111401 Bank Temporary Account",
+            "unsettledReceivables": "111401 Bank Temporary Account",
+            "unsettledPayments": "111401 Bank Temporary Account",
+            "internalAccounts": "111401 Bank Temporary Account"
+        },
+        "earlyPaymentDiscount": {
+            "discountIncome": "111401 Bank Temporary Account",
+            "discountLoss": "111401 Bank Temporary Account"
+        }
+    }
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | accountSetting | response data                                 |
+
+#### accountSetting
+
+| name                                                             | type   | description                             |
+| ---------------------------------------------------------------- | ------ | --------------------------------------- |
+| companyId                                                        | int    | company ID                              |
+| companyName                                                      | string | company name                            |
+| taxSettings                                                      | object | tax settings                            |
+| taxSettings.salesTax                                             | object | sales tax settings                      |
+| taxSettings.salesTax.taxable                                     | bool   | whether sales tax is applicable         |
+| taxSettings.salesTax.rate                                        | int    | sales tax rate                          |
+| taxSettings.purchaseTax                                          | object | purchase tax settings                   |
+| taxSettings.purchaseTax.taxable                                  | bool   | whether purchase tax is applicable      |
+| taxSettings.purchaseTax.rate                                     | int    | purchase tax rate                       |
+| taxSettings.returnPeriodicity                                    | string | return periodicity (e.g., Month)        |
+| taxSettings.returnNoticeDays                                     | int    | return notice days                      |
+| currency                                                         | string | currency (e.g., New Taiwan Dollar, NTD) |
+| accountingPeriod                                                 | object | accounting period settings              |
+| accountingPeriod.fiscalYearEndMonth                              | int    | fiscal year-end month                   |
+| accountingPeriod.fiscalYearEndDay                                | int    | fiscal year-end day                     |
+| defaultAccounts                                                  | object | default account settings                |
+| defaultAccounts.bankTransactionsAndPayments                      | object | bank transactions and payments accounts |
+| defaultAccounts.bankTransactionsAndPayments.bankTemporary        | string | bank temporary account                  |
+| defaultAccounts.bankTransactionsAndPayments.unsettledReceivables | string | unsettled receivables account           |
+| defaultAccounts.bankTransactionsAndPayments.unsettledPayments    | string | unsettled payments account              |
+| defaultAccounts.bankTransactionsAndPayments.internalAccounts     | string | internal accounts                       |
+| defaultAccounts.earlyPaymentDiscount                             | object | early payment discount accounts         |
+| defaultAccounts.earlyPaymentDiscount.discountIncome              | string | discount income account                 |
+| defaultAccounts.earlyPaymentDiscount.discountLoss                | string | discount loss account                   |
+
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update accounting setting of the company successfully",
+    "payload": 
+    {
+        "companyId": 1,
+        "companyName": "iSunFA",
+        "taxSettings": {
+            "salesTax": {
+                "taxable": true,
+                "rate": 7,
+            },
+            "purchaseTax": {
+                "taxable": true,
+                "rate": 7,
+            },
+            "returnPeriodicity": "Month",
+            "returnNoticeDays": 10
+        },
+        "currency": "USD",
+        "accountingPeriod": {
+            "fiscalYearEndMonth": 6,
+            "fiscalYearEndDay": 30,
+        },
+        "defaultAccounts": {
+            "bankTransactionsAndPayments": {
+                "bankTemporary": "111401 Bank Temporary Account",
+                "unsettledReceivables": "111302 Bank Temporary Account",
+                "unsettledPayments": "111401 Bank Temporary Account",
+                "internalAccounts": "111401 Bank Temporary Account"
+            },
+            "earlyPaymentDiscount": {
+                "discountIncome": "111401 Bank Temporary Account",
+                "discountLoss": "111401 Bank Temporary Account"
             }
         }
     }
