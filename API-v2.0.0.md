@@ -14,6 +14,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C011002](#updateACustomerVendorById) - `PUT /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011003](#deleteACustomerVendorById) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 
+??? 下面這一支是什麼 ???
 - [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
 
 - [N010001](#getUserNormalSetting) - `GET /user/:userId/normal_setting` - `user normal setting`
@@ -30,6 +31,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [N020001](#listNews) - `GET /news` - `list news`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listRole) - `GET user/:userId/role` - `list role`
+
+??? 下面這兩支是什麼 ???
 - [R020001](#getReportCount) - `GET /user/:userId/company/:companyId/report_count` - `get report count`
 - [V010001](#getVoucherCount) - `GET /user/:userId/company/:companyId/voucher_count` - `get voucher count`
 
