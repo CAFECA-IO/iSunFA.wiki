@@ -14,7 +14,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A021002](#createSubAccountingAccount) - `POST /company/:companyId/accounting_setting/account` - `accounting setting`
 - [A022001](#getOpeningBalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 - [A022002](#updateOpeningBalance) - `PUT /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
-- [A010001](#createAnApplicationForAGig) - `POST /gig/:gigId/application` - `Create an application for a gig`
+- [A010001](#createAnApplicationFor) - `POST /gig/:gigId/application` - `Create an application for a gig`
 
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
@@ -26,8 +26,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
 
-- [G010003](#listAllGigs) - `GET /gig` - `List all gigs`
-- [G010004](#getAGigById) - `GET /gig/:gigId` - `Get details of a specific gig`
+- [G010001](#listAllGigs) - `GET /gig` - `List all gigs`
+- [G010002](#getAGigById) - `GET /gig/:gigId` - `Get details of a specific gig`
 
 - [N010001](#getUserNormalSetting) - `GET /user/:userId/normal_setting` - `user normal setting`
 - [N010002](#updateUserNormalSetting) - `PUT /user/:userId/normal_setting` - `user normal setting`
@@ -2297,7 +2297,7 @@ const body = [
 }
 ```
 
-# **createAnApplication**
+# createAnApplication
 
 - description: Create an application for a gig
 
@@ -2388,7 +2388,7 @@ const body = {
 }
 ```
 
-# **listAllGigs**
+# listAllGigs
 
 - description: List all gigs
 
@@ -2517,7 +2517,7 @@ GET / gig;
 }
 ```
 
-# **getAGigById**
+# getAGigById
 
 - description: Get details of a specific gig
 
