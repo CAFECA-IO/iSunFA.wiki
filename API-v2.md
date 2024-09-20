@@ -49,6 +49,109 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R020001](#getReportCount) - `GET /company/:companyId/report_count` - `get report count`
 - [V010001](#getVoucherCount) - `GET /company/:companyId/voucher_count` - `get voucher count`
 
+-------------------- 以下是待確認 api v1 --------------------
+- ❌ [A010001](#getauditreports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
+- [ ] [A020001](#getallaccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
+- [ ] [A020002](#getaccountbyid) - `GET /company/:companyId/account/:accountId`
+- [ ] [A020003](#createnewsubaccountingaccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
+- [ ] [A020004](#updateownaccountinfobyid) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
+- [ ] [A021005](#deleteownaccountbyid) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
+- [ ] [A040001](#createasset) - `POST /company/:companyId/asset` - `ISFMK00052`
+- [ ] [A040002](#listasset) - `GET /company/:companyId/asset` - `ISFMK00052`
+- [ ] [A041001](#getasset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
+- [ ] [A041002](#updateasset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
+- [ ] [A050001](#getAskAiResultStatusById) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
+- [ ] [A050002](#getAskAiResultById) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
+- [ ] [A060001](#listadmin) - `GET /company/:companyId/admin` - `ISFMK00005`
+- [ ] [A060002](#getadminbyid) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
+- [ ] [A060003](#updateadminbyid) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
+- [ ] [A060004](#deleteadminbyid) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
+- [ ] [A060005](#transferowner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
+- [ ] [C010001](#listclient) - `GET /company/:companyId/client` - `ISFMK00032`
+- [ ] [C010002](#createclient) - `POST /company/:companyId/client` - `ISFMK00032`
+- [ ] [C011001](#getclientbyid) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
+- [ ] [C011002](#updateclientbyid) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
+- [ ] [C011003](#deleteclientbyid) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
+- [ ] [C030001](#listcontract) - `GET /company/:companyId/contract` - `ISFMK00003`
+- [ ] [C030002](#createacontract) - `POST /company/:companyId/contract` - `ISFMK00011`
+- [ ] [C031001](#getacontract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
+- [ ] [C031002](#updateacontract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
+- [ ] [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
+- [ ] [C040002](#createcompany) - `POST /company` - `ISFMK00004`
+- [ ] [C041001](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069`
+- [ ] [C041002](#updatecompany) - `PUT /company/:companyId` - `ISFMK00069`
+- [ ] [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
+- [ ] [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- [ ] [C070001](#getchallenge) - `GET /challenge` - `ISFMK00001` [不需驗證登入]
+- [ ] [D010001](#getalldepartments) - `GET /company/:companyId/department` - `ISFMK00041`
+- [ ] [E010001](#getallemployees) - `GET /company/:companyId/employee` - `ISFMK00041`
+- [ ] [E010002](#createanemployee) - `POST /company/:companyId/employee` - `ISFMK00041`
+- [ ] [E011001](#getanemployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
+- [ ] [E011002](#deleteanemployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
+- [ ] [E011003](#updateanemployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
+- [ ] [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
+- [ ] [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
+- [ ] [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
+- [ ] [I010001](#createinvoice) - `POST /company/:companyId/invoice` - `ISFMK00034`
+- [ ] [I011001](#getaninvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)`
+- [ ] [I011002](#updateaninvoice) - `PUT /company/:companyId/invoice/:invoiceId`
+- [ ] [I011003](#getanimage) - `GET /company/:companyId/image/[imageId]` - `ISFMK00015, ISFMK00024`
+- [ ] [I020001](#getincomeexpensetrendchart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
+- [ ] [I030001](#createinvitation) - `POST /company/:companyId/invitation` - `ISFMK00005`
+- [ ] [J010001](#listjournal) - `GET /company/:companyId/journal` - `ISFMK00038`
+- [ ] [J011001](#getprocessedjournaldata) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00024`
+- [ ] [J011002](#deleteajournalbyid) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
+- [ ] [K010001](#companykyc) - `POST /company/:companyId/kyc`
+- [ ] [L020001](#getlaborcostchart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
+- [ ] [O011001](#createocranalyzingprocess) - `POST /company/:companyId/ocr`
+- [ ] [O011003](#getunprocessedocr) - `GET /company/:companyId/ocr`
+- [ ] [O011004](#deleteocrbyresultid) - `DELETE /company/:companyId/ocr/:resultId`
+- [ ] [O020001](#getOrderList) - `GET /company/:companyId/order`
+- [ ] [O020002](#createAnOrder) - `POST /company/:companyId/order`
+- [ ] [P020001](#listproject) - `GET /company/:companyId/project` - `ISFMK00017`
+- [ ] [P020002](#createnewproject) - `POST /company/:companyId/project`
+- [ ] [P021001](#getaproject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006`
+- [ ] [P021002](#updateaproject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`
+- [ ] [P024001](#getmilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
+- [ ] [P024002](#updatemilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, `ISFMK00061`
+- [ ] [P025001](#getprogress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
+- [ ] [P026001](#getsale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
+- [ ] [P027001](#getvalue) - `GET /company/:companyId/project/:projectId/value` - `ISFMK00033`
+- [ ] [P028001](#getworkrate) - `GET /company/:companyId/project/:projectId/work_rate` - `ISFMK00033`
+- [ ] [P040001](#getprofitcomparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
+- [ ] [P050001](#getprojectprogress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
+- [ ] [P070001](#getprofitinsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
+- [ ] [P080001](#getPaymentByOrderId) - `GET /company/:companyId/payment?orderId=`
+- [ ] [P080002](#createPayment) - `POST /company/:companyId/payment`
+- [ ] [R010001](#createreport) - `POST /company/:companyId/report`
+- [ ] [R010002](#listreport) - `GET /company/:companyId/report` - `ISFMK00066`
+- [ ] [R011001](#getreportbyid) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
+- [ ] [R040001](#listroles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
+- [ ] [R040002](#createrole) - `POST /company/:companyId/role` - `ISFMK00040`
+- [ ] [R041001](#getrolebyid) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
+- [ ] [R041002](#updaterolebyid) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
+- [ ] [R041003](#deleterolebyid) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
+- [ ] [S020001](#getallsalaryrecords) - `GET /company/:companyId/salary` - `ISFMK00067`
+- [ ] [S020002](#createsalaryrecords) - `POST /company/:companyId/salary` - `ISFMK00067`
+- [ ] [S020003](#updatesalaryrecords) - `PUT /company/:companyId/salary` - `ISFMK00067`
+- [ ][S020004](#getasalaryrecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- [ ] [S020005](#updateasalaryrecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- [ ] [S021001](#createasalaryvoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊`
+- [ ] [S022001](#getallsalaryvoucherfolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
+- [ ] [S022002](#getasalaryvoucherfolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
+- [ ] [S022003](#updateasalaryvoucherfolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
+- [ ] [S040001](#signup) - `POST /sign-up` - `ISFMK00001` [不需驗證登入]
+- [ ] [S050001](#signout) - `POST /sign-out` [不需驗證登入]
+- [ ] [S060001](#getsession) - `GET /session` - `ISFMK00001` [不需驗證登入]
+- [ ] [U010001](#getallusers) - `GET /user`
+- [ ] [U011001](#getanuser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
+- [ ] [U011002](#updateanuser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
+- [ ] [U012001](#createuseragreement) - `POST /user/:userId/agreement`
+- [ ] [U030001](#updateinvitation) - `PUT /user/:userId/invitation`
+- [ ] [V010001](#createavoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
+- [ ] [V011002](#updateavoucherbyid) - `PUT /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
+------------------ 以上是待確認 api v1 -----------------------------------
+
 # askAi
 
 - description: ask AI for help
