@@ -134,7 +134,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [S020001](#getallsalaryrecords) - `GET /company/:companyId/salary` - `ISFMK00067`
 - [ ] [S020002](#createsalaryrecords) - `POST /company/:companyId/salary` - `ISFMK00067`
 - [ ] [S020003](#updatesalaryrecords) - `PUT /company/:companyId/salary` - `ISFMK00067`
-- [ ][S020004](#getasalaryrecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- [ ] [S020004](#getasalaryrecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
 - [ ] [S020005](#updateasalaryrecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
 - [ ] [S021001](#createasalaryvoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊`
 - [ ] [S022001](#getallsalaryvoucherfolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
@@ -150,6 +150,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [U030001](#updateinvitation) - `PUT /user/:userId/invitation`
 - [ ] [V010001](#createavoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
 - [ ] [V011002](#updateavoucherbyid) - `PUT /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
+
 ------------------ 以上是待確認 api v1 -----------------------------------
 
 # askAi
