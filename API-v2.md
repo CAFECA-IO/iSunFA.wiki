@@ -13,6 +13,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A021001](#getAccountingAccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
 - [A021002](#createSubAccountingAccount) - `POST /company/:companyId/accounting_setting/account` - `accounting setting`
 - [A022001](#getOpeningBalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
+- [A022002](#updateOpeningBalance) - `PUT /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
@@ -2153,6 +2154,131 @@ GET /company/1/accounting_setting/opening_balance
             "type": "Current assets",
             "beginningDebit": 100,
             "openingCredit": 100
+        },
+        {
+            "code": "178911",
+            "name": "Intangible assets",
+            "type": "Current assets",
+            "beginningDebit": 100,
+            "openingCredit": 100
+        },
+        {
+            "code": "192011",
+            "name": "Deposit of Margin",
+            "type": "Current assets",
+            "beginningDebit": 100,
+            "openingCredit": 100
+        }
+    ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# updateOpeningBalance
+
+- description: update the opening balance of the company
+
+## Request
+
+### Request url
+
+```typescript
+PUT /company/:companyId/accounting_setting/opening_balance
+```
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| companyId | string | id of the company | true     | --      |
+
+### body
+
+| name           | type   | description                                 |
+| -------------- | ------ | ------------------------------------------- |
+| code           | string | code of the account                         |
+| type           | string | type of the account, (e.g., Current assets) |
+| beginningDebit | int    | beginning debit of the account              |
+| openingCredit  | int    | beginning credit of the account             |
+
+### Request Example
+
+```typescript
+PUT /company/1/accounting_setting/opening_balance
+
+const body = [
+    {
+        "code": "151711",
+        "type": "Current assets",
+        "beginningDebit": 200,
+        "openingCredit": 200
+    },
+    {
+        "code": "175511",
+        "type": "Non-current assets",
+        "beginningDebit": 200,
+        "openingCredit": 200
+    }
+]
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type             | description                                   |
+| ------- | ---------------- | --------------------------------------------- |
+| powerby | string           | the version of the API                        |
+| success | boolean          | true or false                                 |
+| code    | string           | response code                                 |
+| message | string           | a message detailing the result of the request |
+| payload | openingBalance[] | response data                                 |
+
+#### openingBalance
+
+| name           | type   | description                                 |
+| -------------- | ------ | ------------------------------------------- |
+| code           | string | code of the account                         |
+| name           | string | name of the account                         |
+| type           | string | type of the account, (e.g., Current assets) |
+| beginningDebit | int    | beginning debit of the account              |
+| openingCredit  | int    | beginning credit of the account             |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update opening balance of the company successfully",
+    "payload": [
+        {
+            "code": "151711",
+            "name": "Consolidated financial assets",
+            "type": "Current assets",
+            "beginningDebit": 200,
+            "openingCredit": 200
+        },
+        {
+            "code": "175511",
+            "name": "Royalty assets",
+            "type": "Non-current",
+            "beginningDebit": 200,
+            "openingCredit": 200
         },
         {
             "code": "178911",
