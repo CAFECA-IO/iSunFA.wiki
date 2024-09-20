@@ -14,7 +14,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A021002](#createSubAccountingAccount) - `POST /company/:companyId/accounting_setting/account` - `accounting setting`
 - [A022001](#getOpeningBalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 - [A022002](#updateOpeningBalance) - `PUT /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
-- [A010001](#createAnApplicationFor) - `POST /gig/:gigId/application` - `Create an application for a gig`
+- [A010001](#createAnApplication) - `POST /gig/:gigId/application` - `Create an application for a gig`
 
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
