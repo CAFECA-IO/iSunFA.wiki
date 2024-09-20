@@ -1,4 +1,4 @@
-## _API code example : A011001_
+## *API code example : A011001*
 
 The initial letter 'A' indicates that the API is located in a folder whose name begins with 'A'. Following this, the first two digits '01' specify the API's position in a sequence of folders, suggesting that it is the first folder starting with 'A'. The third digit '1' denotes the API's position within a subsequence of folders inside the initial folder starting with 'A', indicating it is in the first subfolder. Lastly, the final three digits '001' represent the API's sequence number within the subfolder, meaning it is the first API listed there.
 
@@ -14,7 +14,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A021002](#createSubAccountingAccount) - `POST /company/:companyId/accounting_setting/account` - `accounting setting`
 - [A022001](#getOpeningBalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 - [A022002](#updateOpeningBalance) - `PUT /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
-- [A010001](#createAnApplication) - `POST /gig/:gigId/application` - `Create an application for a gig`
+
+- [A030001](#createAnApplication) - `POST /gig/:gigId/application` - `Create an application for a gig`
 
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
@@ -23,11 +24,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C011003](#deleteACustomerVendorById) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 
 ??? 下面這一支是什麼 ???
-
 - [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
 
 - [G010001](#listAllGigs) - `GET /gig` - `List all gigs`
 - [G010002](#getAGigById) - `GET /gig/:gigId` - `Get details of a specific gig`
+
 
 - [N010001](#getUserNormalSetting) - `GET /user/:userId/normal_setting` - `user normal setting`
 - [N010002](#updateUserNormalSetting) - `PUT /user/:userId/normal_setting` - `user normal setting`
@@ -45,7 +46,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R010002](#listRole) - `GET user/:userId/role` - `list role`
 
 ??? 下面這兩支是什麼 ???
-
 - [R020001](#getReportCount) - `GET /company/:companyId/report_count` - `get report count`
 - [V010001](#getVoucherCount) - `GET /company/:companyId/voucher_count` - `get voucher count`
 
@@ -58,14 +58,14 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### Request url
 
 ```typescript
-POST / askAi;
+POST /askAi
 ```
 
 ### query
 
-| name   | type   | description              | required | default |
-| ------ | ------ | ------------------------ | -------- | ------- |
-| reason | string | the reason for asking AI | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| reason           | string | the reason for asking AI                                | true     | --      |
 
 ### body
 
@@ -73,9 +73,9 @@ POST / askAi;
 
 #### help
 
-| name    | type   | description               |
-| ------- | ------ | ------------------------- |
-| content | string | the content for asking AI |
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| content  | string | the content for asking AI                               |
 
 ### Request Example
 
@@ -91,21 +91,22 @@ const body = {
 
 ### Response Parameters
 
-| name    | type    | description                                   |
-| ------- | ------- | --------------------------------------------- |
-| powerby | string  | the version of the API                        |
-| success | boolean | true or false                                 |
-| code    | string  | response code                                 |
-| message | string  | a message detailing the result of the request |
-| payload | AI      | response data                                 |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | AI | response data                                 |
 
 #### AI
 
-| name    | type   | description               |
-| ------- | ------ | ------------------------- |
-| reason  | string | the reason for asking AI  |
-| content | string | the content for asking AI |
-| answer  | string | the answer for asking AI  |
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| reason    | string | the reason for asking AI                               |
+| content  | string | the content for asking AI                             |
+| answer    | string | the answer for asking AI                               |
+
 
 # listAllCustomersVendors
 
@@ -121,14 +122,14 @@ GET /company/:companyId/customer_vendor_setting
 
 ### Parameters
 
-| name      | type   | description                                              | required | default |
-| --------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| companyId | string | id of the company associated with the customer or vendor | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| companyId        | string | id of the company associated with the customer or vendor | true     | --      |
 
 ### Request Example
 
 ```typescript
-GET / company / 1000 / customer_vendor_setting;
+GET /company/1000/customer_vendor_setting
 ```
 
 ## Response
@@ -152,7 +153,7 @@ GET / company / 1000 / customer_vendor_setting;
 | name      | string | customer's or vendor's name                              |
 | country   | string | which country the tax id belongs to                      |
 | taxId     | string | customer's or vendor's tax id                            |
-| type      | string | type of the customer or vendor                           |
+| type      | string | type of the customer or vendor                          |
 | note      | string | note of the customer or vendor                           |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
@@ -164,36 +165,36 @@ GET / company / 1000 / customer_vendor_setting;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "List all customers and vendors successfully",
-  "payload": [
-    {
-      "id": 1,
-      "companyId": 1000,
-      "name": "cafeca",
-      "country": "Taiwan",
-      "taxId": "1234",
-      "type": "customer",
-      "note": "bad one",
-      "createdAt": 1630000000,
-      "updatedAt": 1630000000,
-      "deletedAt": null
-    },
-    {
-      "id": 2,
-      "companyId": 1000,
-      "name": "isunfa",
-      "country": "Taiwan",
-      "taxId": "3333",
-      "type": "vendor",
-      "note": "good",
-      "createdAt": 1630000000,
-      "updatedAt": 1630000000,
-      "deletedAt": null
-    }
-  ]
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "List all customers and vendors successfully",
+    "payload": [
+       {
+          "id": 1,
+          "companyId": 1000,
+          "name": "cafeca",
+          "country": "Taiwan",
+          "taxId": "1234",
+          "type": "customer",
+          "note": "bad one",
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
+          "deletedAt": null,
+       },
+       {
+          "id": 2,
+          "companyId": 1000,
+          "name": "isunfa",
+          "country": "Taiwan",
+          "taxId": "3333",
+          "type": "vendor",
+          "note": "good",
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
+          "deletedAt": null,
+       }
+     ],
 }
 ```
 
@@ -201,14 +202,13 @@ GET / company / 1000 / customer_vendor_setting;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
-
 # createACustomerVendor
 
 - description: create a customer or vendor
@@ -223,34 +223,34 @@ POST /company/:companyId/customer_vendor_setting
 
 ### Parameters
 
-| name      | type   | description                                              | required | default |
-| --------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| companyId | string | id of the company associated with the customer or vendor | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| companyId        | string | id of the company associated with the customer or vendor | true     | --      |
 
 ### body
-
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | name      | string | customer's or vendor's name                              |
 | companyId | number | id of the company associated with the customer or vendor |
 | country   | string | which country the tax id belongs to                      |
 | taxId     | string | customer's or vendor's tax id                            |
-| type      | string | type of the customer or vendor                           |
+| type      | string | type of the customer or vendor                          |
 | note      | string | note of the customer or vendor                           |
+
 
 ### Request Example
 
 ```typescript
-POST / company / 1000 / customer_vendor_setting;
+POST /company/1000/customer_vendor_setting
 
 const body = {
-  name: "cafecaWW",
-  companyId: 1000,
-  country: "Taiwan",
-  taxId: "3464",
-  type: "both",
-  note: "careful",
-};
+          "name": "cafecaWW",
+          "companyId": 1000,
+          "country": "Taiwan",
+          "taxId": "3464",
+          "type": "both",
+          "note": "careful"
+       }
 ```
 
 ## Response
@@ -274,7 +274,7 @@ const body = {
 | name      | string | customer's or vendor's name                              |
 | country   | string | which country the tax id belongs to                      |
 | taxId     | string | customer's or vendor's tax id                            |
-| type      | string | type of the customer or vendor                           |
+| type      | string | type of the customer or vendor                          |
 | note      | string | note of the customer or vendor                           |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
@@ -286,22 +286,23 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Create a customer or vendor successfully",
-  "payload": {
-    "id": 3,
-    "companyId": 1000,
-    "name": "cafecaWW",
-    "country": "Taiwan",
-    "taxId": "3464",
-    "type": "both",
-    "note": "careful",
-    "createdAt": 1630000000,
-    "updatedAt": 1630000000,
-    "deletedAt": null
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a customer or vendor successfully",
+    "payload": 
+       {
+          "id": 3,
+          "companyId": 1000,
+          "name": "cafecaWW",
+          "country": "Taiwan",
+          "taxId": "3464",
+          "type": "both",
+          "note": "careful",
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
+          "deletedAt": null,
+       },
 }
 ```
 
@@ -309,11 +310,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -339,7 +340,7 @@ GET /company/:companyId/customer_vendor_setting/:customerVendorId
 ### Request Example
 
 ```typescript
-GET / company / 1000 / customer_vendor_setting / 1;
+GET /company/1000/customer_vendor_setting/1
 ```
 
 ## Response
@@ -363,7 +364,7 @@ GET / company / 1000 / customer_vendor_setting / 1;
 | name      | string | customer's or vendor's name                              |
 | country   | string | which country the tax id belongs to                      |
 | taxId     | string | customer's or vendor's tax id                            |
-| type      | string | type of the customer or vendor                           |
+| type      | string | type of the customer or vendor                          |
 | note      | string | note of the customer or vendor                           |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
@@ -375,22 +376,23 @@ GET / company / 1000 / customer_vendor_setting / 1;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Get a customer or vendor successfully",
-  "payload": {
-    "id": 1,
-    "companyId": 1000,
-    "name": "cafeca",
-    "country": "Taiwan",
-    "taxId": "1234",
-    "type": "customer",
-    "note": "bad one",
-    "createdAt": 1630000000,
-    "updatedAt": 1630000000,
-    "deletedAt": null
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get a customer or vendor successfully",
+    "payload": 
+       {
+          "id": 1,
+          "companyId": 1000,
+          "name": "cafeca",
+          "country": "Taiwan",
+          "taxId": "1234",
+          "type": "customer",
+          "note": "bad one",
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000,
+          "deletedAt": null,
+       },
 }
 ```
 
@@ -398,11 +400,11 @@ GET / company / 1000 / customer_vendor_setting / 1;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -426,27 +428,27 @@ PUT /company/:companyId/customer_vendor_setting/:customerVendorId
 | customerVendorId | string | id of the customer or vendor                             | true     | --      |
 
 ### body
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| name      | string | customer's or vendor's name                              |
+| country   | string | which country the tax id belongs to                      |
+| taxId     | string | customer's or vendor's tax id                            |
+| type      | string | type of the customer or vendor                          |
+| note      | string | note of the customer or vendor                           |
 
-| name    | type   | description                         |
-| ------- | ------ | ----------------------------------- |
-| name    | string | customer's or vendor's name         |
-| country | string | which country the tax id belongs to |
-| taxId   | string | customer's or vendor's tax id       |
-| type    | string | type of the customer or vendor      |
-| note    | string | note of the customer or vendor      |
 
 ### Request Example
 
 ```typescript
-PUT / company / 1000 / customer_vendor_setting / 1;
+PUT /company/1000/customer_vendor_setting/1
 
 const body = {
-  name: "MOon",
-  country: "Taiwan",
-  taxId: "3464",
-  type: "both",
-  note: "careful very",
-};
+          "name": "MOon",
+          "country": "Taiwan",
+          "taxId": "3464",
+          "type": "both",
+          "note": "careful very"
+       }
 ```
 
 ## Response
@@ -470,11 +472,12 @@ const body = {
 | name      | string | customer's or vendor's name                              |
 | country   | string | which country the tax id belongs to                      |
 | taxId     | string | customer's or vendor's tax id                            |
-| type      | string | type of the customer or vendor                           |
+| type      | string | type of the customer or vendor                          |
 | note      | string | note of the customer or vendor                           |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
 | deletedAt | number | delete time                                              |
+                                        
 
 ### Response Example
 
@@ -482,22 +485,23 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Update a customer or vendor successfully",
-  "payload": {
-    "id": 1,
-    "companyId": 1000,
-    "name": "MOon",
-    "country": "Taiwan",
-    "taxId": "3464",
-    "type": "both",
-    "note": "careful very",
-    "createdAt": 1630000001,
-    "updatedAt": 1630000001,
-    "deletedAt": null
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update a customer or vendor successfully",
+    "payload": 
+       {
+          "id": 1,
+          "companyId": 1000,
+          "name": "MOon",
+          "country": "Taiwan",
+          "taxId": "3464",
+          "type": "both",
+          "note": "careful very",
+          "createdAt": 1630000001,
+          "updatedAt": 1630000001,
+          "deletedAt": null,
+       },
 }
 ```
 
@@ -505,11 +509,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -535,7 +539,7 @@ DELETE /company/:companyId/customer_vendor_setting/:customerVendorId
 ### Request Example
 
 ```typescript
-DELETE / company / 1000 / customer_vendor_setting / 1;
+DELETE /company/1000/customer_vendor_setting/1
 ```
 
 ## Response
@@ -559,7 +563,7 @@ DELETE / company / 1000 / customer_vendor_setting / 1;
 | name      | string | customer's or vendor's name                              |
 | country   | string | which country the tax id belongs to                      |
 | taxId     | string | customer's or vendor's tax id                            |
-| type      | string | type of the customer or vendor                           |
+| type      | string | type of the customer or vendor                          |
 | note      | string | note of the customer or vendor                           |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
@@ -571,22 +575,23 @@ DELETE / company / 1000 / customer_vendor_setting / 1;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Delete a customer or vendor successfully",
-  "payload": {
-    "id": 1,
-    "companyId": 1000,
-    "name": "MOon",
-    "country": "Taiwan",
-    "taxId": "3464",
-    "type": "both",
-    "note": "careful very",
-    "createdAt": 1630000001,
-    "updatedAt": 1630000001,
-    "deletedAt": 1630560002
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Delete a customer or vendor successfully",
+    "payload": 
+       {
+          "id": 1,
+          "companyId": 1000,
+          "name": "MOon",
+          "country": "Taiwan",
+          "taxId": "3464",
+          "type": "both",
+          "note": "careful very",
+          "createdAt": 1630000001,
+          "updatedAt": 1630000001,
+          "deletedAt": 1630560002,
+       },
 }
 ```
 
@@ -594,11 +599,11 @@ DELETE / company / 1000 / customer_vendor_setting / 1;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -616,27 +621,27 @@ GET /user/:userId/normal_setting
 
 ### Parameters
 
-| name   | type   | description    | required | default |
-| ------ | ------ | -------------- | -------- | ------- |
-| userId | string | id of the user | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
 
 ### Request Example
 
 ```typescript
-GET / user / 1 / normal_setting;
+GET /user/1/normal_setting
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type          | description                                   |
-| ------- | ------------- | --------------------------------------------- |
-| powerby | string        | the version of the API                        |
-| success | boolean       | true or false                                 |
-| code    | string        | response code                                 |
-| message | string        | a message detailing the result of the request |
-| payload | normalSetting | response data                                 |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | normalSetting  | response data                                 |
 
 #### normalSetting
 
@@ -657,32 +662,34 @@ GET / user / 1 / normal_setting;
 | updatedAt                         | number  | update time                                                              |
 | deletedAt                         | number  | delete time                                                              |
 
+
 ### Response Example
 
 - 成功的回傳
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Get an user normal setting successfully",
-  "payload": {
-    "id": 1,
-    "name": "王小明",
-    "email": "xiaoming.wang@example.com",
-    "phone": "+886912345678",
-    "country": "台湾",
-    "lauguage": "中文（台湾）",
-    "device": "iPhone 12",
-    "IpAddress": "192.168.1.1",
-    "systemNotification": true,
-    "updateAndSubscriptionNotification": false,
-    "emailNotification": true,
-    "createdAt": 1633036800,
-    "updatedAt": 1635724800,
-    "deletedAt": null
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get an user normal setting successfully",
+    "payload": 
+       {
+        "id": 1,
+        "name": "王小明",
+        "email": "xiaoming.wang@example.com",
+        "phone": "+886912345678",
+        "country": "台湾",
+        "lauguage": "中文（台湾）",
+        "device": "iPhone 12",
+        "IpAddress": "192.168.1.1",
+        "systemNotification": true,
+        "updateAndSubscriptionNotification": false,
+        "emailNotification": true,
+        "createdAt": 1633036800,
+        "updatedAt": 1635724800,
+        "deletedAt": null,
+       },
 }
 ```
 
@@ -690,11 +697,11 @@ GET / user / 1 / normal_setting;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -712,14 +719,13 @@ PUT /user/:userId/normal_setting
 
 ### Parameters
 
-| name   | type   | description    | required | default |
-| ------ | ------ | -------------- | -------- | ------- |
-| userId | string | id of the user | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
 
 ### body
-
-| name                              | type    | description                                                              |
-| --------------------------------- | ------- | ------------------------------------------------------------------------ |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
 | name                              | string  | name of the user                                                         |
 | email                             | string  | email of the user                                                        |
 | phone                             | string  | phone number of the user                                                 |
@@ -734,28 +740,28 @@ PUT /user/:userId/normal_setting
 ### Request Example
 
 ```typescript
-PUT / user / 1 / normal_setting;
+PUT /user/1/normal_setting
 
 const body = {
-  name: "王大明",
-  phone: "+886912345666",
-  systemNotification: false,
-  updateAndSubscriptionNotification: false,
-  emailNotification: true,
-};
+        "name": "王大明",
+        "phone": "+886912345666",
+        "systemNotification": false,
+        "updateAndSubscriptionNotification": false,
+        "emailNotification": true,
+}
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type          | description                                   |
-| ------- | ------------- | --------------------------------------------- |
-| powerby | string        | the version of the API                        |
-| success | boolean       | true or false                                 |
-| code    | string        | response code                                 |
-| message | string        | a message detailing the result of the request |
-| payload | normalSetting | response data                                 |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | normalSetting  | response data                                 |
 
 #### normalSetting
 
@@ -783,26 +789,27 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Update an user normal setting successfully",
-  "payload": {
-    "id": 1,
-    "name": "王大明",
-    "email": "xiaoming.wang@example.com",
-    "phone": "+886912345666",
-    "country": "台湾",
-    "lauguage": "中文（台湾）",
-    "device": "iPhone 12",
-    "IpAddress": "192.168.1.1",
-    "systemNotification": false,
-    "updateAndSubscriptionNotification": false,
-    "emailNotification": true,
-    "createdAt": 1633036800,
-    "updatedAt": 1636854800,
-    "deletedAt": null
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update an user normal setting successfully",
+    "payload": 
+       {
+        "id": 1,
+        "name": "王大明",
+        "email": "xiaoming.wang@example.com",
+        "phone": "+886912345666",
+        "country": "台湾",
+        "lauguage": "中文（台湾）",
+        "device": "iPhone 12",
+        "IpAddress": "192.168.1.1",
+        "systemNotification": false,
+        "updateAndSubscriptionNotification": false,
+        "emailNotification": true,
+        "createdAt": 1633036800,
+        "updatedAt": 1636854800,
+        "deletedAt": null,
+       },
 }
 ```
 
@@ -810,11 +817,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -832,27 +839,27 @@ DELETE /user/:userId/normal_setting
 
 ### Parameters
 
-| name   | type   | description    | required | default |
-| ------ | ------ | -------------- | -------- | ------- |
-| userId | string | id of the user | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
 
 ### Request Example
 
 ```typescript
-DELETE / user / 1 / normal_setting;
+DELETE /user/1/normal_setting
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type          | description                                   |
-| ------- | ------------- | --------------------------------------------- |
-| powerby | string        | the version of the API                        |
-| success | boolean       | true or false                                 |
-| code    | string        | response code                                 |
-| message | string        | a message detailing the result of the request |
-| payload | normalSetting | response data                                 |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | normalSetting  | response data                                 |
 
 #### normalSetting
 
@@ -880,26 +887,27 @@ DELETE / user / 1 / normal_setting;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Delete an user account successfully",
-  "payload": {
-    "id": 1,
-    "name": "王大明",
-    "email": "xiaoming.wang@example.com",
-    "phone": "+886912345666",
-    "country": "台湾",
-    "lauguage": "中文（台湾）",
-    "device": "iPhone 12",
-    "IpAddress": "192.168.1.1",
-    "systemNotification": false,
-    "updateAndSubscriptionNotification": false,
-    "emailNotification": true,
-    "createdAt": 1633036800,
-    "updatedAt": 1636854800,
-    "deletedAt": 1637895200
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Delete an user account successfully",
+    "payload": 
+       {
+        "id": 1,
+        "name": "王大明",
+        "email": "xiaoming.wang@example.com",
+        "phone": "+886912345666",
+        "country": "台湾",
+        "lauguage": "中文（台湾）",
+        "device": "iPhone 12",
+        "IpAddress": "192.168.1.1",
+        "systemNotification": false,
+        "updateAndSubscriptionNotification": false,
+        "emailNotification": true,
+        "createdAt": 1633036800,
+        "updatedAt": 1636854800,
+        "deletedAt": 1637895200,
+       },
 }
 ```
 
@@ -907,11 +915,11 @@ DELETE / user / 1 / normal_setting;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -929,14 +937,14 @@ GET /user/:userId/normal_setting/device_ip
 
 ### Parameters
 
-| name   | type   | description    | required | default |
-| ------ | ------ | -------------- | -------- | ------- |
-| userId | string | id of the user | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
 
 ### Request Example
 
 ```typescript
-GET / user / 1 / normal_setting / device_ip;
+GET /user/1/normal_setting/device_ip
 ```
 
 ## Response
@@ -954,12 +962,12 @@ GET / user / 1 / normal_setting / device_ip;
 #### deviceIP
 
 | name          | type   | description                   |
-| ------------- | ------ | ----------------------------- | --- |
+| ------------- | ------ | ----------------------------- |
 | device        | string | using device name of the user |
 | lastIpAddress | string | last IP address of the user   |
 | linkIpAddress | string | link IP address of the user   |
 | lastActivity  | number | last active time of the user  |
-| deletedAt     | number | delete time                   |     |
+| deletedAt     | number | delete time                   |                           |
 
 ### Response Example
 
@@ -967,17 +975,18 @@ GET / user / 1 / normal_setting / device_ip;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Get an user device and IP successfully",
-  "payload": {
-    "device": "iPhone 12",
-    "lastIpAddress": "192.168.1.1",
-    "linkIpAddress": "192.168.1.1",
-    "lastActivity": 1633036800,
-    "deletedAt": null
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get an user device and IP successfully",
+    "payload": 
+       {
+        "device": "iPhone 12",
+        "lastIpAddress": "192.168.1.1",
+        "linkIpAddress": "192.168.1.1",
+        "lastActivity": 1633036800,
+        "deletedAt": null,
+       },
 }
 ```
 
@@ -985,11 +994,11 @@ GET / user / 1 / normal_setting / device_ip;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1007,14 +1016,14 @@ DELETE /user/:userId/normal_setting/device_ip
 
 ### Parameters
 
-| name   | type   | description    | required | default |
-| ------ | ------ | -------------- | -------- | ------- |
-| userId | string | id of the user | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
 
 ### Request Example
 
 ```typescript
-DELETE / user / 1 / normal_setting / device_ip;
+DELETE /user/1/normal_setting/device_ip
 ```
 
 ## Response
@@ -1032,12 +1041,12 @@ DELETE / user / 1 / normal_setting / device_ip;
 #### deviceIP
 
 | name          | type   | description                   |
-| ------------- | ------ | ----------------------------- | --- |
+| ------------- | ------ | ----------------------------- |
 | device        | string | using device name of the user |
 | lastIpAddress | string | last IP address of the user   |
 | linkIpAddress | string | link IP address of the user   |
 | lastActivity  | number | last active time of the user  |
-| deletedAt     | number | delete time                   |     |
+| deletedAt     | number | delete time                   |                           |
 
 ### Response Example
 
@@ -1045,17 +1054,18 @@ DELETE / user / 1 / normal_setting / device_ip;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Delete an user device and IP successfully",
-  "payload": {
-    "device": "iPhone 12",
-    "lastIpAddress": "192.168.1.1",
-    "linkIpAddress": "192.168.1.1",
-    "lastActivity": 1633036800,
-    "deletedAt": 1637895200
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Delete an user device and IP successfully",
+    "payload": 
+       {
+        "device": "iPhone 12",
+        "lastIpAddress": "192.168.1.1",
+        "linkIpAddress": "192.168.1.1",
+        "lastActivity": 1633036800,
+        "deletedAt": 1637895200,
+       },
 }
 ```
 
@@ -1063,11 +1073,11 @@ DELETE / user / 1 / normal_setting / device_ip;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1080,38 +1090,38 @@ DELETE / user / 1 / normal_setting / device_ip;
 ### Request url
 
 ```typescript
-POST / company;
+POST /company
 ```
 
 ### body
-
 | name  | type   | description           |
 | ----- | ------ | --------------------- |
 | name  | string | name of the company   |
 | taxId | string | tax Id of the company |
 
+
 ### Request Example
 
 ```typescript
-POST / company;
+POST /company
 
 const body = {
-  name: "iSunFA",
-  taxId: "1234",
-};
+        "name": "iSunFA",
+        "taxId": "1234"
+}
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type            | description                                   |
-| ------- | --------------- | --------------------------------------------- |
-| powerby | string          | the version of the API                        |
-| success | boolean         | true or false                                 |
-| code    | string          | response code                                 |
-| message | string          | a message detailing the result of the request |
-| payload | { name, taxId } | response data                                 |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | { name, taxId }  | response data                                 |
 
 ### Response Example
 
@@ -1119,14 +1129,15 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Create a new company successfully",
-  "payload": {
-    "name": "iSunFA",
-    "taxId": "1234"
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a new company successfully",
+    "payload": 
+       {
+        "name": "iSunFA",
+        "taxId": "1234"
+       },
 }
 ```
 
@@ -1134,11 +1145,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1151,26 +1162,26 @@ const body = {
 ### Request url
 
 ```typescript
-GET / company;
+GET /company
 ```
 
 ### Request Example
 
 ```typescript
-GET / company;
+GET /company
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type            | description                                   |
-| ------- | --------------- | --------------------------------------------- |
-| powerby | string          | the version of the API                        |
-| success | boolean         | true or false                                 |
-| code    | string          | response code                                 |
-| message | string          | a message detailing the result of the request |
-| payload | { name, tag }[] | response data                                 |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | { name, tag }[]  | response data                                 |
 
 ### Response Example
 
@@ -1178,20 +1189,21 @@ GET / company;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Get comapnies of the user successfully",
-  "payload": [
-    {
-      "name": "iSunFA",
-      "tag": "finance"
-    },
-    {
-      "name": "iSunFA2",
-      "tag": "tax"
-    }
-  ]
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get comapnies of the user successfully",
+    "payload": [
+        {
+            "name": "iSunFA",
+            "tag": "finance"
+        },
+        {
+            "name": "iSunFA2",
+            "tag": "tax"
+        }
+    ]
+    
 }
 ```
 
@@ -1199,11 +1211,11 @@ GET / company;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1221,14 +1233,15 @@ GET /company/:companyId
 
 ### Parameters
 
-| name      | type   | description       | required | default |
-| --------- | ------ | ----------------- | -------- | ------- |
-| companyId | string | id of the company | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| companyId        | string | id of the company                                        | true     | --      |
+
 
 ### Request Example
 
 ```typescript
-GET / company / 1;
+GET /company/1
 ```
 
 ## Response
@@ -1244,7 +1257,6 @@ GET / company / 1;
 | payload | companyInfo | response data                                 |
 
 #### companyInfo
-
 | name              | type   | description                       |
 | ----------------- | ------ | --------------------------------- |
 | id                | number | id of the company                 |
@@ -1262,20 +1274,21 @@ GET / company / 1;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Get a company info of the user successfully",
-  "payload": {
-    "id": 1,
-    "name": "iSunFA",
-    "taxId": "12345678",
-    "responsiblePerson": "王大明",
-    "address": "台北市信義區225巷",
-    "phone": "02-29123466",
-    "website": "https://www.isunfa.com",
-    "email": "isunfa@example.com"
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get a company info of the user successfully",
+    "payload": 
+    {
+        "id": 1,
+        "name": "iSunFA",
+        "taxId": "12345678",
+        "responsiblePerson": "王大明",
+        "address": "台北市信義區225巷",
+        "phone": "02-29123466",
+        "website": "https://www.isunfa.com",
+        "email": "isunfa@example.com"
+    },
 }
 ```
 
@@ -1283,11 +1296,11 @@ GET / company / 1;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1305,33 +1318,33 @@ PUT /company/:companyId
 
 ### Parameters
 
-| name      | type   | description       | required | default |
-| --------- | ------ | ----------------- | -------- | ------- |
-| companyId | string | id of the company | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| companyId        | string | id of the company                                        | true     | --      |
 
 ### body
+| name             | type   | description                                              |
+| ---------------- | ------ | -------------------------------------------------------- |
+| name             | string | name of the company                                      |
+| taxId            | string | tax Id of the company                                    |
+| responsiblePerson| string | responsible person of the company                        |
+| address          | string | address of the company                                   |
+| phone            | string | phone number of the company                              |
+| website          | string | website of the company                                   |
+| email            | string | email of the company                                     |
 
-| name              | type   | description                       |
-| ----------------- | ------ | --------------------------------- |
-| name              | string | name of the company               |
-| taxId             | string | tax Id of the company             |
-| responsiblePerson | string | responsible person of the company |
-| address           | string | address of the company            |
-| phone             | string | phone number of the company       |
-| website           | string | website of the company            |
-| email             | string | email of the company              |
 
 ### Request Example
 
 ```typescript
-PUT / company / 1;
+PUT /company/1
 
 const body = {
-  name: "iSunFAAAA",
-  responsiblePerson: "王中明",
-  address: "台北市信義區665巷23樓",
-  phone: "02-29156667",
-};
+    "name": "iSunFAAAA",
+    "responsiblePerson": "王中明",
+    "address": "台北市信義區665巷23樓",
+    "phone": "02-29156667",
+}
 ```
 
 ## Response
@@ -1347,7 +1360,6 @@ const body = {
 | payload | companyInfo | response data                                 |
 
 #### companyInfo
-
 | name              | type   | description                       |
 | ----------------- | ------ | --------------------------------- |
 | id                | number | id of the company                 |
@@ -1365,20 +1377,21 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Update a company info of the user successfully",
-  "payload": {
-    "id": 1,
-    "name": "iSunFAAAA",
-    "taxId": "12345678",
-    "responsiblePerson": "王中明",
-    "address": "台北市信義區665巷23樓",
-    "phone": "02-29156667",
-    "website": "https://www.isunfa.com",
-    "email": "isunfa@example.com"
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update a company info of the user successfully",
+    "payload": 
+    {
+        "id": 1,
+        "name": "iSunFAAAA",
+        "taxId": "12345678",
+        "responsiblePerson": "王中明",
+        "address": "台北市信義區665巷23樓",
+        "phone": "02-29156667",
+        "website": "https://www.isunfa.com",
+        "email": "isunfa@example.com"
+    },
 }
 ```
 
@@ -1386,11 +1399,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1408,26 +1421,26 @@ POST user/:userId/kyc
 
 ### Parameters
 
-| name   | type   | description     | required | default |
-| ------ | ------ | --------------- | -------- | ------- |
-| userId | string | id of the user  | true     | --      |
-| type   | string | type of the kyc | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+| type             | string | type of the kyc                                           | true     | --      |
 
 ### body
 
 #### bookkeeper
 
-| name                | type    | description                       |
-| ------------------- | ------- | --------------------------------- |
-| name                | string  | bookkeeper's name                 |
-| birthday            | string  | bookkeeper's birthday             |
-| email               | string  | bookkeeper's email                |
-| phone               | string  | bookkeeper's phone number         |
-| qualification       | boolean | bookkeeper's qualification        |
-| certificationNumber | string  | bookkeeper's certification number |
-| personalIdType      | string  | bookkeeper's personal id type     |
-| personalIdFileId    | string  | bookkeeper's personal id          |
-| certificationFileId | string  | bookkeeper's certification file   |
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| name      | string | bookkeeper's name                                               |
+| birthday  | string | bookkeeper's birthday                                           |
+| email     | string | bookkeeper's email                                              |
+| phone     | string | bookkeeper's phone number                                       |
+| qualification | boolean | bookkeeper's qualification                                       |
+| certificationNumber | string | bookkeeper's certification number                               |
+| personalIdType | string | bookkeeper's personal id type                                    |
+| personalIdFileId | string | bookkeeper's personal id                                         |
+| certificationFileId | string | bookkeeper's certification file                                  |
 
 ### Request Example
 
@@ -1452,29 +1465,29 @@ const body = {
 
 ### Response Parameters
 
-| name    | type    | description                                   |
-| ------- | ------- | --------------------------------------------- |
-| powerby | string  | the version of the API                        |
-| success | boolean | true or false                                 |
-| code    | string  | response code                                 |
-| message | string  | a message detailing the result of the request |
-| payload | KYC     | response data                                 |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | KYC | response data                                 |
 
 #### KYC
 
-| name       | type   | description                            |
-| ---------- | ------ | -------------------------------------- |
-| id         | number | kyc's id                               |
-| userId     | number | id of the user associated with the kyc |
-| type       | string | type of the kyc                        |
-| content    | string | content of the kyc                     |
-| status     | string | status of the kyc                      |
-| reviewer   | number | name of the reviewer                   |
-| note       | string | note of the kyc                        |
-| createdAt  | number | create time                            |
-| updatedAt  | number | update time                            |
-| reviewedAt | number | review time                            |
-| deletedAt  | number | delete time                            |
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | kyc's id                                                 |
+| userId    | number | id of the user associated with the kyc                  |
+| type      | string | type of the kyc                                          |
+| content   | string | content of the kyc                                       |
+| status    | string | status of the kyc                                        |
+| reviewer | number | name of the reviewer                                       |
+| note     | string | note of the kyc                                           |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+| reviewedAt | number | review time                                              |
+| deletedAt | number | delete time                                              |
 
 ### Response Example
 
@@ -1482,23 +1495,24 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Create a kyc successfully",
-  "payload": {
-    "id": 1,
-    "userId": 1,
-    "type": "bookkeeper",
-    "content": "isunfa",
-    "status": "pending",
-    "reviewer": null,
-    "note": null,
-    "createdAt": 1630000001,
-    "updatedAt": 1630000001,
-    "reviewedAt": null,
-    "deletedAt": null
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a kyc successfully",
+    "payload": 
+       {
+          "id": 1,
+          "userId": 1,
+          "type": "bookkeeper",
+          "content": "isunfa",
+          "status": "pending",
+          "reviewer": null,
+          "note": null,
+          "createdAt": 1630000001,
+          "updatedAt": 1630000001,
+          "reviewedAt": null,
+          "deletedAt": null,
+       },
 }
 ```
 
@@ -1506,11 +1520,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1528,15 +1542,15 @@ POST user/:userId/role
 
 ### Parameters
 
-| name   | type   | description    | required | default |
-| ------ | ------ | -------------- | -------- | ------- |
-| userId | string | id of the user | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
 
 ### body
 
-| name     | type   | description |
-| -------- | ------ | ----------- |
-| roleName | string | role's name |
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| roleName      | string | role's name                                              |
 
 ### Request Example
 
@@ -1552,24 +1566,24 @@ const body = {
 
 ### Response Parameters
 
-| name    | type     | description                                   |
-| ------- | -------- | --------------------------------------------- |
-| powerby | string   | the version of the API                        |
-| success | boolean  | true or false                                 |
-| code    | string   | response code                                 |
-| message | string   | a message detailing the result of the request |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
 | payload | userRole | response data                                 |
 
 #### userRole
 
-| name      | type   | description                             |
-| --------- | ------ | --------------------------------------- |
-| id        | number | userRole's id                           |
-| userId    | number | id of the user associated with the role |
-| roleId    | string | role's id                               |
-| createdAt | number | create time                             |
-| updatedAt | number | update time                             |
-| deletedAt | number | delete time                             |
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | userRole's id                                                 |
+| userId    | number | id of the user associated with the role                  |
+| roleId  | string | role's id                                               |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+| deletedAt | number | delete time                                              |
 
 ### Response Example
 
@@ -1577,18 +1591,19 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Create a role successfully",
-  "payload": {
-    "id": 1,
-    "userId": 1,
-    "roleId": 1,
-    "createdAt": 1630000001,
-    "updatedAt": 1630000001,
-    "deletedAt": null
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a role successfully",
+    "payload": 
+       {
+          "id": 1,
+          "userId": 1,
+          "roleId": 1,
+          "createdAt": 1630000001,
+          "updatedAt": 1630000001,
+          "deletedAt": null,
+       },
 }
 ```
 
@@ -1596,11 +1611,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1618,14 +1633,14 @@ GET /company/:companyId/accounting_setting
 
 ### Parameters
 
-| name      | type   | description       | required | default |
-| --------- | ------ | ----------------- | -------- | ------- |
-| companyId | string | id of the company | true     | --      |
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| companyId        | string | id of the company                                        | true     | --      |
 
 ### Request Example
 
 ```typescript
-GET / company / 1 / accounting_setting;
+GET /company/1/accounting_setting
 ```
 
 ## Response
@@ -1669,49 +1684,51 @@ GET / company / 1 / accounting_setting;
 | defaultAccounts.earlyPaymentDiscount.discountIncome              | string | discount income account                 |
 | defaultAccounts.earlyPaymentDiscount.discountLoss                | string | discount loss account                   |
 
+
 ### Response Example
 
 - 成功的回傳
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Get accounting setting of the company successfully",
-  "payload": {
-    "companyId": 1,
-    "companyName": "iSunFA",
-    "taxSettings": {
-      "salesTax": {
-        "taxable": true,
-        "rate": 5
-      },
-      "purchaseTax": {
-        "taxable": true,
-        "rate": 5
-      },
-      "returnPeriodicity": "Month",
-      "returnNoticeDays": 7
-    },
-    "currency": "NTD",
-    "accountingPeriod": {
-      "fiscalYearEndMonth": 12,
-      "fiscalYearEndDay": 31
-    },
-    "defaultAccounts": {
-      "bankTransactionsAndPayments": {
-        "bankTemporary": "111302 Bank Temporary Account",
-        "unsettledReceivables": "111302 Bank Temporary Account",
-        "unsettledPayments": "111302 Bank Temporary Account",
-        "internalAccounts": "111302 Bank Temporary Account"
-      },
-      "earlyPaymentDiscount": {
-        "discountIncome": "111302 Bank Temporary Account",
-        "discountLoss": "111302 Bank Temporary Account"
-      }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get accounting setting of the company successfully",
+    "payload": 
+    {
+        "companyId": 1,
+        "companyName": "iSunFA",
+        "taxSettings": {
+            "salesTax": {
+                "taxable": true,
+                "rate": 5,
+            },
+            "purchaseTax": {
+                "taxable": true,
+                "rate": 5,
+            },
+            "returnPeriodicity": "Month",
+            "returnNoticeDays": 7
+        },
+        "currency": "NTD",
+        "accountingPeriod": {
+            "fiscalYearEndMonth": 12,
+            "fiscalYearEndDay": 31,
+        },
+        "defaultAccounts": {
+            "bankTransactionsAndPayments": {
+                "bankTemporary": "111302 Bank Temporary Account",
+                "unsettledReceivables": "111302 Bank Temporary Account",
+                "unsettledPayments": "111302 Bank Temporary Account",
+                "internalAccounts": "111302 Bank Temporary Account"
+            },
+            "earlyPaymentDiscount": {
+                "discountIncome": "111302 Bank Temporary Account",
+                "discountLoss": "111302 Bank Temporary Account"
+            }
+        }
     }
-  }
 }
 ```
 
@@ -1719,11 +1736,11 @@ GET / company / 1 / accounting_setting;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1746,7 +1763,6 @@ PUT /company/:companyId/accounting_setting
 | companyId | string | id of the company | true     | --      |
 
 ### body
-
 | name                                                             | type   | description                             |
 | ---------------------------------------------------------------- | ------ | --------------------------------------- |
 | taxSettings.salesTax.taxable                                     | bool   | whether sales tax is applicable         |
@@ -1768,39 +1784,39 @@ PUT /company/:companyId/accounting_setting
 ### Request Example
 
 ```typescript
-PUT / company / 1 / accounting_setting;
+PUT /company/1/accounting_setting
 
 const body = {
-  taxSettings: {
-    salesTax: {
-      taxable: true,
-      rate: 7,
+    "taxSettings": {
+        "salesTax": {
+            "taxable": true,
+            "rate": 7,
+        },
+        "purchaseTax": {
+            "taxable": true,
+            "rate": 7,
+        },
+        "returnPeriodicity": "Month",
+        "returnNoticeDays": 10
     },
-    purchaseTax: {
-      taxable: true,
-      rate: 7,
+    "currency": "USD",
+    "accountingPeriod": {
+        "fiscalYearEndMonth": 6,
+        "fiscalYearEndDay": 30,
     },
-    returnPeriodicity: "Month",
-    returnNoticeDays: 10,
-  },
-  currency: "USD",
-  accountingPeriod: {
-    fiscalYearEndMonth: 6,
-    fiscalYearEndDay: 30,
-  },
-  defaultAccounts: {
-    bankTransactionsAndPayments: {
-      bankTemporary: "111401 Bank Temporary Account",
-      unsettledReceivables: "111401 Bank Temporary Account",
-      unsettledPayments: "111401 Bank Temporary Account",
-      internalAccounts: "111401 Bank Temporary Account",
-    },
-    earlyPaymentDiscount: {
-      discountIncome: "111401 Bank Temporary Account",
-      discountLoss: "111401 Bank Temporary Account",
-    },
-  },
-};
+    "defaultAccounts": {
+        "bankTransactionsAndPayments": {
+            "bankTemporary": "111401 Bank Temporary Account",
+            "unsettledReceivables": "111401 Bank Temporary Account",
+            "unsettledPayments": "111401 Bank Temporary Account",
+            "internalAccounts": "111401 Bank Temporary Account"
+        },
+        "earlyPaymentDiscount": {
+            "discountIncome": "111401 Bank Temporary Account",
+            "discountLoss": "111401 Bank Temporary Account"
+        }
+    }
+}
 ```
 
 ## Response
@@ -1844,49 +1860,51 @@ const body = {
 | defaultAccounts.earlyPaymentDiscount.discountIncome              | string | discount income account                 |
 | defaultAccounts.earlyPaymentDiscount.discountLoss                | string | discount loss account                   |
 
+
 ### Response Example
 
 - 成功的回傳
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Update accounting setting of the company successfully",
-  "payload": {
-    "companyId": 1,
-    "companyName": "iSunFA",
-    "taxSettings": {
-      "salesTax": {
-        "taxable": true,
-        "rate": 7
-      },
-      "purchaseTax": {
-        "taxable": true,
-        "rate": 7
-      },
-      "returnPeriodicity": "Month",
-      "returnNoticeDays": 10
-    },
-    "currency": "USD",
-    "accountingPeriod": {
-      "fiscalYearEndMonth": 6,
-      "fiscalYearEndDay": 30
-    },
-    "defaultAccounts": {
-      "bankTransactionsAndPayments": {
-        "bankTemporary": "111401 Bank Temporary Account",
-        "unsettledReceivables": "111302 Bank Temporary Account",
-        "unsettledPayments": "111401 Bank Temporary Account",
-        "internalAccounts": "111401 Bank Temporary Account"
-      },
-      "earlyPaymentDiscount": {
-        "discountIncome": "111401 Bank Temporary Account",
-        "discountLoss": "111401 Bank Temporary Account"
-      }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update accounting setting of the company successfully",
+    "payload": 
+    {
+        "companyId": 1,
+        "companyName": "iSunFA",
+        "taxSettings": {
+            "salesTax": {
+                "taxable": true,
+                "rate": 7,
+            },
+            "purchaseTax": {
+                "taxable": true,
+                "rate": 7,
+            },
+            "returnPeriodicity": "Month",
+            "returnNoticeDays": 10
+        },
+        "currency": "USD",
+        "accountingPeriod": {
+            "fiscalYearEndMonth": 6,
+            "fiscalYearEndDay": 30,
+        },
+        "defaultAccounts": {
+            "bankTransactionsAndPayments": {
+                "bankTemporary": "111401 Bank Temporary Account",
+                "unsettledReceivables": "111302 Bank Temporary Account",
+                "unsettledPayments": "111401 Bank Temporary Account",
+                "internalAccounts": "111401 Bank Temporary Account"
+            },
+            "earlyPaymentDiscount": {
+                "discountIncome": "111401 Bank Temporary Account",
+                "discountLoss": "111401 Bank Temporary Account"
+            }
+        }
     }
-  }
 }
 ```
 
@@ -1894,11 +1912,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -1923,19 +1941,19 @@ GET /company/:companyId/accounting_setting/account
 ### Request Example
 
 ```typescript
-GET / company / 1 / accounting_setting / account;
+GET /company/1/accounting_setting/account
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type                             | description                                   |
-| ------- | -------------------------------- | --------------------------------------------- |
-| powerby | string                           | the version of the API                        |
-| success | boolean                          | true or false                                 |
-| code    | string                           | response code                                 |
-| message | string                           | a message detailing the result of the request |
+| name    | type                          | description                                   |
+| ------- | ----------------------------- | --------------------------------------------- |
+| powerby | string                        | the version of the API                        |
+| success | boolean                       | true or false                                 |
+| code    | string                        | response code                                 |
+| message | string                        | a message detailing the result of the request |
 | payload | { code: string, name: string }[] | response data                                 |
 
 ### Response Example
@@ -1944,28 +1962,28 @@ GET / company / 1 / accounting_setting / account;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Get accounting accounts of the company successfully",
-  "payload": [
-    {
-      "code": "1755",
-      "name": "Royalty assets"
-    },
-    {
-      "code": "1780",
-      "name": "Intangible assets"
-    },
-    {
-      "code": "1920",
-      "name": "Deposit of Margin"
-    },
-    {
-      "code": "1990",
-      "name": "Other non-current assets"
-    }
-  ]
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get accounting accounts of the company successfully",
+    "payload": [
+        {
+            "code": "1755",
+            "name": "Royalty assets"
+        },
+        {
+            "code": "1780",
+            "name": "Intangible assets"
+        },
+        {
+            "code": "1920",
+            "name": "Deposit of Margin"
+        },
+        {
+            "code": "1990",
+            "name": "Other non-current assets"
+        }
+    ]
 }
 ```
 
@@ -1973,11 +1991,11 @@ GET / company / 1 / accounting_setting / account;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -2001,20 +2019,20 @@ POST /company/:companyId/accounting_setting/account
 
 ### body
 
-| name | type   | description         |
-| ---- | ------ | ------------------- |
+| name | type   | description       |
+| ---- | ------ | ----------------- |
 | code | string | code of the account |
 | name | string | name of the account |
 
 ### Request Example
 
 ```typescript
-POST / company / 1 / accounting_setting / account;
+POST /company/1/accounting_setting/account
 
 const body = {
-  code: "1755",
-  name: "Sub royalty assets",
-};
+    "code": "1755",
+    "name": "Sub royalty assets"
+}
 ```
 
 ## Response
@@ -2045,17 +2063,18 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Create a sub accounting account of the company successfully",
-  "payload": {
-    "accountingType": "Assets",
-    "assetType": "Non-Current Assets",
-    "currentAssetType": "Consolidated financial assets",
-    "code": "1755-01",
-    "name": "Sub royalty assets"
-  }
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a sub accounting account of the company successfully",
+    "payload": 
+    {
+        "accountingType": "Assets",
+        "assetType": "Non-Current Assets",
+        "currentAssetType": "Consolidated financial assets",
+        "code": "1755-01",
+        "name": "Sub royalty assets"
+    }
 }
 ```
 
@@ -2063,11 +2082,11 @@ const body = {
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -2092,7 +2111,7 @@ GET /company/:companyId/accounting_setting/opening_balance
 ### Request Example
 
 ```typescript
-GET / company / 1 / accounting_setting / opening_balance;
+GET /company/1/accounting_setting/opening_balance
 ```
 
 ## Response
@@ -2123,40 +2142,40 @@ GET / company / 1 / accounting_setting / opening_balance;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Get opening balance of the company successfully",
-  "payload": [
-    {
-      "code": "151711",
-      "name": "Consolidated financial assets",
-      "type": "Current assets",
-      "beginningDebit": 100,
-      "openingCredit": 100
-    },
-    {
-      "code": "175511",
-      "name": "Royalty assets",
-      "type": "Current assets",
-      "beginningDebit": 100,
-      "openingCredit": 100
-    },
-    {
-      "code": "178911",
-      "name": "Intangible assets",
-      "type": "Current assets",
-      "beginningDebit": 100,
-      "openingCredit": 100
-    },
-    {
-      "code": "192011",
-      "name": "Deposit of Margin",
-      "type": "Current assets",
-      "beginningDebit": 100,
-      "openingCredit": 100
-    }
-  ]
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get opening balance of the company successfully",
+    "payload": [
+        {
+            "code": "151711",
+            "name": "Consolidated financial assets",
+            "type": "Current assets",
+            "beginningDebit": 100,
+            "openingCredit": 100
+        },
+        {
+            "code": "175511",
+            "name": "Royalty assets",
+            "type": "Current assets",
+            "beginningDebit": 100,
+            "openingCredit": 100
+        },
+        {
+            "code": "178911",
+            "name": "Intangible assets",
+            "type": "Current assets",
+            "beginningDebit": 100,
+            "openingCredit": 100
+        },
+        {
+            "code": "192011",
+            "name": "Deposit of Margin",
+            "type": "Current assets",
+            "beginningDebit": 100,
+            "openingCredit": 100
+        }
+    ]
 }
 ```
 
@@ -2164,11 +2183,11 @@ GET / company / 1 / accounting_setting / opening_balance;
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -2202,22 +2221,22 @@ PUT /company/:companyId/accounting_setting/opening_balance
 ### Request Example
 
 ```typescript
-PUT / company / 1 / accounting_setting / opening_balance;
+PUT /company/1/accounting_setting/opening_balance
 
 const body = [
-  {
-    code: "151711",
-    type: "Current assets",
-    beginningDebit: 200,
-    openingCredit: 200,
-  },
-  {
-    code: "175511",
-    type: "Non-current assets",
-    beginningDebit: 200,
-    openingCredit: 200,
-  },
-];
+    {
+        "code": "151711",
+        "type": "Current assets",
+        "beginningDebit": 200,
+        "openingCredit": 200
+    },
+    {
+        "code": "175511",
+        "type": "Non-current assets",
+        "beginningDebit": 200,
+        "openingCredit": 200
+    }
+]
 ```
 
 ## Response
@@ -2248,137 +2267,46 @@ const body = [
 
 ```json
 {
-  "powerby": "iSunFA v2.0.0+1",
-  "success": true,
-  "code": "200",
-  "message": "Update opening balance of the company successfully",
-  "payload": [
-    {
-      "code": "151711",
-      "name": "Consolidated financial assets",
-      "type": "Current assets",
-      "beginningDebit": 200,
-      "openingCredit": 200
-    },
-    {
-      "code": "175511",
-      "name": "Royalty assets",
-      "type": "Non-current",
-      "beginningDebit": 200,
-      "openingCredit": 200
-    },
-    {
-      "code": "178911",
-      "name": "Intangible assets",
-      "type": "Current assets",
-      "beginningDebit": 100,
-      "openingCredit": 100
-    },
-    {
-      "code": "192011",
-      "name": "Deposit of Margin",
-      "type": "Current assets",
-      "beginningDebit": 100,
-      "openingCredit": 100
-    }
-  ]
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update opening balance of the company successfully",
+    "payload": [
+        {
+            "code": "151711",
+            "name": "Consolidated financial assets",
+            "type": "Current assets",
+            "beginningDebit": 200,
+            "openingCredit": 200
+        },
+        {
+            "code": "175511",
+            "name": "Royalty assets",
+            "type": "Non-current",
+            "beginningDebit": 200,
+            "openingCredit": 200
+        },
+        {
+            "code": "178911",
+            "name": "Intangible assets",
+            "type": "Current assets",
+            "beginningDebit": 100,
+            "openingCredit": 100
+        },
+        {
+            "code": "192011",
+            "name": "Deposit of Margin",
+            "type": "Current assets",
+            "beginningDebit": 100,
+            "openingCredit": 100
+        }
+    ]
 }
 ```
 
 - 失敗的回傳
 
 ```json
-{
-  "powerby": "iSunFA v2.0.0+1",
-  "success": false,
-  "code": "405",
-  "message": "Method not allowed",
-  "payload": {}
-}
-```
-
-# createAnApplication
-
-- description: Create an application for a gig
-
-## **Request**
-
-### **Request url**
-
-```tsx
-POST /gig/:gigId/application
-```
-
-### **Parameters**
-
-| name  | type   | description   | required | default |
-| ----- | ------ | ------------- | -------- | ------- |
-| gigId | string | ID of the gig | true     | --      |
-
-### **body**
-
-| name    | type   | description         |
-| ------- | ------ | ------------------- |
-| content | string | application content |
-
-### **Request Example**
-
-```tsx
-POST / gig / 1 / application;
-
-const body = {
-  content: "application content",
-};
-```
-
-## **Response**
-
-### **Response Parameters**
-
-| name    | type        | description                                   |
-| ------- | ----------- | --------------------------------------------- |
-| powerby | string      | the version of the API                        |
-| success | boolean     | true or false                                 |
-| code    | string      | response code                                 |
-| message | string      | a message detailing the result of the request |
-| payload | Application | response data                                 |
-
-### **Application**
-
-| name         | type   | description         |
-| ------------ | ------ | ------------------- |
-| id           | number | application ID      |
-| bookkeeperId | number | bookkeeper's ID     |
-| gigId        | number | gig ID              |
-| content      | string | application content |
-| createdAt    | number | creation time       |
-| updatedAt    | number | last update time    |
-
-### **Response Example**
-
-- Successful response
-
-```tsx
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Application created successfully",
-    "payload":
-       {
-          "id": 1,
-          "bookkeeperId": 1000,
-          "gigId": 1,
-          "content": "application content",
-          "createdAt": 1630000000,
-          "updatedAt": 1630000000
-       }
-}
-```
-
-- Failed response
-
-```tsx
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": false,
@@ -2388,7 +2316,7 @@ const body = {
 }
 ```
 
-# listAllGigs
+# **listAllGigs**
 
 - description: List all gigs
 
@@ -2397,54 +2325,53 @@ const body = {
 ### **Request url**
 
 ```tsx
-GET / gig;
+GET /gig
 ```
 
 ### **Request Example**
 
 ```tsx
-GET / gig;
+GET /gig
 ```
 
 ## **Response**
 
 ### **Response Parameters**
 
-| name    | type    | description                                   |
-| ------- | ------- | --------------------------------------------- |
-| powerby | string  | the version of the API                        |
-| success | boolean | true or false                                 |
-| code    | string  | response code                                 |
-| message | string  | a message detailing the result of the request |
-| payload | object  | response data                                 |
+| name | type | description |
+| --- | --- | --- |
+| powerby | string | the version of the API |
+| success | boolean | true or false |
+| code | string | response code |
+| message | string | a message detailing the result of the request |
+| payload | object | response data |
 
 ### payload
-
-| name        | type   | description           |
-| ----------- | ------ | --------------------- |
-| totalPages  | number | total number of pages |
-| currentPage | number | current page number   |
-| gigs        | Gig[]  | array of gig objects  |
+| name | type | description |
+| ---------- | ------ | -------------------------- |
+| totalPages | number | total number of pages |
+| currentPage| number | current page number |
+| gigs | Gig[] | array of gig objects |
 
 ### **Gig**
 
-| name                  | type    | description                   |
-| --------------------- | ------- | ----------------------------- |
-| id                    | number  | gig ID                        |
-| companyName           | string  | company name                  |
-| companyLogo           | string  | company logo URL              |
-| issueType             | string  | type of gig                   |
-| publicationDate       | number  | publication date (timestamp)  |
-| estimatedWorkingHours | object  | estimated working hours range |
-| deadline              | number  | deadline (timestamp)          |
-| hourlyWage            | number  | hourly wage                   |
-| caseDescription       | string  | case description              |
-| targetCandidates      | string  | target candidates description |
-| remarks               | string  | remarks                       |
-| applicationsCount     | number  | number of applications        |
-| isMatched             | boolean | whether the gig is matched    |
-| createdAt             | number  | creation time (timestamp)     |
-| updatedAt             | number  | last update time (timestamp)  |
+| name | type | description |
+| -------------------- | ------- | ------------------------------- |
+| id | number | gig ID |
+| companyName | string | company name |
+| companyLogo | string | company logo URL |
+| issueType | string | type of gig |
+| publicationDate | number | publication date (timestamp) |
+| estimatedWorkingHours| object | estimated working hours range |
+| deadline | number | deadline (timestamp) |
+| hourlyWage | number | hourly wage |
+| caseDescription | string | case description |
+| targetCandidates | string | target candidates description |
+| remarks | string | remarks |
+| applicationsCount | number | number of applications |
+| isMatched | boolean | whether the gig is matched |
+| createdAt | number | creation time (timestamp) |
+| updatedAt | number | last update time (timestamp) |
 
 ### **Response Example**
 
@@ -2517,7 +2444,7 @@ GET / gig;
 }
 ```
 
-# getAGigById
+# **getAGigById**
 
 - description: Get details of a specific gig
 
@@ -2531,47 +2458,47 @@ GET /gig/:gigId
 
 ### **Parameters**
 
-| name  | type   | description   | required | default |
-| ----- | ------ | ------------- | -------- | ------- |
-| gigId | string | ID of the gig | true     | --      |
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| gigId | string | ID of the gig | true | -- |
 
 ### **Request Example**
 
 ```tsx
-GET / gig / 1;
+GET /gig/1
 ```
 
 ## **Response**
 
 ### **Response Parameters**
 
-| name    | type    | description                                   |
-| ------- | ------- | --------------------------------------------- |
-| powerby | string  | the version of the API                        |
-| success | boolean | true or false                                 |
-| code    | string  | response code                                 |
-| message | string  | a message detailing the result of the request |
-| payload | Gig     | response data                                 |
+| name | type | description |
+| --- | --- | --- |
+| powerby | string | the version of the API |
+| success | boolean | true or false |
+| code | string | response code |
+| message | string | a message detailing the result of the request |
+| payload | Gig | response data |
 
 ### **Gig**
 
-| name                  | type    | description                   |
-| --------------------- | ------- | ----------------------------- |
-| id                    | number  | gig ID                        |
-| companyName           | string  | company name                  |
-| companyLogo           | string  | company logo URL              |
-| issueType             | string  | type of gig                   |
-| publicationDate       | number  | publication date (timestamp)  |
-| estimatedWorkingHours | object  | estimated working hours range |
-| deadline              | number  | deadline (timestamp)          |
-| hourlyWage            | number  | hourly wage                   |
-| caseDescription       | string  | case description              |
-| targetCandidates      | string  | target candidates description |
-| remarks               | string  | remarks                       |
-| applicationsCount     | number  | number of applications        |
-| isMatched             | boolean | whether the gig is matched    |
-| createdAt             | number  | creation time (timestamp)     |
-| updatedAt             | number  | last update time (timestamp)  |
+| name | type | description |
+| -------------------- | ------- | ------------------------------- |
+| id | number | gig ID |
+| companyName | string | company name |
+| companyLogo | string | company logo URL |
+| issueType | string | type of gig |
+| publicationDate | number | publication date (timestamp) |
+| estimatedWorkingHours| object | estimated working hours range |
+| deadline | number | deadline (timestamp) |
+| hourlyWage | number | hourly wage |
+| caseDescription | string | case description |
+| targetCandidates | string | target candidates description |
+| remarks | string | remarks |
+| applicationsCount | number | number of applications |
+| isMatched | boolean | whether the gig is matched |
+| createdAt | number | creation time (timestamp) |
+| updatedAt | number | last update time (timestamp) |
 
 **Response Example**
 
@@ -2603,6 +2530,97 @@ GET / gig / 1;
         "createdAt": 1706227200000,
         "updatedAt": 1706227200000
     }
+}
+```
+
+- Failed response
+
+```tsx
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# **createAnApplication**
+
+- description: Create an application for a gig
+
+## **Request**
+
+### **Request url**
+
+```tsx
+POST /gig/:gigId/application
+```
+
+### **Parameters**
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| gigId | string | ID of the gig | true | -- |
+
+### **body**
+
+| name | type | description |
+| --- | --- | --- |
+| content | string | application content |
+
+### **Request Example**
+
+```tsx
+POST /gig/1/application
+
+const body = {
+  "content": "application content",
+}
+```
+
+## **Response**
+
+### **Response Parameters**
+
+| name | type | description |
+| --- | --- | --- |
+| powerby | string | the version of the API |
+| success | boolean | true or false |
+| code | string | response code |
+| message | string | a message detailing the result of the request |
+| payload | Application | response data |
+
+### **Application**
+
+| name | type | description |
+| --- | --- | --- |
+| id | number | application ID |
+| bookkeeperId | number | bookkeeper's ID |
+| gigId | number | gig ID |
+| content | string | application content |
+| createdAt | number | creation time |
+| updatedAt | number | last update time |
+
+### **Response Example**
+
+- Successful response
+
+```tsx
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Application created successfully",
+    "payload": 
+       {
+          "id": 1,
+          "bookkeeperId": 1000,
+          "gigId": 1,
+          "content": "application content",
+          "createdAt": 1630000000,
+          "updatedAt": 1630000000
+       }
 }
 ```
 
