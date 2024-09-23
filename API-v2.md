@@ -7,7 +7,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### BaseUrl: `/api/v2`
 
 - [A010001](#askAi) - `POST /ask_ai` - `ask AI for help`
-- [A010002]() - `GET /ask_ai/[resultId]/status` - `get status from ai`
+- [A010002](#get-one-ai-result-status) - `GET /ask_ai/[resultId]/status` - `get status from ai`
+- [A010003]() - `GET /ask_ai/[resultId]` - `get ai result from faith`
 - [A020001](#getAccountingSetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
 - [A020002](#updateAccountingSetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
 - [A021001](#getAccountingAccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
@@ -250,7 +251,49 @@ To be continue
     "payload": "success"
 }
 ```
+# GET One AI Result result from ai
 
+- Description: If ai result status is "SUCCESS", come here to get result of any
+![](https://storage.googleapis.com/mermer-offical-km/km/AI_microservice_connection.svg)
+
+## Request
+
+### Request url
+```
+GET /ask_ai/[resultId]
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Parameter
+
+| name     | type   | description         | required |
+| -------- | ------ | ------------------- | -------- |
+| resultId | number | The result id of ai | Yes      |
+
+## Resonse
+
+### Response Parameter
+
+To be continue
+
+### Response Example
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Method not allowed",
+    "payload": any
+}
+```
 
 # listAllCustomersVendors
 
