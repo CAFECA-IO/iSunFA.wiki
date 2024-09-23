@@ -37,7 +37,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [N011002](#deleteUserDeviceIP) - `DELETE /user/:userId/normal_setting/device_ip` - `user normal setting`
 
 - [N012001](#createNewCompany) - `POST /company` - `user normal setting`
-- [N012002](#getCompanies) - `GET /user/:userId/company` - `user normal setting`
+- [N012002](#getCompanies) - `GET /company?userId=` - `user normal setting`
 - [N012003](#getACompany) - `GET /company/:companyId` - `user normal setting`
 - [N012004](#updateACompany) - `PUT /company/:companyId` - `user normal setting`
 
@@ -1266,10 +1266,10 @@ const body = {
 ### Request url
 
 ```typescript
-GET /user/:userId/company
+GET /company?userId=
 ```
 
-### Parameters
+### Query
 
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
@@ -1278,7 +1278,7 @@ GET /user/:userId/company
 ### Request Example
 
 ```typescript
-GET /user/1/company
+GET /company?userId=1
 ```
 
 ## Response
