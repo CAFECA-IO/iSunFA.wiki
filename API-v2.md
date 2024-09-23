@@ -62,10 +62,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ❌ [A041002](#updateasset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
 - ❌ [A050001](#getAskAiResultStatusById) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
 - ❌ [A050002](#getAskAiResultById) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
-- [ ] [A060001](#listadmin) - `GET /company/:companyId/admin` - `ISFMK00005`
-- [ ] [A060002](#getadminbyid) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
-- [ ] [A060003](#updateadminbyid) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
-- [ ] [A060004](#deleteadminbyid) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
+- ❌ [A060001](#listadmin) - `GET /company/:companyId/admin` - `ISFMK00005`
+- ❌ [A060002](#getadminbyid) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
+- ❌ [A060003](#updateadminbyid) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
+- ❌ [A060004](#deleteadminbyid) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
 - [ ] [A060005](#transferowner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
 - [ ] [C010001](#listclient) - `GET /company/:companyId/client` - `ISFMK00032`
 - [ ] [C010002](#createclient) - `POST /company/:companyId/client` - `ISFMK00032`
