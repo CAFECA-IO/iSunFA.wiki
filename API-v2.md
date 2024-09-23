@@ -51,11 +51,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 -------------------- 以下是待確認 api v1 --------------------
 - ❌ [A010001](#getauditreports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
-- [ ] [A020001](#getallaccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
-- [ ] [A020002](#getaccountbyid) - `GET /company/:companyId/account/:accountId`
-- [ ] [A020003](#createnewsubaccountingaccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
-- [ ] [A020004](#updateownaccountinfobyid) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
-- [ ] [A021005](#deleteownaccountbyid) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
+- ❌ [A020001](#getallaccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031`
+- ❌ [A020002](#getaccountbyid) - `GET /company/:companyId/account/:accountId`
+- ❌ [A020003](#createnewsubaccountingaccount) - `POST /company/:companyId/account` - `ISFMK00040左邊`
+- ❌ [A020004](#updateownaccountinfobyid) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
+- ❌ [A021005](#deleteownaccountbyid) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
 - [ ] [A040001](#createasset) - `POST /company/:companyId/asset` - `ISFMK00052`
 - [ ] [A040002](#listasset) - `GET /company/:companyId/asset` - `ISFMK00052`
 - [ ] [A041001](#getasset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
