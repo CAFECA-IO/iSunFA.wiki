@@ -56,12 +56,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ❌ [A020003](#createnewsubaccountingaccount) - `POST /company/:companyId/account` - `ISFMK00040左邊` >> 改用 company/:companyId/accounting_setting/account
 - ❌ [A020004](#updateownaccountinfobyid) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
 - ❌ [A021005](#deleteownaccountbyid) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
-- [ ] [A040001](#createasset) - `POST /company/:companyId/asset` - `ISFMK00052`
-- [ ] [A040002](#listasset) - `GET /company/:companyId/asset` - `ISFMK00052`
-- [ ] [A041001](#getasset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
-- [ ] [A041002](#updateasset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
-- [ ] [A050001](#getAskAiResultStatusById) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
-- [ ] [A050002](#getAskAiResultById) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
+- ❌ [A040001](#createasset) - `POST /company/:companyId/asset` - `ISFMK00052`
+- ❌ [A040002](#listasset) - `GET /company/:companyId/asset` - `ISFMK00052`
+- ❌ [A041001](#getasset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
+- ❌ [A041002](#updateasset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
+- ❌ [A050001](#getAskAiResultStatusById) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
+- ❌ [A050002](#getAskAiResultById) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
 - [ ] [A060001](#listadmin) - `GET /company/:companyId/admin` - `ISFMK00005`
 - [ ] [A060002](#getadminbyid) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
 - [ ] [A060003](#updateadminbyid) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
