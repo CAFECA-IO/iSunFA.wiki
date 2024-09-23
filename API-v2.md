@@ -2434,10 +2434,23 @@ const body = [
 GET /gig
 ```
 
-### **Request Example**
+### Request Query
 
-```tsx
-GET /gig
+| name        | type    | description                          | required |
+| ----------- | ------- | ------------------------------------ | -------- |
+| page        | number  | The page number                      | no       |
+| pageSize    | number  | The number of items per page         | no       |
+| sortBy      | string  | The field to sort by                 | no       |
+| sortOrder   | string  | The order to sort by                 | no       |
+| startDate   | number  | The start date                       | no       |
+| endDate     | number  | The end date                         | no       |
+| searchQuery | string  | The search query                     | no       |
+| isMatched   | boolean | Whether the gig is matched           | no       |
+
+### Request Example
+
+```typescript
+GET /gig?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001&endDate=1630000001&searchQuery=accounting
 ```
 
 ## **Response**
