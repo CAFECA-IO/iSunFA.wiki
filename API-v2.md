@@ -22,8 +22,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C011001](#getACustomerVendorById) - `GET /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011002](#updateACustomerVendorById) - `PUT /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011003](#deleteACustomerVendorById) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
-
-??? 下面這一支是什麼 ???
 - [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
 
 - [G010001](#listAllGigs) - `GET /gig` - `List all gigs`
@@ -44,8 +42,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [N020001](#listNews) - `GET /news` - `list news`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listRole) - `GET user/:userId/role` - `list role`
-
-??? 下面這兩支是什麼 ???
 - [R020001](#getReportCount) - `GET /company/:companyId/report_count` - `get report count`
 - [V010001](#getVoucherCount) - `GET /company/:companyId/voucher_count` - `get voucher count`
 
@@ -2716,7 +2712,7 @@ const body = {
 
 - Successful response
 
-```tsx
+```json
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
@@ -2736,12 +2732,312 @@ const body = {
 
 - Failed response
 
-```tsx
+```json
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": false,
     "code":  "405",
     "message": "Method not allowed",
     "payload": {}
+}
+```
+
+# listNews
+
+- description: list news
+
+## Request
+
+### Request url
+
+```typescript
+GET news
+```
+
+| name        | type    | description                          | required |
+| ----------- | ------- | ------------------------------------ | -------- |
+| page        | number  | The page number                      | no       |
+| pageSize    | number  | The number of items per page         | no       |
+| type   | string  | The type of news                    | no       |
+| sortBy      | string  | The field to sort by                 | no       |
+| sortOrder   | string  | The order to sort by                 | no       |
+| startDate   | number  | The start date                       | no       |
+| endDate     | number  | The end date                         | no       |
+| searchQuery | string  | The search query                     | no       |
+
+### Request Example
+
+```typescript
+GET news?page=1&pageSize=10&type=company&sortBy=createdAt&sortOrder=desc&startDate=1630000001&endDate=1630000001&searchQuery=apple
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IPaginatedData<INews[]> | response data                                 |
+
+### IPaginatedData
+
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | INews[] | The journal data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
+
+### INews
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | news's id                                                |
+| title     | string | news's title                                             |
+| content   | string | news's content                                           |
+| type      | string | news's type                                              |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+| deletedAt | number | delete time                                              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "List news successfully",
+    "payload": 
+       {
+          "data": [
+            {
+              "id": 1,
+              "title": "apple",
+              "content": "apple",
+              "type": "company",
+              "createdAt": 1630000001,
+              "updatedAt": 1630000001,
+              "deletedAt": null,
+            }
+          ],
+          "page": 1,
+          "totalPages": 1,
+          "totalCount": 1,
+          "pageSize": 10,
+          "hasNextPage": false,
+          "hasPreviousPage": false,
+          "sort": [
+            {
+              "sortBy": "createdAt",
+              "sortOrder": "desc"
+            }
+          ]
+       },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getCompanyCount
+
+- description: count user's company
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/company_count
+```
+
+| name        | type    | description                          | required |
+| ----------- | ------- | ------------------------------------ | -------- |
+| userId      | number  | The user id                          | true     |
+| status      | string  | The status of the company            | no       |
+
+### Request Example
+
+```typescript
+GET user/1/company_count
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | number | response data                                 |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get successfully",
+    "payload": 1
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": 0
+}
+```
+
+# getVoucherCount
+
+- description: count user's voucher
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/voucher_count
+```
+
+| name        | type    | description                          | required |
+| ----------- | ------- | ------------------------------------ | -------- |
+| userId      | number  | The user id                          | true     |
+| status      | string  | The status of the voucher            | no       |
+
+### Request Example
+
+```typescript
+GET user/1/voucher_count
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | number | response data                                 |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get successfully",
+    "payload": 1
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": 0
+}
+```
+
+# getReportCount
+
+- description: count user's report
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/report_count
+```
+
+| name        | type    | description                          | required |
+| ----------- | ------- | ------------------------------------ | -------- |
+| userId      | number  | The user id                          | true     |
+| status      | string  | The status of the report             | no       |
+
+### Request Example
+
+```typescript
+GET user/1/report_count
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | number | response data                                 |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get successfully",
+    "payload": 1
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": 0
 }
 ```
