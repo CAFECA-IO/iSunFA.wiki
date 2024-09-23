@@ -797,6 +797,295 @@ DELETE /company/1000/customer_vendor_setting/1
 }
 ```
 
+# GET All Certificate
+- Description: Get all certificate in "Uploaded Certificate"
+## Request
+
+### Request usrl
+```
+GET /company/certificate
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Query
+
+| name        | type                         | description                                                                                                              | required |
+| ----------- | ---------------------------- | ------------------------------------------------------------------------------------------------------------------------ | -------- |
+| page        | number                       | The page number, default is 1                                                                                            | no       |
+| pageSize    | number                       | how many items in one page, default is 10                                                                                | no       |
+| hasBeenUsed | boolean(true/false)          | return certificate connect to something if true, return certificate connect to nothing if false, return all if undefined | no       |
+| sortBy      | string                       | which column to sort by (ex: "createAt")                                                                                 | no       |
+| sortOrder   | string ("asc"/"desc")        | The order to sort by                                                                                                     | no       |
+| startDate   | integer(timestamp in second) | item include and after `startDate`, default is 0                                                                         | no       |
+| endDate     | integer(timestamp in second) | item include and before `startDate`, default is infinity                                                                 | no       |
+| searchQuery | string                       | this field is to search name                                                                                             | no       |
+
+## Resonse
+
+### Response Parameter
+
+To be continue
+
+### Response Example
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Method not allowed",
+    "payload": {
+	    "data": [
+		    {
+			    "id": 1
+			    "inputOrOutput": "input",
+			    "certificateDate": 10000001, // second
+			    "certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+			    "currencyAlias": "TWD",
+			    "priceBeforeTax": 4000,
+			    "taxRatio": 5, // 5%, -1 for tax free
+			    "taxPrice": 200, // how many price to pay taxes
+			    "totalPrice": 4200,
+			    "counterPartyId": 1,
+			    "invoiceType": "triplicate_uniform_invoice",
+			    "deductible": true,
+			    "connectToId": null // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
+			    "name": "invoice001.jpg",
+			    "url": "/api/v2/certificate/1", // decrypedted
+			    "type": "invoice", // what kind f certificate is this
+			    "connectTotype": "voucher",
+			    "mimeTYpe": "image/jpeg",
+			    "size": "3.0 MB",
+			    "uploadProgress": 50, // 50 percent
+			    "aiResultId": "douhvjax_-1", // or null?
+			    "aiStatus": "success",
+			    "createAt": 10000000, // second
+			    "updateAt": 10000000, // second
+		    }
+	    ],
+	    "page": 1, // current page
+	    "totalPages": 3,
+	    "totalCount": 30,
+	    "pageSize": 10,
+	    "hasNextPage": true,
+	    "hasPreviousPage": true,
+	    "sort": [
+		    {
+			    "sortBy": "createAt",
+			    "sortOrder": "desc"
+		    }
+	    ]
+    }
+}
+```
+
+# GET One Certificate
+- Description: GET one certificate
+
+## Request
+
+### Request usrl
+```
+GET /company/certificate/[certificateId]
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Parameter
+
+| name          | type   | description                   | required |
+| ------------- | ------ | ----------------------------- | -------- |
+| certificateId | number | The id of certain certificate | Yes      |
+
+## Resonse
+
+### Response Parameter
+
+To be continue
+
+### Response Example
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Method not allowed",
+    "payload": {
+		"id": 1,
+		"inputOrOutput": "input",
+		"certificateDate": 10000001, // second
+		"certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+		"currencyAlias": "TWD",
+		"priceBeforeTax": 4000,
+		"taxRatio": 5, // 5%, -1 for tax free
+		"taxPrice": 200, // how many price to pay taxes
+		"totalPrice": 4200,
+		"counterPartyId": 1,
+		"invoiceType": "triplicate_uniform_invoice",
+		"deductible": true,
+		"connectToId": null, // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
+		"name": "invoice001.jpg",
+		"url": "/api/v2/certificate/1", // decrypedted
+		"type": "invoice", // what kind f certificate is this
+		"connectTotype": "voucher",
+		"mimeType": "image/jpeg",
+		"size": "3.0 MB",
+		"uploadProgress": 50, // 50 percent
+		"aiResultId": "douhvjax_-1", // or null?
+		"aiStatus": "success",
+		"createAt": 10000000, // second
+		"updateAt": 10000000, // begin
+	}
+}
+```
+
+
+# POST Certificate
+- Description : You should Post to File first, then get the file id. then post to here and get aichResultId, so that you can go to `ask_ai` to get ai data
+
+## Request
+
+### Request url
+```
+POST /company/certificate
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Body
+
+| name            | type    | description                                                                   |
+| --------------- | ------- | ----------------------------------------------------------------------------- |
+| inputOrOutput   | string  | input                                                                         |
+| certificateDate | int     | certificate happened day in second                                            |
+| certificateNo   | string  | to store special number to represent certificate, ex for invoice is invoiceNo |
+| currencyAlias   | string  | currency short name (alias) ex: "TWD"                                         |
+| priceBeforeTax  | number  | price before tax                                                              |
+| taxRatio        | number  | if 5% please write 5, tax free be -1                                          |
+| taxPrice        | number  | Need to make sure it is `priceBeforeTax` * `taxRatio`                         |
+| totalPrice      | number  | need to be priceBeforeTax + taxPrice                                          |
+| counterPartyId  | number  | id f counter body                                                             |
+| invoiceType     | string  | triplicate_uniform_invoice                                                    |
+| deductible      | boolean | can this invoice be deductible?                                               |
+| fileId          | number  | which file id                                                                 |
+
+```json
+{
+	"inputOrOutput": "input",
+	"certificateDate": 10000001, // second
+	"certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+	"currencyAlias": "TWD",
+	"priceBeforeTax": 4000,
+	"taxRatio": 5, // 5%, -1 for tax free
+	"taxPrice": 200, // how many price to pay taxes
+	"totalPrice": 4200,
+	"counterPartyId": 1,
+	"invoiceType": "triplicate_uniform_invoice",
+	"deductible": true,
+	"fileId": 1
+}
+```
+## Response
+
+### Response Parameter
+
+To be continue
+
+### Response Example
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Method not allowed",
+    "payload": {
+	    "aiResultId": "douhvjax_-1"
+    }
+}
+```
+
+
+# Delete Certificate By id
+
+- Description : Delete certificate by id
+
+## Request
+
+```
+DELETE /certificate/[certificateId]
+```
+
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+### Parameter
+| name          | type   | description              |
+| ------------- | ------ | ------------------------ |
+| certificateId | number | certificate id to delete |
+
+## Response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Method not allowed",
+    "payload": {
+		"id": 1,
+		"inputOrOutput": "input",
+		"certificateDate": 10000001, // second
+		"certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+		"currencyAlias": "TWD",
+		"priceBeforeTax": 4000,
+		"taxRatio": 5, // 5%, -1 for tax free
+		"taxPrice": 200, // how many price to pay taxes
+		"totalPrice": 4200,
+		"counterPartyId": 1,
+		"invoiceType": "triplicate_uniform_invoice",
+		"deductible": true,
+		"connectToId": null, // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
+		"name": "invoice001.jpg",
+		"url": "/api/v2/certificate/1", // decrypedted
+		"type": "invoice", // what kind f certificate is this
+		"connectTotype": "voucher",
+		"mimeType": "image/jpeg",
+		"size": "3.0 MB",
+		"uploadProgress": 50, // 50 percent
+		"aiResultId": "douhvjax_-1", // or null?
+		"aiStatus": "success",
+		"createAt": 10000000, // second
+		"updateAt": 10000000, // begin
+	}
+}
+```
+
 # getUserNormalSetting
 
 - description: get the normal setting of the user
