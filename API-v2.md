@@ -8,7 +8,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A010001](#askAi) - `POST /ask_ai` - `ask AI for help`
 - [A010002](#get-one-ai-result-status) - `GET /ask_ai/[resultId]/status` - `get status from ai`
-- [A010003]() - `GET /ask_ai/[resultId]` - `get ai result from faith`
+- [A010003](#GET-One-AI-Result-result-from-ai) - `GET /ask_ai/[resultId]` - `get ai result from faith`
 - [A020001](#getAccountingSetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
 - [A020002](#updateAccountingSetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
 - [A021001](#getAccountingAccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
@@ -24,10 +24,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C011002](#updateACustomerVendorById) - `PUT /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011003](#deleteACustomerVendorById) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
-- [C030001]() - `GET /company/certificate` - `get all certificate`
-- [C030002]() - `GET /company/certificate/[certificateId] - `get one certificate`
-- [C030003]() - `POST /company/certificate`  - `post certificate`
-- [C030004]() - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
+- [C030001](#GET-All-Certificate) - `GET /company/certificate` - `get all certificate`
+- [C030002](#GET-One-Certificate) - `GET /company/certificate/[certificateId] - `get one certificate`
+- [C030003](#POST-Certificate) - `POST /company/certificate`  - `post certificate`
+- [C030004](#Delete-Certificate-By-id) - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
 - [G010001](#listAllGigs) - `GET /gig` - `List all gigs`
 - [G010002](#getAGigById) - `GET /gig/:gigId` - `Get details of a specific gig`
 
