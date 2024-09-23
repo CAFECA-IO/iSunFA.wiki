@@ -62,16 +62,16 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ❌ [A060002](#getadminbyid) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
 - ❌ [A060003](#updateadminbyid) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
 - ❌ [A060004](#deleteadminbyid) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
-- [ ] [A060005](#transferowner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
-- [ ] [C010001](#listclient) - `GET /company/:companyId/client` - `ISFMK00032`
-- [ ] [C010002](#createclient) - `POST /company/:companyId/client` - `ISFMK00032`
-- [ ] [C011001](#getclientbyid) - `GET /company/:companyId/client/:clientId` - `ISFMK00032`
-- [ ] [C011002](#updateclientbyid) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032`
-- [ ] [C011003](#deleteclientbyid) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032`
-- [ ] [C030001](#listcontract) - `GET /company/:companyId/contract` - `ISFMK00003`
-- [ ] [C030002](#createacontract) - `POST /company/:companyId/contract` - `ISFMK00011`
-- [ ] [C031001](#getacontract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
-- [ ] [C031002](#updateacontract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
+- ❌ [A060005](#transferowner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
+- ❌ [C010001](#listclient) - `GET /company/:companyId/client` - `ISFMK00032` >> 改成 customer_vendor_setting
+- ❌ [C010002](#createclient) - `POST /company/:companyId/client` - `ISFMK00032` >> 改成 customer_vendor_setting
+- ❌ [C011001](#getclientbyid) - `GET /company/:companyId/client/:clientId` - `ISFMK00032` >> 改成 customer_vendor_setting
+- ❌ [C011002](#updateclientbyid) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032` >> 改成 customer_vendor_setting
+- ❌ [C011003](#deleteclientbyid) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032` >> 改成 customer_vendor_setting
+- ❌ [C030001](#listcontract) - `GET /company/:companyId/contract` - `ISFMK00003`
+- ❌ [C030002](#createacontract) - `POST /company/:companyId/contract` - `ISFMK00011`
+- ❌ [C031001](#getacontract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
+- ❌ [C031002](#updateacontract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
 - [ ] [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
 - [ ] [C040002](#createcompany) - `POST /company` - `ISFMK00004`
 - [ ] [C041001](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069`
