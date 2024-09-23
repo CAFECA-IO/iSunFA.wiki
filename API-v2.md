@@ -79,12 +79,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
 - [ ] [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
 - [ ] [C070001](#getchallenge) - `GET /challenge` - `ISFMK00001` [不需驗證登入]
-- [ ] [D010001](#getalldepartments) - `GET /company/:companyId/department` - `ISFMK00041`
-- [ ] [E010001](#getallemployees) - `GET /company/:companyId/employee` - `ISFMK00041`
-- [ ] [E010002](#createanemployee) - `POST /company/:companyId/employee` - `ISFMK00041`
-- [ ] [E011001](#getanemployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
-- [ ] [E011002](#deleteanemployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
-- [ ] [E011003](#updateanemployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
+- ❌ [D010001](#getalldepartments) - `GET /company/:companyId/department` - `ISFMK00041`
+- ❌ [E010001](#getallemployees) - `GET /company/:companyId/employee` - `ISFMK00041`
+- ❌ [E010002](#createanemployee) - `POST /company/:companyId/employee` - `ISFMK00041`
+- ❌ [E011001](#getanemployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
+- ❌ [E011002](#deleteanemployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
+- ❌ [E011003](#updateanemployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
 - [ ] [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - [ ] [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - [ ] [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
@@ -127,15 +127,15 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [R041001](#getrolebyid) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
 - [ ] [R041002](#updaterolebyid) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
 - [ ] [R041003](#deleterolebyid) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
-- [ ] [S020001](#getallsalaryrecords) - `GET /company/:companyId/salary` - `ISFMK00067`
-- [ ] [S020002](#createsalaryrecords) - `POST /company/:companyId/salary` - `ISFMK00067`
-- [ ] [S020003](#updatesalaryrecords) - `PUT /company/:companyId/salary` - `ISFMK00067`
-- [ ] [S020004](#getasalaryrecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
-- [ ] [S020005](#updateasalaryrecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- ❌ [S020001](#getallsalaryrecords) - `GET /company/:companyId/salary` - `ISFMK00067`
+- ❌ [S020002](#createsalaryrecords) - `POST /company/:companyId/salary` - `ISFMK00067`
+- ❌ [S020003](#updatesalaryrecords) - `PUT /company/:companyId/salary` - `ISFMK00067`
+- ❌ [S020004](#getasalaryrecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
+- ❌ [S020005](#updateasalaryrecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
 - [ ] [S021001](#createasalaryvoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊`
-- [ ] [S022001](#getallsalaryvoucherfolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
-- [ ] [S022002](#getasalaryvoucherfolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
-- [ ] [S022003](#updateasalaryvoucherfolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
+- ❌ [S022001](#getallsalaryvoucherfolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
+- ❌ [S022002](#getasalaryvoucherfolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
+- ❌ [S022003](#updateasalaryvoucherfolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
 - [ ] [S040001](#signup) - `POST /sign-up` - `ISFMK00001` [不需驗證登入]
 - [ ] [S050001](#signout) - `POST /sign-out` [不需驗證登入]
 - [ ] [S060001](#getsession) - `GET /session` - `ISFMK00001` [不需驗證登入]
