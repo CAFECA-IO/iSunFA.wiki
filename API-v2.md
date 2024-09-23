@@ -24,7 +24,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C011002](#updateACustomerVendorById) - `PUT /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C011003](#deleteACustomerVendorById) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
 - [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
-
+- [C030001]() - `GET /company/certificate` - `get all certificate`
+- [C030002]() - `GET /company/certificate/[certificateId] - `get one certificate`
+- [C030003]() - `POST /company/certificate`  - `post certificate`
+- [C030004]() - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
 - [G010001](#listAllGigs) - `GET /gig` - `List all gigs`
 - [G010002](#getAGigById) - `GET /gig/:gigId` - `Get details of a specific gig`
 
