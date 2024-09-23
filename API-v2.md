@@ -85,9 +85,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ❌ [E011001](#getanemployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
 - ❌ [E011002](#deleteanemployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
 - ❌ [E011003](#updateanemployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
-- [x] [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
-- [x] [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
-- [x] [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
+- 🟢  [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
+- 🟢 [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
+- 🟢 [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
 - ❌ [I010001](#createinvoice) - `POST /company/:companyId/invoice` - `ISFMK00034` >> 變成 certificate
 - ❌ [I011001](#getaninvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)` >> 變成 certificate
 - ❌ [I011002](#updateaninvoice) - `PUT /company/:companyId/invoice/:invoiceId` >> 變成 certificate
