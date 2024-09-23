@@ -104,15 +104,15 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [O011004](#deleteocrbyresultid) - `DELETE /company/:companyId/ocr/:resultId`
 - [ ] [O020001](#getOrderList) - `GET /company/:companyId/order`
 - [ ] [O020002](#createAnOrder) - `POST /company/:companyId/order`
-- [ ] [P020001](#listproject) - `GET /company/:companyId/project` - `ISFMK00017`
-- [ ] [P020002](#createnewproject) - `POST /company/:companyId/project`
-- [ ] [P021001](#getaproject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006`
-- [ ] [P021002](#updateaproject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`
-- [ ] [P024001](#getmilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
-- [ ] [P024002](#updatemilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, `ISFMK00061`
-- [ ] [P025001](#getprogress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
-- [ ] [P026001](#getsale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
-- [ ] [P027001](#getvalue) - `GET /company/:companyId/project/:projectId/value` - `ISFMK00033`
+- ❌ [P020001](#listproject) - `GET /company/:companyId/project` - `ISFMK00017`
+- ❌ [P020002](#createnewproject) - `POST /company/:companyId/project`
+- ❌ [P021001](#getaproject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006`
+- ❌ [P021002](#updateaproject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`
+- ❌ [P024001](#getmilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
+- ❌ [P024002](#updatemilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, `ISFMK00061`
+- ❌ [P025001](#getprogress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
+- ❌ [P026001](#getsale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
+- ❌ [P027001](#getvalue) - `GET /company/:companyId/project/:projectId/value` - `ISFMK00033`
 - ❌ [P028001](#getworkrate) - `GET /company/:companyId/project/:projectId/work_rate` - `ISFMK00033`
 - ❌ [P040001](#getprofitcomparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
 - ❌ [P050001](#getprojectprogress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
