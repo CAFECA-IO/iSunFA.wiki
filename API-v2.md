@@ -92,13 +92,13 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [I011001](#getaninvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)`
 - [ ] [I011002](#updateaninvoice) - `PUT /company/:companyId/invoice/:invoiceId`
 - [ ] [I011003](#getanimage) - `GET /company/:companyId/image/[imageId]` - `ISFMK00015, ISFMK00024`
-- [ ] [I020001](#getincomeexpensetrendchart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
+- ❌ [I020001](#getincomeexpensetrendchart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
 - [ ] [I030001](#createinvitation) - `POST /company/:companyId/invitation` - `ISFMK00005`
 - [ ] [J010001](#listjournal) - `GET /company/:companyId/journal` - `ISFMK00038`
 - [ ] [J011001](#getprocessedjournaldata) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00024`
 - [ ] [J011002](#deleteajournalbyid) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
 - [ ] [K010001](#companykyc) - `POST /company/:companyId/kyc`
-- [ ] [L020001](#getlaborcostchart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
+- ❌ [L020001](#getlaborcostchart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
 - [ ] [O011001](#createocranalyzingprocess) - `POST /company/:companyId/ocr`
 - [ ] [O011003](#getunprocessedocr) - `GET /company/:companyId/ocr`
 - [ ] [O011004](#deleteocrbyresultid) - `DELETE /company/:companyId/ocr/:resultId`
@@ -113,10 +113,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [P025001](#getprogress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
 - [ ] [P026001](#getsale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
 - [ ] [P027001](#getvalue) - `GET /company/:companyId/project/:projectId/value` - `ISFMK00033`
-- [ ] [P028001](#getworkrate) - `GET /company/:companyId/project/:projectId/work_rate` - `ISFMK00033`
-- [ ] [P040001](#getprofitcomparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
-- [ ] [P050001](#getprojectprogress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
-- [ ] [P070001](#getprofitinsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
+- ❌ [P028001](#getworkrate) - `GET /company/:companyId/project/:projectId/work_rate` - `ISFMK00033`
+- ❌ [P040001](#getprofitcomparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
+- ❌ [P050001](#getprojectprogress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
+- ❌ [P070001](#getprofitinsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
 - [ ] [P080001](#getPaymentByOrderId) - `GET /company/:companyId/payment?orderId=`
 - [ ] [P080002](#createPayment) - `POST /company/:companyId/payment`
 - [ ] [R010001](#createreport) - `POST /company/:companyId/report`
@@ -132,7 +132,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ❌ [S020003](#updatesalaryrecords) - `PUT /company/:companyId/salary` - `ISFMK00067`
 - ❌ [S020004](#getasalaryrecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
 - ❌ [S020005](#updateasalaryrecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
-- [ ] [S021001](#createasalaryvoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊`
+- ❌ [S021001](#createasalaryvoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊`
 - ❌ [S022001](#getallsalaryvoucherfolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
 - ❌ [S022002](#getasalaryvoucherfolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
 - ❌ [S022003](#updateasalaryvoucherfolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
