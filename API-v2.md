@@ -72,12 +72,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ❌ [C030002](#createacontract) - `POST /company/:companyId/contract` - `ISFMK00011`
 - ❌ [C031001](#getacontract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
 - ❌ [C031002](#updateacontract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
-- [ ] [C040001](#listcompanies) - `GET /company` - `ISFMK00004`
-- [ ] [C040002](#createcompany) - `POST /company` - `ISFMK00004`
-- [ ] [C041001](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069`
-- [ ] [C041002](#updatecompany) - `PUT /company/:companyId` - `ISFMK00069`
-- [ ] [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
-- [ ] [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- ❌ [C040001](#listcompanies) - `GET /company` - `ISFMK00004` >> 變成 [N012002](#getCompanies)
+- ❌ [C040002](#createcompany) - `POST /company` - `ISFMK00004` >> 變成 [N012001](#createNewCompany)
+- ❌ [C041001](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069` >> 變成 [N012003](#getACompany)
+- ❌ [C041002](#updatecompany) - `PUT /company/:companyId` - `ISFMK00069` >> 變成 [N012004](#updateACompany)
+- 🟢 [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
+- 🟢 [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
 - [ ] [C070001](#getchallenge) - `GET /challenge` - `ISFMK00001` [不需驗證登入]
 - ❌ [D010001](#getalldepartments) - `GET /company/:companyId/department` - `ISFMK00041`
 - ❌ [E010001](#getallemployees) - `GET /company/:companyId/employee` - `ISFMK00041`
