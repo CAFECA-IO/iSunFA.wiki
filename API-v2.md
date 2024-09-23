@@ -7,7 +7,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### BaseUrl: `/api/v2`
 
 - [A010001](#askAi) - `POST /ask_ai` - `ask AI for help`
-
+- [A010002]() - `GET /ask_ai/[resultId]/status` - `get status from ai`
 - [A020001](#getAccountingSetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
 - [A020002](#updateAccountingSetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
 - [A021001](#getAccountingAccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
@@ -206,6 +206,50 @@ const body = {
 | reason    | string | the reason for asking AI                               |
 | content  | string | the content for asking AI                             |
 | answer    | string | the answer for asking AI                               |
+
+# GET one ai result status
+- Description: after posting anything has to ask ai (ex: `POST certificate`), then front end can set  `setInterval` to keep asking has ai done process. 
+
+![](https://storage.googleapis.com/mermer-offical-km/km/AI_microservice_connection.svg)
+## Request
+
+### Request url
+
+```
+GET /ask_ai/[resultId]/status
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Parameter
+
+| name     | type   | description         | required |
+| -------- | ------ | ------------------- | -------- |
+| resultId | number | The result id of ai | Yes      |
+
+## Resonse
+
+### Response Parameter
+
+To be continue
+
+### Response Example
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Method not allowed",
+    "payload": "success"
+}
+```
 
 
 # listAllCustomersVendors
