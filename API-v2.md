@@ -2834,24 +2834,30 @@ GET /gig?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001
 
 ## **Response**
 
-### **Response Parameters**
+### Response Parameters
 
-| name | type | description |
-| --- | --- | --- |
-| powerby | string | the version of the API |
-| success | boolean | true or false |
-| code | string | response code |
-| message | string | a message detailing the result of the request |
-| payload | object | response data |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IPaginatedData<IGig[]> | response data                                 |
 
-### payload
-| name | type | description |
-| ---------- | ------ | -------------------------- |
-| totalPages | number | total number of pages |
-| currentPage| number | current page number |
-| gigs | Gig[] | array of gig objects |
+### IPaginatedData
 
-### **Gig**
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | IGig[] | The gig data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
+
+### IGig
 
 | name | type | description |
 | -------------------- | ------- | ------------------------------- |
@@ -2871,59 +2877,70 @@ GET /gig?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001
 | createdAt | number | creation time (timestamp) |
 | updatedAt | number | last update time (timestamp) |
 
+
 ### **Response Example**
 
 - Successful response
 
 ```tsx
 {
-    "powerby": "iSunFA v2.0.0+1",
+    "powerby": "iSunFA v2.0.0+4",
     "success": true,
-    "code": "200",
-    "message": "Successfully listed all gigs",
+    "code": "200ISF0000",
+    "message": "Success",
     "payload": {
-        "totalPages": 100,
-        "currentPage": 1,
-        "gigs": [
-            {
-                "id": 1,
-                "companyName": "A 公司",
-                "companyLogo": "https://example.com/company-a-logo.png",
-                "issueType": "記帳",
-                "publicationDate": 1692489600000,
-                "estimatedWorkingHours": {
-                    "start": 1693008000000,
-                    "end": 1695600000000
-                },
-                "deadline": 1696032000000,
-                "hourlyWage": 500,
-                "caseDescription": "上傳相關憑證，徵求記帳士開立傳票",
-                "targetCandidates": "具有3年以上記帳經驗的記帳士",
-                "remarks": "需要熟悉國際會計準則",
-                "applicationsCount": 5,
-                "isMatched": false,
-                "createdAt": 1692489600000,
-                "updatedAt": 1692489600000
-            },
+        "data": [
             {
                 "id": 2,
                 "companyName": "B 公司",
                 "companyLogo": "https://example.com/company-b-logo.png",
                 "issueType": "稅務",
-                "publicationDate": 1692489600000,
+                "publicationDate": 1692499600,
                 "estimatedWorkingHours": {
-                    "start": 1693526400000,
-                    "end": 1698768000000
+                    "start": 1693526400,
+                    "end": 1698768000
                 },
-                "deadline": 1699920000000,
+                "deadline": 1699920000,
                 "hourlyWage": 600,
                 "caseDescription": "協助處理年度稅務申報",
                 "targetCandidates": "有稅務申報經驗的會計師或記帳士",
                 "remarks": "需要了解最新的稅務法規",
                 "applicationsCount": 3,
                 "isMatched": true,
-                "createdAt": 1692489600000,
-                "updatedAt": 1692489600000
+                "createdAt": 1692489600,
+                "updatedAt": 1692489600
+            },
+            {
+                "id": 1,
+                "companyName": "A 公司",
+                "companyLogo": "https://example.com/company-a-logo.png",
+                "issueType": "記帳",
+                "publicationDate": 1692489600,
+                "estimatedWorkingHours": {
+                    "start": 1693008000,
+                    "end": 1695600000
+                },
+                "deadline": 1696032000,
+                "hourlyWage": 500,
+                "caseDescription": "上傳相關憑證，徵求記帳士開立傳票",
+                "targetCandidates": "具有3年以上記帳經驗的記帳士",
+                "remarks": "需要熟悉國際會計準則",
+                "applicationsCount": 5,
+                "isMatched": false,
+                "createdAt": 1692489600,
+                "updatedAt": 1692489600
+            }
+        ],
+        "page": 1,
+        "totalPages": 1,
+        "totalCount": 2,
+        "pageSize": 10,
+        "hasNextPage": false,
+        "hasPreviousPage": false,
+        "sort": [
+            {
+                "sortBy": "publicationDate",
+                "sortOrder": "desc"
             }
         ]
     }
