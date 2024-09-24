@@ -101,7 +101,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [J010001](#listjournal) - `GET /company/:companyId/journal` - `ISFMK00038`
 - [ ] [J011001](#getprocessedjournaldata) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00024`
 - [ ] [J011002](#deleteajournalbyid) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
-- [ ] [K010001](#companykyc) - `POST /company/:companyId/kyc`
+- [ ] [K010001](#createKYC) - `POST /company/:companyId/kyc`
 - ❌ [L020001](#getlaborcostchart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
 - [ ] [O011001](#createocranalyzingprocess) - `POST /company/:companyId/ocr`
 - [ ] [O011003](#getunprocessedocr) - `GET /company/:companyId/ocr`
