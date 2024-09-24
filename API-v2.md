@@ -1918,7 +1918,7 @@ POST user/:userId/kyc
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | name      | string | bookkeeper's name                                               |
-| birthday  | string | bookkeeper's birthday                                           |
+| birthDate | string | bookkeeper's birthday                                           |
 | email     | string | bookkeeper's email                                              |
 | phone     | string | bookkeeper's phone number                                       |
 | qualification | boolean | bookkeeper's qualification                                       |
@@ -1935,7 +1935,7 @@ POST user/1/kyc
 const body = {
           "type": "bookkeeper",
           "name": "isunfa",
-          "birthday": "1990-01-01",
+          "birthDate": "1990-01-01",
           "email": "isunfa@isunfa.com",
             "phone": "0912345678",
             "qualification": true,
