@@ -16,7 +16,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A022001](#getOpeningBalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 - [A022002](#updateOpeningBalance) - `PUT /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 
-- [A030001](#createAnApplication) - `POST /gig/:gigId/application` - `Create an application for a gig`
+- [A030001](#createAnApplication) - `POST /job/:jobId/application` - `Create an application for a job`
 
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
@@ -28,8 +28,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C030002](#GET-One-Certificate) - `GET /company/certificate/[certificateId] - `get one certificate`
 - [C030003](#POST-Certificate) - `POST /company/certificate`  - `post certificate`
 - [C030004](#Delete-Certificate-By-id) - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
-- [G010001](#listAllGigs) - `GET /gig` - `List all gigs`
-- [G010002](#getAGigById) - `GET /gig/:gigId` - `Get details of a specific gig`
+
+- [J010001](#listAllJobs) - `GET /job` - `List all jobs`
+- [J010002](#getAJobById) - `GET /job/:jobId` - `Get details of a specific job`
 
 
 - [N010001](#getUserNormalSetting) - `GET /user/:userId/normal_setting` - `user normal setting`
@@ -2801,16 +2802,16 @@ const body = [
 }
 ```
 
-# **listAllGigs**
+# **listAllJobs**
 
-- description: List all gigs
+- description: List all jobs
 
 ## **Request**
 
 ### **Request url**
 
 ```tsx
-GET /gig
+GET /job
 ```
 
 ### Request Query
@@ -2824,12 +2825,12 @@ GET /gig
 | startDate   | number  | The start date                       | no       |
 | endDate     | number  | The end date                         | no       |
 | searchQuery | string  | The search query                     | no       |
-| isMatched   | boolean | Whether the gig is matched           | no       |
+| isMatched   | boolean | Whether the job is matched           | no       |
 
 ### Request Example
 
 ```typescript
-GET /gig?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001&endDate=1630000001&searchQuery=accounting
+GET /job?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001&endDate=1630000001&searchQuery=accounting
 ```
 
 ## **Response**
@@ -2842,13 +2843,13 @@ GET /gig?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | IPaginatedData<IGig[]> | response data                                 |
+| payload | IPaginatedData<IJob[]> | response data                                 |
 
 ### IPaginatedData
 
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
-| data            | IGig[] | The gig data                      |
+| data            | IJob[] | The job data                      |
 | page            | number             | The page number                       |
 | totalPages      | number             | The total number of pages             |
 | totalCount      | number             | The total number of items             |
@@ -2857,14 +2858,14 @@ GET /gig?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001
 | hasPreviousPage | boolean            | Indicates if there is a previous page |
 | sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
-### IGig
+### IJob
 
 | name | type | description |
 | -------------------- | ------- | ------------------------------- |
-| id | number | gig ID |
+| id | number | job ID |
 | companyName | string | company name |
 | companyLogo | string | company logo URL |
-| issueType | string | type of gig |
+| issueType | string | type of job |
 | publicationDate | number | publication date (timestamp) |
 | estimatedWorkingHours| object | estimated working hours range |
 | deadline | number | deadline (timestamp) |
@@ -2873,7 +2874,7 @@ GET /gig?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001
 | targetCandidates | string | target candidates description |
 | remarks | string | remarks |
 | applicationsCount | number | number of applications |
-| isMatched | boolean | whether the gig is matched |
+| isMatched | boolean | whether the job is matched |
 | createdAt | number | creation time (timestamp) |
 | updatedAt | number | last update time (timestamp) |
 
@@ -2959,28 +2960,28 @@ GET /gig?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001
 }
 ```
 
-# **getAGigById**
+# **getAJobById**
 
-- description: Get details of a specific gig
+- description: Get details of a specific job
 
 ## **Request**
 
 ### **Request url**
 
 ```tsx
-GET /gig/:gigId
+GET /job/:jobId
 ```
 
 ### **Parameters**
 
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
-| gigId | string | ID of the gig | true | -- |
+| jobId | string | ID of the job | true | -- |
 
 ### **Request Example**
 
 ```tsx
-GET /gig/1
+GET /job/1
 ```
 
 ## **Response**
@@ -2993,16 +2994,16 @@ GET /gig/1
 | success | boolean | true or false |
 | code | string | response code |
 | message | string | a message detailing the result of the request |
-| payload | Gig | response data |
+| payload | Job | response data |
 
-### **Gig**
+### **Job**
 
 | name | type | description |
 | -------------------- | ------- | ------------------------------- |
-| id | number | gig ID |
+| id | number | job ID |
 | companyName | string | company name |
 | companyLogo | string | company logo URL |
-| issueType | string | type of gig |
+| issueType | string | type of job |
 | publicationDate | number | publication date (timestamp) |
 | estimatedWorkingHours| object | estimated working hours range |
 | deadline | number | deadline (timestamp) |
@@ -3011,7 +3012,7 @@ GET /gig/1
 | targetCandidates | string | target candidates description |
 | remarks | string | remarks |
 | applicationsCount | number | number of applications |
-| isMatched | boolean | whether the gig is matched |
+| isMatched | boolean | whether the job is matched |
 | createdAt | number | creation time (timestamp) |
 | updatedAt | number | last update time (timestamp) |
 
@@ -3024,7 +3025,7 @@ GET /gig/1
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code": "200",
-    "message": "Successfully retrieved gig details",
+    "message": "Successfully retrieved job details",
     "payload": {
         "id": 1,
         "companyName": "iSunCloud",
@@ -3062,21 +3063,21 @@ GET /gig/1
 
 # **createAnApplication**
 
-- description: Create an application for a gig
+- description: Create an application for a job
 
 ## **Request**
 
 ### **Request url**
 
 ```tsx
-POST /gig/:gigId/application
+POST /job/:jobId/application
 ```
 
 ### **Parameters**
 
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
-| gigId | string | ID of the gig | true | -- |
+| jobId | string | ID of the job | true | -- |
 
 ### **body**
 
@@ -3087,7 +3088,7 @@ POST /gig/:gigId/application
 ### **Request Example**
 
 ```tsx
-POST /gig/1/application
+POST /job/1/application
 
 const body = {
   "content": "application content",
@@ -3112,7 +3113,7 @@ const body = {
 | --- | --- | --- |
 | id | number | application ID |
 | bookkeeperId | number | bookkeeper's ID |
-| gigId | number | gig ID |
+| jobId | number | job ID |
 | content | string | application content |
 | createdAt | number | creation time |
 | updatedAt | number | last update time |
@@ -3131,7 +3132,7 @@ const body = {
        {
           "id": 1,
           "bookkeeperId": 1000,
-          "gigId": 1,
+          "jobId": 1,
           "content": "application content",
           "createdAt": 1630000000,
           "updatedAt": 1630000000
