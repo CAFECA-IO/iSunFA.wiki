@@ -23,6 +23,8 @@
         * 顯示每一筆line items, 需要有 account 名稱, debit credit的數字，還有加總結果
         * Counter Party (voucher的對象是誰)
         * Issuer(作者)
+    * 可以打勾多筆Voucher並一次性刪除
+    * 可以下載CSV檔
     * ![image](https://github.com/user-attachments/assets/c49fe4da-97b2-4ad0-9473-a2b48bc35fd0)
     * Type and date:
     * ![image](https://github.com/user-attachments/assets/98d28120-9ae7-4cca-a58e-bdfa46f950b0)
