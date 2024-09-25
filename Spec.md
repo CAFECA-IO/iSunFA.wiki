@@ -29,6 +29,8 @@
     * Type and date:
     * ![image](https://github.com/user-attachments/assets/98d28120-9ae7-4cca-a58e-bdfa46f950b0)
 2. List all "Upcoming" Vouchers
+    * 和"Uploaded" Vouchers 外表類似，但是多加了Period (裡面包含 Every Month or Week or Year, 以及Week 是星期幾或是Month是哪一天)
+    * 
 # Asset
 ## Connect
 - Anna
