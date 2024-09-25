@@ -15,6 +15,7 @@
     * 可以SortBy `Issue Date`, `Credit`, `Debit`
     * 可以選擇`StartDate`, `endDate`來篩選Voucher
     * 可以點擊一個Vouvher連接到Voucher Info
+    * 可以Search by 各個欄位
     * 會顯示總共有多少筆, 現在在第幾頁, 是不是有上或下一頁, 總共有幾頁
     * 每一筆Voucher應該要顯示：
         * voucher date 用戶自己設定的date
@@ -29,8 +30,25 @@
     * Type and date:
     * ![image](https://github.com/user-attachments/assets/98d28120-9ae7-4cca-a58e-bdfa46f950b0)
 2. List all "Upcoming" Vouchers
-    * 和"Uploaded" Vouchers 外表類似，但是多加了Period (裡面包含 Every Month or Week or Year, 以及Week 是星期幾或是Month是哪一天)
-    * 
+    * 和"Uploaded" Vouchers 外表類似，但是多加了Period (裡面包含 Every Month or Week or Year, 以及Week 是星期幾或是Month or Year是哪一天)
+    * 來源是 1. voucher create 的時候選擇Recursive 2. asset的折舊 
+    * Sort 也需要 可以用Period去sort
+3. List all Payable/ Receivables
+    - 本質上也是voucher list, 但是是特別只有 lineitem裡面有 `Account Receivable`, `Account Payment`, `other Receivable`. `other Payment`
+    - 欄位需要呈現：
+        - voucher date 用戶自己設定的date
+        - Voucher No (傳票編號)
+        - Counter Party (voucher的對象是誰)
+        - Issuer(作者)
+        - Receivables/Payable總共會收多少錢
+        - 已經收/付 多少錢
+        - 剩下來多少錢
+        - 需要紀錄清賬的時候要列出來清賬分錄的voucherId
+    - 會顯示總共有多少筆, 現在在第幾頁, 是不是有上或下一頁, 總共有幾頁
+    - 可以Search by 各個欄位
+    - ![image](https://github.com/user-attachments/assets/b5b3dab5-31e8-4bf4-a791-945724fe53cb)
+
+
 # Asset
 ## Connect
 - Anna
