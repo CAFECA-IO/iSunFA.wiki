@@ -31,6 +31,7 @@
 > [!Warning]
 > 刪除Asset 之後，要連同以前和這個Asset有關的所有voucher都要刪掉(或沖轉？)，包含像是購買和折舊
 
+- 
     - ![image](https://github.com/user-attachments/assets/8da4b975-2750-45cf-b002-67c3a1a938f0)
     - 可以修改asset state
     - ![image](https://github.com/user-attachments/assets/57ff2f45-f9e1-460f-b162-550cb6641ac2)
