@@ -47,16 +47,16 @@
     - 會顯示總共有多少筆, 現在在第幾頁, 是不是有上或下一頁, 總共有幾頁
     - 可以Search by 各個欄位
     - ![image](https://github.com/user-attachments/assets/b5b3dab5-31e8-4bf4-a791-945724fe53cb)
-
 4. GET one voucher
     - 可以看到 certificates, certificates要有總數與分頁
+    - 需要呈現Voucher date, voucher type, note, counter party的資訊
     - 如果有Recursive屬性需要寫上持續時間以及 頻率 與發生星期幾或是每月第幾天或是每年的哪一天
     - 如果有Asset 屬性需要 把asset的編好list出來
     - 如果有清賬屬性，需要把清賬對應的傳票列出來
     - ![image](https://github.com/user-attachments/assets/58b13fee-9cbc-48fb-a950-f66e43bf7598)
     - ![image](https://github.com/user-attachments/assets/d7a6d993-5cd5-4658-810e-ab8e9f14650f)
-
-5. Delete Voucher
+5. ADD/PUT Voucher => 請先參考flow chart
+6. Delete Voucher
     - Delete voucher不可以真的刪掉，而是做一個回轉分錄, 
 # Asset
 ## Connect
