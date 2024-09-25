@@ -39,11 +39,11 @@
 3. Add Asset to voucher
     - 進入到下面這個畫面的方法是在voucher 的欄位中選
     - 可以增加Asset連到voucher(這邊應該坐在vouhcer)
-    ![image](https://github.com/user-attachments/assets/6ec09e2b-cfe2-4933-9dcb-6854916233ea)
+    - ![image](https://github.com/user-attachments/assets/6ec09e2b-cfe2-4933-9dcb-6854916233ea)
     - 增加Asset點下去之後需要增加下面這些值存在database 
     -  也要可以修改asset資訊
     - 另外在New的時候就需要把所有以後的折舊的分錄放在Upcoming Event
-    ![image](https://github.com/user-attachments/assets/a7218ecb-543a-4014-972f-2d5ba1e3ce23)
+    - ![image](https://github.com/user-attachments/assets/a7218ecb-543a-4014-972f-2d5ba1e3ce23)
 
 4. 在 upcoming event裡面，要列出資產未來可能產生的折舊(在新增Asset的時候增加)
-![image](https://github.com/user-attachments/assets/f510e24c-1cd2-41e5-800e-b0ee3145b184)
+    - ![image](https://github.com/user-attachments/assets/f510e24c-1cd2-41e5-800e-b0ee3145b184)
