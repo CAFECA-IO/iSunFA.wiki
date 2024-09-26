@@ -77,6 +77,7 @@
     - 如果有更改狀態像是 Upcoming => Uploaded的時候要把isRead 變回false
 8. Export PDF
    - Export的時候直接下載PDF
+   - 需要前端來執行
 # Asset
 ## Connect
 - Anna
