@@ -69,6 +69,7 @@
     * 增添或是重製的時候的需要連到exist的asset
     * voucher 如果有recurring的話，需要在第一間voucher建立好的
     * 需要設定cronJob自動將upcoming變成uploaded
+    * 如果put Recurring event, 要修改所有 "Upcoming event"的voucher, 不要修改"uploaded event"
 6. Delete Voucher
     - Delete voucher不可以真的刪掉，而是做一個回轉分錄
 7. Check Read
