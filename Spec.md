@@ -64,6 +64,7 @@
     - ![image](https://github.com/user-attachments/assets/d7a6d993-5cd5-4658-810e-ab8e9f14650f)
 5. ADD/PUT Voucher => 請先參考flow chart
     * if recurring, 要同時建立event和剩餘所有的voucher
+    ＊ 增添或是重製的時候的需要連到exist的asset
 6. Delete Voucher
     - Delete voucher不可以真的刪掉，而是做一個回轉分錄, 
 # Asset
@@ -105,6 +106,9 @@
     - ![image](https://github.com/user-attachments/assets/57ff2f45-f9e1-460f-b162-550cb6641ac2)
 
 3. Add Asset to voucher
+    - Add Asset 的時候要紀錄折舊方法，但是會預設是直線法，之後可能可以用PUT去改
+    - 需要紀錄殘值，但預設是0
+    - 不需要有特殊欄位紀錄是 成本模式、
     - 進入到下面這個畫面的方法是在voucher 的欄位中選
     - 可以增加Asset連到voucher(這邊應該坐在vouhcer)
     - ![image](https://github.com/user-attachments/assets/6ec09e2b-cfe2-4933-9dcb-6854916233ea)
