@@ -1,3 +1,9 @@
+# Report
+- To Be Continue
+
+## Note
+需要新增一個api可以下載拋轉結束後的財報
+
 # Voucher
 ## Connect
 - Anna
