@@ -95,7 +95,7 @@
 
 2. 單一一筆Asset呈現
     - 要有 Asset name, Asset 編號, Asset Type會計科目, Acquisition day 獲得時間, Depreciation start date 折舊開始時間, Depreciate method 折舊方法(像是直線法), useful life可使用總時間, purchase price購買金額, currency alias幣種？ , accumulate depreciation 累計折舊, residual value (這裡不是指最後估計可以賣多少錢, 而是指purchase price  - accumulate depreciation), remaining useful life 剩餘使用期間, note, voucherId (購買這個asset的時候的voucher)
-    - 可以刪除Asset，但是是軟刪除，就是幫deleteAt 加上timestamp
+
 
 > [!Warning]
 > 刪除Asset 之後，要連同以前和這個Asset有關的所有voucher都要刪掉(或沖轉？)，包含像是購買和折舊
@@ -119,3 +119,8 @@
 
 4. 在 upcoming event裡面，要列出資產未來可能產生的折舊(在新增Asset的時候增加)
     - ![image](https://github.com/user-attachments/assets/f510e24c-1cd2-41e5-800e-b0ee3145b184)
+
+5. Delete Asset
+    - 刪除的時候 是要開沖銷分錄不是刪除
+    - 可以刪除Asset，但是是軟刪除，就是幫deleteAt 加上timestamp
+    - 刪除後要可以恢復
