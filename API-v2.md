@@ -39,7 +39,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [J010001](#listAllJobs) - `GET /job` - `List all jobs`
 - [J010002](#getAJobById) - `GET /job/:jobId` - `Get details of a specific job`
 
-- [L010001](#listledger) - `GET /company/:companyId/ledger` - `List ledger details for a specific accounting account range`
+- [L010001](#Total) - `GET /company/:companyId/ledger` - `List ledger details for a specific accounting account range`
 
 - [N010001](#getUserNormalSetting) - `GET /user/:userId/normal_setting` - `user normal setting`
 - [N010002](#updateUserNormalSetting) - `PUT /user/:userId/normal_setting` - `user normal setting`
@@ -3520,7 +3520,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 | ------------ | ----------------- | -------------------------- |
 | currency     | string            | Currency of the trial balance |
 | items        | IPaginatedData<TrialBalanceItem[]> | Paginated list of trial balance items |
-| total        | Total             | Total credit amount          |
+| total        | Total             | Total information          |
 
 
 ### IPaginatedData
@@ -3663,7 +3663,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 }
 ```
 
-# listLedger
+# listAllLedgers
 
 - Description: List ledger details for a specific accounting account range
 
