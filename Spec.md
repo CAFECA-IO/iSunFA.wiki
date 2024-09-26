@@ -17,6 +17,7 @@
 [![](https://mermaid.ink/img/pako:eNqNVl1OI0cQvkpppJVAMo4NBoyl7MrYsFhiFwRkV8lgRb0zZabFuHu2uwfW8XCDSHnKY46Q95wnF8gVUj09P_7BTvw0XfXVV79d7rkXyBC9njeJ5XMQMWXgbngvgH7a0Gln51qh1tAPApkKw8UDfP_W6fthCE8yDSJUu7sLJrC39xamjIvbQCEKp6nP_ieuuYHvWBj-XJiD04xzy8zyDlAZPuEBM_guS5NYsnBBNMSAOKSY__3n7__89duLc7ER5mg_yqxw9wENcyYLAv-cxzF8KgKykpAZNv5f1D-iXg9yg6X_Qy5ZzNDl_cy4Le-CfCCnSYxk8tmpFm2gpCkwjiOQYsLV1On8gTsBE2EBL9JZguWGRvGHB1R97t-5L-iPqCtMCPLruBm_QZ3Gxu9zcF8b2bbV2eojphdScYYYzi-YfiVFDIv-vm5VdaABff0IFNy5VHCBcZIx_djntlNmbVa2cdGgRFQyOw91BktcddfLopTgujiQz9NIVKMEfWrDJRc4MjjVRe1KeyJcpdrodyU-fySS1ORu4HQGF6SqGuNmw6qGFIFfDsvqeK-6LmZp2XoLlK5ylVhZ3zrALWyrUluGBS7frgJ7AlczUuuEasHiuqt__Fq0dEXjamVH6gafUGksV1im3Lk4UvmCOA0RHIv9tZswxC-0owoIXLMZ-xJjjdhvwkBhuAC5wQD50zLqoOS5MnanrLF0KhYHKDgsCIpwxmV9SZdS0HkbXcM_RzyIqoVlJJximWrRVmuqcjv-VG2s_yiWC_j6-iwjp32t0eRNyL_Gmxi3cA5xwmhcsjWr5fu4pq6vWK2qc78pZTRoLEmQbtYtfk1RBGiHJC4GqJz3rT7oOr2OX5X69SSurF2uXR_z4p19TVk8H-myt3b7uqrmmiLhdZMqmvXbtAlsy7O8yXzyy8QMgoU1yjWkGsN349dWX-V1OffXQNYbzVrwONJ37NtAKiqomQ-sxPpwnaHde5Ua-0UYlzHcplOQk6XVTsqiEGuMW-qwAWsDWw7_zRvI3qOBqRQ4y-B0570EHckkoX-z3QpympsP5pcWiWAiLh5fKu3AarMrgRkM_UuWGJmMV5R3zzKDM59fR-RnTRnRmyaDc3_CehO2FzAFA6ZylNfwpqjoSRTSw2tuJfcebYAp3ns9-gyZerz37sUL4Vhq5O1MBF7PqBQbnpLpQ-QRYazplCahfYxw9qDYtITYSZHqg3vW5a-7hpcw8ZOUFYSOXm_uffN6x-3mcad10Do6bh0dnnROOg1v5vX22ofNk1Z7_6Dd7XZaRyfdTuel4f2SM7SbB932Ubd9uN867B4ftE46L_8CE7mKeg?type=png)](https://mermaid.live/edit#pako:eNqNVl1OI0cQvkpppJVAMo4NBoyl7MrYsFhiFwRkV8lgRb0zZabFuHu2uwfW8XCDSHnKY46Q95wnF8gVUj09P_7BTvw0XfXVV79d7rkXyBC9njeJ5XMQMWXgbngvgH7a0Gln51qh1tAPApkKw8UDfP_W6fthCE8yDSJUu7sLJrC39xamjIvbQCEKp6nP_ieuuYHvWBj-XJiD04xzy8zyDlAZPuEBM_guS5NYsnBBNMSAOKSY__3n7__89duLc7ER5mg_yqxw9wENcyYLAv-cxzF8KgKykpAZNv5f1D-iXg9yg6X_Qy5ZzNDl_cy4Le-CfCCnSYxk8tmpFm2gpCkwjiOQYsLV1On8gTsBE2EBL9JZguWGRvGHB1R97t-5L-iPqCtMCPLruBm_QZ3Gxu9zcF8b2bbV2eojphdScYYYzi-YfiVFDIv-vm5VdaABff0IFNy5VHCBcZIx_djntlNmbVa2cdGgRFQyOw91BktcddfLopTgujiQz9NIVKMEfWrDJRc4MjjVRe1KeyJcpdrodyU-fySS1ORu4HQGF6SqGuNmw6qGFIFfDsvqeK-6LmZp2XoLlK5ylVhZ3zrALWyrUluGBS7frgJ7AlczUuuEasHiuqt__Fq0dEXjamVH6gafUGksV1im3Lk4UvmCOA0RHIv9tZswxC-0owoIXLMZ-xJjjdhvwkBhuAC5wQD50zLqoOS5MnanrLF0KhYHKDgsCIpwxmV9SZdS0HkbXcM_RzyIqoVlJJximWrRVmuqcjv-VG2s_yiWC_j6-iwjp32t0eRNyL_Gmxi3cA5xwmhcsjWr5fu4pq6vWK2qc78pZTRoLEmQbtYtfk1RBGiHJC4GqJz3rT7oOr2OX5X69SSurF2uXR_z4p19TVk8H-myt3b7uqrmmiLhdZMqmvXbtAlsy7O8yXzyy8QMgoU1yjWkGsN349dWX-V1OffXQNYbzVrwONJ37NtAKiqomQ-sxPpwnaHde5Ua-0UYlzHcplOQk6XVTsqiEGuMW-qwAWsDWw7_zRvI3qOBqRQ4y-B0570EHckkoX-z3QpympsP5pcWiWAiLh5fKu3AarMrgRkM_UuWGJmMV5R3zzKDM59fR-RnTRnRmyaDc3_CehO2FzAFA6ZylNfwpqjoSRTSw2tuJfcebYAp3ns9-gyZerz37sUL4Vhq5O1MBF7PqBQbnpLpQ-QRYazplCahfYxw9qDYtITYSZHqg3vW5a-7hpcw8ZOUFYSOXm_uffN6x-3mcad10Do6bh0dnnROOg1v5vX22ofNk1Z7_6Dd7XZaRyfdTuel4f2SM7SbB932Ubd9uN867B4ftE46L_8CE7mKeg)
 
 ### User Story
+0. 所有List voucher都需要回傳未讀的數量
 1. List all "Uploaded" Vouchers
     * 可以SortBy `Issue Date`, `Credit`, `Debit`
     * 可以選擇`StartDate`, `endDate`來篩選Voucher
@@ -63,10 +64,16 @@
     - ![image](https://github.com/user-attachments/assets/58b13fee-9cbc-48fb-a950-f66e43bf7598)
     - ![image](https://github.com/user-attachments/assets/d7a6d993-5cd5-4658-810e-ab8e9f14650f)
 5. ADD/PUT Voucher => 請先參考flow chart
-    * if recurring, 要同時建立event和剩餘所有的voucher
-    ＊ 增添或是重製的時候的需要連到exist的asset
+    * voucherNo 不可以是unique(不同公司會撞No), 另外upcoming event 會是null
+    * if recurring, 要同時建立event和剩餘所有的upcoming 的voucher, voucherNo是null, issuer要是機器人 (記得要在seeder裡面加一個所有公司共用的機器人)
+    * 增添或是重製的時候的需要連到exist的asset
+    * voucher 如果有recurring的話，需要在第一間voucher建立好的
 6. Delete Voucher
-    - Delete voucher不可以真的刪掉，而是做一個回轉分錄, 
+    - Delete voucher不可以真的刪掉，而是做一個回轉分錄
+7. Check Read
+    - 需要有一個table 紀錄user-voucher read的關係，關係會是 `userId, voucherId, readTime`
+    - 未讀的voucher會有一個未讀的記號
+    - 如果掃過頁面(也就是進入到list array的時候)就把畫面上所有的voucher都改成Read (已經read過得就不用update了) 然後更新數字 要事先get list => POST read的順序
 # Asset
 ## Connect
 - Anna
@@ -123,6 +130,6 @@
 
 5. Delete Asset
     - 今天如果有任何傳票掛到這間公司上面(除了購買傳票之外)就不可以刪除
-    - 刪除功能指的是幫它開一個沖銷分錄，然後資產deleteAt加數字，但是資產還是看不到
+    - 刪除功能指的是幫它開一個沖銷分錄，然後資產deleteAt加數字，被刪除的資產用戶看不到
 
     
