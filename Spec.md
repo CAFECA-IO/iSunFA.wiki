@@ -121,6 +121,4 @@
     - ![image](https://github.com/user-attachments/assets/f510e24c-1cd2-41e5-800e-b0ee3145b184)
 
 5. Delete Asset
-    - 刪除的時候 是要開沖銷分錄不是刪除
-    - 可以刪除Asset，但是是軟刪除，就是幫deleteAt 加上timestamp
-    - 刪除後要可以恢復
+    - 今天如果有任何傳票掛到這間公司上面(除了購買傳票之外)就不可以刪除
