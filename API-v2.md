@@ -18,6 +18,13 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A030001](#createAnApplication) - `POST /job/:jobId/application` - `Create an application for a job`
 
+- [A040001](#listallassets) - `GET /company/:companyId/assets` - `List all assets`
+- [A040002](#getassetbyid) - `GET /company/:companyId/assets/:assetId` - `Get asset by ID`
+- [A040003](#createasset) - `POST /company/:companyId/assets` - `Create asset`
+- [A040004](#updateasset) - `PUT /company/:companyId/assets/:assetId` - `Update asset`
+- [A040005](#deleteasset) - `DELETE /company/:companyId/assets/:assetId` - `Delete asset`
+
+
 - [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
 - [C011001](#getACustomerVendorById) - `GET /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
@@ -32,6 +39,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [J010001](#listAllJobs) - `GET /job` - `List all jobs`
 - [J010002](#getAJobById) - `GET /job/:jobId` - `Get details of a specific job`
 
+- [L010001](#listledger) - `GET /company/:companyId/ledger` - `List ledger details for a specific accounting account range`
 
 - [N010001](#getUserNormalSetting) - `GET /user/:userId/normal_setting` - `user normal setting`
 - [N010002](#updateUserNormalSetting) - `PUT /user/:userId/normal_setting` - `user normal setting`
@@ -48,6 +56,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listRole) - `GET user/:userId/role` - `list role`
 - [R020001](#getReportCount) - `GET /company/:companyId/report_count` - `get report count`
+
+- [T010001](#listalltrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
+
+
 - [V010001](#getVoucherCount) - `GET /company/:companyId/voucher_count` - `get voucher count`
 
 -------------------- 以下是待確認 api v1 --------------------
@@ -3451,3 +3463,959 @@ GET user/1/report_count
     "payload": 0
 }
 ```
+
+# listAllTrialBalance
+
+- Description: List all trial balance items
+
+## Request
+
+### Request URL
+
+```typescript
+GET /company/:companyId/trial_balance
+```
+
+### Parameters
+
+| Name      | Type   | Description | Required | Default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | Yes      | --      |
+
+### Query Parameters
+
+| Name                | Type    | Description                           | Required | Default |
+| ------------------- | ------- | ------------------------------------- | -------- | ------- |
+| startDate           | number  | Start date (timestamp, seconds)       | Yes      | --      |
+| endDate             | number  | End date (timestamp, seconds)         | Yes      | --      |
+| page                | number  | Page number                           | No       | 1       |
+| pageSize            | number  | Items per page                        | No       | infinity|
+
+### Request Example
+
+```typescript
+GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&pageSize=10
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | object  | Trial balance data |
+
+### Payload
+
+| Name         | Type              | Description                |
+| ------------ | ----------------- | -------------------------- |
+| currency     | string            | Currency of the trial balance |
+| items        | IPaginatedData<TrialBalanceItem[]> | Paginated list of trial balance items |
+| total        | Total             | Total credit amount          |
+
+
+### IPaginatedData
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| data            | TrialBalanceItem[]  | Trial balance item list                            |
+| page            | number   | Current page number                   |
+| totalPages      | number   | Total number of pages                 |
+| totalCount      | number   | Total number of trial balance items                |
+| pageSize        | number   | Items per page                        |
+| hasNextPage     | boolean  | Whether there is a next page          |
+| hasPreviousPage | boolean  | Whether there is a previous page      |
+| sort            | {sortBy: string, sortOrder: string}[] | Sort method |
+
+### TrialBalanceItem
+
+| Name            | Type   | Description                        |
+| --------------- | ------ | ---------------------------------- |
+| id              | number | Account ID                         |
+| no              | string | Account number                     |
+| accountingTitle | string | Accounting title                   |
+| beginningCreditAmount | number | Beginning credit balance           |
+| beginningDebitAmount  | number | Beginning debit balance            |
+| midtermCreditAmount   | number | Current period credit transactions |
+| midtermDebitAmount    | number | Current period debit transactions  |
+| endingCreditAmount    | number | Ending credit balance              |
+| endingDebitAmount     | number | Ending debit balance               |
+| createAt        | number | Creation timestamp, seconds        |
+| updateAt        | number | Last update timestamp, seconds     |
+| subAccounts     | TrialBalanceItem[] | List of sub-accounts   |
+
+### Total
+
+| Name            | Type   | Description                        |
+| --------------- | ------ | ---------------------------------- |
+| beginningCreditAmount | number | Beginning credit balance           |
+| beginningDebitAmount  | number | Beginning debit balance            |
+| midtermCreditAmount   | number | Current period credit transactions |
+| midtermDebitAmount    | number | Current period debit transactions  |
+| endingCreditAmount    | number | Ending credit balance              |
+| endingDebitAmount     | number | Ending debit balance               |
+| createAt        | number | Creation timestamp, seconds        |
+| updateAt        | number | Last update timestamp, seconds     |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "currency": "TWD",
+        "items": {
+            "data": [
+                {
+                    "id": 1,
+                    "no": "1141",
+                    "accountingTitle": "應收帳款",
+                    "beginningCreditAmount": 0,
+                    "beginningDebitAmount": 1785000,
+                    "midtermCreditAmount": 0,
+                    "midtermDebitAmount": 1785000,
+                    "endingCreditAmount": 0,
+                    "endingDebitAmount": 1785000,
+                    "createAt": 1704067200,
+                    "updateAt": 1704067200,
+                    "subAccounts": [
+                        {
+                            "id": 2,
+                            "no": "114101",
+                            "accountingTitle": "應收帳款-A公司",
+                            "beginningCreditAmount": 0,
+                            "beginningDebitAmount": 1785000,
+                            "midtermCreditAmount": 0,
+                            "midtermDebitAmount": 1785000,
+                            "endingCreditAmount": 0,
+                            "endingDebitAmount": 1785000,
+                            "createAt": 1704067200,
+                            "updateAt": 1704067200,
+                            "subAccounts": []
+                        }
+                    ]
+                },
+                {
+                    "id": 3,
+                    "no": "1151",
+                    "accountingTitle": "其他應收款",
+                    "beginningCreditAmount": 0,
+                    "beginningDebitAmount": 500000,
+                    "midtermCreditAmount": 0,
+                    "midtermDebitAmount": 500000,
+                    "endingCreditAmount": 0,
+                    "endingDebitAmount": 500000,
+                    "createAt": 1704067200,
+                    "updateAt": 1704067200,
+                    "subAccounts": []
+                }
+            ],
+            "page": 1,
+            "totalPages": 1,
+            "totalCount": 2,
+            "pageSize": 10,
+            "hasNextPage": false,
+            "hasPreviousPage": false,
+            "sort": [
+                {
+                    "sortBy": "no",
+                    "sortOrder": "asc"
+                }
+            ]
+        },
+        "total": {
+            "beginningCreditAmount": 0,
+            "beginningDebitAmount": 2285000,
+            "midtermCreditAmount": 0,
+            "midtermDebitAmount": 2285000,
+            "endingCreditAmount": 0,
+            "endingDebitAmount": 2285000,
+            "createAt": 1704067200,
+            "updateAt": 1704067200
+        }
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# listLedger
+
+- Description: List ledger details for a specific accounting account range
+
+## Request
+
+### Request URL
+
+```typescript
+GET /company/:companyId/ledger
+```
+
+### Parameters
+
+| Name      | Type   | Description | Required | Default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | Yes      | --      |
+
+### Query Parameters
+
+| Name           | Type    | Description                                              | Required | Default |
+| -------------- | ------- | -------------------------------------------------------- | -------- | ------- |
+| startDate      | number  | Start date (timestamp, seconds)                          | Yes      | --      |
+| endDate        | number  | End date (timestamp, seconds)                            | Yes      | --      |
+| startAccountNo | string  | Starting account number                                  | No       | --      |
+| endAccountNo   | string  | Ending account number                                    | No       | --      |
+| labelType      | string  | Label type (general/detailed/all)                        | No       | general |
+| page           | number  | Page number                                              | No       | 1       |
+| pageSize       | number  | Items per page                                           | No       | infinity|
+
+### Request Example
+
+```typescript
+GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=1141&endAccountNo=1142&labelType=general&page=1&pageSize=10
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | object  | Ledger data       |
+
+### Payload
+
+| Name        | Type          | Description           |
+| ----------- | ------------- | --------------------- |
+| currency    | string        | Currency              |
+| items       | IPaginatedData<LedgerItem[]>  | Paginated list of ledger items  |
+| totalDebitAmount  | number        | Total debit amount    |
+| totalCreditAmount | number        | Total credit amount   |
+
+### IPaginatedData
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| data            | LedgerItem[]  | Ledger item list                            |
+| page            | number   | Current page number                   |
+| totalPages      | number   | Total number of pages                 |
+| totalCount      | number   | Total number of ledger items                |
+| pageSize        | number   | Items per page                        |
+| hasNextPage     | boolean  | Whether there is a next page          |
+| hasPreviousPage | boolean  | Whether there is a previous page      |
+| sort            | {sortBy: string, sortOrder: string}[] | Sort method |
+
+### LedgerItem
+
+| Name            | Type   | Description        |
+| --------------- | ------ | ------------------ |
+| id              | number | Ledger item ID     |
+| voucherDate     | number | Voucher date, timestamp, seconds |
+| no              | string | Account number     |
+| accountingTitle | string | Accounting title   |
+| voucherNumber   | string | Voucher number     |
+| particulars     | string | Details            |
+| debitAmount     | number | Debit amount       |
+| creditAmount    | number | Credit amount      |
+| balance         | number | Balance            |
+| createAt        | number | Creation timestamp, seconds |
+| updateAt        | number | Last update timestamp, seconds |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "currency": "TWD",
+        "items": {
+            "data": [
+                {
+                    "voucherDate": 1706745600,
+                    "no": "1141",
+                    "accountingTitle": "Accounts receivable",
+                    "voucherNumber": "ZV2024-001",
+                    "particulars": "Equipment purchase",
+                    "debitAmount": 300000,
+                    "creditAmount": 0,
+                    "balance": 420000
+                },
+                {
+                    "voucherDate": 1706745600,
+                    "no": "1142",
+                    "accountingTitle": "Notes receivable",
+                    "voucherNumber": "ZV2024-002",
+                    "particulars": "Invoice issued",
+                    "debitAmount": 500000,
+                    "creditAmount": 0,
+                    "balance": 500000
+                },
+                // ... more ledger items
+            ],
+            "page": 1,
+            "totalPages": 1,
+            "totalCount": 2,
+            "pageSize": 10,
+            "hasNextPage": false,
+            "hasPreviousPage": false,
+            "sort": [
+                {
+                    "sortBy": "voucherDate",
+                    "sortOrder": "asc"
+                }
+            ]
+        },
+        "totalDebitAmount": 2300000,
+        "totalCreditAmount": 1300000
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# listAllAssets
+
+- description: List all assets
+
+## Request
+
+### Request url
+
+```typescript
+GET /company/:companyId/asset
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes     | --      |
+
+### Query
+
+| name       | type   | description                                | required | default |
+| ---------- | ------ | ------------------------------------------ | -------- | ------- |
+| page       | number | Page number                                | no    | 1       |
+| pageSize   | number | Items per page                             | no    | 10      |
+| type       | string | Asset type                                 | no    | --      |
+| status     | string | Asset status                               | no    | --      |
+| startDate  | number | Start of time range (timestamp, seconds)   | no    | --      |
+| endDate    | number | End of time range (timestamp, seconds)     | no    | --      |
+| searchQuery | string | Search keyword                             | no    | --      |
+
+### Request Example
+
+```typescript
+GET /company/1/asset?page=1&pageSize=10&type=equipment&status=active&startDate=1672531200&endDate=1704067199&searchQuery=computer
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description        |
+| ------- | ------- | ------------------ |
+| powerby | string  | API version        |
+| success | boolean | Success status     |
+| code    | string  | Response code      |
+| message | string  | Response message   |
+| payload | IPaginatedData<Asset[]> | Data containing asset list |
+
+### IPaginatedData
+
+| name            | type     | description                           |
+| --------------- | -------- | ------------------------------------- |
+| data            | Asset[]  | Asset list                            |
+| page            | number   | Current page number                   |
+| totalPages      | number   | Total number of pages                 |
+| totalCount      | number   | Total number of assets                |
+| pageSize        | number   | Items per page                        |
+| hasNextPage     | boolean  | Whether there is a next page          |
+| hasPreviousPage | boolean  | Whether there is a previous page      |
+| sort            | {sortBy: string, sortOrder: string}[] | Sort method |
+
+### Asset
+
+| name           | type   | description                    |
+| -------------- | ------ | ------------------------------ |
+| id             | number | Asset ID                       |
+| acquireDate    | number | Acquisition date (timestamp, seconds) |
+| type           | string | Type                           |
+| propertyNumber | string | Property number                |
+| name           | string | Name                           |
+| purchaseAmount | number | Purchase amount                |
+| depreciation   | number | Accumulated depreciation       |
+| residualValue  | number | Residual value                 |
+| remainingDays  | number | Remaining days                 |
+| status         | string | Status                         |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "data": [
+            {
+                "id": 1,
+                "acquireDate": 1672531200,
+                "type": "equipment",
+                "propertyNumber": "EQ-001",
+                "name": "Office Computer",
+                "purchaseAmount": 50000,
+                "depreciation": 10000,
+                "residualValue": 40000,
+                "remainingDays": 1460,
+                "status": "active"
+            },
+            // ... more assets
+        ],
+        "page": 1,
+        "totalPages": 10,
+        "totalCount": 100,
+        "pageSize": 10,
+        "hasNextPage": true,
+        "hasPreviousPage": false,
+        "sort": [
+            {
+                "sortBy": "acquireDate",
+                "sortOrder": "desc"
+            }
+        ]
+    }
+}
+```
+
+- Failed response
+
+```tsx
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getAssetById
+
+- description: Get details of a single asset
+
+## Request
+
+### Request url
+
+```typescript
+GET /company/:companyId/asset/:assetId
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes     | --      |
+| assetId   | string | Asset ID    | yes     | --      |
+
+### Request Example
+
+```typescript
+GET /company/1/asset/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description             |
+| ------- | ------- | ----------------------- |
+| powerby | string  | API version             |
+| success | boolean | Success status          |
+| code    | string  | Response code           |
+| message | string  | Response message        |
+| payload | Asset   | Asset details data      |
+
+#### Asset
+
+| name                | type   | description                        |
+| ------------------- | ------ | ---------------------------------- |
+| id                  | number | Asset ID                           |
+| name                | string | Name                               |
+| propertyNumber      | string | Property number                    |
+| accountingSubject   | string | Accounting subject                 |
+| acquireDate         | number | Acquisition time, timestamp in seconds |
+| depreciationStart   | number | Depreciation start time, timestamp in seconds |
+| depreciationMethod  | string | Depreciation method                |
+| usefulLife            | number | Useful life, timestamp in seconds  |
+| purchasePrice       | number | Purchase price                     |
+| currency            | string | Currency                           |
+| accumulatedDepreciation     | number | Accumulated depreciation   |
+| residualValue       | number | Residual value                     |
+| remainingLife     | number | Remaining useful life, timestamp in seconds |
+| note                | string | Remarks                            |
+| relatedVouchers     | array  | Related vouchers                   |
+| status              | string | Status                             |
+| createdAt      | number | Creation time (timestamp, seconds) |
+| updatedAt      | number | Update time (timestamp, seconds) |
+| deletedAt      | number | Deletion time (timestamp, seconds) |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200",
+    "message": "Successfully retrieved asset details",
+    "payload": {
+        "id": 1,
+        "name": "Office Computer",
+        "propertyNumber": "EQ-001",
+        "accountingSubject": "Equipment",
+        "acquireDate": 1234567890,
+        "depreciationStart": 1234567890,
+        "depreciationMethod": "straight-line",
+        "usefulLife": 6000000,
+        "purchasePrice": 50000,
+        "currency": "NTD",
+        "accumulatedDepreciation": 10000,
+        "residualValue": 40000,
+        "remainingLife": 1560000,
+        "note": "Main office computer",
+        "relatedVouchers": [
+            {"id": 101, "number": "V-2023-001"},
+            {"id": 102, "number": "V-2023-002"}
+        ],
+        "status": "normal",
+        "createdAt": 1234567000,
+        "updatedAt": 1234568000,
+        "deletedAt": null
+    }
+}
+```
+
+- Failed response
+
+```tsx
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# createAsset
+
+- description: Create a new asset
+
+## Request
+
+### Request url
+
+```typescript
+POST /company/:companyId/asset
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes     | --      |
+
+### Body
+
+| name               | type   | description          | required |
+| ------------------ | ------ | -------------------- | -------- |
+| name               | string | Name                 | yes     |
+| propertyNumber     | string | Property number      | yes     |
+| accountingSubject  | string | Accounting subject   | yes     |
+| acquireDate        | string | Acquisition time, timestamp in seconds | yes     |
+| depreciationStart  | string | Depreciation start time, timestamp in seconds | yes  |
+| depreciationMethod | string | Depreciation method  | yes     |
+| usefulLife           | number | Useful life (months) | yes     |
+| purchasePrice      | number | Purchase price       | yes     |
+| currency           | string | Currency             | yes     |
+| note               | string | Remarks              | no    |
+
+### Request Example
+
+```typescript
+POST /company/1/asset
+
+const body = {
+    "name": "New Office Laptop",
+    "propertyNumber": "EQ-002",
+    "accountingSubject": "Equipment",
+    "acquireDate": 1234567890,
+    "depreciationStart": 1234567890,
+    "depreciationMethod": "straight-line",
+    "usefulLife": 36000,
+    "purchasePrice": 30000,
+    "currency": "NTD",
+    "note": "Laptop for new employee"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description              |
+| ------- | ------- | ------------------------ |
+| powerby | string  | API version              |
+| success | boolean | Success status           |
+| code    | string  | Response code            |
+| message | string  | Response message         |
+| payload | Asset   | Newly created asset data |
+
+#### Asset
+
+| name                | type   | description                        |
+| ------------------- | ------ | ---------------------------------- |
+| id                  | number | Asset ID                           |
+| name                | string | Name                               |
+| propertyNumber      | string | Property number                    |
+| accountingSubject   | string | Accounting subject                 |
+| acquireDate         | number | Acquisition time, timestamp in seconds |
+| depreciationStart   | number | Depreciation start time, timestamp in seconds |
+| depreciationMethod  | string | Depreciation method                |
+| usefulLife            | number | Useful life, timestamp in seconds  |
+| purchasePrice       | number | Purchase price                     |
+| currency            | string | Currency                           |
+| accumulatedDepreciation     | number | Accumulated depreciation   |
+| residualValue       | number | Residual value                     |
+| remainingLife     | number | Remaining useful life, timestamp in seconds |
+| note                | string | Remarks                            |
+| relatedVouchers     | array  | Related vouchers                   |
+| status              | string | Status                             |
+| createdAt           | number | Creation time, timestamp in seconds |
+| updatedAt           | number | Update time, timestamp in seconds  |
+| deletedAt           | number | Deletion time, timestamp in seconds |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200",
+    "message": "Asset created successfully",
+    "payload": {
+        "id": 2,
+        "name": "New Office Laptop",
+        "propertyNumber": "EQ-002",
+        "accountingSubject": "Equipment",
+        "acquireDate": 1234567890,
+        "depreciationStart": 1234567890,
+        "depreciationMethod": "straight-line",
+        "usefulLife": 36000,
+        "purchasePrice": 30000,
+        "currency": "NTD",
+        "accumulatedDepreciation": 0,
+        "residualValue": 30000,
+        "remainingLife": 36,
+        "note": "Laptop for new employee",
+        "relatedVouchers": [],
+        "status": "normal",
+        "createdAt": 1234567000,
+        "updatedAt": 1234568000,
+        "deletedAt": null
+    }
+}
+```
+
+- Failed response
+
+```tsx
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# updateAsset
+
+- description: Update asset information
+
+## Request
+
+### Request url
+
+```typescript
+PUT /company/:companyId/asset/:assetId
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes     | --      |
+| assetId   | string | Asset ID    | yes     | --      |
+
+### Body
+
+| name               | type   | description          | required |
+| ------------------ | ------ | -------------------- | -------- |
+| name               | string | Name                 | yes     |
+| propertyNumber     | string | Property number      | yes     |
+| accountingSubject  | string | Accounting subject   | yes     |
+| acquireDate        | string | Acquisition time, timestamp in seconds | yes     |
+| depreciationStart  | string | Depreciation start time, timestamp in seconds | yes  |
+| depreciationMethod | string | Depreciation method  | yes     |
+| usefulLife           | number | Useful life (timestamp, seconds) | yes     |
+| purchasePrice      | number | Purchase price       | yes     |
+| currency           | string | Currency             | yes     |
+| note               | string | Remarks              | no    |
+
+### Request Example
+
+```typescript
+PUT /company/1/asset/2
+
+const body = {
+    "note": "Updated: Laptop for marketing team",
+    "status": "missing"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description        |
+| ------- | ------- | ------------------ |
+| powerby | string  | API version        |
+| success | boolean | Success status     |
+| code    | string  | Response code      |
+| message | string  | Response message   |
+| payload | Asset   | Updated asset data |
+
+#### Asset
+
+| name                | type   | description                        |
+| ------------------- | ------ | ---------------------------------- |
+| id                  | number | Asset ID                           |
+| name                | string | Name                               |
+| propertyNumber      | string | Property number                    |
+| accountingSubject   | string | Accounting subject                 |
+| acquireDate         | number | Acquisition time, timestamp in seconds |
+| depreciationStart   | number | Depreciation start time, timestamp in seconds |
+| depreciationMethod  | string | Depreciation method                |
+| usefulLife            | number | Useful life, timestamp in seconds  |
+| purchasePrice       | number | Purchase price                     |
+| currency            | string | Currency                           |
+| accumulatedDepreciation     | number | Accumulated depreciation   |
+| residualValue       | number | Residual value                     |
+| remainingLife     | number | Remaining useful life, timestamp in seconds |
+| note                | string | Remarks                            |
+| relatedVouchers     | array  | Related vouchers                   |
+| status              | string | Status                             |
+| createdAt           | number | Creation time, timestamp in seconds |
+| updatedAt           | number | Update time, timestamp in seconds  |
+| deletedAt           | number | Deletion time, timestamp in seconds |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200",
+    "message": "Asset updated successfully",
+    "payload": {
+        "id": 2,
+        "name": "New Office Laptop",
+        "propertyNumber": "EQ-002",
+        "accountingSubject": "Equipment",
+        "acquireDate": 1234567890,
+        "depreciationStart": 1234567890,
+        "depreciationMethod": "straight-line",
+        "usefulLife": 36000,
+        "purchasePrice": 30000,
+        "currency": "NTD",
+        "accumulatedDepreciation": 0,
+        "residualValue": 30000,
+        "remainingLife": 36,
+        "note": "Updated: Laptop for marketing team",
+        "relatedVouchers": [],
+        "status": "missing",
+        "createdAt": 1234567000,
+        "updatedAt": 1234568000,
+        "deletedAt": null
+    }
+}
+```
+
+- Failed response
+
+```tsx
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# deleteAsset
+
+- description: Soft delete an asset
+
+## Request
+
+### Request url
+
+```typescript
+DELETE /company/:companyId/asset/:assetId
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes     | --      |
+| assetId   | string | Asset ID    | yes     | --      |
+
+### Request Example
+
+```typescript
+DELETE /company/1/asset/2
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description      |
+| ------- | ------- | ---------------- |
+| powerby | string  | API version      |
+| success | boolean | Success status   |
+| code    | string  | Response code    |
+| message | string  | Response message |
+| payload | Asset   | Asset details data      |
+
+#### Asset
+
+| name                | type   | description                        |
+| ------------------- | ------ | ---------------------------------- |
+| id                  | number | Asset ID                           |
+| name                | string | Name                               |
+| propertyNumber      | string | Property number                    |
+| accountingSubject   | string | Accounting subject                 |
+| acquireDate         | number | Acquisition time, timestamp in seconds |
+| depreciationStart   | number | Depreciation start time, timestamp in seconds |
+| depreciationMethod  | string | Depreciation method                |
+| usefulLife            | number | Useful life, timestamp in seconds  |
+| purchasePrice       | number | Purchase price                     |
+| currency            | string | Currency                           |
+| accumulatedDepreciation     | number | Accumulated depreciation   |
+| residualValue       | number | Residual value                     |
+| remainingLife     | number | Remaining useful life, timestamp in seconds |
+| note                | string | Remarks                            |
+| relatedVouchers     | array  | Related vouchers                   |
+| status              | string | Status                             |
+| createdAt      | number | Creation time (timestamp, seconds) |
+| updatedAt      | number | Update time (timestamp, seconds) |
+| deletedAt      | number | Deletion time (timestamp, seconds) |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200",
+    "message": "Asset deleted successfully",
+    "payload": {
+        "id": 2,
+        "name": "New Office Laptop",
+        "propertyNumber": "EQ-002",
+        "accountingSubject": "Equipment",
+        "acquireDate": 1234567890,
+        "depreciationStart": 1234567890,
+        "depreciationMethod": "straight-line",
+        "usefulLife": 36000,
+        "purchasePrice": 30000,
+        "currency": "NTD",
+        "accumulatedDepreciation": 0,
+        "residualValue": 30000,
+        "remainingLife": 36,
+        "note": "Laptop for new employee",
+        "relatedVouchers": [],
+        "status": "normal",
+        "createdAt": 1234567000,
+        "updatedAt": 1234568000,
+        "deletedAt": 2233448564
+    }
+}
+```
+
+- Failed response
+
+```tsx
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
