@@ -4,7 +4,7 @@
 ## Note
 需要新增一個api可以下載拋轉結束後的財報
 
-# Voucher
+# Voucher (2024/09/26更新)
 ## Connect
 - Anna
 - Jodie
@@ -79,7 +79,7 @@
 8. Export PDF
    - Export的時候直接下載PDF
    - 需要前端來執行
-# Asset
+# Asset (2024/09/26更新)
 ## Connect
 - Anna
 - Straw
