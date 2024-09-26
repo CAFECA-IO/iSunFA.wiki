@@ -71,9 +71,10 @@
 6. Delete Voucher
     - Delete voucher不可以真的刪掉，而是做一個回轉分錄
 7. Check Read
-    - 需要有一個table 紀錄user-voucher read的關係，關係會是 `userId, voucherId, readTime`
+    - 需要有一個table 紀錄user-voucher read的關係，關係會是 `userId, voucherId, readTime`, readTime要可以使null
     - 未讀的voucher會有一個未讀的記號
     - 如果掃過頁面(也就是進入到list array的時候)就把畫面上所有的voucher都改成Read (已經read過得就不用update了) 然後更新數字 要事先get list => POST read的順序
+    - 如果有更改狀態像是 Upcoming => Uploaded的時候要把readTime 變回null
 # Asset
 ## Connect
 - Anna
