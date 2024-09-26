@@ -36,6 +36,7 @@
     * Type and date:
     * ![image](https://github.com/user-attachments/assets/98d28120-9ae7-4cca-a58e-bdfa46f950b0)
 2. List all "Upcoming" Vouchers
+    * 需要回傳未讀的數量
     * 和"Uploaded" Vouchers 外表類似，但是多加了Period (裡面包含 Every Month or Week or Year, 以及Week 是星期幾或是Month or Year是哪一天)
     * 來源是 1. voucher create 的時候選擇Recursive 2. asset的折舊 
     * Sort 也需要 可以用Period去sort
@@ -62,6 +63,7 @@
     - ![image](https://github.com/user-attachments/assets/58b13fee-9cbc-48fb-a950-f66e43bf7598)
     - ![image](https://github.com/user-attachments/assets/d7a6d993-5cd5-4658-810e-ab8e9f14650f)
 5. ADD/PUT Voucher => 請先參考flow chart
+    * if recurring, 要同時建立event和剩餘所有的voucher
 6. Delete Voucher
     - Delete voucher不可以真的刪掉，而是做一個回轉分錄, 
 # Asset
