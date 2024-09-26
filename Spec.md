@@ -68,6 +68,7 @@
     * if recurring, 要同時建立event和剩餘所有的upcoming 的voucher, voucherNo是null, issuer要是機器人 (記得要在seeder裡面加一個所有公司共用的機器人)
     * 增添或是重製的時候的需要連到exist的asset
     * voucher 如果有recurring的話，需要在第一間voucher建立好的
+    * 需要設定cronJob自動將upcoming變成uploaded
 6. Delete Voucher
     - Delete voucher不可以真的刪掉，而是做一個回轉分錄
 7. Check Read
