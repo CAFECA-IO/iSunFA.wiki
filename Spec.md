@@ -71,7 +71,7 @@
     * 需要設定cronJob自動將upcoming變成uploaded
     * 如果put Recurring event, 要修改所有 "Upcoming event"的voucher, 不要修改"uploaded event"
 6. Delete Voucher
-    - Delete voucher不可以真的刪掉，而是做一個回轉分錄
+    - Delete voucher不可以真的刪掉，而是做一個回轉分錄, 
 7. Check Read
     - 需要有一個table 紀錄user-voucher read的關係，關係會是 `userId, voucherId, isRead, updateAt, create`, isRead Default false
     - 未讀的voucher會有一個未讀的記號
