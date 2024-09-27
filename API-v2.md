@@ -4848,6 +4848,8 @@ Session data will be get from session, so not needed to be provided.
 | name      | type    | description                  | default | required |
 | --------- | ------- | ---------------------------- | ------- | -------- |
 | voucherId | integer | which voucher to be reversed | -       | true     |
+| amount    | number  | how much is for amount       | -       | true     |
+
 
 ```json
 {
