@@ -4887,8 +4887,10 @@ Session data will be get from session, so not needed to be provided.
     },
     "assetIds": [1001],
     "reverseVouchers": [
-	    "voucherId": 1003,
-	    "amount": 500
+	    {
+		    "voucherId": 1003,
+		    "amount": 500
+		}
     ]
 }
 ```
