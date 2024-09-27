@@ -24,7 +24,11 @@
 0. General 
     - 所有List voucher都需要回傳未讀的數量
     - Voucher List當中呈現的日期是 用戶自己選定的日期，也就是voucher date (beta) or journal->invoice->date (alpha), 然後voucher流水號是用createAt(2024/09/27更新)
-    - Voucher目前可以讓用戶自由的決定voucherDate, 就算是以前的也可以，但是需要跳通知提醒用戶不應該這麼做(2024/09/27更新)
+    - Voucher目前可以讓用戶自由的決定voucherDate, 就算是以前的也可以，但是需要跳通知提醒用戶不應該這麼做(例子如下)(2024/09/27更新)
+        - 提醒用戶每個月底與跨年前應將本月帳務確實完成登打完
+        - 當用戶想登打或編輯上個月或去年的帳時，很可能是手誤，應予以提示
+        - 若用戶執意登打或編輯仍要與許其登打，避免其連續受罰
+        - **於其登打的收據無法扣抵稅額
 
 1. List all "Uploaded" Vouchers
     * 可以SortBy `Issue Date`, `Credit`, `Debit`
