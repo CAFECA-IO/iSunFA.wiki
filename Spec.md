@@ -1,10 +1,14 @@
-# Report
+# Report(2024/09/27更新)
 - To Be Continue
+
+## User Story
+- 目前不需要做下面的結帳年限設定，以及也沒有限制用戶多久以前的傳票不能開(2024/09/27更新)
+![image](https://github.com/user-attachments/assets/8bbd6509-0762-4720-a991-4c6d8b3147d9)
 
 ## Note
 需要新增一個api可以下載拋轉結束後的財報
 
-# Voucher (2024/09/26更新)
+# Voucher (2024/09/27更新)
 ## Connect
 - Anna
 - Jodie
@@ -64,14 +68,16 @@
     - ![image](https://github.com/user-attachments/assets/58b13fee-9cbc-48fb-a950-f66e43bf7598)
     - ![image](https://github.com/user-attachments/assets/d7a6d993-5cd5-4658-810e-ab8e9f14650f)
 5. ADD/PUT Voucher => 請先參考flow chart
+    * PUT Voucher 並不是去修正原本的傳票，而是開一個新的修正Voucher，需要與原本被編輯的voucher相連(2024/09/27更新)
     * voucherNo 不可以是unique(不同公司會撞No), 另外upcoming event 會是null
     * if recurring, 要同時建立event和剩餘所有的upcoming 的voucher, voucherNo是null, issuer要是機器人 (記得要在seeder裡面加一個所有公司共用的機器人)
     * 增添或是重製的時候的需要連到exist的asset
     * voucher 如果有recurring的話，需要在第一間voucher建立好的
     * 需要設定cronJob自動將upcoming變成uploaded
     * 如果put Recurring event, 要修改所有 "Upcoming event"的voucher, 不要修改"uploaded event"
+  
 6. Delete Voucher
-    - Delete voucher不可以真的刪掉，而是做一個回轉分錄, 
+    - Delete voucher不可以真的刪掉，而是做一個迴轉voucher, 被"delete"的voucher需要更新deleteAt，並且迴轉voucher需要與被"delete" voucher連接(2024/09/27更新)
 7. Check Read
     - 需要有一個table 紀錄user-voucher read的關係，關係會是 `userId, voucherId, isRead, updateAt, create`, isRead Default false
     - 未讀的voucher會有一個未讀的記號
