@@ -52,7 +52,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listRole) - `GET user/:userId/role` - `list role`
 - [T010001](#listalltrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
-
+- [V010001](#GET-ALL-Voucher) - `GET /company/voucher` - `Get all voucher`
+- [V010002](#GET-One-Voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
+- [V010003](#POST-check-already-Read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
+- [V010004](#Post-Voucher) - `POST /company/voucher` - `Post Voucher`
+- [V010005](#Put-Voucher) - `PUT /company/voucher/[voucherId]` - `Put Voucher`
+- [V010006](#Delete-Voucher) - `DELETE /company/voucher/[voucherId]` - `Delete Voucher`
 -------------------- 以下是待確認 api v1 --------------------
 
 - ❌ [A010001](#getauditreports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
@@ -4370,5 +4375,703 @@ DELETE /company/1/asset/2
     "code":  "405",
     "message": "Method not allowed",
     "payload": {}
+}
+```
+# GET ALL Voucher
+- Description: Get all voucher
+
+## Request
+
+### Request url
+```
+GET /company/voucher
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Query
+
+| name        | type                                                   | description                                                                                                                            | required | Default   |
+| ----------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
+| strategy    | "upcoming" \| "uploaded" \| "payment" \| "receiving"   | implement different types of voucher to get ("ledger" is not in here)                                                                  | true     | -         |
+| canBeEdit   | boolean \| undefined                                   | get voucher that can be edit or not, get all if undefined                                                                              | no       | undefined |
+| page        | number                                                 | The page number                                                                                                                        | no       | 1         |
+| pageSize    | number                                                 | how many items in one page                                                                                                             | no       | 10        |
+| type        | string (payment \| transfer \| receiving) \| undefined | get what "type" of voucher it is, get all if undefined                                                                                 | no       | undefined |
+| sortBy      | string \| undefined                                    | which column to sort by (ex: "voucherDate", "period", "credit", "debit"),  will use sum of line items when sort by "credit" or "debit" | no       | undefined |
+| sortOrder   | string ("asc"/"desc")                                  | The order to sort by                                                                                                                   | no       | undefined |
+| startDate   | integer(timestamp in second)                           | item include and after `startDate`, default is 0                                                                                       | no       |           |
+| endDate     | integer(timestamp in second)                           | item include and before `startDate`, default is infinity                                                                               | no       |           |
+| searchQuery | string                                                 | this field is to search name                                                                                                           | no       |           |
+
+## Resonse
+
+### Response Parameter
+
+To be continue
+
+### Response Example
+
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": {
+    	"page": 1, // current page
+    	"totalUnRead": 99,
+	    "totalPages": 3,
+	    "totalCount": 30,
+	    "pageSize": 10,
+	    "hasNextPage": true,
+	    "hasPreviousPage": true,
+	    "sort": [
+		    {
+			    "sortBy": "createAt",
+			    "sortOrder": "desc"
+		    }
+	    ],
+	    "data": [
+{
+  "id": 1001,
+  "eventId": null,
+  "status": "uploaded", // "uploaded" or "upcoming"
+  "canBeEdit": true, // true or false
+  "voucherNo": "240417-001",
+  "voucherDate": 1000000,
+  "type": "payment", // or transfer or receiving
+  "note": "This is a note",
+  "createAt": 1000000,
+  "updateAt": 1000000,
+  "deletedAt": null, // if have Number then it is deleted
+  "reverseAt": 1727317, // if have Number then it is reversed
+  "certificates": [
+    {
+      "id": 1,
+      "inputOrOutput": "input",
+      "certificateDate": 10000001,
+      "certificateNo": "AB-12345678",
+      "currencyAlias": "TWD",
+      "priceBeforeTax": 4000,
+      "taxRatio": 5,
+      "taxPrice": 200,
+      "totalPrice": 4200,
+      "counterPartyId": 1,
+      "invoiceType": "triplicate_uniform_invoice",
+      "deductible": true,
+      "connectToId": null,
+      "name": "invoice001.jpg",
+      "url": "/api/v2/certificate/1",
+      "type": "invoice",
+      "connectToType": "voucher",
+      "mimeTYpe": "image/jpeg",
+      "size": "3.0 MB",
+      "uploadProgress": 50,
+      "aiResultId": "douhvjax_-1",
+      "aiStatus": "success",
+      "createAt": 10000000,
+      "updateAt": 10000000
+    }
+  ],
+  "reverseVoucherIds": [
+    // 或是完整的voucher?
+    {
+      "id": 1111,
+      "voucherNo": "240817-001"
+    },
+    {
+      "id": 1112,
+      "voucherNo": "240817-002"
+    }
+  ],
+  "issuer": {
+    // IUser
+    "id": 1001,
+    "name": "Murky",
+    "fullName": "Tiny Murky",
+    "email": "fakeemail@cool.com",
+    "phone": "1234567890",
+    "imageId": "/api/v2/image/1001.jpg",
+    "agreementList": ["agreement1", "agreement2"],
+    "createdAt": 1000000,
+    "updatedAt": 1000000
+  },
+  "counterParty": {
+    // ICustomerVendor
+    "id": 1001,
+    "companyId": 1001,
+    "name": "Cool LLC",
+    "taxId": "12345678",
+    "type": "customer",
+    "note": "This is a note",
+    "createdAt": 1000000,
+    "updatedAt": 1000000
+  },
+  "payableInfo": {
+    // payableInfo 如果存在，那麼receivingInfo就會都是0
+    "total": 1000,
+    "alreadyHappened": 400,
+    "remain": 600
+  },
+  "receivingInfo": {
+    "total": 1000,
+    "alreadyHappened": 400,
+    "remain": 600
+  },
+  "recurringInfo": {
+    "type": "month", // or year or week or atOnce
+    "startDate": 1000000,
+    "endDate": 1000100,
+    "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
+    "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
+    "daysOfYears": [
+      {
+        "month": 1,
+        "day": 1
+      },
+      {
+        "month": 12,
+        "day": 25
+      }
+    ] // 這邊是示範，如果type是year, 這個array才有東西
+  },
+  "assets": [
+    // IAssetItem
+    {
+      "id": 1,
+      "acquisitionDate": 1632511200,
+      "assetType": "123 Machinery",
+      "assetNumber": "A000010",
+      "assetName": "MackBook",
+      "purchasePrice": 100000,
+      "accumulatedDepreciation": 5000,
+      "residualValue": 5000,
+      "remainingTimestamp": 1761580800,
+      "assetStatus": "normal" //AssetStatus.NORMAL,
+    }
+  ],
+  "lineItemsInfo": {
+    "sum": {
+      "debit": true,
+      "amount": 1000
+    },
+    "lineItems": [
+      {
+        "id": 1001,
+        "amount": 1000,
+        "description": "This is a description",
+        "debit": true,
+        "account": {
+          "id": 1001,
+          "companyId": 1001,
+          "system": "IFRS",
+          "type": "Asset",
+          "debit": true,
+          "liquidity": true,
+          "code": "1001",
+          "name": "Cash",
+          "forUser": true,
+          "parentCode": "1000",
+          "rootCode": "1000",
+          "createdAt": 1000000,
+          "updatedAt": 1000000,
+          "level": 1,
+          "deletedAt": null
+        },
+        "voucherId": 1001,
+        "createdAt": 1000000,
+        "updatedAt": 1000000,
+        "deletedAt": null
+      },
+      {
+        "id": 1002,
+        "amount": 1001,
+        "description": "This is a description",
+        "debit": false,
+        "account": {
+          "id": 1002,
+          "companyId": 1001,
+          "system": "IFRS",
+          "type": "Asset",
+          "debit": true,
+          "liquidity": true,
+          "code": "1002",
+          "name": "Accounts Receivable",
+          "forUser": true,
+          "parentCode": "1000",
+          "rootCode": "1000",
+          "createdAt": 1000000,
+          "updatedAt": 1000000,
+          "level": 1,
+          "deletedAt": null
+        },
+        "voucherId": 1001,
+        "createdAt": 1000000,
+        "updatedAt": 1000000,
+        "deletedAt": null
+      }
+    ]
+  }
+}
+	    ],
+
+    }
+}
+```
+
+# GET One Voucher
+
+## Request
+
+### Request usrl
+```
+GET /company/voucher/[voucherId]
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Parameter
+
+| name      | type   | description               | required |
+| --------- | ------ | ------------------------- | -------- |
+| voucherId | number | The id of certain voucher | Yes      |
+
+## Resonse
+
+### Response Parameter
+
+To be continue
+
+### Response Example
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": {
+  "id": 1001,
+  "eventId": null, // will be null if not recurring, integer if recurring
+  "hasReaded": true, 
+  "status": "uploaded", // "uploaded" or "upcoming"
+  "canBeEdit": true, // true or false
+  "voucherNo": "240417-001",
+  "voucherDate": 1000000,
+  "type": "payment", // or transfer or receiving
+  "note": "This is a note",
+  "createAt": 1000000,
+  "updateAt": 1000000,
+  "deletedAt": null, // if have Number then it is deleted
+  "reverseAt": 1727317, // if have Number then it is reversed
+  "certificates": [
+    {
+      "id": 1,
+      "inputOrOutput": "input",
+      "certificateDate": 10000001,
+      "certificateNo": "AB-12345678",
+      "currencyAlias": "TWD",
+      "priceBeforeTax": 4000,
+      "taxRatio": 5,
+      "taxPrice": 200,
+      "totalPrice": 4200,
+      "counterPartyId": 1,
+      "invoiceType": "triplicate_uniform_invoice",
+      "deductible": true,
+      "connectToId": null,
+      "name": "invoice001.jpg",
+      "url": "/api/v2/certificate/1",
+      "type": "invoice",
+      "connectToType": "voucher",
+      "mimeTYpe": "image/jpeg",
+      "size": "3.0 MB",
+      "uploadProgress": 50,
+      "aiResultId": "douhvjax_-1",
+      "aiStatus": "success",
+      "createAt": 10000000,
+      "updateAt": 10000000
+    }
+  ],
+  "reverseVoucherIds": [
+    // 或是完整的voucher?
+    {
+      "id": 1111,
+      "voucherNo": "240817-001"
+    },
+    {
+      "id": 1112,
+      "voucherNo": "240817-002"
+    }
+  ],
+  "issuer": {
+    // IUser
+    "id": 1001,
+    "name": "Murky",
+    "fullName": "Tiny Murky",
+    "email": "fakeemail@cool.com",
+    "phone": "1234567890",
+    "imageId": "/api/v2/image/1001.jpg",
+    "agreementList": ["agreement1", "agreement2"],
+    "createdAt": 1000000,
+    "updatedAt": 1000000
+  },
+  "counterParty": {
+    // ICustomerVendor
+    "id": 1001,
+    "companyId": 1001,
+    "name": "Cool LLC",
+    "taxId": "12345678",
+    "type": "customer",
+    "note": "This is a note",
+    "createdAt": 1000000,
+    "updatedAt": 1000000
+  },
+  "payableInfo": {
+    // payableInfo 如果存在，那麼receivingInfo就會都是0
+    "total": 1000,
+    "alreadyHappened": 400,
+    "remain": 600
+  },
+  "receivingInfo": {
+    "total": 1000,
+    "alreadyHappened": 400,
+    "remain": 600
+  },
+  "recurringInfo": {
+    "type": "month", // or year or week or atOnce
+    "startDate": 1000000,
+    "endDate": 1000100,
+    "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
+    "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
+    "daysOfYears": [
+      {
+        "month": 1,
+        "day": 1
+      },
+      {
+        "month": 12,
+        "day": 25
+      }
+    ] // 這邊是示範，如果type是year, 這個array才有東西
+  },
+  "assets": [
+    // IAssetItem
+    {
+      "id": 1,
+      "acquisitionDate": 1632511200,
+      "assetType": "123 Machinery",
+      "assetNumber": "A000010",
+      "assetName": "MackBook",
+      "purchasePrice": 100000,
+      "accumulatedDepreciation": 5000,
+      "residualValue": 5000,
+      "remainingTimestamp": 1761580800,
+      "assetStatus": "normal" //AssetStatus.NORMAL,
+    }
+  ],
+  "lineItemsInfo": {
+    "sum": {
+      "debit": true,
+      "amount": 1000
+    },
+    "lineItems": [
+      {
+        "id": 1001,
+        "amount": 1000,
+        "description": "This is a description",
+        "debit": true,
+        "account": {
+          "id": 1001,
+          "companyId": 1001,
+          "system": "IFRS",
+          "type": "Asset",
+          "debit": true,
+          "liquidity": true,
+          "code": "1001",
+          "name": "Cash",
+          "forUser": true,
+          "parentCode": "1000",
+          "rootCode": "1000",
+          "createdAt": 1000000,
+          "updatedAt": 1000000,
+          "level": 1,
+          "deletedAt": null
+        },
+        "voucherId": 1001,
+        "createdAt": 1000000,
+        "updatedAt": 1000000,
+        "deletedAt": null
+      },
+      {
+        "id": 1002,
+        "amount": 1001,
+        "description": "This is a description",
+        "debit": false,
+        "account": {
+          "id": 1002,
+          "companyId": 1001,
+          "system": "IFRS",
+          "type": "Asset",
+          "debit": true,
+          "liquidity": true,
+          "code": "1002",
+          "name": "Accounts Receivable",
+          "forUser": true,
+          "parentCode": "1000",
+          "rootCode": "1000",
+          "createdAt": 1000000,
+          "updatedAt": 1000000,
+          "level": 1,
+          "deletedAt": null
+        },
+        "voucherId": 1001,
+        "createdAt": 1000000,
+        "updatedAt": 1000000,
+        "deletedAt": null
+      }
+    ]
+  }
+}
+}
+```
+
+# POST check already Read voucher
+- Description: when enter list voucher, all voucher on that page will be consider readed
+## Request
+
+### Request usrl
+```
+POST /company/voucher/readed
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+### Body
+| name       | type        | description                                       |
+| ---------- | ----------- | ------------------------------------------------- |
+| voucherIds | Integer\[\] | the vouchers that want to be updated to read:true |
+```json
+{
+  "voucherIds": [
+	  1,
+	  2,
+	  3
+  ]
+}
+```
+
+## Response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": "Success",
+}
+```
+
+
+# Post Voucher
+- Description:Post one voucher, if posting "recurring" event, it will create all the voucher in upcoming
+
+### Request url
+```
+POST /company/voucher
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Body
+
+| name            | type                                   | description                                                                                   | default            | required                         |
+| --------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------ | -------------------------------- |
+| certificateIds  | integer\[\]                            | certificate connect to  this voucher                                                          | \[\] (empty array) | true(but can be empty array)     |
+| voucherDate     | integer                                | voucher occur day in second                                                                   | -                  | true                             |
+| type            | "payment" \| "receiving" \| "transfer" | voucher type                                                                                  | -                  | true                             |
+| note            | string                                 | note on voucher, can be empty string                                                          | -                  | true                             |
+| counterPartyId  | integer                                | id of counterPartyId, id should come from `ICustomerVendor`                                   | -                  | true                             |
+| lineItems       | lineItem\[\]                           | lineItems of voucher, need to make sure tax is same as  certificate and credit debit is equal | -                  | true, empty array is not allowed |
+| recurringInfo   | recurringInfo \| undefined             | if is recurring entry, then add this object, if not please use undefined                      | undefined          | false                            |
+| assetIds        | integer\[\]                            | asset to be connect to, empty array if not to connect                                         | -                  | true                             |
+| reverseVouchers | reverseVoucher \[\]                    | empty array if not used                                                                       | -                  |                                  |
+
+> lineItems
+
+| name        | type    | description                          | default | required                  |
+| ----------- | ------- | ------------------------------------ | ------- | ------------------------- |
+| accoutId    | integer | id of account                        | -       | true                      |
+| description | string  | custom description for user to input | -       | true(can be empty string) |
+| debit       | boolean | is it credit or debit                | -       | true                      |
+| amount      | number  | how much is this                     | -       | true                      |
+> recurringInfo
+
+| name        | type                               | description                                                                    | default | required |
+| ----------- | ---------------------------------- | ------------------------------------------------------------------------------ | ------- | -------- |
+| type        | "week", "month", "year"            | which type of frequency to be repeat                                           | -       | true     |
+| startDate   | number                             | start date in second                                                           | -       | true     |
+| endDate     | number                             | end date in second                                                             | -       | true     |
+| daysOfWeek  | integer\[\]                        | date of week to be repeat, if not repeat by week, use empty array, 0 be sunday | -       | true     |
+| daysOfMonth | integer\[\]                        | day of month to be repeat, if not repeat by month, use empty array             | -       | true     |
+| daysOfYears | {"month": integer, "day": integer} | day of year to be repeat, if not repeat by year, use empty array               | -       | true     |
+> reversedVoucher
+
+| name      | type    | description                  | default | required |
+| --------- | ------- | ---------------------------- | ------- | -------- |
+| voucherId | integer | which voucher to be reversed | -       | true     |
+
+```json
+{
+	"certificateIds": [1001, 1002],
+	"voucherDate": 10000000,
+	"type": "payment",
+	"note": "this is note",
+	"counterPartyId": 1001
+	"lineItems": [
+		{"accoutId": 1001,
+		"description": "this is for Particulars",
+		"debit": true,
+		"amount": 1000},
+		{"accoutId": 1002,
+		"description": "this is for Particulars",
+		"debit": false,
+		"amount": 1000},
+	],
+	"recurringEntry": { // undefined if not used
+	    "type": "month", // or year or week or atOnce
+	    "startDate": 1000000,
+	    "endDate": 1000100,
+	    "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
+	    "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
+	    "daysOfYears": [
+	        {
+		        "month": 1,
+		        "day": 1
+	        },
+		    {
+		        "month": 12,
+		        "day": 25
+		    }
+		] // 這邊是示範，如果type是year, 這個array才有東西
+    },
+    "assetIds": [1001],
+    "reverseVouchers": [
+	    "voucherId": 1003,
+	    "amount": 500
+    ]
+}
+```
+
+## Response
+
+### Response Example
+it will response id of voucher that created
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": 1003,
+}
+```
+
+# Put Voucher
+- Description: Put voucher
+- If recurring event is edit, all upcoming event should be edit
+
+### Request url
+```
+PUT /company/voucher/[voucherId]
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Parameter
+
+| name      | type   | description               | required |
+| --------- | ------ | ------------------------- | -------- |
+| voucherId | number | The id of certain voucher | Yes      |
+
+### Body
+It is same as post voucher
+
+### Response Example
+it will response id of voucher that put
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": 1003,
+}
+```
+
+# Delete Voucher
+- Description: this will create an reverse 
+
+## Request
+
+### Request usrl
+```
+DELETE /company/voucher/[voucherId]
+```
+
+### Session
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Parameter
+
+| name      | type   | description                            | required |
+| --------- | ------ | -------------------------------------- | -------- |
+| voucherId | number | The id of certain voucher to be delete | Yes      |
+## Response
+
+### Response Example
+it will response id of voucher that is created in reverse
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": 1003,
 }
 ```
