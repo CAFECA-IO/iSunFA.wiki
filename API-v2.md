@@ -6,17 +6,17 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 ### BaseUrl: `/api/v2`
 
-- [A010001](#askAi) - `POST /ask_ai` - `ask AI for help`
+- [A010001](#askai) - `POST /ask_ai` - `ask AI for help`
 - [A010002](#get-one-ai-result-status) - `GET /ask_ai/[resultId]/status` - `get status from ai`
-- [A010003](#GET-One-AI-Result-result-from-ai) - `GET /ask_ai/[resultId]` - `get ai result from faith`
-- [A020001](#getAccountingSetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
-- [A020002](#updateAccountingSetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
-- [A021001](#getAccountingAccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
-- [A021002](#createSubAccountingAccount) - `POST /company/:companyId/accounting_setting/account` - `accounting setting`
-- [A022001](#getOpeningBalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
-- [A022002](#updateOpeningBalance) - `PUT /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
+- [A010003](#get-one-ai-result-result-from-ai) - `GET /ask_ai/[resultId]` - `get ai result from faith`
+- [A020001](#getaccountingsetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
+- [A020002](#updateaccountingsetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
+- [A021001](#getaccountingaccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
+- [A021002](#createsubaccountingaccount) - `POST /company/:companyId/accounting_setting/account` - `accounting setting`
+- [A022001](#getopeningbalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
+- [A022002](#updateopeningbalance) - `PUT /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 
-- [A030001](#createAnApplication) - `POST /job/:jobId/application` - `Create an application for a job`
+- [A030001](#createanapplication) - `POST /job/:jobId/application` - `Create an application for a job`
 
 - [A040001](#listallassets) - `GET /company/:companyId/assets` - `List all assets`
 - [A040002](#getassetbyid) - `GET /company/:companyId/assets/:assetId` - `Get asset by ID`
@@ -24,50 +24,37 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040004](#updateasset) - `PUT /company/:companyId/assets/:assetId` - `Update asset`
 - [A040005](#deleteasset) - `DELETE /company/:companyId/assets/:assetId` - `Delete asset`
 
+- [C010001](#listcustomervendor) - `GET /company/:companyId/customer_vendor` - `customer/vendor setting`
+- [C010002](#createcustomervendor) - `POST /company/:companyId/customer_vendor` - `customer/vendor setting`
+- [C011001](#getcustomervendorbyid) - `GET /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C011002](#updatecustomervendorbyid) - `PUT /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C011003](#deletecustomervendorbyid) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C030001](#get-all-certificate) - `GET /company/certificate` - `get all certificate`
+- [C030002](#get-one-certificate) - `GET /company/certificate/[certificateId] -`get one certificate`
+- [C030003](#post-certificate) - `POST /company/certificate`  - `post certificate`
+- [C030004](#delete-certificate-by-id) - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
 
-- [C010001](#listAllCustomersVendors) - `GET /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
-- [C010002](#createACustomerVendor) - `POST /company/:companyId/customer_vendor_setting` - `customer/vendor setting`
-- [C011001](#getACustomerVendorById) - `GET /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
-- [C011002](#updateACustomerVendorById) - `PUT /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
-- [C011003](#deleteACustomerVendorById) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
-- [C020001](#getCompanyCount) - `GET /user/:userId/company_count` - `get company count`
-- [C030001](#GET-All-Certificate) - `GET /company/certificate` - `get all certificate`
-- [C030002](#GET-One-Certificate) - `GET /company/certificate/[certificateId] - `get one certificate`
-- [C030003](#POST-Certificate) - `POST /company/certificate`  - `post certificate`
-- [C030004](#Delete-Certificate-By-id) - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
+- [J010001](#listalljobs) - `GET /job` - `List all jobs`
+- [J010002](#getajobbyid) - `GET /job/:jobId` - `Get details of a specific job`
 
-- [J010001](#listAllJobs) - `GET /job` - `List all jobs`
-- [J010002](#getAJobById) - `GET /job/:jobId` - `Get details of a specific job`
+- [L010001](#listledger) - `GET /company/:companyId/ledger` - `List ledger details for a specific accounting account range`
 
-- [L010001](#Total) - `GET /company/:companyId/ledger` - `List ledger details for a specific accounting account range`
+- [N010001](#getusersetting) - `GET /user/:userId/user_setting` - `user normal setting`
+- [N010002](#updateusersetting) - `PUT /user/:userId/user_setting` - `user normal setting`
+- [N010003](#deleteuseraccount) - `DELETE /user/:userId/user_setting` - `user normal setting`
+- [N011001](#getuseractionlog) - `GET /user/:userId/user_action_log` - `user normal setting`
+- [N012001](#createcompany) - `POST /company` - `user normal setting`, `dashboard`
+- [N012002](#listcompany) - `GET /company?userId=` - `user normal setting`, `dashboard`
+- [N012003](#getcompany) - `GET /company/:companyId` - `user normal setting`, `dashboard`
+- [N012004](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `dashboard`
 
-- [N010001](#getUserNormalSetting) - `GET /user/:userId/normal_setting` - `user normal setting`
-- [N010002](#updateUserNormalSetting) - `PUT /user/:userId/normal_setting` - `user normal setting`
-- [N010003](#deleteUserAccount) - `DELETE /user/:userId/normal_setting` - `user normal setting`
-- [N011001](#getUserDeviceIP) - `GET /user/:userId/normal_setting/device_ip` - `user normal setting`
-- [N011002](#deleteUserDeviceIP) - `DELETE /user/:userId/normal_setting/device_ip` - `user normal setting`
-
-- [N012001](#createNewCompany) - `POST /company` - `user normal setting`
-- [N012002](#getCompanies) - `GET /company?userId=` - `user normal setting`
-- [N012003](#getACompany) - `GET /company/:companyId` - `user normal setting`
-- [N012004](#updateACompany) - `PUT /company/:companyId` - `user normal setting`
-
-- [N020001](#listNews) - `GET /news` - `list news`
+- [N020001](#listnews) - `GET /news` - `list news`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listRole) - `GET user/:userId/role` - `list role`
-- [R020001](#getReportCount) - `GET /company/:companyId/report_count` - `get report count`
-
 - [T010001](#listalltrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
 
-
-- [V010001](#getVoucherCount) - `GET /company/:companyId/voucher_count` - `get voucher count`
-- [V010002](#get-one-voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
-- [V010003](#POST-check-already-Read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
-- [V010004](#Post-Voucher) - `POST /company/voucher` - `Post Voucher`
-- [V010005](#Put-Voucher) - `PUT /company/voucher/[voucherId]` - `Put Voucher`
-- [V010006](#Delete-Voucher) - `DELETE /company/voucher/[voucherId]` - `Delete Voucher`
-
 -------------------- 以下是待確認 api v1 --------------------
+
 - ❌ [A010001](#getauditreports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
 - ❌ [A020001](#getallaccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031` >> 改用 company/:companyId/accounting_setting/account
 - ❌ [A020002](#getaccountbyid) - `GET /company/:companyId/account/:accountId`
@@ -94,10 +81,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - ❌ [C030002](#createacontract) - `POST /company/:companyId/contract` - `ISFMK00011`
 - ❌ [C031001](#getacontract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
 - ❌ [C031002](#updateacontract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
-- ❌ [C040001](#listcompanies) - `GET /company` - `ISFMK00004` >> 變成 [N012002](#getCompanies)
-- ❌ [C040002](#createcompany) - `POST /company` - `ISFMK00004` >> 變成 [N012001](#createNewCompany)
-- ❌ [C041001](#getcompanybyid) - `GET /company/:companyId` - `ISFMK00069` >> 變成 [N012003](#getACompany)
-- ❌ [C041002](#updatecompany) - `PUT /company/:companyId` - `ISFMK00069` >> 變成 [N012004](#updateACompany)
 - 🟢 [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
 - 🟢 [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
 - [ ] [C070001](#getchallenge) - `GET /challenge` - `ISFMK00001` [不需驗證登入]
@@ -119,7 +102,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [ ] [J010001](#listjournal) - `GET /company/:companyId/journal` - `ISFMK00038`
 - [ ] [J011001](#getprocessedjournaldata) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00024`
 - [ ] [J011002](#deleteajournalbyid) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
-- [ ] [K010001](#createKYC) - `POST /company/:companyId/kyc`
+- [ ] [K010001](#createkyc) - `POST /company/:companyId/kyc`
 - ❌ [L020001](#getlaborcostchart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
 - [ ] [O011001](#createocranalyzingprocess) - `POST /company/:companyId/ocr`
 - [ ] [O011003](#getunprocessedocr) - `GET /company/:companyId/ocr`
@@ -230,9 +213,11 @@ const body = {
 | answer    | string | the answer for asking AI                               |
 
 # GET one ai result status
-- Description: after posting anything has to ask ai (ex: `POST certificate`), then front end can set  `setInterval` to keep asking has ai done process. 
+
+- Description: after posting anything has to ask ai (ex: `POST certificate`), then front end can set  `setInterval` to keep asking has ai done process.
 
 ![](https://storage.googleapis.com/mermer-offical-km/km/AI_microservice_connection.svg)
+
 ## Request
 
 ### Request url
@@ -242,6 +227,7 @@ GET /ask_ai/[resultId]/status
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -272,6 +258,7 @@ To be continue
     "payload": "success"
 }
 ```
+
 # GET One AI Result result from ai
 
 - Description: If ai result status is "SUCCESS", come here to get result of any
@@ -280,11 +267,13 @@ To be continue
 ## Request
 
 ### Request url
+
 ```
 GET /ask_ai/[resultId]
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -316,7 +305,7 @@ To be continue
 }
 ```
 
-# listAllCustomersVendors
+# listCustomerVendor
 
 - description: list all customers and vendors
 
@@ -350,7 +339,20 @@ GET /company/1000/customer_vendor_setting
 | success | boolean          | true or false                                 |
 | code    | string           | response code                                 |
 | message | string           | a message detailing the result of the request |
-| payload | CustomerVendor[] | response data                                 |
+| payload | IPaginatedData<CustomerVendor[]> | response data                                 |
+
+### IPaginatedData
+
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | CustomerVendor[] | The journal data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
 #### CustomerVendor
 
@@ -377,32 +379,42 @@ GET /company/1000/customer_vendor_setting
     "success": true,
     "code":  "200",
     "message": "List all customers and vendors successfully",
-    "payload": [
-       {
-          "id": 1,
-          "companyId": 1000,
-          "name": "cafeca",
-          "country": "Taiwan",
-          "taxId": "1234",
-          "type": "customer",
-          "note": "bad one",
-          "createdAt": 1630000000,
-          "updatedAt": 1630000000,
-          "deletedAt": null,
-       },
-       {
-          "id": 2,
-          "companyId": 1000,
-          "name": "isunfa",
-          "country": "Taiwan",
-          "taxId": "3333",
-          "type": "vendor",
-          "note": "good",
-          "createdAt": 1630000000,
-          "updatedAt": 1630000000,
-          "deletedAt": null,
-       }
-     ],
+    "payload": {
+        "data": [
+            {
+                "id": 1,
+                "companyId": 1,
+                "name": "Test Customer",
+                "taxId": "123456",
+                "type": "Customer",
+                "note": "Test Note",
+                "createdAt": 123456,
+                "updatedAt": 123456
+            },
+            {
+                "id": 2,
+                "companyId": 1,
+                "name": "Test Vendor",
+                "taxId": "123456",
+                "type": "Vendor",
+                "note": "Test Note",
+                "createdAt": 123456,
+                "updatedAt": 123456
+            }
+        ],
+        "page": 1,
+        "totalPages": 5,
+        "totalCount": 23,
+        "pageSize": 5,
+        "hasNextPage": true,
+        "hasPreviousPage": false,
+        "sort": [
+            {
+                "sortBy": "createdAt",
+                "sortOrder": "desc"
+            }
+        ]
+    }
 }
 ```
 
@@ -417,7 +429,8 @@ GET /company/1000/customer_vendor_setting
     "payload": {}
 }
 ```
-# createACustomerVendor
+
+# createCustomerVendor
 
 - description: create a customer or vendor
 
@@ -436,6 +449,7 @@ POST /company/:companyId/customer_vendor_setting
 | companyId        | string | id of the company associated with the customer or vendor | true     | --      |
 
 ### body
+
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | name      | string | customer's or vendor's name                              |
@@ -444,7 +458,6 @@ POST /company/:companyId/customer_vendor_setting
 | taxId     | string | customer's or vendor's tax id                            |
 | type      | string | type of the customer or vendor                          |
 | note      | string | note of the customer or vendor                           |
-
 
 ### Request Example
 
@@ -526,7 +539,7 @@ const body = {
 }
 ```
 
-# getACustomerVendorById
+# getCustomerVendorById
 
 - description: get a customer or vendor by id
 
@@ -616,7 +629,7 @@ GET /company/1000/customer_vendor_setting/1
 }
 ```
 
-# updateACustomerVendorById
+# updateCustomerVendorById
 
 - description: update a customer or vendor by id
 
@@ -636,6 +649,7 @@ PUT /company/:companyId/customer_vendor_setting/:customerVendorId
 | customerVendorId | string | id of the customer or vendor                             | true     | --      |
 
 ### body
+
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | name      | string | customer's or vendor's name                              |
@@ -643,7 +657,6 @@ PUT /company/:companyId/customer_vendor_setting/:customerVendorId
 | taxId     | string | customer's or vendor's tax id                            |
 | type      | string | type of the customer or vendor                          |
 | note      | string | note of the customer or vendor                           |
-
 
 ### Request Example
 
@@ -685,7 +698,6 @@ const body = {
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
 | deletedAt | number | delete time                                              |
-                                        
 
 ### Response Example
 
@@ -725,7 +737,7 @@ const body = {
 }
 ```
 
-# deleteACustomerVendorById
+# deleteCustomerVendorById
 
 - description: soft delete a customer or vendor by id through update the delete time
 
@@ -816,15 +828,19 @@ DELETE /company/1000/customer_vendor_setting/1
 ```
 
 # GET All Certificate
+
 - Description: Get all certificate in "Uploaded Certificate"
+
 ## Request
 
 ### Request usrl
+
 ```
 GET /company/certificate
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -860,61 +876,64 @@ To be continue
     "code":  "200",
     "message": "Method not allowed",
     "payload": {
-	    "data": [
-		    {
-			    "id": 1
-			    "inputOrOutput": "input",
-			    "certificateDate": 10000001, // second
-			    "certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
-			    "currencyAlias": "TWD",
-			    "priceBeforeTax": 4000,
-			    "taxRatio": 5, // 5%, -1 for tax free
-			    "taxPrice": 200, // how many price to pay taxes
-			    "totalPrice": 4200,
-			    "counterPartyId": 1,
-			    "invoiceType": "triplicate_uniform_invoice",
-			    "deductible": true,
-			    "connectToId": null // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
-			    "name": "invoice001.jpg",
-			    "url": "/api/v2/certificate/1", // decrypedted
-			    "type": "invoice", // what kind f certificate is this
-			    "connectTotype": "voucher",
-			    "mimeTYpe": "image/jpeg",
-			    "size": "3.0 MB",
-			    "uploadProgress": 50, // 50 percent
-			    "aiResultId": "douhvjax_-1", // or null?
-			    "aiStatus": "success",
-			    "createAt": 10000000, // second
-			    "updateAt": 10000000, // second
-		    }
-	    ],
-	    "page": 1, // current page
-	    "totalPages": 3,
-	    "totalCount": 30,
-	    "pageSize": 10,
-	    "hasNextPage": true,
-	    "hasPreviousPage": true,
-	    "sort": [
-		    {
-			    "sortBy": "createAt",
-			    "sortOrder": "desc"
-		    }
-	    ]
+     "data": [
+      {
+       "id": 1
+       "inputOrOutput": "input",
+       "certificateDate": 10000001, // second
+       "certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+       "currencyAlias": "TWD",
+       "priceBeforeTax": 4000,
+       "taxRatio": 5, // 5%, -1 for tax free
+       "taxPrice": 200, // how many price to pay taxes
+       "totalPrice": 4200,
+       "counterPartyId": 1,
+       "invoiceType": "triplicate_uniform_invoice",
+       "deductible": true,
+       "connectToId": null // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
+       "name": "invoice001.jpg",
+       "url": "/api/v2/certificate/1", // decrypedted
+       "type": "invoice", // what kind f certificate is this
+       "connectTotype": "voucher",
+       "mimeTYpe": "image/jpeg",
+       "size": "3.0 MB",
+       "uploadProgress": 50, // 50 percent
+       "aiResultId": "douhvjax_-1", // or null?
+       "aiStatus": "success",
+       "createAt": 10000000, // second
+       "updateAt": 10000000, // second
+      }
+     ],
+     "page": 1, // current page
+     "totalPages": 3,
+     "totalCount": 30,
+     "pageSize": 10,
+     "hasNextPage": true,
+     "hasPreviousPage": true,
+     "sort": [
+      {
+       "sortBy": "createAt",
+       "sortOrder": "desc"
+      }
+     ]
     }
 }
 ```
 
 # GET One Certificate
+
 - Description: GET one certificate
 
 ## Request
 
 ### Request usrl
+
 ```
 GET /company/certificate/[certificateId]
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -943,46 +962,48 @@ To be continue
     "code":  "200",
     "message": "Method not allowed",
     "payload": {
-		"id": 1,
-		"inputOrOutput": "input",
-		"certificateDate": 10000001, // second
-		"certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
-		"currencyAlias": "TWD",
-		"priceBeforeTax": 4000,
-		"taxRatio": 5, // 5%, -1 for tax free
-		"taxPrice": 200, // how many price to pay taxes
-		"totalPrice": 4200,
-		"counterPartyId": 1,
-		"invoiceType": "triplicate_uniform_invoice",
-		"deductible": true,
-		"connectToId": null, // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
-		"name": "invoice001.jpg",
-		"url": "/api/v2/certificate/1", // decrypedted
-		"type": "invoice", // what kind f certificate is this
-		"connectTotype": "voucher",
-		"mimeType": "image/jpeg",
-		"size": "3.0 MB",
-		"uploadProgress": 50, // 50 percent
-		"aiResultId": "douhvjax_-1", // or null?
-		"aiStatus": "success",
-		"createAt": 10000000, // second
-		"updateAt": 10000000, // begin
-	}
+  "id": 1,
+  "inputOrOutput": "input",
+  "certificateDate": 10000001, // second
+  "certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+  "currencyAlias": "TWD",
+  "priceBeforeTax": 4000,
+  "taxRatio": 5, // 5%, -1 for tax free
+  "taxPrice": 200, // how many price to pay taxes
+  "totalPrice": 4200,
+  "counterPartyId": 1,
+  "invoiceType": "triplicate_uniform_invoice",
+  "deductible": true,
+  "connectToId": null, // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
+  "name": "invoice001.jpg",
+  "url": "/api/v2/certificate/1", // decrypedted
+  "type": "invoice", // what kind f certificate is this
+  "connectTotype": "voucher",
+  "mimeType": "image/jpeg",
+  "size": "3.0 MB",
+  "uploadProgress": 50, // 50 percent
+  "aiResultId": "douhvjax_-1", // or null?
+  "aiStatus": "success",
+  "createAt": 10000000, // second
+  "updateAt": 10000000, // begin
+ }
 }
 ```
 
-
 # POST Certificate
+
 - Description : You should Post to File first, then get the file id. then post to here and get aichResultId, so that you can go to `ask_ai` to get ai data
 
 ## Request
 
 ### Request url
+
 ```
 POST /company/certificate
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -1009,20 +1030,21 @@ Session data will be get from session, so not needed to be provided.
 
 ```json
 {
-	"inputOrOutput": "input",
-	"certificateDate": 10000001, // second
-	"certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
-	"currencyAlias": "TWD",
-	"priceBeforeTax": 4000,
-	"taxRatio": 5, // 5%, -1 for tax free
-	"taxPrice": 200, // how many price to pay taxes
-	"totalPrice": 4200,
-	"counterPartyId": 1,
-	"invoiceType": "triplicate_uniform_invoice",
-	"deductible": true,
-	"fileId": 1
+ "inputOrOutput": "input",
+ "certificateDate": 10000001, // second
+ "certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+ "currencyAlias": "TWD",
+ "priceBeforeTax": 4000,
+ "taxRatio": 5, // 5%, -1 for tax free
+ "taxPrice": 200, // how many price to pay taxes
+ "totalPrice": 4200,
+ "counterPartyId": 1,
+ "invoiceType": "triplicate_uniform_invoice",
+ "deductible": true,
+ "fileId": 1
 }
 ```
+
 ## Response
 
 ### Response Parameter
@@ -1038,11 +1060,10 @@ To be continue
     "code":  "200",
     "message": "Method not allowed",
     "payload": {
-	    "aiResultId": "douhvjax_-1"
+     "aiResultId": "douhvjax_-1"
     }
 }
 ```
-
 
 # Delete Certificate By id
 
@@ -1054,15 +1075,17 @@ To be continue
 DELETE /certificate/[certificateId]
 ```
 
-
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
 | --------- | ------ | ------------- |
 | companyId | number | id of company |
 | userId    | number | id of user    |
+
 ### Parameter
+
 | name          | type   | description              |
 | ------------- | ------ | ------------------------ |
 | certificateId | number | certificate id to delete |
@@ -1076,35 +1099,35 @@ Session data will be get from session, so not needed to be provided.
     "code":  "200",
     "message": "Method not allowed",
     "payload": {
-		"id": 1,
-		"inputOrOutput": "input",
-		"certificateDate": 10000001, // second
-		"certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
-		"currencyAlias": "TWD",
-		"priceBeforeTax": 4000,
-		"taxRatio": 5, // 5%, -1 for tax free
-		"taxPrice": 200, // how many price to pay taxes
-		"totalPrice": 4200,
-		"counterPartyId": 1,
-		"invoiceType": "triplicate_uniform_invoice",
-		"deductible": true,
-		"connectToId": null, // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
-		"name": "invoice001.jpg",
-		"url": "/api/v2/certificate/1", // decrypedted
-		"type": "invoice", // what kind f certificate is this
-		"connectTotype": "voucher",
-		"mimeType": "image/jpeg",
-		"size": "3.0 MB",
-		"uploadProgress": 50, // 50 percent
-		"aiResultId": "douhvjax_-1", // or null?
-		"aiStatus": "success",
-		"createAt": 10000000, // second
-		"updateAt": 10000000, // begin
-	}
+  "id": 1,
+  "inputOrOutput": "input",
+  "certificateDate": 10000001, // second
+  "certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+  "currencyAlias": "TWD",
+  "priceBeforeTax": 4000,
+  "taxRatio": 5, // 5%, -1 for tax free
+  "taxPrice": 200, // how many price to pay taxes
+  "totalPrice": 4200,
+  "counterPartyId": 1,
+  "invoiceType": "triplicate_uniform_invoice",
+  "deductible": true,
+  "connectToId": null, // this can be interger or null, if null it has not been used on anything, if it has number, it will be 
+  "name": "invoice001.jpg",
+  "url": "/api/v2/certificate/1", // decrypedted
+  "type": "invoice", // what kind f certificate is this
+  "connectTotype": "voucher",
+  "mimeType": "image/jpeg",
+  "size": "3.0 MB",
+  "uploadProgress": 50, // 50 percent
+  "aiResultId": "douhvjax_-1", // or null?
+  "aiStatus": "success",
+  "createAt": 10000000, // second
+  "updateAt": 10000000, // begin
+ }
 }
 ```
 
-# getUserNormalSetting
+# getUserSetting
 
 - description: get the normal setting of the user
 
@@ -1138,27 +1161,37 @@ GET /user/1/normal_setting
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | normalSetting  | response data                                 |
+| payload | IUserSetting  | response data                                 |
 
-#### normalSetting
+### IUserSetting
 
-| name                              | type    | description                                                              |
-| --------------------------------- | ------- | ------------------------------------------------------------------------ |
-| id                                | number  | id of the user                                                           |
-| name                              | string  | name of the user                                                         |
-| email                             | string  | email of the user                                                        |
-| phone                             | string  | phone number of the user                                                 |
-| country                           | string  | country of the user belongs to                                           |
-| lauguage                          | string  | using language of the user                                               |
-| device                            | string  | using device name of the user                                            |
-| IpAddress                         | string  | IP address of the user                                                   |
-| systemNotification                | boolean | whether receiving the notification about system                          |
-| updateAndSubscriptionNotification | boolean | whether receiving the notification about the update and the subscription |
-| emailNotification                 | boolean | whether sending the notification to email                                |
-| createdAt                         | number  | create time                                                              |
-| updatedAt                         | number  | update time                                                              |
-| deletedAt                         | number  | delete time                                                              |
+| name                   | type                 | description                                       |
+|------------------------|----------------------|---------------------------------------------------|
+| id                     | number               | Primary Key                                       |
+| userId                 | number               | User ID                                           |
+| personalInfo           | IUserPersonalInfo    | Personal information of the user                  |
+| notificationSetting    | INotificationSetting | Notification settings for the user                |
+| createdAt              | number               | Timestamp when created                            |
+| updatedAt              | number               | Timestamp when updated                            |
+| deletedAt              | number               | Timestamp when deleted                            |
 
+### INotificationSetting
+
+| name                           | type    | description                                     |
+|---------------------------------|---------|-------------------------------------------------|
+| systemNotification             | boolean | Indicates if system notifications are enabled   |
+| updateAndSubscriptionNotification | boolean | Indicates if update and subscription notifications are enabled |
+| emailNotification              | boolean | Indicates if email notifications are enabled    |
+
+### IUserPersonalInfo
+
+| name      | type   | description                   |
+|-----------|--------|-------------------------------|
+| firstName | string | First name of the user        |
+| lastName  | string | Last name of the user         |
+| country   | string | Country of the user           |
+| language  | string | Preferred language of the user|
+| phone     | string | Phone number of the user      |
 
 ### Response Example
 
@@ -1173,18 +1206,21 @@ GET /user/1/normal_setting
     "payload": 
        {
         "id": 1,
-        "name": "王小明",
-        "email": "xiaoming.wang@example.com",
-        "phone": "+886912345678",
-        "country": "台湾",
-        "lauguage": "中文（台湾）",
-        "device": "iPhone 12",
-        "IpAddress": "192.168.1.1",
-        "systemNotification": true,
-        "updateAndSubscriptionNotification": false,
-        "emailNotification": true,
+        "userId": 1,
+        "personalInfo": {
+            "firstName": "王",
+            "lastName": "大明",
+            "country": "Taiwan",
+            "language": "english",
+            "phone": "+886912345666"
+        },
+        "notificationSetting": {
+            "systemNotification": false,
+            "updateAndSubscriptionNotification": false,
+            "emailNotification": true
+        },
         "createdAt": 1633036800,
-        "updatedAt": 1635724800,
+        "updatedAt": 1636854800,
         "deletedAt": null,
        },
 }
@@ -1202,7 +1238,7 @@ GET /user/1/normal_setting
 }
 ```
 
-# updateUserNormalSetting
+# updateUserSetting
 
 - description: update the normal setting of the user
 
@@ -1221,6 +1257,7 @@ PUT /user/:userId/normal_setting
 | userId           | string | id of the user                                           | true     | --      |
 
 ### body
+
 | name    | type           | description                                   |
 | ------- | -------------- | --------------------------------------------- |
 | name                              | string  | name of the user                                                         |
@@ -1258,27 +1295,37 @@ const body = {
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | normalSetting  | response data                                 |
+| payload | IUserSetting  | response data                                 |
 
-#### normalSetting
+### IUserSetting
 
-| name                              | type    | description                                                              |
-| --------------------------------- | ------- | ------------------------------------------------------------------------ |
-| id                                | number  | id of the user                                                           |
-| name                              | string  | name of the user                                                         |
-| email                             | string  | email of the user                                                        |
-| phone                             | string  | phone number of the user                                                 |
-| country                           | string  | country of the user belongs to                                           |
-| lauguage                          | string  | using language of the user                                               |
-| device                            | string  | using device name of the user                                            |
-| IpAddress                         | string  | IP address of the user                                                   |
-| systemNotification                | boolean | whether receiving the notification about system                          |
-| updateAndSubscriptionNotification | boolean | whether receiving the notification about the update and the subscription |
-| emailNotification                 | boolean | whether sending the notification to email                                |
-| createdAt                         | number  | create time                                                              |
-| updatedAt                         | number  | update time                                                              |
-| deletedAt                         | number  | delete time                                                              |
-|                                   |         |                                                                          |
+| name                   | type                 | description                                       |
+|------------------------|----------------------|---------------------------------------------------|
+| id                     | number               | Primary Key                                       |
+| userId                 | number               | User ID                                           |
+| personalInfo           | IUserPersonalInfo    | Personal information of the user                  |
+| notificationSetting    | INotificationSetting | Notification settings for the user                |
+| createdAt              | number               | Timestamp when created                            |
+| updatedAt              | number               | Timestamp when updated                            |
+| deletedAt              | number               | Timestamp when deleted                            |
+
+### INotificationSetting
+
+| name                           | type    | description                                     |
+|---------------------------------|---------|-------------------------------------------------|
+| systemNotification             | boolean | Indicates if system notifications are enabled   |
+| updateAndSubscriptionNotification | boolean | Indicates if update and subscription notifications are enabled |
+| emailNotification              | boolean | Indicates if email notifications are enabled    |
+
+### IUserPersonalInfo
+
+| name      | type   | description                   |
+|-----------|--------|-------------------------------|
+| firstName | string | First name of the user        |
+| lastName  | string | Last name of the user         |
+| country   | string | Country of the user           |
+| language  | string | Preferred language of the user|
+| phone     | string | Phone number of the user      |
 
 ### Response Example
 
@@ -1289,20 +1336,23 @@ const body = {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Update an user normal setting successfully",
+    "message": "Get an user normal setting successfully",
     "payload": 
        {
         "id": 1,
-        "name": "王大明",
-        "email": "xiaoming.wang@example.com",
-        "phone": "+886912345666",
-        "country": "台湾",
-        "lauguage": "中文（台湾）",
-        "device": "iPhone 12",
-        "IpAddress": "192.168.1.1",
-        "systemNotification": false,
-        "updateAndSubscriptionNotification": false,
-        "emailNotification": true,
+        "userId": 1,
+        "personalInfo": {
+            "firstName": "王",
+            "lastName": "大明",
+            "country": "Taiwan",
+            "language": "english",
+            "phone": "+886912345666"
+        },
+        "notificationSetting": {
+            "systemNotification": false,
+            "updateAndSubscriptionNotification": false,
+            "emailNotification": true
+        },
         "createdAt": 1633036800,
         "updatedAt": 1636854800,
         "deletedAt": null,
@@ -1420,16 +1470,16 @@ DELETE /user/1/normal_setting
 }
 ```
 
-# getUserDeviceIP
+# getUserActionLog
 
-- description: get the device and IP of the user
+- description: get the action log of the user
 
 ## Request
 
 ### Request url
 
 ```typescript
-GET /user/:userId/normal_setting/device_ip
+GET /user/:userId/action_log
 ```
 
 ### Parameters
@@ -1441,30 +1491,51 @@ GET /user/:userId/normal_setting/device_ip
 ### Request Example
 
 ```typescript
-GET /user/1/normal_setting/device_ip
+GET /user/1/action_log
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type     | description                                   |
-| ------- | -------- | --------------------------------------------- |
-| powerby | string   | the version of the API                        |
-| success | boolean  | true or false                                 |
-| code    | string   | response code                                 |
-| message | string   | a message detailing the result of the request |
-| payload | deviceIP | response data                                 |
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IPaginatedData<IUserActionLog[]>    | response data                                 |
 
-#### deviceIP
+### IPaginatedData
 
-| name          | type   | description                   |
-| ------------- | ------ | ----------------------------- |
-| device        | string | using device name of the user |
-| lastIpAddress | string | last IP address of the user   |
-| linkIpAddress | string | link IP address of the user   |
-| lastActivity  | number | last active time of the user  |
-| deletedAt     | number | delete time                   |                           |
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | IUserActionLog[] | The journal data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
+
+### IUserActionLog
+
+| name              | type                    | description                                   |
+|-------------------|-------------------------|-----------------------------------------------|
+| id                | number                  | Primary Key                                   |
+| sessionId         | string                  | Session ID of the user                        |
+| userId            | number                  | User ID                                       |
+| actionType        | string                  | Type of action performed                      |
+| actionDescription | string                  | Description of the action                     |
+| actionTime        | number                  | Timestamp when the action occurred            |
+| ipAddress         | string                  | IP address from which the action was performed|
+| userAgent         | string                  | User agent information                        |
+| apiEndpoint       | string                  | API endpoint accessed                         |
+| httpMethod        | string                  | HTTP method used (e.g., GET, POST)            |
+| requestPayload    | Record<string, string>  | Payload sent with the request                 |
+| httpStatusCode    | number                  | HTTP status code returned                     |
+| statusMessage     | string                  | Status message returned by the server         |
 
 ### Response Example
 
@@ -1475,15 +1546,38 @@ GET /user/1/normal_setting/device_ip
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Get an user device and IP successfully",
+    "message": "Get an user action log successfully",
     "payload": 
        {
-        "device": "iPhone 12",
-        "lastIpAddress": "192.168.1.1",
-        "linkIpAddress": "192.168.1.1",
-        "lastActivity": 1633036800,
-        "deletedAt": null,
-       },
+    "data": [
+      {
+        "id": 1,
+        "sessionId": "abc123",
+        "userId": 1,
+        "actionType": "LOGIN",
+        "actionDescription": "User logged in",
+        "actionTime": Date.now(),
+        "ipAddress": "192.168.1.1",
+        "userAgent": "Mozilla/5.0",
+        "apiEndpoint": "/api/login",
+        "httpMethod": "POST",
+        "requestPayload": { "username": "user1" },
+        "httpStatusCode": 200,
+        "statusMessage": "Success"
+      }
+    ],
+    "page": 1,
+    "totalPages": 5,
+    "totalCount": 23,
+    "pageSize": 5,
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "sort": [
+      {
+        "sortBy": "actionTime",
+        "sortOrder": "desc"
+      }
+    ]
 }
 ```
 
@@ -1495,90 +1589,11 @@ GET /user/1/normal_setting/device_ip
     "success": false,
     "code":  "405",
     "message": "Method not allowed",
-    "payload": {}
+    "payload": []
 }
 ```
 
-# deleteUserDeviceIP
-
-- description: delete the device and IP of the user
-
-## Request
-
-### Request url
-
-```typescript
-DELETE /user/:userId/normal_setting/device_ip
-```
-
-### Parameters
-
-| name             | type   | description                                              | required | default |
-| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| userId           | string | id of the user                                           | true     | --      |
-
-### Request Example
-
-```typescript
-DELETE /user/1/normal_setting/device_ip
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type     | description                                   |
-| ------- | -------- | --------------------------------------------- |
-| powerby | string   | the version of the API                        |
-| success | boolean  | true or false                                 |
-| code    | string   | response code                                 |
-| message | string   | a message detailing the result of the request |
-| payload | deviceIP | response data                                 |
-
-#### deviceIP
-
-| name          | type   | description                   |
-| ------------- | ------ | ----------------------------- |
-| device        | string | using device name of the user |
-| lastIpAddress | string | last IP address of the user   |
-| linkIpAddress | string | link IP address of the user   |
-| lastActivity  | number | last active time of the user  |
-| deletedAt     | number | delete time                   |                           |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Delete an user device and IP successfully",
-    "payload": 
-       {
-        "device": "iPhone 12",
-        "lastIpAddress": "192.168.1.1",
-        "linkIpAddress": "192.168.1.1",
-        "lastActivity": 1633036800,
-        "deletedAt": 1637895200,
-       },
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": false,
-    "code":  "405",
-    "message": "Method not allowed",
-    "payload": {}
-}
-```
-
-# createNewCompany
+# createCompany
 
 - description: create a new company
 
@@ -1591,11 +1606,11 @@ POST /company
 ```
 
 ### body
+
 | name  | type   | description           |
 | ----- | ------ | --------------------- |
 | name  | string | name of the company   |
 | taxId | string | tax Id of the company |
-
 
 ### Request Example
 
@@ -1650,7 +1665,7 @@ const body = {
 }
 ```
 
-# getCompanies
+# listCompany
 
 - description: get all companies of the user
 
@@ -1684,7 +1699,33 @@ GET /company?userId=1
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | { name, tag }[]  | response data                                 |
+| payload | IPaginatedData<ICompanyBeta[]>  | response data                                 |
+
+### IPaginatedData
+
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | ICompanyBeta[] | The journal data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
+
+### ICompanyBeta
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| tag        | string  | Tag or label associated with the company |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -1695,18 +1736,34 @@ GET /company?userId=1
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Get comapnies of the user successfully",
-    "payload": [
-        {
-            "name": "iSunFA",
-            "tag": "finance"
-        },
-        {
-            "name": "iSunFA2",
-            "tag": "tax"
-        }
+    "message": "Get all companies of the user successfully",
+    "payload": 
+       {
+    "data": [
+      {
+        "id": 1,
+        "imageId": "abc123",
+        "name": "iSunFA",
+        "taxId": "1234",
+        "tag": "accounting",
+        "startDate": 1633036800,
+        "createdAt": 1633036800,
+        "updatedAt": 1633036800
+      }
+    ],
+    "page": 1,
+    "totalPages": 5,
+    "totalCount": 23,
+    "pageSize": 5,
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "sort": [
+      {
+        "sortBy": "startDate",
+        "sortOrder": "desc"
+      }
     ]
-    
+       },
 }
 ```
 
@@ -1718,11 +1775,11 @@ GET /company?userId=1
     "success": false,
     "code":  "405",
     "message": "Method not allowed",
-    "payload": {}
+    "payload": []
 }
 ```
 
-# getACompany
+# getCompany
 
 - description: get a company by id of the user
 
@@ -1739,7 +1796,6 @@ GET /company/:companyId
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
 | companyId        | string | id of the company                                        | true     | --      |
-
 
 ### Request Example
 
@@ -1760,6 +1816,7 @@ GET /company/1
 | payload | companyInfo | response data                                 |
 
 #### companyInfo
+
 | name              | type   | description                       |
 | ----------------- | ------ | --------------------------------- |
 | id                | number | id of the company                 |
@@ -1807,7 +1864,7 @@ GET /company/1
 }
 ```
 
-# updateACompany
+# updateCompany
 
 - description: update a company by id of the user
 
@@ -1826,6 +1883,7 @@ PUT /company/:companyId
 | companyId        | string | id of the company                                        | true     | --      |
 
 ### body
+
 | name             | type   | description                                              |
 | ---------------- | ------ | -------------------------------------------------------- |
 | name             | string | name of the company                                      |
@@ -1835,7 +1893,6 @@ PUT /company/:companyId
 | phone            | string | phone number of the company                              |
 | website          | string | website of the company                                   |
 | email            | string | email of the company                                     |
-
 
 ### Request Example
 
@@ -1863,6 +1920,7 @@ const body = {
 | payload | companyInfo | response data                                 |
 
 #### companyInfo
+
 | name              | type   | description                       |
 | ----------------- | ------ | --------------------------------- |
 | id                | number | id of the company                 |
@@ -2156,37 +2214,56 @@ GET /company/1/accounting_setting
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | accountSetting | response data                                 |
+| payload | IAccountingSetting | response data                                 |
 
-#### accountSetting
+### IAccountingSetting
 
-| name                                                             | type   | description                             |
-| ---------------------------------------------------------------- | ------ | --------------------------------------- |
-| companyId                                                        | int    | company ID                              |
-| companyName                                                      | string | company name                            |
-| taxSettings                                                      | object | tax settings                            |
-| taxSettings.salesTax                                             | object | sales tax settings                      |
-| taxSettings.salesTax.taxable                                     | bool   | whether sales tax is applicable         |
-| taxSettings.salesTax.rate                                        | int    | sales tax rate                          |
-| taxSettings.purchaseTax                                          | object | purchase tax settings                   |
-| taxSettings.purchaseTax.taxable                                  | bool   | whether purchase tax is applicable      |
-| taxSettings.purchaseTax.rate                                     | int    | purchase tax rate                       |
-| taxSettings.returnPeriodicity                                    | string | return periodicity (e.g., Month)        |
-| taxSettings.returnNoticeDays                                     | int    | return notice days                      |
-| currency                                                         | string | currency (e.g., New Taiwan Dollar, NTD) |
-| accountingPeriod                                                 | object | accounting period settings              |
-| accountingPeriod.fiscalYearEndMonth                              | int    | fiscal year-end month                   |
-| accountingPeriod.fiscalYearEndDay                                | int    | fiscal year-end day                     |
-| defaultAccounts                                                  | object | default account settings                |
-| defaultAccounts.bankTransactionsAndPayments                      | object | bank transactions and payments accounts |
-| defaultAccounts.bankTransactionsAndPayments.bankTemporary        | string | bank temporary account                  |
-| defaultAccounts.bankTransactionsAndPayments.unsettledReceivables | string | unsettled receivables account           |
-| defaultAccounts.bankTransactionsAndPayments.unsettledPayments    | string | unsettled payments account              |
-| defaultAccounts.bankTransactionsAndPayments.internalAccounts     | string | internal accounts                       |
-| defaultAccounts.earlyPaymentDiscount                             | object | early payment discount accounts         |
-| defaultAccounts.earlyPaymentDiscount.discountIncome              | string | discount income account                 |
-| defaultAccounts.earlyPaymentDiscount.discountLoss                | string | discount loss account                   |
+| name                  | type        | description                                   |
+|-----------------------|-------------|-----------------------------------------------|
+| id                    | number      | Primary Key                                   |
+| companyId             | number      | Company ID                                    |
+| companyName           | string      | Name of the company                           |
+| taxSettings           | ITaxSetting | Tax settings for the company                  |
+| currency              | string      | Currency code (e.g., USD, EUR)                |
+| lastDayOfFiscalYear   | number      | Last day of the fiscal year                   |
+| shortcutList          | IShortcut[] | List of shortcuts defined for the company     |
 
+### ITaxSetting
+
+| name             | type      | description                                  |
+|------------------|-----------|----------------------------------------------|
+| salesTax         | ITaxRate  | Sales tax settings                           |
+| purchaseTax      | ITaxRate  | Purchase tax settings                        |
+| returnPeriodicity| string    | Frequency of tax return (e.g., monthly)      |
+
+### ITaxRate
+
+| name     | type    | description                     |
+|----------|---------|---------------------------------|
+| taxable  | boolean | Indicates if the item is taxable|
+| rate     | number  | Tax rate percentage             |
+
+### IShortcut
+
+| name    | type      | description                                 |
+|---------|-----------|---------------------------------------------|
+| action  | IAction   | The action that this shortcut performs      |
+| keyList | string[]  | List of keys associated with the shortcut   |
+
+### IAction
+
+| name         | type      | description                                   |
+|--------------|-----------|-----------------------------------------------|
+| name         | string    | Name of the action                            |
+| description  | string    | Description of the action                     |
+| fieldList    | IField[]  | List of fields associated with the action     |
+
+### IField
+
+| name  | type   | description                       |
+|-------|--------|-----------------------------------|
+| name  | string | Name of the field                 |
+| value | string | Value of the field                |
 
 ### Response Example
 
@@ -2197,41 +2274,45 @@ GET /company/1/accounting_setting
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Get accounting setting of the company successfully",
+    "message": "Get a company accounting setting successfully",
     "payload": 
     {
+        "id": 1,
         "companyId": 1,
         "companyName": "iSunFA",
         "taxSettings": {
             "salesTax": {
                 "taxable": true,
-                "rate": 5,
+                "rate": 7
             },
             "purchaseTax": {
                 "taxable": true,
-                "rate": 5,
+                "rate": 7
             },
-            "returnPeriodicity": "Month",
-            "returnNoticeDays": 7
+            "returnPeriodicity": "Month"
         },
-        "currency": "NTD",
-        "accountingPeriod": {
-            "fiscalYearEndMonth": 12,
-            "fiscalYearEndDay": 31,
-        },
-        "defaultAccounts": {
-            "bankTransactionsAndPayments": {
-                "bankTemporary": "111302 Bank Temporary Account",
-                "unsettledReceivables": "111302 Bank Temporary Account",
-                "unsettledPayments": "111302 Bank Temporary Account",
-                "internalAccounts": "111302 Bank Temporary Account"
-            },
-            "earlyPaymentDiscount": {
-                "discountIncome": "111302 Bank Temporary Account",
-                "discountLoss": "111302 Bank Temporary Account"
+        "currency": "USD",
+        "lastDayOfFiscalYear": 30,
+        "shortcutList": [
+            {
+                "action": {
+                    "name": "Create Invoice",
+                    "description": "Create a new invoice",
+                    "fieldList": [
+                        {
+                            "name": "Customer",
+                            "value": "Customer Name"
+                        },
+                        {
+                            "name": "Amount",
+                            "value": "1000"
+                        }
+                    ]
+                },
+                "keyList": ["Ctrl", "I"]
             }
-        }
-    }
+        ]
+    },
 }
 ```
 
@@ -2266,23 +2347,50 @@ PUT /company/:companyId/accounting_setting
 | companyId | string | id of the company | true     | --      |
 
 ### body
+
 | name                                                             | type   | description                             |
 | ---------------------------------------------------------------- | ------ | --------------------------------------- |
-| taxSettings.salesTax.taxable                                     | bool   | whether sales tax is applicable         |
-| taxSettings.salesTax.rate                                        | int    | sales tax rate                          |
-| taxSettings.purchaseTax.taxable                                  | bool   | whether purchase tax is applicable      |
-| taxSettings.purchaseTax.rate                                     | int    | purchase tax rate                       |
-| taxSettings.returnPeriodicity                                    | string | return periodicity (e.g., Month)        |
-| taxSettings.returnNoticeDays                                     | int    | return notice days                      |
-| currency                                                         | string | currency (e.g., New Taiwan Dollar, NTD) |
-| accountingPeriod.fiscalYearEndMonth                              | int    | fiscal year-end month                   |
-| accountingPeriod.fiscalYearEndDay                                | int    | fiscal year-end day                     |
-| defaultAccounts.bankTransactionsAndPayments.bankTemporary        | string | bank temporary account                  |
-| defaultAccounts.bankTransactionsAndPayments.unsettledReceivables | string | unsettled receivables account           |
-| defaultAccounts.bankTransactionsAndPayments.unsettledPayments    | string | unsettled payments account              |
-| defaultAccounts.bankTransactionsAndPayments.internalAccounts     | string | internal accounts                       |
-| defaultAccounts.earlyPaymentDiscount.discountIncome              | string | discount income account                 |
-| defaultAccounts.earlyPaymentDiscount.discountLoss                | string | discount loss account                   |
+| taxSettings                                                      | ITaxSetting | Tax settings for the company        |
+| currency                                                         | string | Currency code (e.g., USD, EUR)        |
+| lastDayOfFiscalYear                                              | number | Last day of the fiscal year           |
+| shortcutList                                                     | IShortcut[] | List of shortcuts defined for the company |
+
+### ITaxSetting
+
+| name             | type      | description                                  |
+|------------------|-----------|----------------------------------------------|
+| salesTax         | ITaxRate  | Sales tax settings                           |
+| purchaseTax      | ITaxRate  | Purchase tax settings                        |
+| returnPeriodicity| string    | Frequency of tax return (e.g., monthly)      |
+
+### ITaxRate
+
+| name     | type    | description                     |
+|----------|---------|---------------------------------|
+| taxable  | boolean | Indicates if the item is taxable|
+| rate     | number  | Tax rate percentage             |
+
+### IShortcut
+
+| name    | type      | description                                 |
+|---------|-----------|---------------------------------------------|
+| action  | IAction   | The action that this shortcut performs      |
+| keyList | string[]  | List of keys associated with the shortcut   |
+
+### IAction
+
+| name         | type      | description                                   |
+|--------------|-----------|-----------------------------------------------|
+| name         | string    | Name of the action                            |
+| description  | string    | Description of the action                     |
+| fieldList    | IField[]  | List of fields associated with the action     |
+
+### IField
+
+| name  | type   | description                       |
+|-------|--------|-----------------------------------|
+| name  | string | Name of the field                 |
+| value | string | Value of the field                |
 
 ### Request Example
 
@@ -2293,32 +2401,35 @@ const body = {
     "taxSettings": {
         "salesTax": {
             "taxable": true,
-            "rate": 7,
+            "rate": 7
         },
         "purchaseTax": {
             "taxable": true,
-            "rate": 7,
+            "rate": 7
         },
-        "returnPeriodicity": "Month",
-        "returnNoticeDays": 10
+        "returnPeriodicity": "Month"
     },
     "currency": "USD",
-    "accountingPeriod": {
-        "fiscalYearEndMonth": 6,
-        "fiscalYearEndDay": 30,
-    },
-    "defaultAccounts": {
-        "bankTransactionsAndPayments": {
-            "bankTemporary": "111401 Bank Temporary Account",
-            "unsettledReceivables": "111401 Bank Temporary Account",
-            "unsettledPayments": "111401 Bank Temporary Account",
-            "internalAccounts": "111401 Bank Temporary Account"
-        },
-        "earlyPaymentDiscount": {
-            "discountIncome": "111401 Bank Temporary Account",
-            "discountLoss": "111401 Bank Temporary Account"
+    "lastDayOfFiscalYear": 30,
+    "shortcutList": [
+        {
+            "action": {
+                "name": "Create Invoice",
+                "description": "Create a new invoice",
+                "fieldList": [
+                    {
+                        "name": "Customer",
+                        "value": "Customer Name"
+                    },
+                    {
+                        "name": "Amount",
+                        "value": "1000"
+                    }
+                ]
+            },
+            "keyList": ["Ctrl", "I"]
         }
-    }
+    ]
 }
 ```
 
@@ -2332,37 +2443,56 @@ const body = {
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | accountSetting | response data                                 |
+| payload | IAccountingSetting | response data                                 |
 
-#### accountSetting
+### IAccountingSetting
 
-| name                                                             | type   | description                             |
-| ---------------------------------------------------------------- | ------ | --------------------------------------- |
-| companyId                                                        | int    | company ID                              |
-| companyName                                                      | string | company name                            |
-| taxSettings                                                      | object | tax settings                            |
-| taxSettings.salesTax                                             | object | sales tax settings                      |
-| taxSettings.salesTax.taxable                                     | bool   | whether sales tax is applicable         |
-| taxSettings.salesTax.rate                                        | int    | sales tax rate                          |
-| taxSettings.purchaseTax                                          | object | purchase tax settings                   |
-| taxSettings.purchaseTax.taxable                                  | bool   | whether purchase tax is applicable      |
-| taxSettings.purchaseTax.rate                                     | int    | purchase tax rate                       |
-| taxSettings.returnPeriodicity                                    | string | return periodicity (e.g., Month)        |
-| taxSettings.returnNoticeDays                                     | int    | return notice days                      |
-| currency                                                         | string | currency (e.g., New Taiwan Dollar, NTD) |
-| accountingPeriod                                                 | object | accounting period settings              |
-| accountingPeriod.fiscalYearEndMonth                              | int    | fiscal year-end month                   |
-| accountingPeriod.fiscalYearEndDay                                | int    | fiscal year-end day                     |
-| defaultAccounts                                                  | object | default account settings                |
-| defaultAccounts.bankTransactionsAndPayments                      | object | bank transactions and payments accounts |
-| defaultAccounts.bankTransactionsAndPayments.bankTemporary        | string | bank temporary account                  |
-| defaultAccounts.bankTransactionsAndPayments.unsettledReceivables | string | unsettled receivables account           |
-| defaultAccounts.bankTransactionsAndPayments.unsettledPayments    | string | unsettled payments account              |
-| defaultAccounts.bankTransactionsAndPayments.internalAccounts     | string | internal accounts                       |
-| defaultAccounts.earlyPaymentDiscount                             | object | early payment discount accounts         |
-| defaultAccounts.earlyPaymentDiscount.discountIncome              | string | discount income account                 |
-| defaultAccounts.earlyPaymentDiscount.discountLoss                | string | discount loss account                   |
+| name                  | type        | description                                   |
+|-----------------------|-------------|-----------------------------------------------|
+| id                    | number      | Primary Key                                   |
+| companyId             | number      | Company ID                                    |
+| companyName           | string      | Name of the company                           |
+| taxSettings           | ITaxSetting | Tax settings for the company                  |
+| currency              | string      | Currency code (e.g., USD, EUR)                |
+| lastDayOfFiscalYear   | number      | Last day of the fiscal year                   |
+| shortcutList          | IShortcut[] | List of shortcuts defined for the company     |
 
+### ITaxSetting
+
+| name             | type      | description                                  |
+|------------------|-----------|----------------------------------------------|
+| salesTax         | ITaxRate  | Sales tax settings                           |
+| purchaseTax      | ITaxRate  | Purchase tax settings                        |
+| returnPeriodicity| string    | Frequency of tax return (e.g., monthly)      |
+
+### ITaxRate
+
+| name     | type    | description                     |
+|----------|---------|---------------------------------|
+| taxable  | boolean | Indicates if the item is taxable|
+| rate     | number  | Tax rate percentage             |
+
+### IShortcut
+
+| name    | type      | description                                 |
+|---------|-----------|---------------------------------------------|
+| action  | IAction   | The action that this shortcut performs      |
+| keyList | string[]  | List of keys associated with the shortcut   |
+
+### IAction
+
+| name         | type      | description                                   |
+|--------------|-----------|-----------------------------------------------|
+| name         | string    | Name of the action                            |
+| description  | string    | Description of the action                     |
+| fieldList    | IField[]  | List of fields associated with the action     |
+
+### IField
+
+| name  | type   | description                       |
+|-------|--------|-----------------------------------|
+| name  | string | Name of the field                 |
+| value | string | Value of the field                |
 
 ### Response Example
 
@@ -2373,41 +2503,45 @@ const body = {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Update accounting setting of the company successfully",
+    "message": "Get a company accounting setting successfully",
     "payload": 
     {
+        "id": 1,
         "companyId": 1,
         "companyName": "iSunFA",
         "taxSettings": {
             "salesTax": {
                 "taxable": true,
-                "rate": 7,
+                "rate": 7
             },
             "purchaseTax": {
                 "taxable": true,
-                "rate": 7,
+                "rate": 7
             },
-            "returnPeriodicity": "Month",
-            "returnNoticeDays": 10
+            "returnPeriodicity": "Month"
         },
         "currency": "USD",
-        "accountingPeriod": {
-            "fiscalYearEndMonth": 6,
-            "fiscalYearEndDay": 30,
-        },
-        "defaultAccounts": {
-            "bankTransactionsAndPayments": {
-                "bankTemporary": "111401 Bank Temporary Account",
-                "unsettledReceivables": "111302 Bank Temporary Account",
-                "unsettledPayments": "111401 Bank Temporary Account",
-                "internalAccounts": "111401 Bank Temporary Account"
-            },
-            "earlyPaymentDiscount": {
-                "discountIncome": "111401 Bank Temporary Account",
-                "discountLoss": "111401 Bank Temporary Account"
+        "lastDayOfFiscalYear": 30,
+        "shortcutList": [
+            {
+                "action": {
+                    "name": "Create Invoice",
+                    "description": "Create a new invoice",
+                    "fieldList": [
+                        {
+                            "name": "Customer",
+                            "value": "Customer Name"
+                        },
+                        {
+                            "name": "Amount",
+                            "value": "1000"
+                        }
+                    ]
+                },
+                "keyList": ["Ctrl", "I"]
             }
-        }
-    }
+        ]
+    },
 }
 ```
 
@@ -2895,7 +3029,6 @@ GET /job?page=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDate=1630000001
 | createdAt | number | creation time (timestamp) |
 | updatedAt | number | last update time (timestamp) |
 
-
 ### **Response Example**
 
 - Successful response
@@ -3286,189 +3419,6 @@ GET news?page=1&pageSize=10&type=company&sortBy=createdAt&sortOrder=desc&startDa
 }
 ```
 
-# getCompanyCount
-
-- description: count user's company
-
-## Request
-
-### Request url
-
-```typescript
-GET user/:userId/company_count
-```
-
-| name        | type    | description                          | required |
-| ----------- | ------- | ------------------------------------ | -------- |
-| userId      | number  | The user id                          | true     |
-| status      | string  | The status of the company            | no       |
-
-### Request Example
-
-```typescript
-GET user/1/company_count
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type           | description                                   |
-| ------- | -------------- | --------------------------------------------- |
-| powerby | string         | the version of the API                        |
-| success | boolean        | true or false                                 |
-| code    | string         | response code                                 |
-| message | string         | a message detailing the result of the request |
-| payload | number | response data                                 |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Get successfully",
-    "payload": 1
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": false,
-    "code":  "405",
-    "message": "Method not allowed",
-    "payload": 0
-}
-```
-
-# getVoucherCount
-
-- description: count user's voucher
-
-## Request
-
-### Request url
-
-```typescript
-GET user/:userId/voucher_count
-```
-
-| name        | type    | description                          | required |
-| ----------- | ------- | ------------------------------------ | -------- |
-| userId      | number  | The user id                          | true     |
-| status      | string  | The status of the voucher            | no       |
-
-### Request Example
-
-```typescript
-GET user/1/voucher_count
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type           | description                                   |
-| ------- | -------------- | --------------------------------------------- |
-| powerby | string         | the version of the API                        |
-| success | boolean        | true or false                                 |
-| code    | string         | response code                                 |
-| message | string         | a message detailing the result of the request |
-| payload | number | response data                                 |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Get successfully",
-    "payload": 1
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": false,
-    "code":  "405",
-    "message": "Method not allowed",
-    "payload": 0
-}
-```
-
-# getReportCount
-
-- description: count user's report
-
-## Request
-
-### Request url
-
-```typescript
-GET user/:userId/report_count
-```
-
-| name        | type    | description                          | required |
-| ----------- | ------- | ------------------------------------ | -------- |
-| userId      | number  | The user id                          | true     |
-| status      | string  | The status of the report             | no       |
-
-### Request Example
-
-```typescript
-GET user/1/report_count
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type           | description                                   |
-| ------- | -------------- | --------------------------------------------- |
-| powerby | string         | the version of the API                        |
-| success | boolean        | true or false                                 |
-| code    | string         | response code                                 |
-| message | string         | a message detailing the result of the request |
-| payload | number | response data                                 |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Get successfully",
-    "payload": 1
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": false,
-    "code":  "405",
-    "message": "Method not allowed",
-    "payload": 0
-}
-```
-
 # listAllTrialBalance
 
 - Description: List all trial balance items
@@ -3520,8 +3470,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 | ------------ | ----------------- | -------------------------- |
 | currency     | string            | Currency of the trial balance |
 | items        | IPaginatedData<TrialBalanceItem[]> | Paginated list of trial balance items |
-| total        | Total             | Total information          |
-
+| total        | Total             | Total credit amount          |
 
 ### IPaginatedData
 
@@ -3663,7 +3612,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 }
 ```
 
-# listAllLedgers
+# listLedger
 
 - Description: List ledger details for a specific accounting account range
 
@@ -4423,703 +4372,3 @@ DELETE /company/1/asset/2
     "payload": {}
 }
 ```
-
-# GET ALL Voucher
-- Description: Get all voucher
-
-## Request
-
-### Request url
-```
-GET /company/voucher
-```
-
-### Session
-Session data will be get from session, so not needed to be provided.
-
-| name      | type   | description   |
-| --------- | ------ | ------------- |
-| companyId | number | id of company |
-| userId    | number | id of user    |
-
-### Query
-
-| name        | type                                                   | description                                                                                                                            | required | Default   |
-| ----------- | ------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- | -------- | --------- |
-| strategy    | "upcoming" \| "uploaded" \| "payment" \| "receiving"   | implement different types of voucher to get ("ledger" is not in here)                                                                  | true     | -         |
-| canBeEdit   | boolean \| undefined                                   | get voucher that can be edit or not, get all if undefined                                                                              | no       | undefined |
-| page        | number                                                 | The page number                                                                                                                        | no       | 1         |
-| pageSize    | number                                                 | how many items in one page                                                                                                             | no       | 10        |
-| type        | string (payment \| transfer \| receiving) \| undefined | get what "type" of voucher it is, get all if undefined                                                                                 | no       | undefined |
-| sortBy      | string \| undefined                                    | which column to sort by (ex: "voucherDate", "period", "credit", "debit"),  will use sum of line items when sort by "credit" or "debit" | no       | undefined |
-| sortOrder   | string ("asc"/"desc")                                  | The order to sort by                                                                                                                   | no       | undefined |
-| startDate   | integer(timestamp in second)                           | item include and after `startDate`, default is 0                                                                                       | no       |           |
-| endDate     | integer(timestamp in second)                           | item include and before `startDate`, default is infinity                                                                               | no       |           |
-| searchQuery | string                                                 | this field is to search name                                                                                                           | no       |           |
-
-## Resonse
-
-### Response Parameter
-
-To be continue
-
-### Response Example
-
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Success",
-    "payload": {
-    	"page": 1, // current page
-    	"totalUnRead": 99,
-	    "totalPages": 3,
-	    "totalCount": 30,
-	    "pageSize": 10,
-	    "hasNextPage": true,
-	    "hasPreviousPage": true,
-	    "sort": [
-		    {
-			    "sortBy": "createAt",
-			    "sortOrder": "desc"
-		    }
-	    ],
-	    "data": [
-{
-  "id": 1001,
-  "eventId": null,
-  "status": "uploaded", // "uploaded" or "upcoming"
-  "canBeEdit": true, // true or false
-  "voucherNo": "240417-001",
-  "voucherDate": 1000000,
-  "type": "payment", // or transfer or receiving
-  "note": "This is a note",
-  "createAt": 1000000,
-  "updateAt": 1000000,
-  "deletedAt": null, // if have Number then it is deleted
-  "reverseAt": 1727317, // if have Number then it is reversed
-  "certificates": [
-    {
-      "id": 1,
-      "inputOrOutput": "input",
-      "certificateDate": 10000001,
-      "certificateNo": "AB-12345678",
-      "currencyAlias": "TWD",
-      "priceBeforeTax": 4000,
-      "taxRatio": 5,
-      "taxPrice": 200,
-      "totalPrice": 4200,
-      "counterPartyId": 1,
-      "invoiceType": "triplicate_uniform_invoice",
-      "deductible": true,
-      "connectToId": null,
-      "name": "invoice001.jpg",
-      "url": "/api/v2/certificate/1",
-      "type": "invoice",
-      "connectToType": "voucher",
-      "mimeTYpe": "image/jpeg",
-      "size": "3.0 MB",
-      "uploadProgress": 50,
-      "aiResultId": "douhvjax_-1",
-      "aiStatus": "success",
-      "createAt": 10000000,
-      "updateAt": 10000000
-    }
-  ],
-  "reverseVoucherIds": [
-    // 或是完整的voucher?
-    {
-      "id": 1111,
-      "voucherNo": "240817-001"
-    },
-    {
-      "id": 1112,
-      "voucherNo": "240817-002"
-    }
-  ],
-  "issuer": {
-    // IUser
-    "id": 1001,
-    "name": "Murky",
-    "fullName": "Tiny Murky",
-    "email": "fakeemail@cool.com",
-    "phone": "1234567890",
-    "imageId": "/api/v2/image/1001.jpg",
-    "agreementList": ["agreement1", "agreement2"],
-    "createdAt": 1000000,
-    "updatedAt": 1000000
-  },
-  "counterParty": {
-    // ICustomerVendor
-    "id": 1001,
-    "companyId": 1001,
-    "name": "Cool LLC",
-    "taxId": "12345678",
-    "type": "customer",
-    "note": "This is a note",
-    "createdAt": 1000000,
-    "updatedAt": 1000000
-  },
-  "payableInfo": {
-    // payableInfo 如果存在，那麼receivingInfo就會都是0
-    "total": 1000,
-    "alreadyHappened": 400,
-    "remain": 600
-  },
-  "receivingInfo": {
-    "total": 1000,
-    "alreadyHappened": 400,
-    "remain": 600
-  },
-  "recurringInfo": {
-    "type": "month", // or year or week or atOnce
-    "startDate": 1000000,
-    "endDate": 1000100,
-    "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
-    "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
-    "daysOfYears": [
-      {
-        "month": 1,
-        "day": 1
-      },
-      {
-        "month": 12,
-        "day": 25
-      }
-    ] // 這邊是示範，如果type是year, 這個array才有東西
-  },
-  "assets": [
-    // IAssetItem
-    {
-      "id": 1,
-      "acquisitionDate": 1632511200,
-      "assetType": "123 Machinery",
-      "assetNumber": "A000010",
-      "assetName": "MackBook",
-      "purchasePrice": 100000,
-      "accumulatedDepreciation": 5000,
-      "residualValue": 5000,
-      "remainingTimestamp": 1761580800,
-      "assetStatus": "normal" //AssetStatus.NORMAL,
-    }
-  ],
-  "lineItemsInfo": {
-    "sum": {
-      "debit": true,
-      "amount": 1000
-    },
-    "lineItems": [
-      {
-        "id": 1001,
-        "amount": 1000,
-        "description": "This is a description",
-        "debit": true,
-        "account": {
-          "id": 1001,
-          "companyId": 1001,
-          "system": "IFRS",
-          "type": "Asset",
-          "debit": true,
-          "liquidity": true,
-          "code": "1001",
-          "name": "Cash",
-          "forUser": true,
-          "parentCode": "1000",
-          "rootCode": "1000",
-          "createdAt": 1000000,
-          "updatedAt": 1000000,
-          "level": 1,
-          "deletedAt": null
-        },
-        "voucherId": 1001,
-        "createdAt": 1000000,
-        "updatedAt": 1000000,
-        "deletedAt": null
-      },
-      {
-        "id": 1002,
-        "amount": 1001,
-        "description": "This is a description",
-        "debit": false,
-        "account": {
-          "id": 1002,
-          "companyId": 1001,
-          "system": "IFRS",
-          "type": "Asset",
-          "debit": true,
-          "liquidity": true,
-          "code": "1002",
-          "name": "Accounts Receivable",
-          "forUser": true,
-          "parentCode": "1000",
-          "rootCode": "1000",
-          "createdAt": 1000000,
-          "updatedAt": 1000000,
-          "level": 1,
-          "deletedAt": null
-        },
-        "voucherId": 1001,
-        "createdAt": 1000000,
-        "updatedAt": 1000000,
-        "deletedAt": null
-      }
-    ]
-  }
-}
-	    ],
-
-    }
-}
-```
-
-# GET One Voucher
-
-## Request
-
-### Request usrl
-```
-GET /company/voucher/[voucherId]
-```
-
-### Session
-Session data will be get from session, so not needed to be provided.
-
-| name      | type   | description   |
-| --------- | ------ | ------------- |
-| companyId | number | id of company |
-| userId    | number | id of user    |
-
-### Parameter
-
-| name      | type   | description               | required |
-| --------- | ------ | ------------------------- | -------- |
-| voucherId | number | The id of certain voucher | Yes      |
-
-## Resonse
-
-### Response Parameter
-
-To be continue
-
-### Response Example
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Success",
-    "payload": {
-  "id": 1001,
-  "eventId": null, // will be null if not recurring, integer if recurring
-  "hasReaded": true, 
-  "status": "uploaded", // "uploaded" or "upcoming"
-  "canBeEdit": true, // true or false
-  "voucherNo": "240417-001",
-  "voucherDate": 1000000,
-  "type": "payment", // or transfer or receiving
-  "note": "This is a note",
-  "createAt": 1000000,
-  "updateAt": 1000000,
-  "deletedAt": null, // if have Number then it is deleted
-  "reverseAt": 1727317, // if have Number then it is reversed
-  "certificates": [
-    {
-      "id": 1,
-      "inputOrOutput": "input",
-      "certificateDate": 10000001,
-      "certificateNo": "AB-12345678",
-      "currencyAlias": "TWD",
-      "priceBeforeTax": 4000,
-      "taxRatio": 5,
-      "taxPrice": 200,
-      "totalPrice": 4200,
-      "counterPartyId": 1,
-      "invoiceType": "triplicate_uniform_invoice",
-      "deductible": true,
-      "connectToId": null,
-      "name": "invoice001.jpg",
-      "url": "/api/v2/certificate/1",
-      "type": "invoice",
-      "connectToType": "voucher",
-      "mimeTYpe": "image/jpeg",
-      "size": "3.0 MB",
-      "uploadProgress": 50,
-      "aiResultId": "douhvjax_-1",
-      "aiStatus": "success",
-      "createAt": 10000000,
-      "updateAt": 10000000
-    }
-  ],
-  "reverseVoucherIds": [
-    // 或是完整的voucher?
-    {
-      "id": 1111,
-      "voucherNo": "240817-001"
-    },
-    {
-      "id": 1112,
-      "voucherNo": "240817-002"
-    }
-  ],
-  "issuer": {
-    // IUser
-    "id": 1001,
-    "name": "Murky",
-    "fullName": "Tiny Murky",
-    "email": "fakeemail@cool.com",
-    "phone": "1234567890",
-    "imageId": "/api/v2/image/1001.jpg",
-    "agreementList": ["agreement1", "agreement2"],
-    "createdAt": 1000000,
-    "updatedAt": 1000000
-  },
-  "counterParty": {
-    // ICustomerVendor
-    "id": 1001,
-    "companyId": 1001,
-    "name": "Cool LLC",
-    "taxId": "12345678",
-    "type": "customer",
-    "note": "This is a note",
-    "createdAt": 1000000,
-    "updatedAt": 1000000
-  },
-  "payableInfo": {
-    // payableInfo 如果存在，那麼receivingInfo就會都是0
-    "total": 1000,
-    "alreadyHappened": 400,
-    "remain": 600
-  },
-  "receivingInfo": {
-    "total": 1000,
-    "alreadyHappened": 400,
-    "remain": 600
-  },
-  "recurringInfo": {
-    "type": "month", // or year or week or atOnce
-    "startDate": 1000000,
-    "endDate": 1000100,
-    "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
-    "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
-    "daysOfYears": [
-      {
-        "month": 1,
-        "day": 1
-      },
-      {
-        "month": 12,
-        "day": 25
-      }
-    ] // 這邊是示範，如果type是year, 這個array才有東西
-  },
-  "assets": [
-    // IAssetItem
-    {
-      "id": 1,
-      "acquisitionDate": 1632511200,
-      "assetType": "123 Machinery",
-      "assetNumber": "A000010",
-      "assetName": "MackBook",
-      "purchasePrice": 100000,
-      "accumulatedDepreciation": 5000,
-      "residualValue": 5000,
-      "remainingTimestamp": 1761580800,
-      "assetStatus": "normal" //AssetStatus.NORMAL,
-    }
-  ],
-  "lineItemsInfo": {
-    "sum": {
-      "debit": true,
-      "amount": 1000
-    },
-    "lineItems": [
-      {
-        "id": 1001,
-        "amount": 1000,
-        "description": "This is a description",
-        "debit": true,
-        "account": {
-          "id": 1001,
-          "companyId": 1001,
-          "system": "IFRS",
-          "type": "Asset",
-          "debit": true,
-          "liquidity": true,
-          "code": "1001",
-          "name": "Cash",
-          "forUser": true,
-          "parentCode": "1000",
-          "rootCode": "1000",
-          "createdAt": 1000000,
-          "updatedAt": 1000000,
-          "level": 1,
-          "deletedAt": null
-        },
-        "voucherId": 1001,
-        "createdAt": 1000000,
-        "updatedAt": 1000000,
-        "deletedAt": null
-      },
-      {
-        "id": 1002,
-        "amount": 1001,
-        "description": "This is a description",
-        "debit": false,
-        "account": {
-          "id": 1002,
-          "companyId": 1001,
-          "system": "IFRS",
-          "type": "Asset",
-          "debit": true,
-          "liquidity": true,
-          "code": "1002",
-          "name": "Accounts Receivable",
-          "forUser": true,
-          "parentCode": "1000",
-          "rootCode": "1000",
-          "createdAt": 1000000,
-          "updatedAt": 1000000,
-          "level": 1,
-          "deletedAt": null
-        },
-        "voucherId": 1001,
-        "createdAt": 1000000,
-        "updatedAt": 1000000,
-        "deletedAt": null
-      }
-    ]
-  }
-}
-}
-```
-
-# POST check already Read voucher
-- Description: when enter list voucher, all voucher on that page will be consider readed
-## Request
-
-### Request usrl
-```
-POST /company/voucher/readed
-```
-
-### Session
-Session data will be get from session, so not needed to be provided.
-
-| name      | type   | description   |
-| --------- | ------ | ------------- |
-| companyId | number | id of company |
-| userId    | number | id of user    |
-### Body
-| name       | type        | description                                       |
-| ---------- | ----------- | ------------------------------------------------- |
-| voucherIds | Integer\[\] | the vouchers that want to be updated to read:true |
-```json
-{
-  "voucherIds": [
-	  1,
-	  2,
-	  3
-  ]
-}
-```
-
-## Response
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Success",
-    "payload": "Success",
-}
-```
-
-
-# Post Voucher
-- Description:Post one voucher, if posting "recurring" event, it will create all the voucher in upcoming
-
-### Request url
-```
-POST /company/voucher
-```
-
-### Session
-Session data will be get from session, so not needed to be provided.
-
-| name      | type   | description   |
-| --------- | ------ | ------------- |
-| companyId | number | id of company |
-| userId    | number | id of user    |
-
-### Body
-
-| name            | type                                   | description                                                                                   | default            | required                         |
-| --------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------ | -------------------------------- |
-| certificateIds  | integer\[\]                            | certificate connect to  this voucher                                                          | \[\] (empty array) | true(but can be empty array)     |
-| voucherDate     | integer                                | voucher occur day in second                                                                   | -                  | true                             |
-| type            | "payment" \| "receiving" \| "transfer" | voucher type                                                                                  | -                  | true                             |
-| note            | string                                 | note on voucher, can be empty string                                                          | -                  | true                             |
-| counterPartyId  | integer                                | id of counterPartyId, id should come from `ICustomerVendor`                                   | -                  | true                             |
-| lineItems       | lineItem\[\]                           | lineItems of voucher, need to make sure tax is same as  certificate and credit debit is equal | -                  | true, empty array is not allowed |
-| recurringInfo   | recurringInfo \| undefined             | if is recurring entry, then add this object, if not please use undefined                      | undefined          | false                            |
-| assetIds        | integer\[\]                            | asset to be connect to, empty array if not to connect                                         | -                  | true                             |
-| reverseVouchers | reverseVoucher \[\]                    | empty array if not used                                                                       | -                  |                                  |
-
-> lineItems
-
-| name        | type    | description                          | default | required                  |
-| ----------- | ------- | ------------------------------------ | ------- | ------------------------- |
-| accoutId    | integer | id of account                        | -       | true                      |
-| description | string  | custom description for user to input | -       | true(can be empty string) |
-| debit       | boolean | is it credit or debit                | -       | true                      |
-| amount      | number  | how much is this                     | -       | true                      |
-> recurringInfo
-
-| name        | type                               | description                                                                    | default | required |
-| ----------- | ---------------------------------- | ------------------------------------------------------------------------------ | ------- | -------- |
-| type        | "week", "month", "year"            | which type of frequency to be repeat                                           | -       | true     |
-| startDate   | number                             | start date in second                                                           | -       | true     |
-| endDate     | number                             | end date in second                                                             | -       | true     |
-| daysOfWeek  | integer\[\]                        | date of week to be repeat, if not repeat by week, use empty array, 0 be sunday | -       | true     |
-| daysOfMonth | integer\[\]                        | day of month to be repeat, if not repeat by month, use empty array             | -       | true     |
-| daysOfYears | {"month": integer, "day": integer} | day of year to be repeat, if not repeat by year, use empty array               | -       | true     |
-> reversedVoucher
-
-| name      | type    | description                  | default | required |
-| --------- | ------- | ---------------------------- | ------- | -------- |
-| voucherId | integer | which voucher to be reversed | -       | true     |
-
-```json
-{
-	"certificateIds": [1001, 1002],
-	"voucherDate": 10000000,
-	"type": "payment",
-	"note": "this is note",
-	"counterPartyId": 1001
-	"lineItems": [
-		{"accoutId": 1001,
-		"description": "this is for Particulars",
-		"debit": true,
-		"amount": 1000},
-		{"accoutId": 1002,
-		"description": "this is for Particulars",
-		"debit": false,
-		"amount": 1000},
-	],
-	"recurringEntry": { // undefined if not used
-	    "type": "month", // or year or week or atOnce
-	    "startDate": 1000000,
-	    "endDate": 1000100,
-	    "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
-	    "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
-	    "daysOfYears": [
-	        {
-		        "month": 1,
-		        "day": 1
-	        },
-		    {
-		        "month": 12,
-		        "day": 25
-		    }
-		] // 這邊是示範，如果type是year, 這個array才有東西
-    },
-    "assetIds": [1001],
-    "reverseVouchers": [
-	    "voucherId": 1003,
-	    "amount": 500
-    ]
-}
-```
-
-## Response
-
-### Response Example
-it will response id of voucher that created
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Success",
-    "payload": 1003,
-}
-```
-
-# Put Voucher
-- Description: Put voucher
-- If recurring event is edit, all upcoming event should be edit
-
-### Request url
-```
-PUT /company/voucher/[voucherId]
-```
-
-### Session
-Session data will be get from session, so not needed to be provided.
-
-| name      | type   | description   |
-| --------- | ------ | ------------- |
-| companyId | number | id of company |
-| userId    | number | id of user    |
-
-### Parameter
-
-| name      | type   | description               | required |
-| --------- | ------ | ------------------------- | -------- |
-| voucherId | number | The id of certain voucher | Yes      |
-
-### Body
-It is same as [post voucher](#post-voucher)
-
-### Response Example
-it will response id of voucher that put
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Success",
-    "payload": 1003,
-}
-```
-
-# Delete Voucher
-- Description: this will create an reverse 
-
-## Request
-
-### Request usrl
-```
-DELETE /company/voucher/[voucherId]
-```
-
-### Session
-Session data will be get from session, so not needed to be provided.
-
-| name      | type   | description   |
-| --------- | ------ | ------------- |
-| companyId | number | id of company |
-| userId    | number | id of user    |
-
-### Parameter
-
-| name      | type   | description                            | required |
-| --------- | ------ | -------------------------------------- | -------- |
-| voucherId | number | The id of certain voucher to be delete | Yes      |
-## Response
-
-### Response Example
-it will response id of voucher that is created in reverse
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Success",
-    "payload": 1003,
-}
-```
-
