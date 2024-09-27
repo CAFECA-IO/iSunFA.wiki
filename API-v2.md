@@ -33,25 +33,27 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C030002](#get-one-certificate) - `GET /company/certificate/[certificateId] -`get one certificate`
 - [C030003](#post-certificate) - `POST /company/certificate`  - `post certificate`
 - [C030004](#delete-certificate-by-id) - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
+- [C040001](#listcompany) - `GET /company?userId=` - `user normal setting`, `dashboard`
+- [C040002](#createcompany) - `POST /company` - `user normal setting`, `dashboard`
+- [C041001](#getcompany) - `GET /company/:companyId` - `user normal setting`, `dashboard`
+- [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `dashboard`
 
 - [J010001](#listalljobs) - `GET /job` - `List all jobs`
 - [J010002](#getajobbyid) - `GET /job/:jobId` - `Get details of a specific job`
 
 - [L010001](#listledger) - `GET /company/:companyId/ledger` - `List ledger details for a specific accounting account range`
-
-- [N010001](#getusersetting) - `GET /user/:userId/user_setting` - `user normal setting`
-- [N010002](#updateusersetting) - `PUT /user/:userId/user_setting` - `user normal setting`
-- [N010003](#deleteuseraccount) - `DELETE /user/:userId/user_setting` - `user normal setting`
-- [N011001](#getuseractionlog) - `GET /user/:userId/user_action_log` - `user normal setting`
-- [N012001](#createcompany) - `POST /company` - `user normal setting`, `dashboard`
-- [N012002](#listcompany) - `GET /company?userId=` - `user normal setting`, `dashboard`
-- [N012003](#getcompany) - `GET /company/:companyId` - `user normal setting`, `dashboard`
-- [N012004](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `dashboard`
-
 - [N020001](#listnews) - `GET /news` - `list news`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listRole) - `GET user/:userId/role` - `list role`
 - [T010001](#listalltrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
+- [U011001](#getUser) - `GET /user/:userId` - `user normal setting`
+- [U011002](#updateUser) - `PUT /user/:userId` - `user normal setting`
+- [U011003](#deleteUser) - `DELETE /user/:userId` - `user normal setting`
+- [U011004](#getusersetting) - `GET /user/:userId/user_setting` - `user normal setting`
+- [U011005](#updateusersetting) - `PUT /user/:userId/user_setting` - `user normal setting`
+- [U011006](#deleteuseraccount) - `DELETE /user/:userId/user_setting` - `user normal setting`
+- [U011007](#getUserActionLog) - `GET /user/:userId/user_action_log` - `user normal setting`
+- [U011008](#getUserAgreement) - `GET /user/:userId/user_agreement` - `login page`
 - [V010001](#GET-ALL-Voucher) - `GET /company/voucher` - `Get all voucher`
 - [V010002](#GET-One-Voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
 - [V010003](#POST-check-already-Read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
@@ -1361,104 +1363,6 @@ const body = {
         "createdAt": 1633036800,
         "updatedAt": 1636854800,
         "deletedAt": null,
-       },
-}
-```
-
-- 失敗的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": false,
-    "code":  "405",
-    "message": "Method not allowed",
-    "payload": {}
-}
-```
-
-# deleteUserAccount
-
-- description: soft delete the account of the user
-
-## Request
-
-### Request url
-
-```typescript
-DELETE /user/:userId/normal_setting
-```
-
-### Parameters
-
-| name             | type   | description                                              | required | default |
-| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| userId           | string | id of the user                                           | true     | --      |
-
-### Request Example
-
-```typescript
-DELETE /user/1/normal_setting
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type           | description                                   |
-| ------- | -------------- | --------------------------------------------- |
-| powerby | string         | the version of the API                        |
-| success | boolean        | true or false                                 |
-| code    | string         | response code                                 |
-| message | string         | a message detailing the result of the request |
-| payload | normalSetting  | response data                                 |
-
-#### normalSetting
-
-| name                              | type    | description                                                              |
-| --------------------------------- | ------- | ------------------------------------------------------------------------ |
-| id                                | number  | id of the user                                                           |
-| name                              | string  | name of the user                                                         |
-| email                             | string  | email of the user                                                        |
-| phone                             | string  | phone number of the user                                                 |
-| country                           | string  | country of the user belongs to                                           |
-| lauguage                          | string  | using language of the user                                               |
-| device                            | string  | using device name of the user                                            |
-| IpAddress                         | string  | IP address of the user                                                   |
-| systemNotification                | boolean | whether receiving the notification about system                          |
-| updateAndSubscriptionNotification | boolean | whether receiving the notification about the update and the subscription |
-| emailNotification                 | boolean | whether sending the notification to email                                |
-| createdAt                         | number  | create time                                                              |
-| updatedAt                         | number  | update time                                                              |
-| deletedAt                         | number  | delete time                                                              |
-|                                   |         |                                                                          |
-
-### Response Example
-
-- 成功的回傳
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Delete an user account successfully",
-    "payload": 
-       {
-        "id": 1,
-        "name": "王大明",
-        "email": "xiaoming.wang@example.com",
-        "phone": "+886912345666",
-        "country": "台湾",
-        "lauguage": "中文（台湾）",
-        "device": "iPhone 12",
-        "IpAddress": "192.168.1.1",
-        "systemNotification": false,
-        "updateAndSubscriptionNotification": false,
-        "emailNotification": true,
-        "createdAt": 1633036800,
-        "updatedAt": 1636854800,
-        "deletedAt": 1637895200,
        },
 }
 ```
@@ -5075,3 +4979,283 @@ it will response id of voucher that is created in reverse
     "payload": 1003,
 }
 ```
+
+
+# getUser
+
+- description: This API provides the functionality to get an user.
+
+## Request
+
+### Request url
+
+```typescript
+GET `/user/:userId`
+```
+
+### Query
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+
+### Request Example
+
+```typescript
+GET `/user/1`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | User or null | response data or null |
+
+### User
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+    ```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Get User sucessfully",
+      "payload": 
+        {
+          "id": 1,
+          "name": "John",
+          "fullName": "John Doe",
+          "email": "john@mermer.cc",
+          "phone": "12345678",
+          "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "agreementList": ["agreement1", "agreement2"],
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422
+        },
+    }
+    ```
+
+- 失敗的回傳
+
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+  }
+  ```
+
+# deleteUser
+
+- description: This API provides the functionality to delete an user.
+
+## Request
+
+### Request url
+
+```typescript
+DELETE `/user/:userId`
+```
+
+### Query
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+
+### Request Example
+
+```typescript
+DELETE `/user/1`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | user    |                              | {} | response data or {} |
+
+### User
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+    ```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Delete User sucessfully",
+      "payload": 
+        {
+          "id": "1",
+          "name": "John",
+          "fullName": "John Doe",
+          "email": "john@mermer.cc",
+          "phone": "12345678",
+          "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "agreementList": ["agreement1", "agreement2"],
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422
+        },
+    }
+    ```
+
+- 失敗的回傳
+
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+  }
+  ```
+
+# updateUser
+
+- description: This API provides the functionality to update an user.
+
+## Request
+
+### Request url
+
+```typescript
+PUT `/user/:userId`
+```
+
+### Query
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+
+### Body
+
+| name     | type   | description           |
+| -------- | ------ | --------------------- |
+| name     | string | name of the user      |
+| fullName | string | full name of the user |
+| email    | string | email of the user     |
+| phone    | string | phone of the user     |
+| imageId  | string | imageId of the user   |
+
+### Request Example
+
+```typescript
+PUT `/user/1`
+
+const body = {
+      name: 'Jane',
+      email: 'Jane@mermer.cc',
+      fullName: 'Jane Doe',
+      phone: '1234567890',
+      imageId: 'imageId',
+    }
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | User    | response data |
+
+### User
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Update User sucessfully",
+      "payload": 
+        {
+          "id": 1,
+          "name": "John",
+          "fullName": "John Doe",
+          "email": "john@mermer.cc",
+          "phone": "12345678",
+          "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+          "agreementList": ["agreement1", "agreement2"],
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422
+        },
+    }
+```
+
+- 失敗的回傳
+
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+  }
+  ```
