@@ -1,3 +1,11 @@
+# Ask_ai
+## Diagram
+> Sequence Diagram
+![AI_connection](https://github.com/user-attachments/assets/e80091c1-a834-4a85-845d-5516af3f0331)
+
+## User Story 
+- To Be Continue
+
 # Report(2024/09/27更新)
 - To Be Continue
 
