@@ -1,8 +1,9 @@
 # Ask_ai
 ## Diagram
 > Sequence Diagram
+![AI_connection](https://github.com/user-attachments/assets/e994797c-457a-4949-959b-f692f2669a91)
 
-![AI_connection](https://github.com/user-attachments/assets/80230667-55b6-4de3-a790-788c20db1a75)
+
 
 
 ## User Story 
