@@ -7,8 +7,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### BaseUrl: `/api/v2`
 
 - [A010001](#askai) - `POST /ask_ai` - `ask AI for help`
-- [A010002](#get-one-ai-result-status) - `GET /ask_ai/[resultId]/status` - `get status from ai`
-- [A010003](#get-one-ai-result-result-from-ai) - `GET /ask_ai/[resultId]` - `get ai result from faith`
+- [A010002](#askAi-with-resultId) - `GET /ask_ai/[resultId]` - `get ai result from faith`
 - [A020001](#getaccountingsetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
 - [A020002](#updateaccountingsetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
 - [A021001](#getaccountingaccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
@@ -176,112 +175,115 @@ POST /askAi
 
 ### query
 
-| name             | type   | description                                              | required | default |
-| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| reason           | string | the reason for asking AI                                | true     | --      |
+| name   | type                                      | description                                                                                                                                            | required | default |
+| ------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- |
+| reason | string ('help', 'certificate', 'voucher') | the reason for asking AI, help is for stream chat, certificate is for analysis certificate ad return invoice json, voucher is will return voucher json | true     | --      |
 
 ### body
+#### 1. Help
 
-#### voucher
-
-#### help
-
-| name      | type   | description                                              |
-| --------- | ------ | -------------------------------------------------------- |
-| content  | string | the content for asking AI                               |
-
-### Request Example
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| content | string | the content for asking AI |
 
 ```typescript
 POST /askAi?reason=help
 
 const body = {
-          "content": "what is the meaning of life?"
-       }
+  "content": "what is the meaning of life?"
+}
+```
+
+#### 2. Certificate
+
+| name   | type   | description                                                                                 |
+| ------ | ------ | ------------------------------------------------------------------------------------------- |
+| fileId | number | the "fileId" of that certificate (because certificate has not been saved into database yet) |
+```typescript
+POST /askAi?reason=certificate
+
+const body = {
+  "fileId": 1001
+}
+```
+#### 3. Voucher
+
+
+| name          | type   | description                                                                                               |
+| ------------- | ------ | --------------------------------------------------------------------------------------------------------- |
+| certificateId | number | the "certificateId" of certificate, when user click "Please select certificate...", than will be activate |
+```typescript
+POST /askAi?reason=voucher
+
+const body = {
+  "certificateId": 1001
+}
 ```
 
 ## Response
 
 ### Response Parameters
 
-| name    | type           | description                                   |
-| ------- | -------------- | --------------------------------------------- |
-| powerby | string         | the version of the API                        |
-| success | boolean        | true or false                                 |
-| code    | string         | response code                                 |
-| message | string         | a message detailing the result of the request |
-| payload | AI | response data                                 |
+| name    | type        | description                                                        |
+| ------- | ----------- | ------------------------------------------------------------------ |
+| powerby | string      | the version of the API                                             |
+| success | boolean     | true or false                                                      |
+| code    | string      | response code                                                      |
+| message | string      | a message detailing the result of the request                      |
+| payload | AI / result | response data(AI if use "helper", result if  "invoice", "voucher") |
 
 #### AI
 
-| name      | type   | description                                              |
-| --------- | ------ | -------------------------------------------------------- |
-| reason    | string | the reason for asking AI                               |
-| content  | string | the content for asking AI                             |
-| answer    | string | the answer for asking AI                               |
-
-# GET one ai result status
-
-- Description: after posting anything has to ask ai (ex: `POST certificate`), then front end can set  `setInterval` to keep asking has ai done process.
-
-![](https://storage.googleapis.com/mermer-offical-km/km/AI_microservice_connection.svg)
-
-## Request
-
-### Request url
-
-```
-GET /ask_ai/[resultId]/status
-```
-
-### Session
-
-Session data will be get from session, so not needed to be provided.
-
-| name      | type   | description   |
-| --------- | ------ | ------------- |
-| companyId | number | id of company |
-| userId    | number | id of user    |
-
-### Parameter
-
-| name     | type   | description         | required |
-| -------- | ------ | ------------------- | -------- |
-| resultId | number | The result id of ai | Yes      |
-
-## Resonse
-
-### Response Parameter
-
-To be continue
-
-### Response Example
-
+| name    | type   | description               |
+| ------- | ------ | ------------------------- |
+| reason  | string | the reason for asking AI  |
+| content | string | the content for asking AI |
+| answer  | string | the answer for asking AI  |
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Method not allowed",
-    "payload": "success"
+    "message": "Success",
+    "payload": {
+	    "reason": "helper",
+	    "content": "what is the meaning of life?",
+	    "answer": "It os 42"
+    }
 }
 ```
 
-# GET One AI Result result from ai
+#### Result
+| name     | type   | description              |
+| -------- | ------ | ------------------------ |
+| reason   | string | the reason for asking AI |
+| resultId | string | resultId for pusher sub  |
 
-- Description: If ai result status is "SUCCESS", come here to get result of any
-![](https://storage.googleapis.com/mermer-offical-km/km/AI_microservice_connection.svg)
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": {
+	    "reason": "helper",
+	    "resultId": "a1b2c3d4f5g6h7i8j9k0"
+    }
+}
+```
+
+# askAi with resultId
+- Description: Use this api if ai result is missing
 
 ## Request
 
 ### Request url
 
-```
-GET /ask_ai/[resultId]
+```typescript
+GET /askAi/:resultId
 ```
 
 ### Session
-
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -289,27 +291,94 @@ Session data will be get from session, so not needed to be provided.
 | companyId | number | id of company |
 | userId    | number | id of user    |
 
-### Parameter
+### Param
+| name     | type   | description                              | required | default |
+| -------- | ------ | ---------------------------------------- | -------- | ------- |
+| resultId | string | the resultId of 'certificate', 'voucher' | true     | --      |
 
-| name     | type   | description         | required |
-| -------- | ------ | ------------------- | -------- |
-| resultId | number | The result id of ai | Yes      |
+### query
 
-## Resonse
+| name   | type                                      | description                                                                                                                                            | required | default |
+| ------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- |
+| reason | string ('help', 'certificate', 'voucher') | the reason for asking AI, help is for stream chat, certificate is for analysis certificate ad return invoice json, voucher is will return voucher json | true     | --      |
+### Request Example
 
-### Response Parameter
+```
+GET /ask_ai/:resultId?reason=certificate
+```
 
-To be continue
+## Response
 
-### Response Example
+### Response Parameters
+
+| name    | type                   | description                                   |
+| ------- | ---------------------- | --------------------------------------------- |
+| powerby | string                 | the version of the API                        |
+| success | boolean                | true or false                                 |
+| code    | string                 | response code                                 |
+| message | string                 | a message detailing the result of the request |
+| payload | certificate \| voucher | base on helper type                           |
+
+#### certificate
+- this may not return all arguments in payload
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": {
+		"inputOrOutput": "input",
+		"certificateDate": 10000001, // second
+		"certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+		"currencyAlias": "TWD",
+		"priceBeforeTax": 4000,
+		"taxRatio": 5, // 5%, -1 for tax free
+		"taxPrice": 200, // how many price to pay taxes
+		"totalPrice": 4200,
+		"counterPartyId": 1, // use fuzzy search
+		"invoiceType": "triplicate_uniform_invoice",
+		"deductible": true,
+	}
+}
+```
+
+#### voucher
 
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Method not allowed",
-    "payload": any
+    "message": "Success",
+    "payload": {
+	    "voucherDate": 1000000,
+		"type": "payment", // or transfer or receiving
+		"note": "This is a note",
+		"counterPartyId": 1001,
+		"lineItemsInfo": {
+			"sum": {
+				"debit": true,
+		        "amount": 1000
+		    },
+		    "lineItems": [
+			    {
+			        "id": 1001,
+			        "amount": 1000,
+			        "description": "This is a description",
+			        "debit": true,
+			        "accountId": 1001,
+			    },
+		        {
+			        "id": 1002,
+			        "amount": 1001,
+			        "description": "This is a description",
+			        "debit": false,
+			        "accountId": 1002,
+			    }
+		    ]
+		}
+	}
 }
 ```
 
