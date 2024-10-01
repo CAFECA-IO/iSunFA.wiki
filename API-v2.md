@@ -3447,7 +3447,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 
 | Name         | Type              | Description                |
 | ------------ | ----------------- | -------------------------- |
-| currency     | string            | Currency of the trial balance |
+| currencyAlias     | string            | Currency of the trial balance |
 | items        | IPaginatedData<TrialBalanceItem[]> | Paginated list of trial balance items |
 | total        | Total             | Total credit amount          |
 
@@ -3505,7 +3505,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
     "code": "200ISF0000",
     "message": "Success",
     "payload": {
-        "currency": "TWD",
+        "currencyAlias": "TWD",
         "items": {
             "data": [
                 {
@@ -3643,7 +3643,7 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 
 | Name        | Type          | Description           |
 | ----------- | ------------- | --------------------- |
-| currency    | string        | Currency              |
+| currencyAlias    | string        | Currency              |
 | items       | IPaginatedData<LedgerItem[]>  | Paginated list of ledger items  |
 | totalDebitAmount  | number        | Total debit amount    |
 | totalCreditAmount | number        | Total credit amount   |
@@ -3688,7 +3688,7 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
     "code": "200ISF0000",
     "message": "Success",
     "payload": {
-        "currency": "TWD",
+        "currencyAlias": "TWD",
         "items": {
             "data": [
                 {
@@ -3777,7 +3777,7 @@ GET /company/:companyId/asset
 ### Request Example
 
 ```typescript
-GET /company/1/asset?page=1&pageSize=10&type=equipment&status=active&startDate=1672531200&endDate=1704067199&searchQuery=computer
+GET /company/1/asset?page=1&pageSize=10&type=equipment&status=normal&startDate=1672531200&endDate=1704067199&searchQuery=computer
 ```
 
 ## Response
@@ -3790,7 +3790,7 @@ GET /company/1/asset?page=1&pageSize=10&type=equipment&status=active&startDate=1
 | success | boolean | Success status     |
 | code    | string  | Response code      |
 | message | string  | Response message   |
-| payload | IPaginatedData<Asset[]> | Data containing asset list |
+| payload | IPaginatedData<IAssetItem[]> | Data containing asset list |
 
 ### IPaginatedData
 
@@ -3799,26 +3799,30 @@ GET /company/1/asset?page=1&pageSize=10&type=equipment&status=active&startDate=1
 | data            | Asset[]  | Asset list                            |
 | page            | number   | Current page number                   |
 | totalPages      | number   | Total number of pages                 |
-| totalCount      | number   | Total number of assets                |
+| totalCount      | number   | Total number of items                |
 | pageSize        | number   | Items per page                        |
 | hasNextPage     | boolean  | Whether there is a next page          |
 | hasPreviousPage | boolean  | Whether there is a previous page      |
 | sort            | {sortBy: string, sortOrder: string}[] | Sort method |
 
-### Asset
+### IAssetItem
 
-| name           | type   | description                    |
-| -------------- | ------ | ------------------------------ |
-| id             | number | Asset ID                       |
-| acquireDate    | number | Acquisition date (timestamp, seconds) |
-| type           | string | Type                           |
-| propertyNumber | string | Property number                |
-| name           | string | Name                           |
-| purchaseAmount | number | Purchase amount                |
-| depreciation   | number | Accumulated depreciation       |
-| residualValue  | number | Residual value                 |
-| remainingDays  | number | Remaining days                 |
-| status         | string | Status                         |
+| name | type | description |
+| ---------------------- | ------ | ------------------------------ |
+| id | number | Asset ID |
+| currencyAlias | string | Currency |
+| acquisitionDate | number | Acquisition date (timestamp, seconds) |
+| assetType | string | Asset type |
+| assetNumber | string | Asset number |
+| assetName | string | Asset name |
+| purchasePrice | number | Purchase price |
+| accumulatedDepreciation| number | Accumulated depreciation |
+| residualValue | number | Residual value |
+| remainingLife | number | Remaining useful life (timestamp, seconds) |
+| assetStatus | string | Asset status |
+| createdAt | number | Creation time (timestamp, seconds) |
+| updatedAt | number | Update time (timestamp, seconds) |
+| deletedAt | number | Deletion time (timestamp, seconds) |
 
 ### Response Example
 
@@ -3834,17 +3838,21 @@ GET /company/1/asset?page=1&pageSize=10&type=equipment&status=active&startDate=1
         "data": [
             {
                 "id": 1,
-                "acquireDate": 1672531200,
-                "type": "equipment",
-                "propertyNumber": "EQ-001",
-                "name": "Office Computer",
-                "purchaseAmount": 50000,
-                "depreciation": 10000,
-                "residualValue": 40000,
-                "remainingDays": 1460,
-                "status": "active"
+                "currencyAlias": "TWD",
+                "acquisitionDate": 1632511200,
+                "assetType": "123 Machinery",
+                "assetNumber": "A-000010",
+                "assetName": "MackBook",
+                "purchasePrice": 100000,
+                "accumulatedDepreciation": 5000,
+                "residualValue": 5000,
+                "remainingLife": 61580800,
+                "assetStatus": "normal",
+                "createdAt": 1632511200,
+                "updatedAt": 1632511200,
+                "deletedAt": null
             },
-            // ... more assets
+            // ... 
         ],
         "page": 1,
         "totalPages": 10,
@@ -3854,7 +3862,7 @@ GET /company/1/asset?page=1&pageSize=10&type=equipment&status=active&startDate=1
         "hasPreviousPage": false,
         "sort": [
             {
-                "sortBy": "acquireDate",
+                "sortBy": "acquisitionDate",
                 "sortOrder": "desc"
             }
         ]
@@ -3911,29 +3919,37 @@ GET /company/1/asset/1
 | message | string  | Response message        |
 | payload | Asset   | Asset details data      |
 
-#### Asset
+#### IAssetDetails
 
 | name                | type   | description                        |
 | ------------------- | ------ | ---------------------------------- |
-| id                  | number | Asset ID                           |
-| name                | string | Name                               |
-| propertyNumber      | string | Property number                    |
-| accountingSubject   | string | Accounting subject                 |
-| acquireDate         | number | Acquisition time, timestamp in seconds |
+| id | number | Asset ID |
+| acquisitionDate | number | Acquisition date (timestamp, seconds) |
+| assetType | string | Asset type |
+| assetNumber | string | Asset number |
+| assetName | string | Asset name |
+| purchasePrice | number | Purchase price |
+| accumulatedDepreciation| number | Accumulated depreciation |
+| residualValue | number | Residual value |
+| remainingLife | number | Remaining useful life (timestamp, seconds) |
+| assetStatus | string | Asset status |
+| currencyAlias | string | Currency |
 | depreciationStart   | number | Depreciation start time, timestamp in seconds |
-| depreciationMethod  | string | Depreciation method                |
-| usefulLife            | number | Useful life, timestamp in seconds  |
-| purchasePrice       | number | Purchase price                     |
-| currency            | string | Currency                           |
-| accumulatedDepreciation     | number | Accumulated depreciation   |
-| residualValue       | number | Residual value                     |
-| remainingLife     | number | Remaining useful life, timestamp in seconds |
-| note                | string | Remarks                            |
-| relatedVouchers     | array  | Related vouchers                   |
-| status              | string | Status                             |
-| createdAt      | number | Creation time (timestamp, seconds) |
-| updatedAt      | number | Update time (timestamp, seconds) |
-| deletedAt      | number | Deletion time (timestamp, seconds) |
+| depreciationMethod  | string | Depreciation method |
+| usefulLife | number | Useful life (timestamp, seconds) |
+| relatedVouchers | IRelatedVoucher[] | Related vouchers |
+| note | string | Remarks |
+| createdAt | number | Creation time (timestamp, seconds) |
+| updatedAt | number | Update time (timestamp, seconds) |
+| deletedAt | number | Deletion time (timestamp, seconds) |
+
+### IRelatedVoucher
+
+| name | type | description |
+| ---------------------- | ------ | ------------------------------ |
+| id | number | Voucher ID |
+| number | string | Voucher number |
+
 
 ### Response Example
 
@@ -3943,28 +3959,28 @@ GET /company/1/asset/1
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
-    "code": "200",
+    "code": "200ISF0000",
     "message": "Successfully retrieved asset details",
     "payload": {
         "id": 1,
-        "name": "Office Computer",
-        "propertyNumber": "EQ-001",
-        "accountingSubject": "Equipment",
-        "acquireDate": 1234567890,
-        "depreciationStart": 1234567890,
-        "depreciationMethod": "straight-line",
-        "usefulLife": 6000000,
+        "acquisitionDate": 1234567890,
+        "assetType": "Equipment",
+        "assetNumber": "EQ-001",
+        "assetName": "Office Computer",
         "purchasePrice": 50000,
-        "currency": "NTD",
         "accumulatedDepreciation": 10000,
         "residualValue": 40000,
         "remainingLife": 1560000,
-        "note": "Main office computer",
+        "assetStatus": "normal",
+        "currencyAlias": "TWD",
+        "depreciationStart": 1234567890,
+        "depreciationMethod": "straight-line",
+        "usefulLife": 6000000,
         "relatedVouchers": [
             {"id": 101, "number": "V-2023-001"},
             {"id": 102, "number": "V-2023-002"}
         ],
-        "status": "normal",
+        "note": "Main office computer",
         "createdAt": 1234567000,
         "updatedAt": 1234568000,
         "deletedAt": null
@@ -4007,14 +4023,14 @@ POST /company/:companyId/asset
 | name               | type   | description          | required |
 | ------------------ | ------ | -------------------- | -------- |
 | name               | string | Name                 | yes     |
-| propertyNumber     | string | Property number      | yes     |
+| assetNumber     | string | Property number      | yes     |
 | accountingSubject  | string | Accounting subject   | yes     |
 | acquireDate        | string | Acquisition time, timestamp in seconds | yes     |
 | depreciationStart  | string | Depreciation start time, timestamp in seconds | yes  |
 | depreciationMethod | string | Depreciation method  | yes     |
 | usefulLife           | number | Useful life (months) | yes     |
 | purchasePrice      | number | Purchase price       | yes     |
-| currency           | string | Currency             | yes     |
+| currencyAlias           | string | Currency             | yes     |
 | note               | string | Remarks              | no    |
 
 ### Request Example
@@ -4024,14 +4040,14 @@ POST /company/1/asset
 
 const body = {
     "name": "New Office Laptop",
-    "propertyNumber": "EQ-002",
+    "assetNumber": "EQ-002",
     "accountingSubject": "Equipment",
     "acquireDate": 1234567890,
     "depreciationStart": 1234567890,
     "depreciationMethod": "straight-line",
     "usefulLife": 36000,
     "purchasePrice": 30000,
-    "currency": "NTD",
+    "currencyAlias": "TWD",
     "note": "Laptop for new employee"
 }
 ```
@@ -4054,14 +4070,14 @@ const body = {
 | ------------------- | ------ | ---------------------------------- |
 | id                  | number | Asset ID                           |
 | name                | string | Name                               |
-| propertyNumber      | string | Property number                    |
+| assetNumber      | string | Property number                    |
 | accountingSubject   | string | Accounting subject                 |
 | acquireDate         | number | Acquisition time, timestamp in seconds |
 | depreciationStart   | number | Depreciation start time, timestamp in seconds |
 | depreciationMethod  | string | Depreciation method                |
 | usefulLife            | number | Useful life, timestamp in seconds  |
 | purchasePrice       | number | Purchase price                     |
-| currency            | string | Currency                           |
+| currencyAlias            | string | Currency                           |
 | accumulatedDepreciation     | number | Accumulated depreciation   |
 | residualValue       | number | Residual value                     |
 | remainingLife     | number | Remaining useful life, timestamp in seconds |
@@ -4085,14 +4101,14 @@ const body = {
     "payload": {
         "id": 2,
         "name": "New Office Laptop",
-        "propertyNumber": "EQ-002",
+        "assetNumber": "EQ-002",
         "accountingSubject": "Equipment",
         "acquireDate": 1234567890,
         "depreciationStart": 1234567890,
         "depreciationMethod": "straight-line",
         "usefulLife": 36000,
         "purchasePrice": 30000,
-        "currency": "NTD",
+        "currencyAlias": "TWD",
         "accumulatedDepreciation": 0,
         "residualValue": 30000,
         "remainingLife": 36,
@@ -4142,14 +4158,14 @@ PUT /company/:companyId/asset/:assetId
 | name               | type   | description          | required |
 | ------------------ | ------ | -------------------- | -------- |
 | name               | string | Name                 | yes     |
-| propertyNumber     | string | Property number      | yes     |
+| assetNumber     | string | Property number      | yes     |
 | accountingSubject  | string | Accounting subject   | yes     |
 | acquireDate        | string | Acquisition time, timestamp in seconds | yes     |
 | depreciationStart  | string | Depreciation start time, timestamp in seconds | yes  |
 | depreciationMethod | string | Depreciation method  | yes     |
 | usefulLife           | number | Useful life (timestamp, seconds) | yes     |
 | purchasePrice      | number | Purchase price       | yes     |
-| currency           | string | Currency             | yes     |
+| currencyAlias           | string | Currency             | yes     |
 | note               | string | Remarks              | no    |
 
 ### Request Example
@@ -4181,14 +4197,14 @@ const body = {
 | ------------------- | ------ | ---------------------------------- |
 | id                  | number | Asset ID                           |
 | name                | string | Name                               |
-| propertyNumber      | string | Property number                    |
+| assetNumber      | string | Property number                    |
 | accountingSubject   | string | Accounting subject                 |
 | acquireDate         | number | Acquisition time, timestamp in seconds |
 | depreciationStart   | number | Depreciation start time, timestamp in seconds |
 | depreciationMethod  | string | Depreciation method                |
 | usefulLife            | number | Useful life, timestamp in seconds  |
 | purchasePrice       | number | Purchase price                     |
-| currency            | string | Currency                           |
+| currencyAlias            | string | Currency                           |
 | accumulatedDepreciation     | number | Accumulated depreciation   |
 | residualValue       | number | Residual value                     |
 | remainingLife     | number | Remaining useful life, timestamp in seconds |
@@ -4212,14 +4228,14 @@ const body = {
     "payload": {
         "id": 2,
         "name": "New Office Laptop",
-        "propertyNumber": "EQ-002",
+        "assetNumber": "EQ-002",
         "accountingSubject": "Equipment",
         "acquireDate": 1234567890,
         "depreciationStart": 1234567890,
         "depreciationMethod": "straight-line",
         "usefulLife": 36000,
         "purchasePrice": 30000,
-        "currency": "NTD",
+        "currencyAlias": "TWD",
         "accumulatedDepreciation": 0,
         "residualValue": 30000,
         "remainingLife": 36,
@@ -4288,14 +4304,14 @@ DELETE /company/1/asset/2
 | ------------------- | ------ | ---------------------------------- |
 | id                  | number | Asset ID                           |
 | name                | string | Name                               |
-| propertyNumber      | string | Property number                    |
+| assetNumber      | string | Property number                    |
 | accountingSubject   | string | Accounting subject                 |
 | acquireDate         | number | Acquisition time, timestamp in seconds |
 | depreciationStart   | number | Depreciation start time, timestamp in seconds |
 | depreciationMethod  | string | Depreciation method                |
 | usefulLife            | number | Useful life, timestamp in seconds  |
 | purchasePrice       | number | Purchase price                     |
-| currency            | string | Currency                           |
+| currencyAlias            | string | Currency                           |
 | accumulatedDepreciation     | number | Accumulated depreciation   |
 | residualValue       | number | Residual value                     |
 | remainingLife     | number | Remaining useful life, timestamp in seconds |
@@ -4319,14 +4335,14 @@ DELETE /company/1/asset/2
     "payload": {
         "id": 2,
         "name": "New Office Laptop",
-        "propertyNumber": "EQ-002",
+        "assetNumber": "EQ-002",
         "accountingSubject": "Equipment",
         "acquireDate": 1234567890,
         "depreciationStart": 1234567890,
         "depreciationMethod": "straight-line",
         "usefulLife": 36000,
         "purchasePrice": 30000,
-        "currency": "NTD",
+        "currencyAlias": "TWD",
         "accumulatedDepreciation": 0,
         "residualValue": 30000,
         "remainingLife": 36,
