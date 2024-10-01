@@ -7,11 +7,14 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 ### BaseUrl: `/api/v2`
 
 - [A010001](#askai) - `POST /ask_ai` - `ask AI for help`
-- [A010002](#askAi-with-resultId) - `GET /ask_ai/[resultId]` - `get ai result from faith`
+- [A010002](#askai-with-resultid) - `GET /ask_ai/[resultId]` - `get ai result from faith`
 - [A020001](#getaccountingsetting) - `GET /company/:companyId/accounting_setting` - `accounting setting`
 - [A020002](#updateaccountingsetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
-- [A021001](#getaccountingaccounts) - `GET /company/:companyId/accounting_setting/account` - `accounting setting`
-- [A021002](#createsubaccountingaccount) - `POST /company/:companyId/accounting_setting/account` - `accounting setting`
+- [A030001](#listaccount) - `GET /company/:companyId/account` - `accounting setting`
+- [A030002](#createsubaccountingaccount) - `POST /company/:companyId/account` - `accounting setting`
+- [A030001](#getsubaccountingaccount) - `GET /company/:companyId/account/:accountId` - `accounting setting`
+- [A031002](#updatesubaccountingaccount) - `PUT /company/:companyId/account/:accountId` - `accounting setting`
+- [A031003](#deletesubaccountingaccount) - `DELETE /company/:companyId/account/:accountId` - `accounting setting`
 - [A022001](#getopeningbalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 - [A022002](#updateopeningbalance) - `PUT /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
 
@@ -32,132 +35,56 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C030002](#get-one-certificate) - `GET /company/certificate/[certificateId] -`get one certificate`
 - [C030003](#post-certificate) - `POST /company/certificate`  - `post certificate`
 - [C030004](#delete-certificate-by-id) - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
-- [C040001](#listcompany) - `GET /company?userId=` - `user normal setting`, `dashboard`
-- [C040002](#createcompany) - `POST /company` - `user normal setting`, `dashboard`
-- [C041001](#getcompany) - `GET /company/:companyId` - `user normal setting`, `dashboard`
-- [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `dashboard`
-
+- [C040001](#listcompany) - `GET /company?userId=` - `user normal setting`, `company list`
+- [C040002](#createcompany) - `POST /company` - `user normal setting`, `company list`
+- [C041001](#getcompany) - `GET /company/:companyId` - `user normal setting`, `company list`
+- [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `company list`
+- [C041003](#deletecompany) - `DELETE /company/:companyId` - `user normal setting`, `company list`
+- [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- Not yet [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
+- Not yet [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
+- Not yet [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
 - [J010001](#listalljobs) - `GET /job` - `List all jobs`
 - [J010002](#getajobbyid) - `GET /job/:jobId` - `Get details of a specific job`
 
 - [L010001](#listledger) - `GET /company/:companyId/ledger` - `List ledger details for a specific accounting account range`
 - [N020001](#listnews) - `GET /news` - `list news`
+- [O010001](#listorder) - `GET /company/:companyId/order`
+- [O010002](#createorder) - `POST /company/:companyId/order`
+- [P010001](#getpaymentbyorderid) - `GET /company/:companyId/payment?orderId=`
+- [P010002](#createpayment) - `POST /company/:companyId/payment`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
-- [R010002](#listRole) - `GET user/:userId/role` - `list role`
+- [R010002](#listrole) - `GET user/:userId/role` - `list role`
+- [R020001](#createreport) - `POST /company/:companyId/report`
+- [R020002](#listreport) - `GET /company/:companyId/report` - `ISFMK00066`
+- [R021001](#getreport) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
+- [S010001](#signout) - `POST /sign-out` [不需驗證登入]
+- [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
 - [T010001](#listalltrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
-- [U011001](#getUser) - `GET /user/:userId` - `user normal setting`
-- [U011002](#updateUser) - `PUT /user/:userId` - `user normal setting`
-- [U011003](#deleteUser) - `DELETE /user/:userId` - `user normal setting`
+- [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
+- [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
+- [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
 - [U011004](#getusersetting) - `GET /user/:userId/user_setting` - `user normal setting`
 - [U011005](#updateusersetting) - `PUT /user/:userId/user_setting` - `user normal setting`
-- [U011006](#deleteuseraccount) - `DELETE /user/:userId/user_setting` - `user normal setting`
-- [U011007](#getUserActionLog) - `GET /user/:userId/user_action_log` - `user normal setting`
-- [U011008](#getUserAgreement) - `GET /user/:userId/user_agreement` - `login page`
-- [V010001](#GET-ALL-Voucher) - `GET /company/voucher` - `Get all voucher`
-- [V010002](#GET-One-Voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
-- [V010003](#POST-check-already-Read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
-- [V010004](#Post-Voucher) - `POST /company/voucher` - `Post Voucher`
-- [V010005](#Put-Voucher) - `PUT /company/voucher/[voucherId]` - `Put Voucher`
-- [V010006](#Delete-Voucher) - `DELETE /company/voucher/[voucherId]` - `Delete Voucher`
+- [U011006](#deleteuser) - `DELETE /user/:userId/user_setting` - `user normal setting`
+- [U011007](#getuseractionlog) - `GET /user/:userId/user_action_log` - `user normal setting`
+- [U011008](#createUserAgreement) - `GET /user/:userId/user_agreement` - `login page`
+- [V010001](#get-all-voucher) - `GET /company/voucher` - `Get all voucher`
+- [V010002](#get-one-voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
+- [V010003](#post-check-already-read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
+- [V010004](#post-voucher) - `POST /company/voucher` - `Post Voucher`
+- [V010005](#put-voucher) - `PUT /company/voucher/[voucherId]` - `Put Voucher`
+- [V010006](#delete-voucher) - `DELETE /company/voucher/[voucherId]` - `Delete Voucher`
 
 -------------------- 以下是待確認 api v1 --------------------
 
 - ❌ [A010001](#getauditreports) - `GET /audit_report` - [iSunFA-Landing-page-Animation10](https://www.figma.com/file/4PS1QfFhlwIrJ5WwyDcWws/iSunFA-Landing-page?type=design&node-id=497%3A34413&mode=design&t=EuAwNRnYY71DBubL-1) [不需驗證登入]
-- ❌ [A020001](#getallaccounts) - `GET /company/:companyId/account` - `ISFMK00040`, `ISFMK00031` >> 改用 company/:companyId/accounting_setting/account
-- ❌ [A020002](#getaccountbyid) - `GET /company/:companyId/account/:accountId`
-- ❌ [A020003](#createnewsubaccountingaccount) - `POST /company/:companyId/account` - `ISFMK00040左邊` >> 改用 company/:companyId/accounting_setting/account
-- ❌ [A020004](#updateownaccountinfobyid) - `PUT /company/:companyId/account/:accountId` - `ISFMK00031下面`
-- ❌ [A021005](#deleteownaccountbyid) - `DELETE /company/:companyId/account/:accountId` - `ISFMK00040左邊`
-- ❌ [A040001](#createasset) - `POST /company/:companyId/asset` - `ISFMK00052`
-- ❌ [A040002](#listasset) - `GET /company/:companyId/asset` - `ISFMK00052`
-- ❌ [A041001](#getasset) - `GET /company/:companyId/asset/:assetId` - `ISFMK00052`
-- ❌ [A041002](#updateasset) - `PUT /company/:companyId/asset/:assetId` - `ISFMK00052`
-- ❌ [A050001](#getAskAiResultStatusById) - `GET /company/:companyId/ask_ai/:resultId/status?aiApi=`  - `ISFMK00052`
-- ❌ [A050002](#getAskAiResultById) - `GET /company/:companyId/ask_ai/:resultId?aiApi=`  - `ISFMK00052`
-- ❌ [A060001](#listadmin) - `GET /company/:companyId/admin` - `ISFMK00005`
-- ❌ [A060002](#getadminbyid) - `GET /company/:companyId/admin/:adminId` - `ISFMK00005`, `ISFMK00063`
-- ❌ [A060003](#updateadminbyid) - `PUT /company/:companyId/admin/:adminId` - `ISFMK00063`
-- ❌ [A060004](#deleteadminbyid) - `DELETE /company/:companyId/admin/:adminId` - `ISFMK00063`
-- ❌ [A060005](#transferowner) - `PUT /company/:companyId/transfer_owner` - `ISFMK0069`
-- ❌ [C010001](#listclient) - `GET /company/:companyId/client` - `ISFMK00032` >> 改成 customer_vendor_setting
-- ❌ [C010002](#createclient) - `POST /company/:companyId/client` - `ISFMK00032` >> 改成 customer_vendor_setting
-- ❌ [C011001](#getclientbyid) - `GET /company/:companyId/client/:clientId` - `ISFMK00032` >> 改成 customer_vendor_setting
-- ❌ [C011002](#updateclientbyid) - `PUT /company/:companyId/client/:clientId` - `ISFMK00032` >> 改成 customer_vendor_setting
-- ❌ [C011003](#deleteclientbyid) - `DELETE /company/:companyId/client/:clientId` - `ISFMK00032` >> 改成 customer_vendor_setting
-- ❌ [C030001](#listcontract) - `GET /company/:companyId/contract` - `ISFMK00003`
-- ❌ [C030002](#createacontract) - `POST /company/:companyId/contract` - `ISFMK00011`
-- ❌ [C031001](#getacontract) - `GET /company/:companyId/contract/:contractId`-`ISFMK0008`
-- ❌ [C031002](#updateacontract) - `PUT /company/:companyId/contract/:contractId` - `ISFMK00011`
-- 🟢 [C041003](#deletecompany) - `DELETE /company/:companyId` - `ISFMK00069`
-- 🟢 [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
-- [ ] [C070001](#getchallenge) - `GET /challenge` - `ISFMK00001` [不需驗證登入]
-- ❌ [D010001](#getalldepartments) - `GET /company/:companyId/department` - `ISFMK00041`
-- ❌ [E010001](#getallemployees) - `GET /company/:companyId/employee` - `ISFMK00041`
-- ❌ [E010002](#createanemployee) - `POST /company/:companyId/employee` - `ISFMK00041`
-- ❌ [E011001](#getanemployee) - `GET /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
-- ❌ [E011002](#deleteanemployee) - `DELETE /company/:companyId/employee/:employeeId` - `ISFMK00041, ISFMK00064`
-- ❌ [E011003](#updateanemployee) - `PUT /company/:companyId/employee/:employeeId` - `ISFMK00064`
-- 🟢  [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
-- 🟢 [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
-- 🟢 [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
-- ❌ [I010001](#createinvoice) - `POST /company/:companyId/invoice` - `ISFMK00034` >> 變成 certificate
-- ❌ [I011001](#getaninvoice) - `GET /company/:companyId/invoice/:invoiceId` - `這支沒用到 備用(ISFMK00050)` >> 變成 certificate
-- ❌ [I011002](#updateaninvoice) - `PUT /company/:companyId/invoice/:invoiceId` >> 變成 certificate
-- ❌ [I011003](#getanimage) - `GET /company/:companyId/image/[imageId]` - `ISFMK00015, ISFMK00024` >> 變成一種 file
-- ❌ [I020001](#getincomeexpensetrendchart) - `GET /company/:companyId/income_expense_trend` - `ISFMK00006 右上角`
-- [ ] [I030001](#createinvitation) - `POST /company/:companyId/invitation` - `ISFMK00005`
 - [ ] [J010001](#listjournal) - `GET /company/:companyId/journal` - `ISFMK00038`
 - [ ] [J011001](#getprocessedjournaldata) - `GET /company/:companyId/journal/:journalId` - `ISFMK00015` `ISFMK00024`
 - [ ] [J011002](#deleteajournalbyid) - `DELETE /company/:companyId/journal/:journalId` - `ISFMK00025`
-- [ ] [K010001](#createkyc) - `POST /company/:companyId/kyc`
-- ❌ [L020001](#getlaborcostchart) - `GET /company/:companyId/labor_cost_chart` - `ISFMK00006 左中`
 - [ ] [O011001](#createocranalyzingprocess) - `POST /company/:companyId/ocr`
 - [ ] [O011003](#getunprocessedocr) - `GET /company/:companyId/ocr`
 - [ ] [O011004](#deleteocrbyresultid) - `DELETE /company/:companyId/ocr/:resultId`
-- [ ] [O020001](#getOrderList) - `GET /company/:companyId/order`
-- [ ] [O020002](#createAnOrder) - `POST /company/:companyId/order`
-- ❌ [P020001](#listproject) - `GET /company/:companyId/project` - `ISFMK00017`
-- ❌ [P020002](#createnewproject) - `POST /company/:companyId/project`
-- ❌ [P021001](#getaproject) - `GET /company/:companyId/project/:projectId` - `ISFMK00033, ISFMK00006`
-- ❌ [P021002](#updateaproject) - `PUT /company/:companyId/project/:projectId` - `ISFMK00061`
-- ❌ [P024001](#getmilestone) - `GET /company/:companyId/project/:projectId/milestone` - `ISFMK00033`
-- ❌ [P024002](#updatemilestone) - `PUT /company/:companyId/project/:projectId/milestone` - `ISFMK00033`, `ISFMK00061`
-- ❌ [P025001](#getprogress) - `GET /company/:companyId/project/:projectId/progress` - `ISFMK00033`
-- ❌ [P026001](#getsale) - `GET /company/:companyId/project/:projectId/sale` - `ISFMK00033`
-- ❌ [P027001](#getvalue) - `GET /company/:companyId/project/:projectId/value` - `ISFMK00033`
-- ❌ [P028001](#getworkrate) - `GET /company/:companyId/project/:projectId/work_rate` - `ISFMK00033`
-- ❌ [P040001](#getprofitcomparison) - `GET /company/:companyId/profit_comparison` - `ISFMK00006 右下角`
-- ❌ [P050001](#getprojectprogress) - `GET /company/:companyId/project_progress` - `ISFMK00006 右上角`
-- ❌ [P070001](#getprofitinsight) - `GET /company/:companyId/profit_insight` - `ISFMK00006 左上角橘框`
-- [ ] [P080001](#getPaymentByOrderId) - `GET /company/:companyId/payment?orderId=`
-- [ ] [P080002](#createPayment) - `POST /company/:companyId/payment`
-- [ ] [R010001](#createreport) - `POST /company/:companyId/report`
-- [ ] [R010002](#listreport) - `GET /company/:companyId/report` - `ISFMK00066`
-- [ ] [R011001](#getreportbyid) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
-- [ ] [R040001](#listroles) - `GET /company/:companyId/role` - `ISFMK00031`, `ISFMK00040`
-- [ ] [R040002](#createrole) - `POST /company/:companyId/role` - `ISFMK00040`
-- [ ] [R041001](#getrolebyid) - `GET /company/:companyId/role/:roleId` - `ISFMK00031`, `ISFMK00040`
-- [ ] [R041002](#updaterolebyid) - `PUT /company/:companyId/role/:roleId` - `ISFMK00040`
-- [ ] [R041003](#deleterolebyid) - `DELETE /company/:companyId/role/:roleId` - `ISFMK00040`
-- ❌ [S020001](#getallsalaryrecords) - `GET /company/:companyId/salary` - `ISFMK00067`
-- ❌ [S020002](#createsalaryrecords) - `POST /company/:companyId/salary` - `ISFMK00067`
-- ❌ [S020003](#updatesalaryrecords) - `PUT /company/:companyId/salary` - `ISFMK00067`
-- ❌ [S020004](#getasalaryrecord) - `GET /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
-- ❌ [S020005](#updateasalaryrecord) - `PUT /company/:companyId/salary/:salaryId` - `ISFMK00039, ISFMK00023`
-- ❌ [S021001](#createasalaryvoucher) - `POST /company/:companyId/salary/voucher` - `ISFMK00075右邊`
-- ❌ [S022001](#getallsalaryvoucherfolders) - `GET /company/:companyId/salary/folder` - `ISFMK00078`
-- ❌ [S022002](#getasalaryvoucherfolder) - `GET /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
-- ❌ [S022003](#updateasalaryvoucherfolder) - `PUT /company/:companyId/salary/folder/:folderId` - `ISFMK00076`
-- [ ] [S040001](#signup) - `POST /sign-up` - `ISFMK00001` [不需驗證登入]
-- [ ] [S050001](#signout) - `POST /sign-out` [不需驗證登入]
-- [ ] [S060001](#getsession) - `GET /session` - `ISFMK00001` [不需驗證登入]
-- [ ] [U010001](#getallusers) - `GET /user`
-- [ ] [U011001](#getanuser) - `GET /user/:userId` - `ISFMK00001`, `ISFMK00062`
-- [ ] [U011002](#updateanuser) - `PUT /user/:userId` - `ISFMK00004`, `ISFMK00062`
-- [ ] [U012001](#createuseragreement) - `POST /user/:userId/agreement`
-- [ ] [U030001](#updateinvitation) - `PUT /user/:userId/invitation`
-- [ ] [V010001](#createavoucher) - `POST /company/:companyId/voucher` - `ISFMK00050`
-- [ ] [V011002](#updateavoucherbyid) - `PUT /company/:companyId/voucher/:voucherId` - `ISFMK00050右邊`
 
 ------------------ 以上是待確認 api v1 -----------------------------------
 
@@ -1535,7 +1462,7 @@ GET /user/1/action_log
         "userId": 1,
         "actionType": "LOGIN",
         "actionDescription": "User logged in",
-        "actionTime": Date.now(),
+        "actionTime": 165165156,
         "ipAddress": "192.168.1.1",
         "userAgent": "Mozilla/5.0",
         "apiEndpoint": "/api/login",
@@ -1571,6 +1498,100 @@ GET /user/1/action_log
     "payload": []
 }
 ```
+
+# createUserAgreement
+
+- description: This API provides the functionality to create an agreement for user.
+
+## Request
+
+### Request url
+
+```typescript
+POST `/user/:userId/agreement`
+```
+
+### Body
+
+| name     | type   | description           |
+| -------- | ------ | --------------------- |
+| agreementHash | string | hash of the agreement |
+
+### Request Example
+
+```typescript
+POST `/user/1/agreement`
+```
+
+### Body
+
+```json
+{
+    "agreementHash": "0x1234567890"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | IUser \| {} | response data                |
+
+### User
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": {
+        "id": 10000001,
+        "name": "book",
+        "fullName": "book",
+        "email": "book@email.com",
+        "phone": "0912345678",
+        "imageId": "0x1234567890",
+        "agreementList": ["0x1234567890"],
+        "createdAt": 1721635489,
+        "updatedAt": 1721635489
+    }
+}
+```
+
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
 
 # createCompany
 
@@ -1758,9 +1779,9 @@ GET /company?userId=1
 }
 ```
 
-# getCompany
+# getcompany
 
-- description: get a company by id of the user
+- description: get a company by id of the company
 
 ## Request
 
@@ -1792,20 +1813,20 @@ GET /company/1
 | success | boolean     | true or false                                 |
 | code    | string      | response code                                 |
 | message | string      | a message detailing the result of the request |
-| payload | companyInfo | response data                                 |
+| payload | company | response data                                 |
 
-#### companyInfo
+#### company
 
 | name              | type   | description                       |
 | ----------------- | ------ | --------------------------------- |
 | id                | number | id of the company                 |
+| imageId           | string | ID of the associated image        |
 | name              | string | name of the company               |
 | taxId             | string | tax Id of the company             |
-| responsiblePerson | string | responsible person of the company |
-| address           | string | address of the company            |
-| phone             | string | phone number of the company       |
-| website           | string | website of the company            |
-| email             | string | email of the company              |
+| tag              | string | tag or label associated with the company |
+| startDate         | number | start date of the company         |
+| createdAt         | number | timestamp when created            |
+| updatedAt         | number | timestamp when updated            |
 
 ### Response Example
 
@@ -1820,13 +1841,13 @@ GET /company/1
     "payload": 
     {
         "id": 1,
+        "imageId": "abc123",
         "name": "iSunFA",
-        "taxId": "12345678",
-        "responsiblePerson": "王大明",
-        "address": "台北市信義區225巷",
-        "phone": "02-29123466",
-        "website": "https://www.isunfa.com",
-        "email": "isunfa@example.com"
+        "taxId": "1234",
+        "tag": "accounting",
+        "startDate": 1633036800,
+        "createdAt": 1633036800,
+        "updatedAt": 1633036800
     },
 }
 ```
@@ -1843,9 +1864,9 @@ GET /company/1
 }
 ```
 
-# updateCompany
+# updatecompany
 
-- description: update a company by id of the user
+- description: update a company by id of the company
 
 ## Request
 
@@ -1867,11 +1888,7 @@ PUT /company/:companyId
 | ---------------- | ------ | -------------------------------------------------------- |
 | name             | string | name of the company                                      |
 | taxId            | string | tax Id of the company                                    |
-| responsiblePerson| string | responsible person of the company                        |
-| address          | string | address of the company                                   |
-| phone            | string | phone number of the company                              |
-| website          | string | website of the company                                   |
-| email            | string | email of the company                                     |
+| tag              | string | tag or label associated with the company                 |
 
 ### Request Example
 
@@ -1879,10 +1896,9 @@ PUT /company/:companyId
 PUT /company/1
 
 const body = {
-    "name": "iSunFAAAA",
-    "responsiblePerson": "王中明",
-    "address": "台北市信義區665巷23樓",
-    "phone": "02-29156667",
+        "name": "iSunFAAAA",
+        "taxId": "12345678",
+        "tag": "accounting"
 }
 ```
 
@@ -1896,20 +1912,20 @@ const body = {
 | success | boolean     | true or false                                 |
 | code    | string      | response code                                 |
 | message | string      | a message detailing the result of the request |
-| payload | companyInfo | response data                                 |
+| payload | company | response data                                 |
 
-#### companyInfo
+#### company
 
 | name              | type   | description                       |
 | ----------------- | ------ | --------------------------------- |
 | id                | number | id of the company                 |
+| imageId           | string | ID of the associated image        |
 | name              | string | name of the company               |
 | taxId             | string | tax Id of the company             |
-| responsiblePerson | string | responsible person of the company |
-| address           | string | address of the company            |
-| phone             | string | phone number of the company       |
-| website           | string | website of the company            |
-| email             | string | email of the company              |
+| tag              | string | tag or label associated with the company |
+| startDate         | number | start date of the company         |
+| createdAt         | number | timestamp when created            |
+| updatedAt         | number | timestamp when updated            |
 
 ### Response Example
 
@@ -1924,13 +1940,183 @@ const body = {
     "payload": 
     {
         "id": 1,
+        "imageId": "abc123",
         "name": "iSunFAAAA",
         "taxId": "12345678",
-        "responsiblePerson": "王中明",
-        "address": "台北市信義區665巷23樓",
-        "phone": "02-29156667",
-        "website": "https://www.isunfa.com",
-        "email": "isunfa@example.com"
+        "tag": "accounting",
+        "startDate": 1633036800,
+        "createdAt": 1633036800,
+        "updatedAt": 1633036800
+    },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# deleteCompany
+
+- description: delete a company by id of the company
+
+## Request
+
+### Request url
+
+```typescript
+DELETE /company/:companyId
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| companyId        | string | id of the company                                        | true     | --      |
+
+### Request Example
+
+```typescript
+DELETE /company/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type        | description                                   |
+| ------- | ----------- | --------------------------------------------- |
+| powerby | string      | the version of the API                        |
+| success | boolean     | true or false                                 |
+| code    | string      | response code                                 |
+| message | string      | a message detailing the result of the request |
+| payload | company | response data                                 |
+
+#### company
+
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the company                 |
+| imageId           | string | ID of the associated image        |
+| name              | string | name of the company               |
+| taxId             | string | tax Id of the company             |
+| tag              | string | tag or label associated with the company |
+| startDate         | number | start date of the company         |
+| createdAt         | number | timestamp when created            |
+| updatedAt         | number | timestamp when updated            |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Delete a company info of the user successfully",
+    "payload": 
+    {
+        "id": 1,
+        "imageId": "abc123",
+        "name": "iSunFAAAA",
+        "taxId": "12345678",
+        "tag": "accounting",
+        "startDate": 1633036800,
+        "createdAt": 1633036800,
+        "updatedAt": 1633036800
+    },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# selectCompany
+
+- description: This API provides the functionality to select a company.
+
+## Request
+
+### Request URL
+
+```typescript
+PUT `/company/:companyId/select`
+```
+
+### Query
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| companyId | string | specific company number | yes      | -       |
+
+### Request Example
+
+```typescript
+PUT `/company/1/select`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | company | response data or {}          |
+
+#### company
+
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the company                 |
+| imageId           | string | ID of the associated image        |
+| name              | string | name of the company               |
+| taxId             | string | tax Id of the company             |
+| tag              | string | tag or label associated with the company |
+| startDate         | number | start date of the company         |
+| createdAt         | number | timestamp when created            |
+| updatedAt         | number | timestamp when updated            |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Select a company successfully",
+    "payload": 
+    {
+        "id": 1,
+        "imageId": "abc123",
+        "name": "iSunFAAAA",
+        "taxId": "12345678",
+        "tag": "accounting",
+        "startDate": 1633036800,
+        "createdAt": 1633036800,
+        "updatedAt": 1633036800
     },
 }
 ```
@@ -2068,6 +2254,313 @@ const body = {
 }
 ```
 
+# listOrder
+
+- description:
+  - get order list
+
+## Request
+
+### Request url
+
+```
+GET /company/:companyId/order
+```
+
+#### Param
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+
+### Request Example
+
+```
+GET /company/1/order
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | Order[] | order list                           |
+
+### Order
+| name      | type   | description                           |
+|-----------|--------|---------------------------------------|
+| id        | number | Unique identifier for the order       |
+| companyId | number | Identifier for the associated company |
+| planId    | number | Identifier for the associated plan    |
+| status    | string | Current status of the order           |
+| createdAt | number | Timestamp when the order was created  |
+| updatedAt | number | Timestamp when the order was last updated |
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "list successfully",
+    "payload":  [
+        {
+            "id": 1,
+            "companyId": 1,
+            "planId": 1,
+            "status": "success",
+            "createdAt": 1630000000,
+            "updatedAt": 1630000000
+        }
+    ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+}
+```
+
+# createOrder
+
+- description:
+  - create an order
+
+## Request
+
+### Request url
+
+```
+POST /company/:companyId/order
+```
+
+#### Param
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+#### Body
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| planId | number | specific id of the plan          | yes      | -        |
+| status | string | status of the order          | yes      | -        |
+
+### Request Example
+
+```
+POST /company/1/order
+```
+```json
+{
+    "planId": 1,
+    "status": "active"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | Order | an order                            |
+
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Create successfully",
+    "payload": {
+      "id": 12345,
+      "companyId": 678,
+      "planId": 91011,
+      "status": "active",
+      "createdAt": 1627890123,
+      "updatedAt": 1627891123
+    }
+
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+}
+```
+
+# getPaymentByOrderId
+
+- description:
+  - get payment by order id
+
+## Request
+
+### Request url
+
+```
+GET /company/:companyId/payment?orderId=
+```
+
+#### Param
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+#### Query
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| orderId | string | specific id of the order          | yes      | -        |
+
+
+### Request Example
+
+```
+GET /company/1/payment?orderId=ORDER00001
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | string | redirectUrl                           |
+
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload":  "https://${merchantId}.testing.oen.tw/checkout/subscription/create/${id}"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": ""
+}
+```
+
+# createPayment
+
+- description:
+  - create payment
+
+## Request
+
+### Request url
+
+```
+POST /company/:companyId/payment
+```
+
+#### Param
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+#### Body
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| token | string | specific id of the token          | yes      | -        |
+| customId | string | json stringify, with orderIdNum, subPlan, subPeriod         | yes      | -        |
+
+### Request Example
+
+```
+POST /company/1/payment
+{
+    "token": "2etM3aQSCMWv7OGYQ6gDWtcOJaR",
+    "customId": "{"orderId":1,"subPlan":"Trail","subPeriod":30}"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | string | payment record status                           |
+
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Create successfully",
+    "payload":  "success"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": ""
+}
+```  
+
 # createRole
 
 - description: create a role for user
@@ -2156,6 +2649,670 @@ const body = {
     "code":  "405",
     "message": "Method not allowed",
     "payload": {}
+}
+```
+
+# listRole
+
+- description: get all roles of the user
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/role
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+
+### Request Example
+
+```typescript
+GET user/1/role
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IPaginatedData<IUserRole[]>  | response data                                 |
+
+### IPaginatedData
+
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | IUserRole[] | The journal data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
+
+### IUserRole
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | userRole's id                                                 |
+| userId    | number | id of the user associated with the role                  |
+| roleId  | string | role's id                                               |
+| roleName  | string | role's name                                               |
+| permissionList  | string | role's permission                                               |
+| lastLoginAt | number | last login time                                              |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+| deletedAt | number | delete time                                              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get all roles of the user successfully",
+    "payload": 
+       {
+    "data": [
+        {
+            "id": 1,
+            "userId": 1,
+            "roleId": 1,
+            "roleName": "bookkeeper",
+            "permissionList": "read,write",
+            "lastLoginAt": 1630000001,
+            "createdAt": 1630000001,
+            "updatedAt": 1630000001,
+            "deletedAt": null
+        }
+    ],
+    "page": 1,
+    "totalPages": 5,
+    "totalCount": 23,
+    "pageSize": 5,
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "sort": [
+      {
+        "sortBy": "createdAt",
+        "sortOrder": "desc"
+      }
+    ]
+       },
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# createReport
+
+- description: Create a report based on the given date and financial statement name. Base on
+  financial statement name, startDate and endDate, this API will find if the report has been
+  generated or not, if the report has been generated it will return the ID of that report, if not it
+  will create a new report and return the id of that report. This API will generate the report base
+  on lastPeriodStartDate and lastPeriodEndDate (which base on startDate minus one year and endDate
+  minus one year), and will return the ID of the last period report if it has been generated.
+
+## Request
+
+### Request URL
+
+```
+POST /company/:companyId/report
+```
+
+### Query
+
+| name           | type                                                                        | description                                                                                                                                                                   | require | default                   |
+| -------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------- |
+| projectId      | numeric \| undefined                                                        | which project this financial report will link to, it will be set as null if: 1. not provided, 2.provide null or undefined 3. provide other non numeric words                  | false   | undefined                 |
+| type           | ReportSheetType                                                             | which financial statement you want to create, see description below, it will be BalanceSheet if not provided                                                                  | false   | BalanceSheet              |
+| reportLanguage | string                                                                      | this query is not implemented, it will only add language tag to report name                                                                                                   | false   | "tw"                      |
+| from           | timestamp in second (millisecond will be transform into second if provided) | start date of the financial report period, it will be set to 0 if choosing BalanceSheet as reportType, this number minus 1 year will be the start date of last period         | false   | first second of this year |
+| to             | timestamp in second (millisecond will be transform into second if provided) | end date of the financial report period, this number minus 1 year will be the start date of last period                                                                       | false   | last second of today      |
+| reportType     | string                                                                      | since report_financial and report_analysis might be combined, use "financial" (or not provided) to actually generate financial report, it will be "financial" if not provided | false   | "financial"               |
+
+#### ReportSheetType
+
+| name                | type   | description                                   |
+| ------------------- | ------ | --------------------------------------------- |
+| BALANCE_SHEET       | string | it represent "balance_sheet"                  |
+| INCOME_STATEMENT    | string | it represent "comprehensive_income_statement" |
+| CASH_FLOW_STATEMENT | string | it represent "cash_flow_statement"            |
+| REPORT_401          | string | it represent "report_401"                     |
+
+## Response
+
+| name | type   | description                             |
+| ---- | ------ | --------------------------------------- |
+| id   | number | the id of the report generated or found |
+
+### Success Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+36",
+  "success": true,
+  "code": "201ISF0000",
+  "message": "Created successfully",
+  "payload": 10000001
+}
+```
+
+### Error Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+36",
+  "success": false,
+  "code": "400ISF0001",
+  "message": "Invalid request",
+  "payload": -1
+}
+```
+
+# listReport
+
+- description: get all report of company, it will return all report of company by status,
+  including financial report and analysis report
+
+## Request
+
+### Request URL
+
+```
+GET /company/:companyId/report
+```
+
+### Query
+
+```
+const { targetPage, pageSize, sortBy, sortOrder, startDateInSecond, endDateInSecond, searchQuery, status } = req.query;
+```
+
+| name              | type                                                        | description                                                                    | require | default                 |
+| ----------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------ | ------- | ----------------------- |
+| targetPage        | numeric                                                     | which page of date you want to check                                           | false   | 1                       |
+| pageSize          | numeric                                                     | how many items a page need to return                                           | false   | 10                      |
+| sortBy            | 'createdAt' \| 'name' \| 'type' \| 'reportType' \| 'status' | which category to be sort by                                                   | false   | "createdAt"             |
+| sortOrder         | 'desc' \| 'asc                                              | is "sortBy" need to be ascent or descent                                       | false   | "desc"                  |
+| startDateInSecond | numeric (timestamp in second)                               | items "from" after this date will be selected (Balance sheet won't check this) | false   | 0                       |
+| endDateInSecond   | numeric (timestamp in second)                               | items "to" before this date will be selected                                   | false   | Number.MAX_SAFE_INTEGER |
+| searchQuery       | string                                                      | keyword use to search name, type, report type                                  | false   | undefined               |
+| status            | 'pending' \| 'generated' \| 'all'                           | which status of report you want to get                                         | false   | 'all'                   |
+
+```
+GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDateInSecond=0&endDateInSecond=1717948800&searchQuery=balance sheet
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type             | description                  |
+| ------- | ---------------- | ---------------------------- |
+| powerby | string           | ISunFa api 1.0.0             |
+| success | boolean          | true or false                |
+| code    | string           | response code                |
+| message | string           | description of response data |
+| payload | IPaginatedReport | response data                |
+
+#### IPaginatedReport
+
+| name      | type      | description        |
+| --------- | --------- | ------------------ |
+| data      | IReport[] | list of report     |
+| totalPage | number    | total page of item |
+| page      | number    | current page       |
+
+#### IReport
+
+| name                   | type                                               | description                                      |
+| ---------------------- | -------------------------------------------------- | ------------------------------------------------ |
+| id                     | number                                             | the unique index for the report in the database  |
+| companyId              | number                                             | the unique index for the company in the database |
+| tokenContract          | string                                             | the token contract of the report                 |
+| tokenId                | string                                             | the token id of the report                       |
+| name                   | string                                             | the name of the report                           |
+| from                   | number                                             | the start date of the report                     |
+| to                     | number                                             | the end date of the report                       |
+| type                   | ReportType(enum)                                   | the type of the report('financial' / 'analysis')                           |
+| reportType             | ReportSheetType(enum)                              | the report type of the report('balance_sheet' / 'comprehensive_income_statement' / 'cash_flow_statement' / 'report_401')                    |
+| status                 | string                                             | the status of the report                         |
+| remainingSeconds       | number                                             | the remaining seconds of the report              |
+| paused                 | boolean                                            | check if the report is paused                    |
+| projectId              | number \| null                                     | the unique index for the project in the database |
+| project                | { id: string, name: string, code: string } \| null | the project of the report                        |
+| reportLink             | string                                             | the link of the report                           |
+| downloadLink           | string                                             | the download link of the report                  |
+| blockChainExplorerLink | string                                             | the blockchain explorer link of the report       |
+| evidenceId             | string                                             | the evidence id of the report                    |
+| content                | IAccountReadyForFrontend[]                         | the content of the report                        |
+| otherInfo              | unknown                                            | other information of the report                  |
+| createdAt              | number                                             | the create date of the report                    |
+| updatedAt              | number                                             | the update date of the report                    |
+
+### IAccountReadyForFrontend
+
+| name                   | type    | description                                      |
+| ---------------------- | ------- | ------------------------------------------------ |
+| code                   | string  | The unique identifier for the account.           |
+| name                   | string  | The name of the account.                         |
+| curPeriodAmount        | number  | The amount for the current period.               |
+| curPeriodAmountString  | string  | The amount for the current period as a string.   |
+| curPeriodPercentage    | number  | The percentage for the current period.           |
+| prePeriodAmount        | number  | The amount for the previous period.              |
+| prePeriodAmountString  | string  | The amount for the previous period as a string.  |
+| prePeriodPercentage    | number  | The percentage for the previous period.          |
+| indent                 | number  | The indentation level for display purposes.      |
+
+### Response Example
+
+- Success Response
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+51",
+  "success": true,
+  "code": "201ISF0000",
+  "message": "Get successfully",
+  "payload": {
+    "data": [
+  {
+    "id": 1,
+    "companyId": 123,
+    "tokenContract": "0x123abc",
+    "tokenId": "456def",
+    "name": "Mock Report",
+    "from": 1630444800,
+    "to": 1633046400,
+    "type": "financial",
+    "reportType": "balance_sheet",
+    "status": "completed",
+    "remainingSeconds": 0,
+    "paused": false,
+    "projectId": null,
+    "project": null,
+    "reportLink": "https://example.com/report",
+    "downloadLink": "https://example.com/download",
+    "blockChainExplorerLink": "https://example.com/explorer",
+    "evidenceId": "abc123",
+    "content": [
+      {
+        "code": "4000",
+        "name": "營業收入合計",
+        "curPeriodAmount": 0,
+        "curPeriodPercentage": 0,
+        "curPeriodAmountString": "0",
+        "prePeriodAmount": 0,
+        "prePeriodPercentage": 0,
+        "prePeriodAmountString": "0",
+        "indent": 0
+      }......
+    ],
+    "otherInfo": null,
+    "createdAt": 1633046400,
+    "updatedAt": 1633046400
+  },
+  {
+    "id": 2,
+    "companyId": 123,
+    "tokenContract": "0x123abc",
+    "tokenId": "456def",
+    "name": "Mock Report",
+    "from": 1630444800,
+    "to": 1633046400,
+    "type": "financial",
+    "reportType": "balance_sheet",
+    "status": "completed",
+    "remainingSeconds": 0,
+    "paused": false,
+    "projectId": null,
+    "project": null,
+    "reportLink": "https://example.com/report",
+    "downloadLink": "https://example.com/download",
+    "blockChainExplorerLink": "https://example.com/explorer",
+    "evidenceId": "abc123",
+    "content": [
+      {
+        "code": "4000",
+        "name": "營業收入合計",
+        "curPeriodAmount": 0,
+        "curPeriodPercentage": 0,
+        "curPeriodAmountString": "0",
+        "prePeriodAmount": 0,
+        "prePeriodPercentage": 0,
+        "prePeriodAmountString": "0",
+        "indent": 0
+      }......
+    ],
+    "otherInfo": null,
+    "createdAt": 1633046400,
+    "updatedAt": 1633046400
+  }
+],
+    "page": 1,
+    "totalPages": 0,
+    "totalCount": 0,
+    "pageSize": 10,
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "sort": [
+        {
+            "sortBy": "createdAt",
+            "sortOrder": "desc"
+        }
+    ]
+  }
+}
+```
+
+- Error response
+  
+  ```json
+  {
+    "powerby": "iSunFA v0.1.8+51",
+    "success": false,
+    "code": "500ISF0002",
+    "message": "Database list failed",
+    "payload": {}
+  }
+  ```
+
+# getReport
+
+- description: get Report by id, it will return Balance sheet, Income statement or Cash flow or 401 report
+
+## Request
+
+### Request url
+
+```
+GET /company/:companyId/report/:reportId
+```
+
+### Params
+
+| name     | type   | description               | required | default |
+| -------- | ------ | ------------------------- | -------- | ------- |
+| reportId | number | specific id of the report | yes      | -       |
+
+### Request Example
+
+```
+GET /company/1/report/1
+```
+
+## Response
+
+### Response Parameter
+
+| name    | type            | description      |
+| ------- | --------------- | ---------------- |
+| powerby | string          | iSunFA v0.1.2+50 |
+| success | boolean         | true or false    |
+| code    | string          | response code    |
+| message | string          | description      |
+| payload | FinancialReport or Report(only for 401 report) | the data         |
+
+#### FinancialReport
+
+| name       | type                                                                                                                                                                                          | description                                                       |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| company    | `{id: number, code: string, name: string}`                                                                                                                                                    | company related info                                              |
+| preDate    | `{from: number, to: number }`                                                                                                                                                                 | last period time spam, it will be same date of curDate last year  |
+| curDate    | `{from: number, to: number }`                                                                                                                                                                 | it will be from and to of current date                            |
+| reportType | ReportSheetType `{ BALANCE_SHEET = 'balance_sheet', INCOME_STATEMENT = 'comprehensive_income_statement', CASH_FLOW_STATEMENT = 'cash_flow_statement', REPORT_401 = 'report_401',}` | Financial Report type                                            |
+| general    | FinancialReportItem\[\]                                                                                                                                                                       | simplified version of financial report rows                       |
+| details     | FinancialReportItem\[\]                                                                                                                                                                       | detail version of financial report rows                           |
+| otherInfo  | BalanceSheetOtherInfo \| IncomeStatementOtherInfo \| CashFlowStatementOtherInfo                                                                                                               | base on your financial report type, it will return different info |
+
+##### FinancialReportItem
+
+| name                  | type   | description                                                                |
+| --------------------- | ------ | -------------------------------------------------------------------------- |
+| code                  | string | code of accounting                                                         |
+| name                  | string | name of accounting                                                         |
+| curPeriodAmount       | number | this period amount of money                                                |
+| curPeriodAmountString | string | this period amount of money but in string, it will be brackets if negative |
+| curPeriodPercentage   | string | percentage of amount vs total amount of that account category              |
+| prePeriodAmount       | number | last period amount of money                                                |
+| prePeriodAmount       | string | last period amount of money but in string, it will be brackets if negative |
+| prePeriodPercentage   | string | percentage of amount vs total amount of that account category              |
+| indent                | number | what level of this account in account tree                                 |
+
+##### BalanceSheetOtherInfo
+
+| name                  | type                                                                       | description                                                                      |
+| --------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| assetLiabilityRatio   | `{[date: string]: {data: number[], labels: string[]}}`                     | data 和 labels 的順序是 \[資產, 負債, 權益\]，key 則是日期 YYYY-MM-DD            |
+| assetMixRatio         | `{[date: string]: {data: number[], labels: string[]}}`                     | data 和 labels 的順序是 \[資產, 負債, 權益\]，key 則是日期 YYYY-MM-DD            |
+| dso                   | `{ curDso: number; preDso: number;}`                                       | 應收週轉天數：curDso 是本期，preDso 是上期                                       |
+| inventoryTurnoverDays | `{ curInventoryTurnoverDays: number; preInventoryTurnoverDays: number; };` | 存貨週轉天數： curInventoryTurnoverDays 是本期， preInventoryTurnoverDays 是上期 |
+
+##### IncomeStatementOtherInfo
+
+| name                   | type        | description                      |
+| ---------------------- | ----------- | -------------------------------- |
+| revenueAndExpenseRatio | Check Below | 投入費用和成本, 與收入的倍數關係 |
+| revenueToRD            | Check Below | 收入提撥制研發費用比例           |
+
+###### RevenueAndExpenseRatio
+
+| name                  | type                                     | description                                                  |
+| --------------------- | ---------------------------------------- | ------------------------------------------------------------ |
+| revenue               | IAccountReadyForFrontend                 | revenue data of current year income statement                |
+| totalCost             | IAccountReadyForFrontend                 | total **Cost**(not expense) of current year income statement |
+| salesExpense          | IAccountReadyForFrontend                 | sale expense data of current year income statement           |
+| administrativeExpense | IAccountReadyForFrontend                 | admin expense data of current year income statement          |
+| ratio                 | `{curRatio: number; preRatio: number;};` | ratio of revenue/(cost + expense)                            |
+
+###### RevenueToRD
+
+| name                          | type                                     | description                                                       |
+| ----------------------------- | ---------------------------------------- | ----------------------------------------------------------------- |
+| revenue                       | IAccountReadyForFrontend                 | revenue data of current year income statement                     |
+| researchAndDevelopmentExpense | IAccountReadyForFrontend                 | Research and Development expense of current year income statement |
+| ratio                         | `{curRatio: number; preRatio: number;};` | ratio of revenue/(cost + expense)                                 |
+
+##### CashFlowStatementOtherInfo
+
+| name                  | type                                                  | description                                                                                                                                              |
+| --------------------- | ----------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| operatingStabilized   | Check Below                                           | 營業活動穩定度：A 與 B 呈現穩定比例關係，公司的營業活動穩定                                                                                              |
+| lineChartDataForRatio | `{data: number[];labels: string[];}`                  | A 和 b 比例的線圖, labels 依照時間排列                                                                                                                   |
+| strategyInvest        | `[year: string]: {data: number[];labels: string[];};` | 依照年份列出 \[不動產、廠房、設備的收支項目, 策略性投資項目, 其他\] data 是資料內容，labels 是資料名稱                                                   |
+| thirdTitle            | string                                                | 三：營業活動穩定度 的標題內容                                                                                                                            |
+| forthTitle            | String                                                | 四：投資活動 - 「不動產, 廠房及設備」及 「策略性投資」 的標題內容                                                                                        |
+| fourPointOneTitle     | String                                                | 四之一：202X 年度上圖組成支系項及 ISunFa 認為                                                                                                            |
+| ourThoughts           | String\[\] (length is 3)                              | 四之一的 段落內容: outThoughts\[0\] 是第一段(不動產, 廠房, 設備的收支項目)，outThoughts\[1\] 是第二段（策略性投資項目），outThoughts\[2\] 是第三段(其他) |
+| freeCash              | Check Below                                           | 五、年度產生的自由現金圖表資料                                                                                                                           |
+
+###### OperatingStabilized
+
+| name                     | type                     | description                                                                                                                |
+| ------------------------ | ------------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| beforeTaxIncome          | \[year: string\]: number | 5 period (current year ~ current year - 4) of income before tax                                                            |
+| amortizationDepreciation | \[year: string\]: number | 5 period (current year ~ current year - 4) of amortization and depreciation                                                |
+| tax                      | \[year: string\]: number | 5 period (current year ~ current year - 4) of tax expense                                                                  |
+| operatingIncomeCashFlow  | \[year: string\]: number | 5 period (current year ~ current year - 4) of operating income cash flow                                                   |
+| ratio                    | \[year: string\]: number | 5 period (current year ~ current year - 4) of (beforeTaxIncome + amortizationDepreciation + tax) / operatingIncomeCashFlow |
+
+###### FreeCash
+
+```typescript
+  freeCash: {
+    [year: string]: {
+      operatingCashFlow: number;
+      ppe: number;
+      intangibleAsset: number;
+      freeCash: number;
+    };
+  };
+```
+
+| name              | type   | description                          |
+| ----------------- | ------ | ------------------------------------ |
+| \[year\]          | string | 以年份當作 key, 有今年度和去年度資料 |
+| operatingCashFlow | number | 營業活動產生的現金流量               |
+| ppe               | number | 不動產、廠房及設備的收支項目         |
+| intangibleAsset   | number | 無形資產的收支項目                   |
+| freeCash          | number | 自由現金流量                         |
+
+### Response example
+
+```json
+{
+  "powerby": "iSunFA v0.1.8+101",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "company": {
+      "id": 10000131,
+      "code": "123456",
+      "name": "aaa"
+    },
+    "reportType": "incomeStatement",
+    "preDate": {
+      "from": 1688140800,
+      "to": 1690732799
+    },
+    "curDate": {
+      "from": 1719763200,
+      "to": 1722355199
+    },
+    "details": [
+      {
+        "code": "",
+        "name": "營業收入",
+        "curPeriodAmount": 0,
+        "curPeriodPercentage": 0,
+        "curPeriodAmountString": "0",
+        "prePeriodAmount": 0,
+        "prePeriodPercentage": 0,
+        "prePeriodAmountString": "0",
+        "indent": 0
+      },...
+    ],
+    "general": [
+      {
+        "code": "4000",
+        "name": "營業收入合計",
+        "curPeriodAmount": 0,
+        "curPeriodPercentage": 0,
+        "curPeriodAmountString": "0",
+        "prePeriodAmount": 0,
+        "prePeriodPercentage": 0,
+        "prePeriodAmountString": "0",
+        "indent": 0
+      },...
+    ],
+  "otherInfo": {
+      "revenueAndExpenseRatio": {
+        "revenue": {
+          "code": "4000",
+          "name": "營業收入合計",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "totalCost": {
+          "code": "5000",
+          "name": "營業成本合計",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "salesExpense": {
+          "code": "6100",
+          "name": "推銷費用",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "administrativeExpense": {
+          "code": "6200",
+          "name": "管理費用",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "ratio": {
+          "curRatio": 0,
+          "preRatio": 0
+        }
+      },
+      "revenueToRD": {
+        "revenue": {
+          "code": "4000",
+          "name": "營業收入合計",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "researchAndDevelopmentExpense": {
+          "code": "6300",
+          "name": "研究發展費用",
+          "curPeriodAmount": 0,
+          "curPeriodPercentage": 0,
+          "curPeriodAmountString": "0",
+          "prePeriodAmount": 0,
+          "prePeriodPercentage": 0,
+          "prePeriodAmountString": "0",
+          "indent": 0
+        },
+        "ratio": {
+          "curRatio": 0,
+          "preRatio": 0
+        }
+      }
+    }
+  }
 }
 ```
 
@@ -2536,7 +3693,7 @@ const body = {
 }
 ```
 
-# getAccountingAccounts
+# listAccount
 
 - description: get the accounting accounts of the company
 
@@ -2683,6 +3840,258 @@ const body = {
     "success": true,
     "code":  "200",
     "message": "Create a sub accounting account of the company successfully",
+    "payload": 
+    {
+        "accountingType": "Assets",
+        "assetType": "Non-Current Assets",
+        "currentAssetType": "Consolidated financial assets",
+        "code": "1755-01",
+        "name": "Sub royalty assets"
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getSubAccountingAccount
+
+- description: get a sub accounting account of the company
+
+## Request
+
+### Request url
+
+```typescript
+GET /company/:companyId/account/:accountId
+```
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| companyId | string | id of the company | true     | --      |
+| accountId | string | id of the account | true     | --      |
+
+### Request Example
+
+```typescript
+GET /company/1/account/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type       | description                                   |
+| ------- | ---------- | --------------------------------------------- |
+| powerby | string     | the version of the API                        |
+| success | boolean    | true or false                                 |
+| code    | string     | response code                                 |
+| message | string     | a message detailing the result of the request |
+| payload | subAccount | response data                                 |
+
+#### subAccount
+
+| name             | type   | description                                                  |
+| ---------------- | ------ | ------------------------------------------------------------ |
+| accountingType   | string | type of account, (e.g., Assets)                              |
+| assetType        | string | category type, (e.g., Non-Current Assets)                    |
+| currentAssetType | string | type of current Asset, (e.g., Consolidated financial assets) |
+| code             | string | sub account Code                                             |
+| name             | string | sub account name                                             |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get a sub accounting account of the company successfully",
+    "payload": 
+    {
+        "accountingType": "Assets",
+        "assetType": "Non-Current Assets",
+        "currentAssetType": "Consolidated financial assets",
+        "code": "1755-01",
+        "name": "Sub royalty assets"
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# updateSubAccountingAccount
+
+- description: update a sub accounting account of the company
+
+## Request
+
+### Request url
+
+```typescript
+PUT /company/:companyId/account/:accountId
+```
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| companyId | string | id of the company | true     | --      |
+| accountId | string | id of the account | true     | --      |
+
+### body
+
+| name | type   | description       |
+| ---- | ------ | ----------------- |
+| code | string | code of the account |
+| name | string | name of the account |
+
+### Request Example
+
+```typescript
+PUT /company/1/account/1
+
+const body = {
+    "code": "1755",
+    "name": "Sub royalty assets"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type       | description                                   |
+| ------- | ---------- | --------------------------------------------- |
+| powerby | string     | the version of the API                        |
+| success | boolean    | true or false                                 |
+| code    | string     | response code                                 |
+| message | string     | a message detailing the result of the request |
+| payload | subAccount | response data                                 |
+
+#### subAccount
+
+| name             | type   | description                                                  |
+| ---------------- | ------ | ------------------------------------------------------------ |
+| accountingType   | string | type of account, (e.g., Assets)                              |
+| assetType        | string | category type, (e.g., Non-Current Assets)                    |
+| currentAssetType | string | type of current Asset, (e.g., Consolidated financial assets) |
+| code             | string | sub account Code                                             |
+| name             | string | sub account name                                             |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Update a sub accounting account of the company successfully",
+    "payload": 
+    {
+        "accountingType": "Assets",
+        "assetType": "Non-Current Assets",
+        "currentAssetType": "Consolidated financial assets",
+        "code": "1755-01",
+        "name": "Sub royalty assets"
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# deleteSubAccountingAccount
+
+- description: delete a sub accounting account of the company
+
+## Request
+
+### Request url
+
+```typescript
+DELETE /company/:companyId/account/:accountId
+```
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| companyId | string | id of the company | true     | --      |
+| accountId | string | id of the account | true     | --      |
+
+### Request Example
+
+```typescript
+DELETE /company/1/account/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type       | description                                   |
+| ------- | ---------- | --------------------------------------------- |
+| powerby | string     | the version of the API                        |
+| success | boolean    | true or false                                 |
+| code    | string     | response code                                 |
+| message | string     | a message detailing the result of the request |
+| payload | subAccount | response data                                 |
+
+#### subAccount
+
+| name             | type   | description                                                  |
+| ---------------- | ------ | ------------------------------------------------------------ |
+| accountingType   | string | type of account, (e.g., Assets)                              |
+| assetType        | string | category type, (e.g., Non-Current Assets)                    |
+| currentAssetType | string | type of current Asset, (e.g., Consolidated financial assets) |
+| code             | string | sub account Code                                             |
+| name             | string | sub account name                                             |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Delete a sub accounting account of the company successfully",
     "payload": 
     {
         "accountingType": "Assets",
@@ -3396,6 +4805,161 @@ GET news?page=1&pageSize=10&type=company&sortBy=createdAt&sortOrder=desc&startDa
     "message": "Method not allowed",
     "payload": {}
 }
+```
+
+# signOut
+
+- description: This API is used to sign out an user by clearing the FIDO2 cookie.
+
+## Request
+
+### Request URL
+
+```typescript
+POST `/sign-out`
+```
+
+### Request Example
+
+```typescript
+POST `/sign-out`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                                            |
+| ------- | ------- | ---------------------------------------------------------------------- |
+| success | boolean | indicates whether the operation was successful                         |
+| message | string  | provides a message related to the success or failure of the operation. |
+  
+### Response Example
+
+- Successful Response
+
+    ```json
+    {
+      "success": true,
+      "message": "Successfully signed out"
+    }
+    ```
+
+- Unsuccessful Response
+
+    ```json
+    {
+      "success": false,
+      "message": "Failed to sign out"
+    }
+    ```
+
+# getStatusInfo
+
+- description: This API provides the functionality to get the session information.
+
+## Request
+
+### Request URL
+
+```typescript
+GET `/status_info`
+```
+
+### Request Example
+
+```typescript
+GET `/status_info`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                  |
+| ------- | -------------- | ---------------------------- |
+| powerby | string         | iSunFA v0.1.2+50             |
+| success | boolean        | true or false                |
+| code    | string         | response code                |
+| message | string         | description of response data |
+| payload | {user: User, company: Company}| response data or {}          |
+
+#### Company
+
+| name      | type    | description                     |
+| --------- | ------- | ------------------------------- |
+| id        | number  | id of company                   |
+| name      | string  | name of company                 |
+| code      | string  | code of company                 |
+| regional  | string  | regional of company             |
+| kycStatus | boolean | kyc status of company           |
+| imageId   | string  | image id of company             |
+| startDate | number  | start date of the company       |
+| createdAt | number  | create timestamp of the company |
+| updatedAt | number  | update timestamp of the company |
+
+#### User
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| fullName      | string | user full name        |
+| email         | string | user email            |
+| phone         | string | user phone            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.8.0+5",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "user": {
+            "id": 10000003,
+            "name": "kk",
+            "fullName": null,
+            "email": null,
+            "phone": null,
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+            "agreementList": ["agreement1", "agreement2"],
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
+        },
+        "company": {
+            "id": 10000002,
+            "name": "kk",
+            "code": "123",
+            "regional": "Taiwan",
+            "kycStatus": false,
+            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/e8a48a55-2d97-4dc3-89fb-0fd3947cc971.svg",
+            "startDate": 1723538434,
+            "createdAt": 1723538434,
+            "updatedAt": 1723538434,
+            "deletedAt": null
+        }
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": false,
+      "code": "404",
+      "message": "Resource not found",
+      "payload": {} 
+    }
 ```
 
 # listAllTrialBalance
