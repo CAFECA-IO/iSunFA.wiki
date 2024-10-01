@@ -4025,7 +4025,7 @@ POST /company/:companyId/asset
 | assetName               | string | Name                 | yes     |
 | assetType               | string | Accounting subject  | yes     |
 | assetNumber     | string | Property number      | yes     |
-| acquireDate        | string | Acquisition time, timestamp in seconds | yes     |
+| acquisitionDate        | string | Acquisition time, timestamp in seconds | yes     |
 | purchasePrice      | number | Purchase price       | yes     |
 | currencyAlias           | string | Currency             | yes     |
 | amount | number | Amount | yes     |  
@@ -4043,7 +4043,7 @@ const body = {
     "assetName": "New Office Laptop",
     "assetType": "Equipment",
     "assetNumber": "EQ-002", 
-    "acquireDate": 1234567890,
+    "acquisitionDate": 1234567890,
     "purchasePrice": 30000,
     "currencyAlias": "TWD",
     "amount": 30000,
@@ -4058,7 +4058,7 @@ const body = {
     "assetName": "Property Land",
     "assetType": "Land",
     "assetNumber": "L-001",
-    "acquireDate": 1234567890,
+    "acquisitionDate": 1234567890,
     "purchasePrice": 1000000,
     "currencyAlias": "TWD",
     "amount": 1000000,
