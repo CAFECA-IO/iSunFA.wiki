@@ -19,7 +19,7 @@
 ## Note
 需要新增一個api可以下載拋轉結束後的財報
 
-# Voucher (2024/09/27更新)
+# Voucher (2024/10/4更新)
 ## Connect
 - Anna
 - Jodie
@@ -44,6 +44,7 @@
 ![image](https://github.com/user-attachments/assets/1ea8a5a7-db98-44c4-8254-56ee30e4d39c)
 
 1. List all "Uploaded" Vouchers
+    * vocuher需要有一個可以直接找出特定一個account的 query (2024/10/4)
     * 可以SortBy `Issue Date`, `Credit`, `Debit`
     * 可以選擇`StartDate`, `endDate`來篩選Voucher
     * 可以點擊一個Vouvher連接到Voucher Info
