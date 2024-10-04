@@ -4986,13 +4986,15 @@ GET /company/:companyId/trial_balance
 | ------------------- | ------- | ------------------------------------- | -------- | ------- |
 | startDate           | number  | Start date (timestamp, seconds)       | Yes      | --      |
 | endDate             | number  | End date (timestamp, seconds)         | Yes      | --      |
+| sortBy              | string  | Sort by field                       | No       | createAt      |
+| sortOrder           | string  | Sort order                          | No       | desc    |
 | page                | number  | Page number                           | No       | 1       |
 | pageSize            | number  | Items per page                        | No       | infinity|
 
 ### Request Example
 
 ```typescript
-GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&pageSize=10
+GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&pageSize=10&sortBy=createAt&sortOrder=asc
 ```
 
 ## Response
@@ -5043,6 +5045,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 | endingDebitAmount     | number | Ending debit balance               |
 | createAt        | number | Creation timestamp, seconds        |
 | updateAt        | number | Last update timestamp, seconds     |
+| deletedAt     | number | Deletion timestamp, seconds     |
 | subAccounts     | TrialBalanceItem[] | List of sub-accounts   |
 
 ### Total
