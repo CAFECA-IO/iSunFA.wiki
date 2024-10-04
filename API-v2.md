@@ -5015,7 +5015,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 | ------------ | ----------------- | -------------------------- |
 | currencyAlias     | string            | Currency of the trial balance |
 | items        | IPaginatedData<TrialBalanceItem[]> | Paginated list of trial balance items |
-| total        | Total             | Total credit amount          |
+| total        | ITrialBalanceTotal             | Total amount          |
 
 ### IPaginatedData
 
@@ -5048,7 +5048,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 | deletedAt     | number | Deletion timestamp, seconds     |
 | subAccounts     | TrialBalanceItem[] | List of sub-accounts   |
 
-### Total
+### ITrialBalanceTotal
 
 | Name            | Type   | Description                        |
 | --------------- | ------ | ---------------------------------- |
@@ -5212,8 +5212,8 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 | ----------- | ------------- | --------------------- |
 | currencyAlias    | string        | Currency              |
 | items       | IPaginatedData<LedgerItem[]>  | Paginated list of ledger items  |
-| totalDebitAmount  | number        | Total debit amount    |
-| totalCreditAmount | number        | Total credit amount   |
+| total | ILedgerTotal | Information about total debit and credit amount |
+
 
 ### IPaginatedData
 
@@ -5228,7 +5228,7 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 | hasPreviousPage | boolean  | Whether there is a previous page      |
 | sort            | {sortBy: string, sortOrder: string}[] | Sort method |
 
-### LedgerItem
+### ILedgerItem
 
 | Name            | Type   | Description        |
 | --------------- | ------ | ------------------ |
@@ -5244,41 +5244,55 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 | createAt        | number | Creation timestamp, seconds |
 | updateAt        | number | Last update timestamp, seconds |
 
+### ILedgerTotal
+
+| Name            | Type   | Description                        |
+| --------------- | ------ | ---------------------------------- |
+| totalDebitAmount | number | Total debit amount           |
+| totalCreditAmount | number | Total credit amount           |
+| createAt        | number | Creation timestamp, seconds        |
+| updateAt        | number | Last update timestamp, seconds     |
+
 ### Response Example
 
 - Successful response
 
 ```json
 {
-    "powerby": "iSunFA v2.0.0+1",
+    "powerby": "iSunFA v0.8.2+29",
     "success": true,
-    "code": "200ISF0000",
-    "message": "Success",
+    "code": "200ISF0001",
+    "message": "List successfully",
     "payload": {
         "currencyAlias": "TWD",
         "items": {
             "data": [
                 {
+                    "id": 1,
                     "voucherDate": 1706745600,
                     "no": "1141",
-                    "accountingTitle": "Accounts receivable",
+                    "accountingTitle": "應收帳款",
                     "voucherNumber": "ZV2024-001",
-                    "particulars": "Equipment purchase",
+                    "particulars": "設備採購",
                     "debitAmount": 300000,
                     "creditAmount": 0,
-                    "balance": 420000
+                    "balance": 420000,
+                    "createAt": 1706745600,
+                    "updateAt": 1706745600
                 },
                 {
+                    "id": 2,
                     "voucherDate": 1706745600,
                     "no": "1142",
-                    "accountingTitle": "Notes receivable",
+                    "accountingTitle": "應收票據",
                     "voucherNumber": "ZV2024-002",
-                    "particulars": "Invoice issued",
+                    "particulars": "開立發票",
                     "debitAmount": 500000,
                     "creditAmount": 0,
-                    "balance": 500000
-                },
-                // ... more ledger items
+                    "balance": 500000,
+                    "createAt": 1706745600,
+                    "updateAt": 1706745600
+                }
             ],
             "page": 1,
             "totalPages": 1,
@@ -5293,8 +5307,12 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
                 }
             ]
         },
-        "totalDebitAmount": 2300000,
-        "totalCreditAmount": 1300000
+        "total": {
+            "totalDebitAmount": 800000,
+            "totalCreditAmount": 800000,
+            "createAt": 1706745600,
+            "updateAt": 1708854635
+        }
     }
 }
 ```
