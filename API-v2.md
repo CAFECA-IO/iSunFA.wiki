@@ -60,7 +60,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R021001](#getreport) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
-- [T010001](#listalltrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
+- [T010001](#listTrialBalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -4962,7 +4962,7 @@ GET `/status_info`
     }
 ```
 
-# listAllTrialBalance
+# listTrialBalance
 
 - Description: List all trial balance items
 
