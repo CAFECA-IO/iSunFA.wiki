@@ -20,7 +20,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A030001](#createanapplication) - `POST /job/:jobId/application` - `Create an application for a job`
 
-- [A040001](#listallassets) - `GET /company/:companyId/assets` - `List all assets`
+- [A040001](#listAssets) - `GET /company/:companyId/assets` - `List all assets`
 - [A040002](#getassetbyid) - `GET /company/:companyId/assets/:assetId` - `Get asset by ID`
 - [A040003](#createasset) - `POST /company/:companyId/assets` - `Create asset`
 - [A040004](#updateasset) - `PUT /company/:companyId/assets/:assetId` - `Update asset`
@@ -5311,7 +5311,7 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 }
 ```
 
-# listAllAssets
+# listAssets
 
 - description: List all assets
 
