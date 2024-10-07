@@ -38,6 +38,7 @@
 
 ### User Story
 0. General 
+    - Counterparty invoice和 *lineItem*都需要有(voucher上的counterparty移過去，lineItem只有在payable/receivable的時候會有
     - 所有List voucher都需要回傳未讀的數量
     - Voucher List當中呈現的日期是 用戶自己選定的日期，也就是voucher date (beta) or journal->invoice->date (alpha), 然後voucher流水號是用createAt(2024/09/27更新)
     - Voucher目前可以讓用戶自由的決定voucherDate, 就算是以前的也可以，但是需要跳通知提醒用戶不應該這麼做(例子如下)(2024/09/27更新)
