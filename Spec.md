@@ -4,10 +4,15 @@
 ![AI_connection](https://github.com/user-attachments/assets/e994797c-457a-4949-959b-f692f2669a91)
 
 
+# Certificate and invoice
+![invoiceCertificate](https://github.com/user-attachments/assets/3b205f0e-490b-4365-a374-e04cc4b76606)
+
 
 
 ## User Story 
 - To Be Continue
+
+# Certificate and Invoice
 
 # Report(2024/09/27更新)
 - To Be Continue
