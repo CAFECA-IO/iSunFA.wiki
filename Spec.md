@@ -7,6 +7,8 @@
 # Certificate and invoice
 ![invoiceCertificate](https://github.com/user-attachments/assets/3b205f0e-490b-4365-a374-e04cc4b76606)
 
+## User Story
+- 一樣需要紀錄還沒read的比數
 
 
 ## User Story 
