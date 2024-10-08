@@ -1,12 +1,12 @@
 # Ask_ai
 ## Diagram
 > Sequence Diagram
-![AI_connection](https://github.com/user-attachments/assets/e994797c-457a-4949-959b-f692f2669a91)
+![AI Microservice Connection](https://github.com/user-attachments/assets/f4032555-9bcf-45f9-ba22-dc2efd2208dd)
 
 
 # Certificate and invoice
+![(Beta)Certificate api-20240923112259054](https://github.com/user-attachments/assets/d49a80e7-7715-4702-95f0-927deb4e8924)
 
-![AI Microservice Connection](https://github.com/user-attachments/assets/f4032555-9bcf-45f9-ba22-dc2efd2208dd)
 
 ## User Story
 - 一樣需要紀錄還沒read的比數
