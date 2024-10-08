@@ -106,6 +106,7 @@
     * voucher 如果有recurring的話，需要在第一間voucher建立好的
     * 需要設定cronJob自動將upcoming變成uploaded
     * 如果put Recurring event, 要修改所有 "Upcoming event"的voucher, 不要修改"uploaded event"
+    * 目前暫定 如果 put/delete的時候voucher date 壓當天
   
 6. Delete Voucher
     - Delete voucher不可以真的刪掉，而是做一個迴轉voucher, 被"delete"的voucher需要更新deleteAt，並且迴轉voucher需要與被"delete" voucher連接(2024/09/27更新)
