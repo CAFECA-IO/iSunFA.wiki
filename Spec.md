@@ -148,6 +148,9 @@
 
 
 2. 單一一筆Asset呈現
+![2024-10-09_14-43](https://github.com/user-attachments/assets/4e2d4d5b-554a-4be8-a087-8d7a977277fe)
+
+
     - 要有 Asset name, Asset 編號, Asset Type會計科目, Acquisition day 獲得時間, Depreciation start date 折舊開始時間, Depreciate method 折舊方法(像是直線法), useful life可使用總時間, purchase price購買金額, currency alias幣種？ , accumulate depreciation 累計折舊, residual value (這裡不是指最後估計可以賣多少錢, 而是指purchase price  - accumulate depreciation), remaining useful life 剩餘使用期間, note, voucherId (購買這個asset的時候的voucher)
 
 
