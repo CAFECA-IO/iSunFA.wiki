@@ -1,3 +1,5 @@
+# Link
+- [DOCS - 規劃Beta票數 (Certificate, Voucher, AI, Report) #2720](https://github.com/CAFECA-IO/iSunFA/issues/2720)
 # Ask_ai
 ## Diagram
 > Sequence Diagram
