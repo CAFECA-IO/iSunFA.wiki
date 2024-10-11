@@ -182,4 +182,7 @@
     - 今天如果有任何傳票掛到這間公司上面(除了購買傳票之外)就不可以刪除
     - 刪除功能指的是幫它開一個沖銷分錄，然後資產deleteAt加數字，被刪除的資產用戶看不到
 
+# Ledger
+## User Story
+- 如果是屬於 可以沖帳的科目 (請參考 [會計科目表](https://www.icloud.com/numbers/0c53VnhcfOuKRObbYvoppJY1g#%E6%9C%83%E8%A8%88%E7%A7%91%E7%9B%AE%E8%A1%A8_(1)) 中綠色的科目)，如果該原始傳票已經被全部沖乾淨，就不會顯示在ledger裡面
     
