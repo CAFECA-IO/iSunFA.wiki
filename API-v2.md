@@ -55,8 +55,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010002](#createpayment) - `POST /company/:companyId/payment`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listrole) - `GET user/:userId/role` - `list role`
-- [R020001](#createreport) - `POST /company/:companyId/report`
-- [R020002](#listreport) - `GET /company/:companyId/report` - `ISFMK00066`
 - [R021001](#getreport) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
@@ -2767,350 +2765,88 @@ GET user/1/role
     "payload": {}
 }
 ```
-
-# createReport
-
-- description: Create a report based on the given date and financial statement name. Base on
-  financial statement name, startDate and endDate, this API will find if the report has been
-  generated or not, if the report has been generated it will return the ID of that report, if not it
-  will create a new report and return the id of that report. This API will generate the report base
-  on lastPeriodStartDate and lastPeriodEndDate (which base on startDate minus one year and endDate
-  minus one year), and will return the ID of the last period report if it has been generated.
-
-## Request
-
-### Request URL
-
-```
-POST /company/:companyId/report
-```
-
-### Query
-
-| name           | type                                                                        | description                                                                                                                                                                   | require | default                   |
-| -------------- | --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ------------------------- |
-| projectId      | numeric \| undefined                                                        | which project this financial report will link to, it will be set as null if: 1. not provided, 2.provide null or undefined 3. provide other non numeric words                  | false   | undefined                 |
-| type           | ReportSheetType                                                             | which financial statement you want to create, see description below, it will be BalanceSheet if not provided                                                                  | false   | BalanceSheet              |
-| reportLanguage | string                                                                      | this query is not implemented, it will only add language tag to report name                                                                                                   | false   | "tw"                      |
-| from           | timestamp in second (millisecond will be transform into second if provided) | start date of the financial report period, it will be set to 0 if choosing BalanceSheet as reportType, this number minus 1 year will be the start date of last period         | false   | first second of this year |
-| to             | timestamp in second (millisecond will be transform into second if provided) | end date of the financial report period, this number minus 1 year will be the start date of last period                                                                       | false   | last second of today      |
-| reportType     | string                                                                      | since report_financial and report_analysis might be combined, use "financial" (or not provided) to actually generate financial report, it will be "financial" if not provided | false   | "financial"               |
-
-#### ReportSheetType
-
-| name                | type   | description                                   |
-| ------------------- | ------ | --------------------------------------------- |
-| BALANCE_SHEET       | string | it represent "balance_sheet"                  |
-| INCOME_STATEMENT    | string | it represent "comprehensive_income_statement" |
-| CASH_FLOW_STATEMENT | string | it represent "cash_flow_statement"            |
-| REPORT_401          | string | it represent "report_401"                     |
-
-## Response
-
-| name | type   | description                             |
-| ---- | ------ | --------------------------------------- |
-| id   | number | the id of the report generated or found |
-
-### Success Response
-
-```json
-{
-  "powerby": "iSunFA v0.1.8+36",
-  "success": true,
-  "code": "201ISF0000",
-  "message": "Created successfully",
-  "payload": 10000001
-}
-```
-
-### Error Response
-
-```json
-{
-  "powerby": "iSunFA v0.1.8+36",
-  "success": false,
-  "code": "400ISF0001",
-  "message": "Invalid request",
-  "payload": -1
-}
-```
-
-# listReport
-
-- description: get all report of company, it will return all report of company by status,
-  including financial report and analysis report
-
-## Request
-
-### Request URL
-
-```
-GET /company/:companyId/report
-```
-
-### Query
-
-```
-const { targetPage, pageSize, sortBy, sortOrder, startDateInSecond, endDateInSecond, searchQuery, status } = req.query;
-```
-
-| name              | type                                                        | description                                                                    | require | default                 |
-| ----------------- | ----------------------------------------------------------- | ------------------------------------------------------------------------------ | ------- | ----------------------- |
-| targetPage        | numeric                                                     | which page of date you want to check                                           | false   | 1                       |
-| pageSize          | numeric                                                     | how many items a page need to return                                           | false   | 10                      |
-| sortBy            | 'createdAt' \| 'name' \| 'type' \| 'reportType' \| 'status' | which category to be sort by                                                   | false   | "createdAt"             |
-| sortOrder         | 'desc' \| 'asc                                              | is "sortBy" need to be ascent or descent                                       | false   | "desc"                  |
-| startDateInSecond | numeric (timestamp in second)                               | items "from" after this date will be selected (Balance sheet won't check this) | false   | 0                       |
-| endDateInSecond   | numeric (timestamp in second)                               | items "to" before this date will be selected                                   | false   | Number.MAX_SAFE_INTEGER |
-| searchQuery       | string                                                      | keyword use to search name, type, report type                                  | false   | undefined               |
-| status            | 'pending' \| 'generated' \| 'all'                           | which status of report you want to get                                         | false   | 'all'                   |
-
-```
-GET /company/:companyId/report?status=pending&targetPage=1&pageSize=10&sortBy=createdAt&sortOrder=desc&startDateInSecond=0&endDateInSecond=1717948800&searchQuery=balance sheet
-```
-
-## Response
-
-### Response Parameters
-
-| name    | type             | description                  |
-| ------- | ---------------- | ---------------------------- |
-| powerby | string           | ISunFa api 1.0.0             |
-| success | boolean          | true or false                |
-| code    | string           | response code                |
-| message | string           | description of response data |
-| payload | IPaginatedReport | response data                |
-
-#### IPaginatedReport
-
-| name      | type      | description        |
-| --------- | --------- | ------------------ |
-| data      | IReport[] | list of report     |
-| totalPage | number    | total page of item |
-| page      | number    | current page       |
-
-#### IReport
-
-| name                   | type                                               | description                                      |
-| ---------------------- | -------------------------------------------------- | ------------------------------------------------ |
-| id                     | number                                             | the unique index for the report in the database  |
-| companyId              | number                                             | the unique index for the company in the database |
-| tokenContract          | string                                             | the token contract of the report                 |
-| tokenId                | string                                             | the token id of the report                       |
-| name                   | string                                             | the name of the report                           |
-| from                   | number                                             | the start date of the report                     |
-| to                     | number                                             | the end date of the report                       |
-| type                   | ReportType(enum)                                   | the type of the report('financial' / 'analysis')                           |
-| reportType             | ReportSheetType(enum)                              | the report type of the report('balance_sheet' / 'comprehensive_income_statement' / 'cash_flow_statement' / 'report_401')                    |
-| status                 | string                                             | the status of the report                         |
-| remainingSeconds       | number                                             | the remaining seconds of the report              |
-| paused                 | boolean                                            | check if the report is paused                    |
-| projectId              | number \| null                                     | the unique index for the project in the database |
-| project                | { id: string, name: string, code: string } \| null | the project of the report                        |
-| reportLink             | string                                             | the link of the report                           |
-| downloadLink           | string                                             | the download link of the report                  |
-| blockChainExplorerLink | string                                             | the blockchain explorer link of the report       |
-| evidenceId             | string                                             | the evidence id of the report                    |
-| content                | IAccountReadyForFrontend[]                         | the content of the report                        |
-| otherInfo              | unknown                                            | other information of the report                  |
-| createdAt              | number                                             | the create date of the report                    |
-| updatedAt              | number                                             | the update date of the report                    |
-
-### IAccountReadyForFrontend
-
-| name                   | type    | description                                      |
-| ---------------------- | ------- | ------------------------------------------------ |
-| code                   | string  | The unique identifier for the account.           |
-| name                   | string  | The name of the account.                         |
-| curPeriodAmount        | number  | The amount for the current period.               |
-| curPeriodAmountString  | string  | The amount for the current period as a string.   |
-| curPeriodPercentage    | number  | The percentage for the current period.           |
-| prePeriodAmount        | number  | The amount for the previous period.              |
-| prePeriodAmountString  | string  | The amount for the previous period as a string.  |
-| prePeriodPercentage    | number  | The percentage for the previous period.          |
-| indent                 | number  | The indentation level for display purposes.      |
-
-### Response Example
-
-- Success Response
-
-```json
-{
-  "powerby": "iSunFA v0.1.8+51",
-  "success": true,
-  "code": "201ISF0000",
-  "message": "Get successfully",
-  "payload": {
-    "data": [
-  {
-    "id": 1,
-    "companyId": 123,
-    "tokenContract": "0x123abc",
-    "tokenId": "456def",
-    "name": "Mock Report",
-    "from": 1630444800,
-    "to": 1633046400,
-    "type": "financial",
-    "reportType": "balance_sheet",
-    "status": "completed",
-    "remainingSeconds": 0,
-    "paused": false,
-    "projectId": null,
-    "project": null,
-    "reportLink": "https://example.com/report",
-    "downloadLink": "https://example.com/download",
-    "blockChainExplorerLink": "https://example.com/explorer",
-    "evidenceId": "abc123",
-    "content": [
-      {
-        "code": "4000",
-        "name": "營業收入合計",
-        "curPeriodAmount": 0,
-        "curPeriodPercentage": 0,
-        "curPeriodAmountString": "0",
-        "prePeriodAmount": 0,
-        "prePeriodPercentage": 0,
-        "prePeriodAmountString": "0",
-        "indent": 0
-      }......
-    ],
-    "otherInfo": null,
-    "createdAt": 1633046400,
-    "updatedAt": 1633046400
-  },
-  {
-    "id": 2,
-    "companyId": 123,
-    "tokenContract": "0x123abc",
-    "tokenId": "456def",
-    "name": "Mock Report",
-    "from": 1630444800,
-    "to": 1633046400,
-    "type": "financial",
-    "reportType": "balance_sheet",
-    "status": "completed",
-    "remainingSeconds": 0,
-    "paused": false,
-    "projectId": null,
-    "project": null,
-    "reportLink": "https://example.com/report",
-    "downloadLink": "https://example.com/download",
-    "blockChainExplorerLink": "https://example.com/explorer",
-    "evidenceId": "abc123",
-    "content": [
-      {
-        "code": "4000",
-        "name": "營業收入合計",
-        "curPeriodAmount": 0,
-        "curPeriodPercentage": 0,
-        "curPeriodAmountString": "0",
-        "prePeriodAmount": 0,
-        "prePeriodPercentage": 0,
-        "prePeriodAmountString": "0",
-        "indent": 0
-      }......
-    ],
-    "otherInfo": null,
-    "createdAt": 1633046400,
-    "updatedAt": 1633046400
-  }
-],
-    "page": 1,
-    "totalPages": 0,
-    "totalCount": 0,
-    "pageSize": 10,
-    "hasNextPage": false,
-    "hasPreviousPage": false,
-    "sort": [
-        {
-            "sortBy": "createdAt",
-            "sortOrder": "desc"
-        }
-    ]
-  }
-}
-```
-
-- Error response
-  
-  ```json
-  {
-    "powerby": "iSunFA v0.1.8+51",
-    "success": false,
-    "code": "500ISF0002",
-    "message": "Database list failed",
-    "payload": {}
-  }
-  ```
-
 # getReport
 
-- description: get Report by id, it will return Balance sheet, Income statement or Cash flow or 401 report
-
+- description: get Report by startDate, endDate and reportType
+- Check [Postman](https://documenter.getpostman.com/view/29158306/2sA3JQ4f6q#7164e35a-34b2-4898-8cc7-6281a390fd9d) for example request
 ## Request
 
 ### Request url
 
 ```
-GET /company/:companyId/report/:reportId
+GET /company/:companyId/report?startDate=1704070800&endDate=1706745599&language=en&reportType=cash_flow_statement
 ```
 
 ### Params
 
-| name     | type   | description               | required | default |
-| -------- | ------ | ------------------------- | -------- | ------- |
-| reportId | number | specific id of the report | yes      | -       |
+| name      | type   | description                  | required | default |
+| --------- | ------ | ---------------------------- | -------- | ------- |
+| companyId | number | specific id of the companyId | yes      | -       |
+
+### Query
+
+
+| name       | type                    | description                                     | required | default |
+| ---------- | ----------------------- | ----------------------------------------------- | -------- | ------- |
+| startDate  | number                  | timestamp in second                             | yes      | -       |
+| endDate    | number                  | timestamp in second                             | yes      | -       |
+| language   | number                  | can be any string, but require                  | yes      | -       |
+| reportType | FinancialReportTypesKey | can be found in `src/interfaces/report_type.ts` | yes      | -       |
+
 
 ### Request Example
 
 ```
-GET /company/1/report/1
+GET /company/10000009/report?startDate=1704070800&endDate=1706745599&language=en&reportType=cash_flow_statement
 ```
 
 ## Response
 
 ### Response Parameter
 
-| name    | type            | description      |
-| ------- | --------------- | ---------------- |
-| powerby | string          | iSunFA v0.1.2+50 |
-| success | boolean         | true or false    |
-| code    | string          | response code    |
-| message | string          | description      |
-| payload | FinancialReport or Report(only for 401 report) | the data         |
+| name    | type                     | description      |
+| ------- | ------------------------ | ---------------- |
+| powerby | string                   | iSunFA v0.1.2+50 |
+| success | boolean                  | true or false    |
+| code    | string                   | response code    |
+| message | string                   | description      |
+| payload | FinancialReport or null) | the data         |
 
 #### FinancialReport
 
-| name       | type                                                                                                                                                                                          | description                                                       |
-| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| company    | `{id: number, code: string, name: string}`                                                                                                                                                    | company related info                                              |
-| preDate    | `{from: number, to: number }`                                                                                                                                                                 | last period time spam, it will be same date of curDate last year  |
-| curDate    | `{from: number, to: number }`                                                                                                                                                                 | it will be from and to of current date                            |
-| reportType | ReportSheetType `{ BALANCE_SHEET = 'balance_sheet', INCOME_STATEMENT = 'comprehensive_income_statement', CASH_FLOW_STATEMENT = 'cash_flow_statement', REPORT_401 = 'report_401',}` | Financial Report type                                            |
-| general    | FinancialReportItem\[\]                                                                                                                                                                       | simplified version of financial report rows                       |
-| details     | FinancialReportItem\[\]                                                                                                                                                                       | detail version of financial report rows                           |
-| otherInfo  | BalanceSheetOtherInfo \| IncomeStatementOtherInfo \| CashFlowStatementOtherInfo                                                                                                               | base on your financial report type, it will return different info |
+| name       | type                                                                                                                                                                               | description                                                       |
+| ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| company    | `{id: number, code: string, name: string}`                                                                                                                                         | company related info                                              |
+| preDate    | `{from: number, to: number }`                                                                                                                                                      | last period time spam, it will be same date of curDate last year  |
+| curDate    | `{from: number, to: number }`                                                                                                                                                      | it will be from and to of current date                            |
+| reportType | ReportSheetType `{ BALANCE_SHEET = 'balance_sheet', INCOME_STATEMENT = 'comprehensive_income_statement', CASH_FLOW_STATEMENT = 'cash_flow_statement', REPORT_401 = 'report_401',}` | Financial Report type                                             |
+| general    | IAccountReadyForFrontend\[\]                                                                                                                                                       | simplified version of financial report rows                       |
+| details    | IAccountReadyForFrontend\[\]                                                                                                                                                       | detail version of financial report rows                           |
+| otherInfo  | BalanceSheetOtherInfo \| IncomeStatementOtherInfo \| CashFlowStatementOtherInfo                                                                                                    | base on your financial report type, it will return different info |
 
-##### FinancialReportItem
+##### IAccountReadyForFrontend
 
-| name                  | type   | description                                                                |
-| --------------------- | ------ | -------------------------------------------------------------------------- |
-| code                  | string | code of accounting                                                         |
-| name                  | string | name of accounting                                                         |
-| curPeriodAmount       | number | this period amount of money                                                |
-| curPeriodAmountString | string | this period amount of money but in string, it will be brackets if negative |
-| curPeriodPercentage   | string | percentage of amount vs total amount of that account category              |
-| prePeriodAmount       | number | last period amount of money                                                |
-| prePeriodAmount       | string | last period amount of money but in string, it will be brackets if negative |
-| prePeriodPercentage   | string | percentage of amount vs total amount of that account category              |
-| indent                | number | what level of this account in account tree                                 |
+| name                      | type                         | description                                                                                                                        |
+| ------------------------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| code                      | string                       | code of accounting                                                                                                                 |
+| name                      | string                       | name of accounting                                                                                                                 |
+| curPeriodAmount           | number                       | this period amount of money                                                                                                        |
+| curPeriodAmountString     | string                       | (Recomended)this period amount of money but in string, it will be `(brackets)` if negative, it will be `-` if too small            |
+| curPeriodPercentage       | number                       | percentage of amount vs total amount of that account category                                                                      |
+| curPeriodPercentageString | string                       | (Recomended)this period number of percntage but in string, it will be `(brackets)` if negative, it will be `-` if too small        |
+| prePeriodAmount           | number                       | last period amount of money                                                                                                        |
+| prePeriodAmountString     | string                       | (Recomended) last period amount of money percntage but in string, it will be `(brackets)` if negative, it will be `-` if too small |
+| prePeriodPercentage       | number                       | percentage of amount vs total amount of that account category                                                                      |
+| prePeriodPercentageString | string                       | (Recomended)last period number of percntage but in string, it will be `(brackets)` if negative, it will be `-` if too small        |
+| indent                    | number                       | what level of this account in account tree                                                                                         |
+| children                  | IAccountReadyForFrontend\[\] | next layer of accounts, can be use to Expand                                                                                             |
 
 ##### BalanceSheetOtherInfo
 
-| name                  | type                                                                       | description                                                                      |
-| --------------------- | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| assetLiabilityRatio   | `{[date: string]: {data: number[], labels: string[]}}`                     | data 和 labels 的順序是 \[資產, 負債, 權益\]，key 則是日期 YYYY-MM-DD            |
-| assetMixRatio         | `{[date: string]: {data: number[], labels: string[]}}`                     | data 和 labels 的順序是 \[資產, 負債, 權益\]，key 則是日期 YYYY-MM-DD            |
+| name                  | type                                                                       | description                                                        |
+| --------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| assetLiabilityRatio   | `{[date: string]: {data: number[], labels: string[]}}`                     | data 和 labels 的順序是 \[資產, 負債, 權益\]，key 則是日期 YYYY-MM-DD              |
+| assetMixRatio         | `{[date: string]: {data: number[], labels: string[]}}`                     | data 和 labels 的順序是 \[資產, 負債, 權益\]，key 則是日期 YYYY-MM-DD              |
 | dso                   | `{ curDso: number; preDso: number;}`                                       | 應收週轉天數：curDso 是本期，preDso 是上期                                       |
 | inventoryTurnoverDays | `{ curInventoryTurnoverDays: number; preInventoryTurnoverDays: number; };` | 存貨週轉天數： curInventoryTurnoverDays 是本期， preInventoryTurnoverDays 是上期 |
 
@@ -3187,134 +2923,149 @@ GET /company/1/report/1
 
 ```json
 {
-  "powerby": "iSunFA v0.1.8+101",
-  "success": true,
-  "code": "200ISF0000",
-  "message": "Success",
-  "payload": {
-    "company": {
-      "id": 10000131,
-      "code": "123456",
-      "name": "aaa"
-    },
-    "reportType": "incomeStatement",
-    "preDate": {
-      "from": 1688140800,
-      "to": 1690732799
-    },
-    "curDate": {
-      "from": 1719763200,
-      "to": 1722355199
-    },
-    "details": [
-      {
-        "code": "",
-        "name": "營業收入",
-        "curPeriodAmount": 0,
-        "curPeriodPercentage": 0,
-        "curPeriodAmountString": "0",
-        "prePeriodAmount": 0,
-        "prePeriodPercentage": 0,
-        "prePeriodAmountString": "0",
-        "indent": 0
-      },...
-    ],
-    "general": [
-      {
-        "code": "4000",
-        "name": "營業收入合計",
-        "curPeriodAmount": 0,
-        "curPeriodPercentage": 0,
-        "curPeriodAmountString": "0",
-        "prePeriodAmount": 0,
-        "prePeriodPercentage": 0,
-        "prePeriodAmountString": "0",
-        "indent": 0
-      },...
-    ],
-  "otherInfo": {
-      "revenueAndExpenseRatio": {
-        "revenue": {
-          "code": "4000",
-          "name": "營業收入合計",
-          "curPeriodAmount": 0,
-          "curPeriodPercentage": 0,
-          "curPeriodAmountString": "0",
-          "prePeriodAmount": 0,
-          "prePeriodPercentage": 0,
-          "prePeriodAmountString": "0",
-          "indent": 0
+    "powerby": "iSunFA v0.8.2+71",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "company": {
+            "id": 10000009,
+            "code": "11",
+            "name": "local"
         },
-        "totalCost": {
-          "code": "5000",
-          "name": "營業成本合計",
-          "curPeriodAmount": 0,
-          "curPeriodPercentage": 0,
-          "curPeriodAmountString": "0",
-          "prePeriodAmount": 0,
-          "prePeriodPercentage": 0,
-          "prePeriodAmountString": "0",
-          "indent": 0
+        "reportType": "balance_sheet",
+        "preDate": {
+            "from": 1672534800,
+            "to": 1675209599
         },
-        "salesExpense": {
-          "code": "6100",
-          "name": "推銷費用",
-          "curPeriodAmount": 0,
-          "curPeriodPercentage": 0,
-          "curPeriodAmountString": "0",
-          "prePeriodAmount": 0,
-          "prePeriodPercentage": 0,
-          "prePeriodAmountString": "0",
-          "indent": 0
+        "curDate": {
+            "from": 1704070800,
+            "to": 1706745599
         },
-        "administrativeExpense": {
-          "code": "6200",
-          "name": "管理費用",
-          "curPeriodAmount": 0,
-          "curPeriodPercentage": 0,
-          "curPeriodAmountString": "0",
-          "prePeriodAmount": 0,
-          "prePeriodPercentage": 0,
-          "prePeriodAmountString": "0",
-          "indent": 0
+        "otherInfo": {
+            "assetLiabilityRatio": {
+                "2024-02-01": {
+                    "data": [
+                        50,
+                        12,
+                        38
+                    ],
+                    "labels": [
+                        "資產",
+                        "負債",
+                        "權益"
+                    ]
+                },
+                "2023-02-01": {
+                    "data": [
+                        0,
+                        0,
+                        0
+                    ],
+                    "labels": [
+                        "資產",
+                        "負債",
+                        "權益"
+                    ]
+                }
+            },
+            "assetMixRatio": {
+                "2024-02-01": {
+                    "data": [
+                        58,
+                        27,
+                        16,
+                        14,
+                        0
+                    ],
+                    "labels": [
+                        "應收帳款淨額",
+                        "不動產、廠房及設備",
+                        "預付款項",
+                        "現金及約當現金",
+                        "透過損益按公允價值衡量之⾦融資產－流動"
+                    ]
+                },
+                "2023-02-01": {
+                    "data": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0,
+                        100
+                    ],
+                    "labels": [
+                        "應收帳款淨額",
+                        "不動產、廠房及設備",
+                        "預付款項",
+                        "現金及約當現金",
+                        "透過損益按公允價值衡量之⾦融資產－流動",
+                        "其他"
+                    ]
+                }
+            },
+            "dso": {
+                "curDso": -365,
+                "preDso": 0
+            },
+            "inventoryTurnoverDays": {
+                "curInventoryTurnoverDays": -182.5,
+                "preInventoryTurnoverDays": 0
+            }
         },
-        "ratio": {
-          "curRatio": 0,
-          "preRatio": 0
-        }
-      },
-      "revenueToRD": {
-        "revenue": {
-          "code": "4000",
-          "name": "營業收入合計",
-          "curPeriodAmount": 0,
-          "curPeriodPercentage": 0,
-          "curPeriodAmountString": "0",
-          "prePeriodAmount": 0,
-          "prePeriodPercentage": 0,
-          "prePeriodAmountString": "0",
-          "indent": 0
-        },
-        "researchAndDevelopmentExpense": {
-          "code": "6300",
-          "name": "研究發展費用",
-          "curPeriodAmount": 0,
-          "curPeriodPercentage": 0,
-          "curPeriodAmountString": "0",
-          "prePeriodAmount": 0,
-          "prePeriodPercentage": 0,
-          "prePeriodAmountString": "0",
-          "indent": 0
-        },
-        "ratio": {
-          "curRatio": 0,
-          "preRatio": 0
-        }
-      }
+        "general": [
+            {
+                "code": "11XX",
+                "name": "流動資產合計",
+                "curPeriodAmount": 270000,
+                "curPeriodPercentage": 73,
+                "curPeriodAmountString": "270,000",
+                "curPeriodPercentageString": "73",
+                "prePeriodAmount": 0,
+                "prePeriodPercentage": 0,
+                "prePeriodAmountString": "-",
+                "prePeriodPercentageString": "-",
+                "indent": 2,
+                "children": []
+            },
+        ],
+        "details": [
+            {
+                "code": "1100",
+                "name": "現金及約當現金",
+                "curPeriodAmount": 50000,
+                "curPeriodPercentage": 14,
+                "curPeriodAmountString": "50,000",
+                "curPeriodPercentageString": "14",
+                "prePeriodAmount": 0,
+                "prePeriodPercentage": 0,
+                "prePeriodAmountString": "-",
+                "prePeriodPercentageString": "-",
+                "indent": 2,
+                "children": [
+                    {
+                        "code": "1101",
+                        "name": "庫存現金",
+                        "curPeriodAmount": 66000,
+                        "curPeriodPercentage": 18,
+                        "curPeriodAmountString": "66,000",
+                        "curPeriodPercentageString": "18",
+                        "prePeriodAmount": 0,
+                        "prePeriodPercentage": 0,
+                        "prePeriodAmountString": "-",
+                        "prePeriodPercentageString": "-",
+                        "indent": 3,
+                        "children": []
+                    },
+                ]
+            }
+        ]
     }
-  }
 }
 ```
+
+
 
 # getAccountingSetting
 
