@@ -55,7 +55,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010002](#createpayment) - `POST /company/:companyId/payment`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listrole) - `GET user/:userId/role` - `list role`
-- [R021001](#getreport) - `GET /company/:companyId/report/:reportId` - `ISFMK00066`
+- [R021001](#getreport) - `GET /company/:companyId/report` - `ISFMK00066`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
 - [T010001](#listTrialBalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
