@@ -59,6 +59,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
 - [T010001](#listTrialBalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
+- [T020001](#listTodo) - `GET /user/:userId/todo` - `List all todo items`
+- [T020002](#createTodo) - `POST /user/:userId/todo` - `Create a todo item`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -6709,6 +6711,189 @@ const body = {
           "agreementList": ["agreement1", "agreement2"],
           "createdAt": 1723538422,
           "updatedAt": 1723538422
+        },
+    }
+```
+
+- 失敗的回傳
+
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+  }
+  ```
+
+# listTodo
+
+- description: This API provides the functionality to list all todo.
+
+## Request
+
+### Request url
+
+```typescript
+GET `/todo`
+```
+
+### Query
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+
+### Request Example
+
+```typescript
+GET `user/:userId/todo`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Todo[]  | response data                |
+
+### Todo
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of todo |
+| title         | string | title of the todo     |
+| content       | string | content of the todo   |
+| type         | string | type of the todo      |
+| status        | string | status of the todo    |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Get Todo sucessfully",
+      "payload": 
+        [
+          {
+            "id": 1,
+            "title": "title",
+            "content": "content",
+            "type": "type",
+            "status": "status",
+          },
+          {
+            "id": 2,
+            "title": "title",
+            "content": "content",
+            "type": "type",
+            "status": "status",
+          },
+        ],
+    }
+```
+
+- 失敗的回傳
+
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+  }
+  ```
+
+# createTodo
+
+- description: This API provides the functionality to create a todo.
+
+## Request
+
+### Request url
+
+```typescript
+POST `user/:userId/todo`
+```
+
+### Query
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+
+### Body
+
+| name     | type   | description           |
+| -------- | ------ | --------------------- |
+| title    | string | title of the todo     |
+| content  | string | content of the todo   |
+| type     | string | type of the todo      |
+| status   | string | status of the todo    |
+
+### Request Example
+
+```typescript
+POST `user/:userId/todo`
+
+const body = {
+      title: 'title',
+      content: 'content',
+      type: 'type',
+      status: 'status',
+    }
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Todo    | response data                |
+
+### Todo
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of todo |
+| title         | string | title of the todo     |
+| content       | string | content of the todo   |
+| type         | string | type of the todo      |
+| status        | string | status of the todo    |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Create Todo sucessfully",
+      "payload": 
+        {
+          "id": 1,
+          "title": "title",
+          "content": "content",
+          "type": "type",
+          "status": "status",
         },
     }
 ```
