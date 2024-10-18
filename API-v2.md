@@ -6771,7 +6771,10 @@ GET `user/:userId/todo`
 | title         | string | title of the todo     |
 | content       | string | content of the todo   |
 | type         | string | type of the todo      |
+| time         | number | time of the todo      |
 | status        | string | status of the todo    |
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
 
@@ -6782,7 +6785,7 @@ GET `user/:userId/todo`
       "powerby": "iSunFA v0.1.2+50",
       "success": true,
       "code":  "200",
-      "message": "Get Todo sucessfully",
+      "message": "List Todo sucessfully",
       "payload": 
         [
           {
@@ -6790,15 +6793,21 @@ GET `user/:userId/todo`
             "title": "title",
             "content": "content",
             "type": "type",
+            "time": 1000000,
             "status": "status",
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
           },
           {
             "id": 2,
             "title": "title",
             "content": "content",
             "type": "type",
+            "time": 1000000,
             "status": "status",
-          },
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
+          }
         ],
     }
 ```
@@ -6840,6 +6849,7 @@ POST `user/:userId/todo`
 | title    | string | title of the todo     |
 | content  | string | content of the todo   |
 | type     | string | type of the todo      |
+| time     | number | time of the todo      |
 | status   | string | status of the todo    |
 
 ### Request Example
@@ -6851,6 +6861,7 @@ const body = {
       title: 'title',
       content: 'content',
       type: 'type',
+      time: 1000000,
       status: 'status',
     }
 ```
@@ -6875,7 +6886,10 @@ const body = {
 | title         | string | title of the todo     |
 | content       | string | content of the todo   |
 | type         | string | type of the todo      |
+| time         | number | time of the todo      |
 | status        | string | status of the todo    |
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
 
 ### Response Example
 
@@ -6893,7 +6907,10 @@ const body = {
           "title": "title",
           "content": "content",
           "type": "type",
+          "time": 1000000,
           "status": "status",
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422
         },
     }
 ```
