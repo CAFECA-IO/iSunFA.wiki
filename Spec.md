@@ -8,7 +8,7 @@
 
 # Certificate and invoice
 ![(Beta)Certificate api-20240923112259054](https://github.com/user-attachments/assets/d49a80e7-7715-4702-95f0-927deb4e8924)
-
+![Certificate API規劃 #2872](https://github.com/CAFECA-IO/iSunFA/issues/2872)
 
 ## User Story
 - 一樣需要紀錄還沒read的比數
