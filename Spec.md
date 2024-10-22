@@ -6,9 +6,11 @@
 ![AI Microservice Connection](https://github.com/user-attachments/assets/f4032555-9bcf-45f9-ba22-dc2efd2208dd)
 
 
+
 # Certificate and invoice
 ![(Beta)Certificate api-20240923112259054](https://github.com/user-attachments/assets/d49a80e7-7715-4702-95f0-927deb4e8924)
 ![Certificate API規劃 #2872](https://github.com/CAFECA-IO/iSunFA/issues/2872)
+![378667394-8efad5f3-df78-4347-861d-65189bdb2319](https://github.com/user-attachments/assets/0e3e18fa-cc93-44ee-8dcd-3b4732af2fb7)
 
 ## User Story
 - 一樣需要紀錄還沒read的比數
