@@ -20,7 +20,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A030001](#createanapplication) - `POST /job/:jobId/application` - `Create an application for a job`
 
-- [A040001](#listAssets) - `GET /company/:companyId/assets` - `List all assets`
+- [A040001](#listassets) - `GET /company/:companyId/assets` - `List all assets`
 - [A040002](#getassetbyid) - `GET /company/:companyId/assets/:assetId` - `Get asset by ID`
 - [A040003](#createasset) - `POST /company/:companyId/assets` - `Create asset`
 - [A040004](#updateasset) - `PUT /company/:companyId/assets/:assetId` - `Update asset`
@@ -49,6 +49,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [L010001](#listledger) - `GET /company/:companyId/ledger` - `List ledger details for a specific accounting account range`
 - [N020001](#listnews) - `GET /news` - `list news`
+- [N020002](#getnewsbyid) - `GET /news/:newsId` - `get news by id`
 - [O010001](#listorder) - `GET /company/:companyId/order`
 - [O010002](#createorder) - `POST /company/:companyId/order`
 - [P010001](#getpaymentbyorderid) - `GET /company/:companyId/payment?orderId=`
@@ -58,9 +59,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R021001](#getreport) - `GET /company/:companyId/report` - `ISFMK00066`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
-- [T010001](#listTrialBalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
-- [T020001](#listTodo) - `GET /user/:userId/todo` - `List all todo items`
-- [T020002](#createTodo) - `POST /user/:userId/todo` - `Create a todo item`
+- [T010001](#listtrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
+- [T020001](#listtodo) - `GET /user/:userId/todo` - `List all todo items`
+- [T020002](#createtodo) - `POST /user/:userId/todo` - `Create a todo item`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -68,7 +69,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011005](#updateusersetting) - `PUT /user/:userId/user_setting` - `user normal setting`
 - [U011006](#deleteuser) - `DELETE /user/:userId/user_setting` - `user normal setting`
 - [U011007](#getuseractionlog) - `GET /user/:userId/user_action_log` - `user normal setting`
-- [U011008](#createUserAgreement) - `GET /user/:userId/user_agreement` - `login page`
+- [U011008](#createuseragreement) - `GET /user/:userId/user_agreement` - `login page`
 - [V010001](#get-all-voucher) - `GET /company/voucher` - `Get all voucher`
 - [V010002](#get-one-voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
 - [V010003](#post-check-already-read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
@@ -107,6 +108,7 @@ POST /askAi
 | reason | string ('help', 'certificate', 'voucher') | the reason for asking AI, help is for stream chat, certificate is for analysis certificate ad return invoice json, voucher is will return voucher json | true     | --      |
 
 ### body
+
 #### 1. Help
 
 | name    | type   | description               |
@@ -126,6 +128,7 @@ const body = {
 | name   | type   | description                                                                                 |
 | ------ | ------ | ------------------------------------------------------------------------------------------- |
 | fileId | number | the "fileId" of that certificate (because certificate has not been saved into database yet) |
+
 ```typescript
 POST /askAi?reason=certificate
 
@@ -133,12 +136,13 @@ const body = {
   "fileId": 1001
 }
 ```
-#### 3. Voucher
 
+#### 3. Voucher
 
 | name          | type   | description                                                                                               |
 | ------------- | ------ | --------------------------------------------------------------------------------------------------------- |
 | certificateId | number | the "certificateId" of certificate, when user click "Please select certificate...", than will be activate |
+
 ```typescript
 POST /askAi?reason=voucher
 
@@ -166,6 +170,7 @@ const body = {
 | reason  | string | the reason for asking AI  |
 | content | string | the content for asking AI |
 | answer  | string | the answer for asking AI  |
+
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
@@ -173,14 +178,15 @@ const body = {
     "code":  "200",
     "message": "Success",
     "payload": {
-	    "reason": "helper",
-	    "content": "what is the meaning of life?",
-	    "answer": "It os 42"
+     "reason": "helper",
+     "content": "what is the meaning of life?",
+     "answer": "It os 42"
     }
 }
 ```
 
 #### Result
+
 | name     | type   | description              |
 | -------- | ------ | ------------------------ |
 | reason   | string | the reason for asking AI |
@@ -193,13 +199,14 @@ const body = {
     "code":  "200",
     "message": "Success",
     "payload": {
-	    "reason": "helper",
-	    "resultId": "a1b2c3d4f5g6h7i8j9k0"
+     "reason": "helper",
+     "resultId": "a1b2c3d4f5g6h7i8j9k0"
     }
 }
 ```
 
 # askAi with resultId
+
 - Description: Use this api if ai result is missing
 
 ## Request
@@ -211,6 +218,7 @@ GET /askAi/:resultId
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -219,6 +227,7 @@ Session data will be get from session, so not needed to be provided.
 | userId    | number | id of user    |
 
 ### Param
+
 | name     | type   | description                              | required | default |
 | -------- | ------ | ---------------------------------------- | -------- | ------- |
 | resultId | string | the resultId of 'certificate', 'voucher' | true     | --      |
@@ -228,6 +237,7 @@ Session data will be get from session, so not needed to be provided.
 | name   | type                                      | description                                                                                                                                            | required | default |
 | ------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- |
 | reason | string ('help', 'certificate', 'voucher') | the reason for asking AI, help is for stream chat, certificate is for analysis certificate ad return invoice json, voucher is will return voucher json | true     | --      |
+
 ### Request Example
 
 ```
@@ -247,7 +257,9 @@ GET /ask_ai/:resultId?reason=certificate
 | payload | certificate \| voucher | base on helper type                           |
 
 #### certificate
+
 - this may not return all arguments in payload
+
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
@@ -255,18 +267,18 @@ GET /ask_ai/:resultId?reason=certificate
     "code":  "200",
     "message": "Success",
     "payload": {
-		"inputOrOutput": "input",
-		"certificateDate": 10000001, // second
-		"certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
-		"currencyAlias": "TWD",
-		"priceBeforeTax": 4000,
-		"taxRatio": 5, // 5%, -1 for tax free
-		"taxPrice": 200, // how many price to pay taxes
-		"totalPrice": 4200,
-		"counterPartyId": 1, // use fuzzy search
-		"invoiceType": "triplicate_uniform_invoice",
-		"deductible": true,
-	}
+  "inputOrOutput": "input",
+  "certificateDate": 10000001, // second
+  "certificateNo": "AB-12345678", // to store special number to represent certificate, ex for invoice is invoiceNo
+  "currencyAlias": "TWD",
+  "priceBeforeTax": 4000,
+  "taxRatio": 5, // 5%, -1 for tax free
+  "taxPrice": 200, // how many price to pay taxes
+  "totalPrice": 4200,
+  "counterPartyId": 1, // use fuzzy search
+  "invoiceType": "triplicate_uniform_invoice",
+  "deductible": true,
+ }
 }
 ```
 
@@ -279,33 +291,33 @@ GET /ask_ai/:resultId?reason=certificate
     "code":  "200",
     "message": "Success",
     "payload": {
-	    "voucherDate": 1000000,
-		"type": "payment", // or transfer or receiving
-		"note": "This is a note",
-		"counterPartyId": 1001,
-		"lineItemsInfo": {
-			"sum": {
-				"debit": true,
-		        "amount": 1000
-		    },
-		    "lineItems": [
-			    {
-			        "id": 1001,
-			        "amount": 1000,
-			        "description": "This is a description",
-			        "debit": true,
-			        "accountId": 1001,
-			    },
-		        {
-			        "id": 1002,
-			        "amount": 1001,
-			        "description": "This is a description",
-			        "debit": false,
-			        "accountId": 1002,
-			    }
-		    ]
-		}
-	}
+     "voucherDate": 1000000,
+  "type": "payment", // or transfer or receiving
+  "note": "This is a note",
+  "counterPartyId": 1001,
+  "lineItemsInfo": {
+   "sum": {
+    "debit": true,
+          "amount": 1000
+      },
+      "lineItems": [
+       {
+           "id": 1001,
+           "amount": 1000,
+           "description": "This is a description",
+           "debit": true,
+           "accountId": 1001,
+       },
+          {
+           "id": 1002,
+           "amount": 1001,
+           "description": "This is a description",
+           "debit": false,
+           "accountId": 1002,
+       }
+      ]
+  }
+ }
 }
 ```
 
@@ -2268,10 +2280,10 @@ GET /company/:companyId/order
 ```
 
 #### Param
+
 | name      | type   | description                         | required | default  |
 | --------- | ------ | ----------------------------------- | -------- | -------- |
 | companyId | string | specific id of the company          | yes      | -        |
-
 
 ### Request Example
 
@@ -2292,6 +2304,7 @@ GET /company/1/order
 | payload | Order[] | order list                           |
 
 ### Order
+
 | name      | type   | description                           |
 |-----------|--------|---------------------------------------|
 | id        | number | Unique identifier for the order       |
@@ -2350,11 +2363,13 @@ POST /company/:companyId/order
 ```
 
 #### Param
+
 | name      | type   | description                         | required | default  |
 | --------- | ------ | ----------------------------------- | -------- | -------- |
 | companyId | string | specific id of the company          | yes      | -        |
 
 #### Body
+
 | name      | type   | description                         | required | default  |
 | --------- | ------ | ----------------------------------- | -------- | -------- |
 | planId | number | specific id of the plan          | yes      | -        |
@@ -2365,6 +2380,7 @@ POST /company/:companyId/order
 ```
 POST /company/1/order
 ```
+
 ```json
 {
     "planId": 1,
@@ -2383,7 +2399,6 @@ POST /company/1/order
 | code    | string                    | response code                         |
 | message | string                    | description the status of the request |
 | payload | Order | an order                            |
-
 
 ### Response example
 
@@ -2433,15 +2448,16 @@ GET /company/:companyId/payment?orderId=
 ```
 
 #### Param
+
 | name      | type   | description                         | required | default  |
 | --------- | ------ | ----------------------------------- | -------- | -------- |
 | companyId | string | specific id of the company          | yes      | -        |
 
 #### Query
+
 | name      | type   | description                         | required | default  |
 | --------- | ------ | ----------------------------------- | -------- | -------- |
 | orderId | string | specific id of the order          | yes      | -        |
-
 
 ### Request Example
 
@@ -2460,7 +2476,6 @@ GET /company/1/payment?orderId=ORDER00001
 | code    | string                    | response code                         |
 | message | string                    | description the status of the request |
 | payload | string | redirectUrl                           |
-
 
 ### Response example
 
@@ -2502,11 +2517,13 @@ POST /company/:companyId/payment
 ```
 
 #### Param
+
 | name      | type   | description                         | required | default  |
 | --------- | ------ | ----------------------------------- | -------- | -------- |
 | companyId | string | specific id of the company          | yes      | -        |
 
 #### Body
+
 | name      | type   | description                         | required | default  |
 | --------- | ------ | ----------------------------------- | -------- | -------- |
 | token | string | specific id of the token          | yes      | -        |
@@ -2533,7 +2550,6 @@ POST /company/1/payment
 | code    | string                    | response code                         |
 | message | string                    | description the status of the request |
 | payload | string | payment record status                           |
-
 
 ### Response example
 
@@ -2767,10 +2783,12 @@ GET user/1/role
     "payload": {}
 }
 ```
+
 # getReport
 
 - description: get Report by startDate, endDate and reportType
 - Check [Postman](https://documenter.getpostman.com/view/29158306/2sA3JQ4f6q#7164e35a-34b2-4898-8cc7-6281a390fd9d) for example request
+
 ## Request
 
 ### Request url
@@ -2787,14 +2805,12 @@ GET /company/:companyId/report?startDate=1704070800&endDate=1706745599&language=
 
 ### Query
 
-
 | name       | type                    | description                                     | required | default |
 | ---------- | ----------------------- | ----------------------------------------------- | -------- | ------- |
 | startDate  | number                  | timestamp in second                             | yes      | -       |
 | endDate    | number                  | timestamp in second                             | yes      | -       |
 | language   | number                  | can be any string, but require                  | yes      | -       |
 | reportType | FinancialReportTypesKey | can be found in `src/interfaces/report_type.ts` | yes      | -       |
-
 
 ### Request Example
 
@@ -3066,8 +3082,6 @@ GET /company/10000009/report?startDate=1704070800&endDate=1706745599&language=en
     }
 }
 ```
-
-
 
 # getAccountingSetting
 
@@ -4457,19 +4471,18 @@ GET news
 
 | name        | type    | description                          | required |
 | ----------- | ------- | ------------------------------------ | -------- |
-| page        | number  | The page number                      | no       |
-| pageSize    | number  | The number of items per page         | no       |
-| type   | string  | The type of news                    | no       |
-| sortBy      | string  | The field to sort by                 | no       |
-| sortOrder   | string  | The order to sort by                 | no       |
-| startDate   | number  | The start date                       | no       |
-| endDate     | number  | The end date                         | no       |
-| searchQuery | string  | The search query                     | no       |
+| simple      | boolean | simple mode                          | no       |
+| type        | string  | news type                            | no       |
+| targetPage  | string  | target page                          | no       |
+| pageSize    | number  | page size                            | no       |
+| startDate   | number  | start date                           | no       |
+| endDate     | number  | end date                             | no       |
+| searchQuery | string  | search query                         | no       |
 
 ### Request Example
 
 ```typescript
-GET news?page=1&pageSize=10&type=company&sortBy=createdAt&sortOrder=desc&startDate=1630000001&endDate=1630000001&searchQuery=apple
+GET news?simple=false&type=company&targetPage=1&pageSize=10&startDate=1630000001&endDate=1630000001&searchQuery=apple
 ```
 
 ## Response
@@ -4482,7 +4495,7 @@ GET news?page=1&pageSize=10&type=company&sortBy=createdAt&sortOrder=desc&startDa
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | IPaginatedData<INews[]> | response data                                 |
+| payload | IPaginatedData<INews[]> | INews[] | response data                                 |
 
 ### IPaginatedData
 
@@ -4502,6 +4515,7 @@ GET news?page=1&pageSize=10&type=company&sortBy=createdAt&sortOrder=desc&startDa
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | id        | number | news's id                                                |
+| imageId   | string | news's image id                                          |
 | title     | string | news's title                                             |
 | content   | string | news's content                                           |
 | type      | string | news's type                                              |
@@ -4524,6 +4538,7 @@ GET news?page=1&pageSize=10&type=company&sortBy=createdAt&sortOrder=desc&startDa
           "data": [
             {
               "id": 1,
+              "imageId": "1",
               "title": "apple",
               "content": "apple",
               "type": "company",
@@ -4545,6 +4560,115 @@ GET news?page=1&pageSize=10&type=company&sortBy=createdAt&sortOrder=desc&startDa
             }
           ]
        },
+}
+```
+
+- 成功的回傳(simple)
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "List news successfully",
+    "payload": 
+       [
+            {
+              "id": 1,
+              "imageId": "1",
+              "title": "apple",
+              "content": "apple",
+              "type": "company",
+              "createdAt": 1630000001,
+              "updatedAt": 1630000001,
+              "deletedAt": null,
+            }
+          ],
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getnewsbyid
+
+- description: get news by id
+
+## Request
+
+### Request url
+
+```typescript
+GET news/:newsId
+```
+
+### Parameters
+
+| name   | type   | description | required | default |
+| ------ | ------ | ----------- | -------- | ------- |
+| newsId | string | news id     | true     | --      |
+
+### Request Example
+
+```typescript
+GET news/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | INews | response data                                 |
+
+### INews
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | news's id                                                |
+| imageId   | string | news's image id                                          |
+| title     | string | news's title                                             |
+| content   | string | news's content                                           |
+| type      | string | news's type                                              |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+| deletedAt | number | delete time                                              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get news successfully",
+    "payload": 
+       {
+          "id": 1,
+          "imageId": "1",
+          "title": "apple",
+          "content": "apple",
+          "type": "company",
+          "createdAt": 1630000001,
+          "updatedAt": 1630000001,
+          "deletedAt": null,
+       }
 }
 ```
 
@@ -4967,7 +5091,6 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 | items       | IPaginatedData<LedgerItem[]>  | Paginated list of ledger items  |
 | total | ILedgerTotal | Information about total debit and credit amount |
 
-
 ### IPaginatedData
 
 | Name            | Type     | Description                           |
@@ -5288,7 +5411,6 @@ GET /company/1/asset/1
 | id | number | Voucher ID |
 | number | string | Voucher number |
 
-
 ### Response Example
 
 - Successful response
@@ -5415,7 +5537,6 @@ const body = {
 | code    | string  | Response code            |
 | message | string  | Response message         |
 | payload | Asset   | Newly created asset data |
-
 
 ### IAssetDetails
 
@@ -5745,16 +5866,19 @@ DELETE /company/1/asset/2
 ```
 
 # GET ALL Voucher
+
 - Description: Get all voucher
 
 ## Request
 
 ### Request url
+
 ```
 GET /company/voucher
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -5785,7 +5909,6 @@ To be continue
 
 ### Response Example
 
-
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
@@ -5793,20 +5916,20 @@ To be continue
     "code":  "200",
     "message": "Success",
     "payload": {
-    	"page": 1, // current page
-    	"totalUnRead": 99,
-	    "totalPages": 3,
-	    "totalCount": 30,
-	    "pageSize": 10,
-	    "hasNextPage": true,
-	    "hasPreviousPage": true,
-	    "sort": [
-		    {
-			    "sortBy": "createAt",
-			    "sortOrder": "desc"
-		    }
-	    ],
-	    "data": [
+     "page": 1, // current page
+     "totalUnRead": 99,
+     "totalPages": 3,
+     "totalCount": 30,
+     "pageSize": 10,
+     "hasNextPage": true,
+     "hasPreviousPage": true,
+     "sort": [
+      {
+       "sortBy": "createAt",
+       "sortOrder": "desc"
+      }
+     ],
+     "data": [
 {
   "id": 1001,
   "eventId": null,
@@ -5988,7 +6111,7 @@ To be continue
     ]
   }
 }
-	    ],
+     ],
 
     }
 }
@@ -5999,11 +6122,13 @@ To be continue
 ## Request
 
 ### Request usrl
+
 ```
 GET /company/voucher/[voucherId]
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -6024,6 +6149,7 @@ Session data will be get from session, so not needed to be provided.
 To be continue
 
 ### Response Example
+
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
@@ -6216,31 +6342,38 @@ To be continue
 ```
 
 # POST check already Read voucher
+
 - Description: when enter list voucher, all voucher on that page will be consider readed
+
 ## Request
 
 ### Request usrl
+
 ```
 POST /company/voucher/readed
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
 | --------- | ------ | ------------- |
 | companyId | number | id of company |
 | userId    | number | id of user    |
+
 ### Body
+
 | name       | type        | description                                       |
 | ---------- | ----------- | ------------------------------------------------- |
 | voucherIds | Integer\[\] | the vouchers that want to be updated to read:true |
+
 ```json
 {
   "voucherIds": [
-	  1,
-	  2,
-	  3
+   1,
+   2,
+   3
   ]
 }
 ```
@@ -6257,16 +6390,18 @@ Session data will be get from session, so not needed to be provided.
 }
 ```
 
-
 # Post Voucher
+
 - Description:Post one voucher, if posting "recurring" event, it will create all the voucher in upcoming
 
 ### Request url
+
 ```
 POST /company/voucher
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -6296,6 +6431,7 @@ Session data will be get from session, so not needed to be provided.
 | description | string  | custom description for user to input | -       | true(can be empty string) |
 | debit       | boolean | is it credit or debit                | -       | true                      |
 | amount      | number  | how much is this                     | -       | true                      |
+
 > recurringInfo
 
 | name        | type                               | description                                                                    | default | required |
@@ -6306,6 +6442,7 @@ Session data will be get from session, so not needed to be provided.
 | daysOfWeek  | integer\[\]                        | date of week to be repeat, if not repeat by week, use empty array, 0 be sunday | -       | true     |
 | daysOfMonth | integer\[\]                        | day of month to be repeat, if not repeat by month, use empty array             | -       | true     |
 | daysOfYears | {"month": integer, "day": integer} | day of year to be repeat, if not repeat by year, use empty array               | -       | true     |
+
 > reversedVoucher
 
 | name      | type    | description                  | default | required |
@@ -6313,47 +6450,46 @@ Session data will be get from session, so not needed to be provided.
 | voucherId | integer | which voucher to be reversed | -       | true     |
 | amount    | number  | how much is for amount       | -       | true     |
 
-
 ```json
 {
-	"certificateIds": [1001, 1002],
-	"voucherDate": 10000000,
-	"type": "payment",
-	"note": "this is note",
-	"counterPartyId": 1001
-	"lineItems": [
-		{"accoutId": 1001,
-		"description": "this is for Particulars",
-		"debit": true,
-		"amount": 1000},
-		{"accoutId": 1002,
-		"description": "this is for Particulars",
-		"debit": false,
-		"amount": 1000},
-	],
-	"recurringEntry": { // undefined if not used
-	    "type": "month", // or year or week or atOnce
-	    "startDate": 1000000,
-	    "endDate": 1000100,
-	    "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
-	    "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
-	    "daysOfYears": [
-	        {
-		        "month": 1,
-		        "day": 1
-	        },
-		    {
-		        "month": 12,
-		        "day": 25
-		    }
-		] // 這邊是示範，如果type是year, 這個array才有東西
+ "certificateIds": [1001, 1002],
+ "voucherDate": 10000000,
+ "type": "payment",
+ "note": "this is note",
+ "counterPartyId": 1001
+ "lineItems": [
+  {"accoutId": 1001,
+  "description": "this is for Particulars",
+  "debit": true,
+  "amount": 1000},
+  {"accoutId": 1002,
+  "description": "this is for Particulars",
+  "debit": false,
+  "amount": 1000},
+ ],
+ "recurringEntry": { // undefined if not used
+     "type": "month", // or year or week or atOnce
+     "startDate": 1000000,
+     "endDate": 1000100,
+     "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
+     "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
+     "daysOfYears": [
+         {
+          "month": 1,
+          "day": 1
+         },
+      {
+          "month": 12,
+          "day": 25
+      }
+  ] // 這邊是示範，如果type是year, 這個array才有東西
     },
     "assetIds": [1001],
     "reverseVouchers": [
-	    {
-		    "voucherId": 1003,
-		    "amount": 500
-		}
+     {
+      "voucherId": 1003,
+      "amount": 500
+  }
     ]
 }
 ```
@@ -6361,7 +6497,9 @@ Session data will be get from session, so not needed to be provided.
 ## Response
 
 ### Response Example
+
 it will response id of voucher that created
+
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
@@ -6373,15 +6511,18 @@ it will response id of voucher that created
 ```
 
 # Put Voucher
+
 - Description: Put voucher
 - If recurring event is edit, all upcoming event should be edit
 
 ### Request url
+
 ```
 PUT /company/voucher/[voucherId]
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -6396,10 +6537,13 @@ Session data will be get from session, so not needed to be provided.
 | voucherId | number | The id of certain voucher | Yes      |
 
 ### Body
+
 It is same as post voucher
 
 ### Response Example
+
 it will response id of voucher that put
+
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
@@ -6411,16 +6555,19 @@ it will response id of voucher that put
 ```
 
 # Delete Voucher
-- Description: this will create an reverse 
+
+- Description: this will create an reverse
 
 ## Request
 
 ### Request usrl
+
 ```
 DELETE /company/voucher/[voucherId]
 ```
 
 ### Session
+
 Session data will be get from session, so not needed to be provided.
 
 | name      | type   | description   |
@@ -6433,10 +6580,13 @@ Session data will be get from session, so not needed to be provided.
 | name      | type   | description                            | required |
 | --------- | ------ | -------------------------------------- | -------- |
 | voucherId | number | The id of certain voucher to be delete | Yes      |
+
 ## Response
 
 ### Response Example
+
 it will response id of voucher that is created in reverse
+
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
@@ -6446,7 +6596,6 @@ it will response id of voucher that is created in reverse
     "payload": 1003,
 }
 ```
-
 
 # getUser
 
