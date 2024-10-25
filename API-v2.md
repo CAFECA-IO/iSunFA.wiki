@@ -6413,6 +6413,7 @@ Session data will be get from session, so not needed to be provided.
 
 | name            | type                                   | description                                                                                   | default            | required                         |
 | --------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------ | -------------------------------- |
+|actions|VoucherV2Action\[\]| 需要執行哪些特殊動作，是一個array, 裡面放VoucherV2Action, 有 ADD_ASSET, REVERT, RECURRING| - (沒有特殊動作請放空的array) | true|
 | certificateIds  | integer\[\]                            | certificate connect to  this voucher                                                          | \[\] (empty array) | true(but can be empty array)     |
 | voucherDate     | integer                                | voucher occur day in second                                                                   | -                  | true                             |
 | type            | "payment" \| "receiving" \| "transfer" | voucher type                                                                                  | -                  | true                             |
