@@ -25,6 +25,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040003](#createasset) - `POST /company/:companyId/assets` - `Create asset`
 - [A040004](#updateasset) - `PUT /company/:companyId/assets/:assetId` - `Update asset`
 - [A040005](#deleteasset) - `DELETE /company/:companyId/assets/:assetId` - `Delete asset`
+- [A040006](#getSuggestedAssetNumber) - `GET /company/:companyId/asset/suggested_number` - `Get suggested asset number for reference`
 
 - [C010001](#listcustomervendor) - `GET /company/:companyId/customer_vendor` - `customer/vendor setting`
 - [C010002](#createcustomervendor) - `POST /company/:companyId/customer_vendor` - `customer/vendor setting`
@@ -7090,3 +7091,79 @@ const body = {
   "payload": {} 
   }
   ```
+
+# getSuggestedAssetNumber
+
+- description: Get suggested asset number for reference
+
+## Request
+
+### Request url
+
+```typescript
+GET /company/:companyId/asset/suggested_number
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes      | --      |
+
+### Query
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| assetType | string | Asset type  | yes      | --      |
+
+### Request Example
+
+```typescript
+GET /company/1/asset/suggested_number?assetType=equipment
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                |
+| ------- | ------- | -------------------------- |
+| powerby | string  | API version                |
+| success | boolean | Success status             |
+| code    | string  | Response code              |
+| message | string  | Response message           |
+| payload | object  | Suggested asset number data|
+
+### Payload
+
+| name        | type   | description           |
+| ----------- | ------ | --------------------- |
+| assetNumber | string | Suggested asset number|
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Successfully retrieved suggested asset number",
+    "payload": {
+        "assetNumber": "EQ-000123"
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code": "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
