@@ -5234,11 +5234,28 @@ GET /company/:companyId/asset
 | startDate  | number | Start of time range (timestamp, seconds)   | no    | --      |
 | endDate    | number | End of time range (timestamp, seconds)     | no    | --      |
 | searchQuery | string | Search keyword                             | no    | --      |
+| sortBy     | string | Sort field                                | no       | acquisitionDate |
+| sortOrder  | string | Sort order (asc, desc)                       | no       | desc    |
+
+### Sort Fields
+
+Available fields for sorting:
+
+- `acquisitionDate` - Acquisition date
+- `purchasePrice` - Purchase price
+- `accumulatedDepreciation` - Accumulated depreciation
+- `residualValue` - Residual value
+- `remainingLife` - Remaining useful life (timestamp, seconds)
+
+### Sort Order
+
+- `asc` - ascending
+- `desc` - descending
 
 ### Request Example
 
 ```typescript
-GET /company/1/asset?page=1&pageSize=10&type=equipment&status=normal&startDate=1672531200&endDate=1704067199&searchQuery=computer
+GET /company/1/asset?page=1&pageSize=10&type=equipment&status=normal&startDate=1672531200&endDate=1704067199&searchQuery=computer&sortBy=acquisitionDate&sortOrder=asc
 ```
 
 ## Response
