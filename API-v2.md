@@ -6451,48 +6451,45 @@ Session data will be get from session, so not needed to be provided.
 | voucherId | integer | which voucher to be reversed | -       | true     |
 | amount    | number  | how much is for amount       | -       | true     |
 
-```json
-{
- "certificateIds": [1001, 1002],
- "voucherDate": 10000000,
- "type": "payment",
- "note": "this is note",
- "counterPartyId": 1001
- "lineItems": [
-  {"accoutId": 1001,
-  "description": "this is for Particulars",
-  "debit": true,
-  "amount": 1000},
-  {"accoutId": 1002,
-  "description": "this is for Particulars",
-  "debit": false,
-  "amount": 1000},
- ],
- "recurringEntry": { // undefined if not used
-     "type": "month", // or year or week or atOnce
-     "startDate": 1000000,
-     "endDate": 1000100,
-     "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
-     "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
-     "daysOfYears": [
-         {
-          "month": 1,
-          "day": 1
-         },
-      {
-          "month": 12,
-          "day": 25
-      }
-  ] // 這邊是示範，如果type是year, 這個array才有東西
-    },
-    "assetIds": [1001],
-    "reverseVouchers": [
-     {
-      "voucherId": 1003,
-      "amount": 500
-  }
-    ]
-}
+```typescript
+const body = {
+        actions: [VoucherV2Action.ADD_ASSET],
+        certificateIds: [1001, 1002],
+        voucherDate: 10000000,
+        type: EventType.PAYMENT,
+        note: 'this is note',
+        counterPartyId: 1001,
+        lineItems: [
+          { accountId: 1001, description: 'this is for Particulars', debit: true, amount: 1000 },
+          { accountId: 1002, description: 'this is for Particulars', debit: false, amount: 1000 },
+        ],
+        recurringEntry: {
+          type: 'month',
+          startDate: 1000000,
+          endDate: 1000100,
+          daysOfWeek: [0, 1, 2],
+          daysOfMonth: [1, 15, 30],
+          daysOfYears: [
+            {
+              month: 1,
+              day: 1,
+            },
+            {
+              month: 12,
+              day: 25,
+            },
+          ],
+        },
+        assetIds: [1001],
+        reverseVouchers: [
+          {
+            voucherId: 1003,
+            amount: 500,
+            lineItemIdBeReversed: 1001,
+            lineItemIdReverseOther: 1002,
+          },
+        ],
+      };
 ```
 
 ## Response
