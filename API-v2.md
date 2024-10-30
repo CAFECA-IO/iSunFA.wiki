@@ -6455,7 +6455,7 @@ Session data will be get from session, so not needed to be provided.
 
 | name        | type                               | description                                                                    | default | required |
 | ----------- | ---------------------------------- | ------------------------------------------------------------------------------ | ------- | -------- |
-| type        | "week", "month", "year"            | which type of frequency to be repeat                                           | -       | true     |
+| type        | EventEntityFrequency.MONTHLY,   EventEntityFrequency.YEARLY          | which type of frequency to be repeat                                           | -       | true     |
 | startDate   | number                             | start date in second                                                           | -       | true     |
 | endDate     | number                             | end date in second                                                             | -       | true     |
 | daysOfWeek  | integer\[\]                        | date of week to be repeat, if not repeat by week, use empty array, 0 be sunday | -       | true     |
