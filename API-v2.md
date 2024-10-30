@@ -6459,8 +6459,7 @@ Session data will be get from session, so not needed to be provided.
 | startDate   | number                             | start date in second                                                           | -       | true     |
 | endDate     | number                             | end date in second                                                             | -       | true     |
 | daysOfWeek  | integer\[\]                        | date of week to be repeat, if not repeat by week, use empty array, 0 be sunday | -       | true     |
-| daysOfMonth | integer\[\]                        | day of month to be repeat, if not repeat by month, use empty array             | -       | true     |
-| daysOfYears | {"month": integer, "day": integer} | day of year to be repeat, if not repeat by year, use empty array               | -       | true     |
+| monthsOfYear | integer\[\]                        | day of month to be repeat, if not repeat by month, use empty array, 這邊提供數字, 1代表一月, 12代表12月             | -       | true     |
 
 > reversedVoucher
 
