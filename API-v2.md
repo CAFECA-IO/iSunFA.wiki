@@ -56,6 +56,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010002](#createpayment) - `POST /company/:companyId/payment`
 - [R010001](#createrole) - `POST user/:userId/role` - `select role`
 - [R010002](#listrole) - `GET user/:userId/role` - `list role`
+- [R020001](#selectrole) - `PUT /user/:userId/role/:roleId` - `select role`
 - [R021001](#getreport) - `GET /company/:companyId/report` - `ISFMK00066`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
@@ -2623,16 +2624,37 @@ const body = {
 | message | string         | a message detailing the result of the request |
 | payload | userRole | response data                                 |
 
-#### userRole
+### userRole
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | id        | number | userRole's id                                                 |
-| userId    | number | id of the user associated with the role                  |
-| roleId  | string | role's id                                               |
+| user      | user   | user related info                                              |
+| role     | role   | role related info                                              |
+| lastLoginAt | number | last login time                                              |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
-| deletedAt | number | delete time                                              |
+
+#### user
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | user's id                                                 |
+| email     | string | user's email                                              |
+| name      | string | user's name                                               |
+| phone     | string | user's phone number                                       |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+
+#### role
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | role's id                                                 |
+| name      | string | role's name                                               |
+| permissionList | string | role's permission list                                       |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
 
 ### Response Example
 
@@ -2643,16 +2665,31 @@ const body = {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "200",
-    "message": "Create a role successfully",
+    "message": "Get all roles of the user successfully",
     "payload": 
-       {
-          "id": 1,
-          "userId": 1,
-          "roleId": 1,
-          "createdAt": 1630000001,
-          "updatedAt": 1630000001,
-          "deletedAt": null,
-       },
+       
+          {
+            "id": 1,
+            "user": {
+              "id": 1,
+              "email": "123@isunfa.com",
+                "name": "isunfa",
+                "phone": "0912345678",
+                "createdAt": 1630000001,
+                "updatedAt": 1630000001
+            },
+            "role": {
+              "id": 1,
+              "name": "bookkeeper",
+              "permissionList": "read,write",
+              "createdAt": 1630000001,
+              "updatedAt": 1630000001
+            },
+            "lastLoginAt": 1630000001,
+            "createdAt": 1630000001,
+            "updatedAt": 1630000001
+            }
+         
 }
 ```
 
@@ -2664,7 +2701,7 @@ const body = {
     "success": false,
     "code":  "405",
     "message": "Method not allowed",
-    "payload": {}
+    "payload": []
 }
 ```
 
@@ -2702,34 +2739,39 @@ GET user/1/role
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | IPaginatedData<IUserRole[]>  | response data                                 |
+| payload | userRole[]  | response data                                 |
 
-### IPaginatedData
-
-| name            | type               | description                           |
-| --------------- | ------------------ | ------------------------------------- |
-| data            | IUserRole[] | The journal data                      |
-| page            | number             | The page number                       |
-| totalPages      | number             | The total number of pages             |
-| totalCount      | number             | The total number of items             |
-| pageSize        | number             | The number of items per page          |
-| hasNextPage     | boolean            | Indicates if there is a next page     |
-| hasPreviousPage | boolean            | Indicates if there is a previous page |
-| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
-
-### IUserRole
+### userRole
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | id        | number | userRole's id                                                 |
-| userId    | number | id of the user associated with the role                  |
-| roleId  | string | role's id                                               |
-| roleName  | string | role's name                                               |
-| permissionList  | string | role's permission                                               |
+| user      | user   | user related info                                              |
+| role     | role   | role related info                                              |
 | lastLoginAt | number | last login time                                              |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
-| deletedAt | number | delete time                                              |
+
+#### User
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | user's id                                                 |
+| email     | string | user's email                                              |
+| name      | string | user's name                                               |
+| phone     | string | user's phone number                                       |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+
+#### Role
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | role's id                                                 |
+| name      | string | role's name                                               |
+| permissionList | string | role's permission list                                       |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
 
 ### Response Example
 
@@ -2742,33 +2784,29 @@ GET user/1/role
     "code":  "200",
     "message": "Get all roles of the user successfully",
     "payload": 
-       {
-    "data": [
-        {
+       [
+          {
             "id": 1,
-            "userId": 1,
-            "roleId": 1,
-            "roleName": "bookkeeper",
-            "permissionList": "read,write",
+            "user": {
+              "id": 1,
+              "email": "123@isunfa.com",
+                "name": "isunfa",
+                "phone": "0912345678",
+                "createdAt": 1630000001,
+                "updatedAt": 1630000001
+            },
+            "role": {
+              "id": 1,
+              "name": "bookkeeper",
+              "permissionList": "read,write",
+              "createdAt": 1630000001,
+              "updatedAt": 1630000001
+            },
             "lastLoginAt": 1630000001,
             "createdAt": 1630000001,
-            "updatedAt": 1630000001,
-            "deletedAt": null
-        }
-    ],
-    "page": 1,
-    "totalPages": 5,
-    "totalCount": 23,
-    "pageSize": 5,
-    "hasNextPage": true,
-    "hasPreviousPage": false,
-    "sort": [
-      {
-        "sortBy": "createdAt",
-        "sortOrder": "desc"
-      }
-    ]
-       },
+            "updatedAt": 1630000001
+            }
+         ]
 }
 ```
 
@@ -2780,7 +2818,134 @@ GET user/1/role
     "success": false,
     "code":  "405",
     "message": "Method not allowed",
-    "payload": {}
+    "payload": []
+}
+```
+
+# selectRole
+
+- description: select a role for user
+
+## Request
+
+### Request url
+
+```typescript
+PUT user/:userId/role/:roleId
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+
+### Body
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| roleName        | string | role's name                                              | true     | --      |
+
+### Request Example
+
+```typescript
+PUT user/1/role/1
+
+const body = {
+          "roleName": "bookkeeper"
+       }
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | userRole | response data                                 |
+
+### userRole
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | userRole's id                                                 |
+| user      | user   | user related info                                              |
+| role     | role   | role related info                                              |
+| lastLoginAt | number | last login time                                              |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+
+#### user
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | user's id                                                 |
+| email     | string | user's email                                              |
+| name      | string | user's name                                               |
+| phone     | string | user's phone number                                       |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+
+#### role
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | role's id                                                 |
+| name      | string | role's name                                               |
+| permissionList | string | role's permission list                                       |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get all roles of the user successfully",
+    "payload": 
+       
+          {
+            "id": 1,
+            "user": {
+              "id": 1,
+              "email": "123@isunfa.com",
+                "name": "isunfa",
+                "phone": "0912345678",
+                "createdAt": 1630000001,
+                "updatedAt": 1630000001
+            },
+            "role": {
+              "id": 1,
+              "name": "bookkeeper",
+              "permissionList": "read,write",
+              "createdAt": 1630000001,
+              "updatedAt": 1630000001
+            },
+            "lastLoginAt": 1630000001,
+            "createdAt": 1630000001,
+            "updatedAt": 1630000001
+            }
+         
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": []
 }
 ```
 
