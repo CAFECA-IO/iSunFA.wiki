@@ -25,6 +25,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040003](#createasset) - `POST /company/:companyId/assets` - `Create asset`
 - [A040004](#updateasset) - `PUT /company/:companyId/assets/:assetId` - `Update asset`
 - [A040005](#deleteasset) - `DELETE /company/:companyId/assets/:assetId` - `Delete asset`
+- [A040006](#getSuggestedAssetNumber) - `GET /company/:companyId/asset/suggested_number` - `Get suggested asset number for reference`
 
 - [C010001](#listcustomervendor) - `GET /company/:companyId/customer_vendor` - `customer/vendor setting`
 - [C010002](#createcustomervendor) - `POST /company/:companyId/customer_vendor` - `customer/vendor setting`
@@ -5399,11 +5400,28 @@ GET /company/:companyId/asset
 | startDate  | number | Start of time range (timestamp, seconds)   | no    | --      |
 | endDate    | number | End of time range (timestamp, seconds)     | no    | --      |
 | searchQuery | string | Search keyword                             | no    | --      |
+| sortBy     | string | Sort field                                | no       | acquisitionDate |
+| sortOrder  | string | Sort order (asc, desc)                       | no       | desc    |
+
+### Sort Fields
+
+Available fields for sorting:
+
+- `acquisitionDate` - Acquisition date
+- `purchasePrice` - Purchase price
+- `accumulatedDepreciation` - Accumulated depreciation
+- `residualValue` - Residual value
+- `remainingLife` - Remaining useful life (timestamp, seconds)
+
+### Sort Order
+
+- `asc` - ascending
+- `desc` - descending
 
 ### Request Example
 
 ```typescript
-GET /company/1/asset?page=1&pageSize=10&type=equipment&status=normal&startDate=1672531200&endDate=1704067199&searchQuery=computer
+GET /company/1/asset?page=1&pageSize=10&type=equipment&status=normal&startDate=1672531200&endDate=1704067199&searchQuery=computer&sortBy=acquisitionDate&sortOrder=asc
 ```
 
 ## Response
@@ -6578,11 +6596,12 @@ Session data will be get from session, so not needed to be provided.
 
 | name            | type                                   | description                                                                                   | default            | required                         |
 | --------------- | -------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------ | -------------------------------- |
+|actions|VoucherV2Action\[\]| 需要執行哪些特殊動作，是一個array, 裡面放VoucherV2Action, 有 ADD_ASSET, REVERT, RECURRING| - (沒有特殊動作請放空的array) | true|
 | certificateIds  | integer\[\]                            | certificate connect to  this voucher                                                          | \[\] (empty array) | true(but can be empty array)     |
 | voucherDate     | integer                                | voucher occur day in second                                                                   | -                  | true                             |
 | type            | "payment" \| "receiving" \| "transfer" | voucher type                                                                                  | -                  | true                             |
 | note            | string                                 | note on voucher, can be empty string                                                          | -                  | true                             |
-| counterPartyId  | integer                                | id of counterPartyId, id should come from `ICustomerVendor`                                   | -                  | true                             |
+| counterPartyId  | integer                                | id of counterPartyId, id should come from `ICustomerVendor`, 只有在要用 revert功能的時候提供                                   | -                  | false                             |
 | lineItems       | lineItem\[\]                           | lineItems of voucher, need to make sure tax is same as  certificate and credit debit is equal | -                  | true, empty array is not allowed |
 | recurringInfo   | recurringInfo \| undefined             | if is recurring entry, then add this object, if not please use undefined                      | undefined          | false                            |
 | assetIds        | integer\[\]                            | asset to be connect to, empty array if not to connect                                         | -                  | true                             |
@@ -6601,12 +6620,11 @@ Session data will be get from session, so not needed to be provided.
 
 | name        | type                               | description                                                                    | default | required |
 | ----------- | ---------------------------------- | ------------------------------------------------------------------------------ | ------- | -------- |
-| type        | "week", "month", "year"            | which type of frequency to be repeat                                           | -       | true     |
+| type        | EventEntityFrequency.MONTHLY,   EventEntityFrequency.YEARLY          | which type of frequency to be repeat                                           | -       | true     |
 | startDate   | number                             | start date in second                                                           | -       | true     |
 | endDate     | number                             | end date in second                                                             | -       | true     |
 | daysOfWeek  | integer\[\]                        | date of week to be repeat, if not repeat by week, use empty array, 0 be sunday | -       | true     |
-| daysOfMonth | integer\[\]                        | day of month to be repeat, if not repeat by month, use empty array             | -       | true     |
-| daysOfYears | {"month": integer, "day": integer} | day of year to be repeat, if not repeat by year, use empty array               | -       | true     |
+| monthsOfYear | integer\[\]                        | day of month to be repeat, if not repeat by month, use empty array, 這邊提供數字, 0代表一月, 11代表12月             | -       | true     |
 
 > reversedVoucher
 
@@ -6615,48 +6633,45 @@ Session data will be get from session, so not needed to be provided.
 | voucherId | integer | which voucher to be reversed | -       | true     |
 | amount    | number  | how much is for amount       | -       | true     |
 
-```json
-{
- "certificateIds": [1001, 1002],
- "voucherDate": 10000000,
- "type": "payment",
- "note": "this is note",
- "counterPartyId": 1001
- "lineItems": [
-  {"accoutId": 1001,
-  "description": "this is for Particulars",
-  "debit": true,
-  "amount": 1000},
-  {"accoutId": 1002,
-  "description": "this is for Particulars",
-  "debit": false,
-  "amount": 1000},
- ],
- "recurringEntry": { // undefined if not used
-     "type": "month", // or year or week or atOnce
-     "startDate": 1000000,
-     "endDate": 1000100,
-     "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
-     "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
-     "daysOfYears": [
-         {
-          "month": 1,
-          "day": 1
-         },
-      {
-          "month": 12,
-          "day": 25
-      }
-  ] // 這邊是示範，如果type是year, 這個array才有東西
-    },
-    "assetIds": [1001],
-    "reverseVouchers": [
-     {
-      "voucherId": 1003,
-      "amount": 500
-  }
-    ]
-}
+```typescript
+const body = {
+        actions: [VoucherV2Action.ADD_ASSET],
+        certificateIds: [1001, 1002],
+        voucherDate: 10000000,
+        type: EventType.PAYMENT,
+        note: 'this is note',
+        counterPartyId: 1001,
+        lineItems: [
+          { accountId: 1001, description: 'this is for Particulars', debit: true, amount: 1000 },
+          { accountId: 1002, description: 'this is for Particulars', debit: false, amount: 1000 },
+        ],
+        recurringEntry: {
+          type: 'month',
+          startDate: 1000000,
+          endDate: 1000100,
+          daysOfWeek: [0, 1, 2],
+          daysOfMonth: [1, 15, 30],
+          daysOfYears: [
+            {
+              month: 1,
+              day: 1,
+            },
+            {
+              month: 12,
+              day: 25,
+            },
+          ],
+        },
+        assetIds: [1001],
+        reverseVouchers: [
+          {
+            voucherId: 1003,
+            amount: 500,
+            lineItemIdBeReversed: 1001,
+            lineItemIdReverseOther: 1002,
+          },
+        ],
+      };
 ```
 
 ## Response
@@ -7240,3 +7255,79 @@ const body = {
   "payload": {} 
   }
   ```
+
+# getSuggestedAssetNumber
+
+- description: Get suggested asset number for reference
+
+## Request
+
+### Request url
+
+```typescript
+GET /company/:companyId/asset/suggested_number
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes      | --      |
+
+### Query
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| assetType | string | Asset type  | yes      | --      |
+
+### Request Example
+
+```typescript
+GET /company/1/asset/suggested_number?assetType=equipment
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                |
+| ------- | ------- | -------------------------- |
+| powerby | string  | API version                |
+| success | boolean | Success status             |
+| code    | string  | Response code              |
+| message | string  | Response message           |
+| payload | object  | Suggested asset number data|
+
+### Payload
+
+| name        | type   | description           |
+| ----------- | ------ | --------------------- |
+| assetNumber | string | Suggested asset number|
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Successfully retrieved suggested asset number",
+    "payload": {
+        "assetNumber": "EQ-000123"
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code": "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```

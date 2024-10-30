@@ -94,6 +94,13 @@
     - 會顯示總共有多少筆, 現在在第幾頁, 是不是有上或下一頁, 總共有幾頁
     - 可以Search by 各個欄位
     - ![image](https://github.com/user-attachments/assets/b5b3dab5-31e8-4bf4-a791-945724fe53cb)
+4 .List all voucher by Account
+    - 這個api特別只展示出一個 "account"分類下所有 "未沖帳完成的voucher"
+5. List all LineItem by account
+    - 還是從voucher出發，但是會回傳 voucher 上面同時滿足: 1. lineItems 是可沖帳的 account, 2. lineItems尚未沖帳完成 的部份
+    - 要回傳 `account-voucher-description-原始金額`的資訊 
+![image](https://github.com/user-attachments/assets/e3c0a255-672b-44ab-89ca-4fc914ba8b69)
+
 4. GET one voucher
     - 可以看到 certificates, certificates要有總數與分頁
     - 需要呈現Voucher date, voucher type, note, counter party的資訊
@@ -184,6 +191,7 @@
     - 刪除功能指的是幫它開一個沖銷分錄，然後資產deleteAt加數字，被刪除的資產用戶看不到
 
 # Ledger
-## User Story
-- 如果是屬於 可以沖帳的科目 (請參考 [會計科目表](https://www.icloud.com/numbers/0c53VnhcfOuKRObbYvoppJY1g#%E6%9C%83%E8%A8%88%E7%A7%91%E7%9B%AE%E8%A1%A8_(1)) 中綠色的科目)，如果該原始傳票已經被全部沖乾淨，就不會顯示在ledger裡面
+## User Story (
+- ~如果是屬於 可以沖帳的科目 (請參考 [會計科目表](https://www.icloud.com/numbers/0c53VnhcfOuKRObbYvoppJY1g#%E6%9C%83%E8%A8%88%E7%A7%91%E7%9B%AE%E8%A1%A8_(1)) 中綠色的科目)，如果該原始傳票已經被全部沖乾淨，就不會顯示在ledger裡面~
+- (2024/10/28) 上面的資訊是錯的，ledger呈現所有該哥目的傳票，Report點進去的傳票才會限制是沒有沖帳完成的
     
