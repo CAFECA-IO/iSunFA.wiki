@@ -4925,7 +4925,7 @@ GET `/status_info`
 | success | boolean        | true or false                |
 | code    | string         | response code                |
 | message | string         | description of response data |
-| payload | {user: User, company: Company}| response data or {}          |
+| payload | User & Company & Role| response data or {}          |
 
 #### Company
 
@@ -4954,6 +4954,16 @@ GET `/status_info`
 | agreementList | string[] | list of agreement hash|
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
+
+#### role
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | role's id                                                 |
+| name      | string | role's name                                               |
+| permissionList | string | role's permission list                                       |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
 
 ### Response Example
 
@@ -4988,6 +4998,13 @@ GET `/status_info`
             "createdAt": 1723538434,
             "updatedAt": 1723538434,
             "deletedAt": null
+        },
+        "role": {
+            "id": 10000001,
+            "name": "admin",
+            "permissionList": ["permission1", "permission2"],
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
         }
     }
 }
