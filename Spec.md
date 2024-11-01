@@ -17,7 +17,7 @@
 
 # Certificate and Invoice
 - Certificate 是上傳的時候就開始分析(但是還是要前端幫忙用certificate id post)(2024/10/08更新)
-
+- [ ]  [DOCS -Certificate API規劃 #2872](https://github.com/CAFECA-IO/iSunFA/issues/2984)
 # Report(2024/09/27更新)
 - To Be Continue
 
