@@ -1633,7 +1633,8 @@ POST /company
 
 const body = {
         "name": "iSunFA",
-        "taxId": "1234"
+        "taxId": "1234",
+        "tag": "both",
 }
 ```
 
@@ -1647,7 +1648,20 @@ const body = {
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | { name, taxId }  | response data                                 |
+| payload | ICompany       | response data                                 |
+
+### ICompany
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| tag        | string  | Tag or label associated with the company |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -1657,12 +1671,18 @@ const body = {
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
-    "code":  "200",
-    "message": "Create a new company successfully",
+    "code":  "201",
+    "message": "Create a company successfully",
     "payload": 
        {
+        "id": 1,
+        "imageId": "abc123",
         "name": "iSunFA",
-        "taxId": "1234"
+        "taxId": "1234",
+        "tag": "accounting",
+        "startDate": 1633036800,
+        "createdAt": 1633036800,
+        "updatedAt": 1633036800
        },
 }
 ```
@@ -1719,7 +1739,7 @@ GET /company?userId=1
 
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
-| data            | ICompanyBeta[] | The journal data                      |
+| data            | ICompany[] | The journal data                      |
 | page            | number             | The page number                       |
 | totalPages      | number             | The total number of pages             |
 | totalCount      | number             | The total number of items             |
@@ -1728,7 +1748,7 @@ GET /company?userId=1
 | hasPreviousPage | boolean            | Indicates if there is a previous page |
 | sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
-### ICompanyBeta
+### ICompany
 
 | name       | type    | description                            |
 |------------|---------|----------------------------------------|
