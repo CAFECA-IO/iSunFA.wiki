@@ -5169,6 +5169,20 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
                     "updateAt": 1704067200,
                     "subAccounts": [
                         {
+                            "id": 114100, // generate in backend instead of getting from db
+                            "no": "114100",
+                            "accountingTitle": "應收帳款", // shadow the default accounting title
+                            "beginningCreditAmount": 0,
+                            "beginningDebitAmount": 1785000,
+                            "midtermCreditAmount": 0,
+                            "midtermDebitAmount": 1785000,
+                            "endingCreditAmount": 0,
+                            "endingDebitAmount": 1785000,
+                            "createAt": 1704067200,
+                            "updateAt": 1704067200,
+                            "subAccounts": []
+                        },
+                        {
                             "id": 2,
                             "no": "114101",
                             "accountingTitle": "應收帳款-A公司",
@@ -5196,12 +5210,27 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
                     "endingDebitAmount": 500000,
                     "createAt": 1704067200,
                     "updateAt": 1704067200,
-                    "subAccounts": []
+                    "subAccounts": [
+                        {
+                            "id": 115100,
+                            "no": "115100",
+                            "accountingTitle": "其他應收款", // shadow the default accounting title
+                            "beginningCreditAmount": 0,
+                            "beginningDebitAmount": 500000,
+                            "midtermCreditAmount": 0,
+                            "midtermDebitAmount": 500000,
+                            "endingCreditAmount": 0,
+                            "endingDebitAmount": 1785000,
+                            "createAt": 1704067200,
+                            "updateAt": 1704067200,
+                            "subAccounts": []
+                        },
+                    ]
                 }
             ],
             "page": 1,
             "totalPages": 1,
-            "totalCount": 2,
+            "totalCount": 2, // exclude subAccounts
             "pageSize": 10,
             "hasNextPage": false,
             "hasPreviousPage": false,
