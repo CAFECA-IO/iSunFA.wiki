@@ -25,7 +25,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040003](#createasset) - `POST /company/:companyId/assets` - `Create asset`
 - [A040004](#updateasset) - `PUT /company/:companyId/assets/:assetId` - `Update asset`
 - [A040005](#deleteasset) - `DELETE /company/:companyId/assets/:assetId` - `Delete asset`
-- [A040006](#getSuggestedAssetNumber) - `GET /company/:companyId/asset/suggested_number` - `Get suggested asset number for reference`
+- [A040006](#getsuggestedassetnumber) - `GET /company/:companyId/asset/suggested_number` - `Get suggested asset number for reference`
 
 - [C010001](#listcustomervendor) - `GET /company/:companyId/customer_vendor` - `customer/vendor setting`
 - [C010002](#createcustomervendor) - `POST /company/:companyId/customer_vendor` - `customer/vendor setting`
@@ -42,7 +42,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `company list`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `user normal setting`, `company list`
 - [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
-- [E010001](#exportFile) - `POST /company/:companyId/export` - `export file according to exportType`
+- [E010001](#exportfile) - `POST /company/:companyId/export` - `export file according to exportType`
 - Not yet [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - Not yet [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - Not yet [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
@@ -56,15 +56,19 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [O010002](#createorder) - `POST /company/:companyId/order`
 - [P010001](#getpaymentbyorderid) - `GET /company/:companyId/payment?orderId=`
 - [P010002](#createpayment) - `POST /company/:companyId/payment`
-- [R010001](#createrole) - `POST user/:userId/role` - `select role`
-- [R010002](#listrole) - `GET user/:userId/role` - `list role`
-- [R020001](#selectrole) - `PUT /user/:userId/role/:roleId` - `select role`
+- [R010001](#createuserrole) - `POST user/:userId/role` - `create role for user`
+- [R010002](#listuserrole) - `GET user/:userId/role` - `list role for user`
+- [R020001](#selectuserrole) - `PUT /user/:userId/role/:roleId` - `select role for user`
 - [R021001](#getreport) - `GET /company/:companyId/report` - `ISFMK00066`
+- [R031002](#listrole) - `GET /role`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
 - [T010001](#listtrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
 - [T020001](#listtodo) - `GET /user/:userId/todo` - `List all todo items`
 - [T020002](#createtodo) - `POST /user/:userId/todo` - `Create a todo item`
+- [T020003](#gettodobyid) - `GET /user/:userId/todo/:todoId` - `Get a todo item by ID`
+- [T020004](#updatetodo) - `PUT /user/:userId/todo/:todoId` - `Update a todo item`
+- [T020005](#deletetodo) - `DELETE /user/:userId/todo/:todoId` - `Delete a todo item`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -2600,7 +2604,78 @@ POST /company/1/payment
 }
 ```  
 
-# createRole
+# listrole
+
+- description: get all roles
+
+## Request
+
+### Request url
+
+```typescript
+GET role
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | role[]  | response data                                 |
+
+### role
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | number | role's id                                                 |
+| name      | string | role's name                                               |
+| type      | string | role's type                                               |
+| permissionList | string | role's permission list                                       |
+| createdAt | number | create time                                              |
+| updatedAt | number | update time                                              |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get all roles successfully",
+    "payload": 
+       [
+          {
+            "id": 1,
+            "name": "bookkeeper",
+            "type": "user",
+            "permissionList": "read,write",
+            "createdAt": 1630000001,
+            "updatedAt": 1630000001
+          }
+       ]
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": []
+}
+```
+
+# createUserRole
 
 - description: create a role for user
 
@@ -2651,20 +2726,9 @@ const body = {
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | id        | number | userRole's id                                                 |
-| user      | user   | user related info                                              |
+| userId      | number   | user's id                                             |
 | role     | role   | role related info                                              |
 | lastLoginAt | number | last login time                                              |
-| createdAt | number | create time                                              |
-| updatedAt | number | update time                                              |
-
-#### user
-
-| name      | type   | description                                              |
-| --------- | ------ | -------------------------------------------------------- |
-| id        | number | user's id                                                 |
-| email     | string | user's email                                              |
-| name      | string | user's name                                               |
-| phone     | string | user's phone number                                       |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
 
@@ -2692,14 +2756,7 @@ const body = {
        
           {
             "id": 1,
-            "user": {
-              "id": 1,
-              "email": "123@isunfa.com",
-                "name": "isunfa",
-                "phone": "0912345678",
-                "createdAt": 1630000001,
-                "updatedAt": 1630000001
-            },
+            "userId": 1,
             "role": {
               "id": 1,
               "name": "bookkeeper",
@@ -2727,7 +2784,7 @@ const body = {
 }
 ```
 
-# listRole
+# listUserRole
 
 - description: get all roles of the user
 
@@ -2768,20 +2825,9 @@ GET user/1/role
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | id        | number | userRole's id                                                 |
-| user      | user   | user related info                                              |
+| userId      | number   | user;s id                                           |
 | role     | role   | role related info                                              |
 | lastLoginAt | number | last login time                                              |
-| createdAt | number | create time                                              |
-| updatedAt | number | update time                                              |
-
-#### User
-
-| name      | type   | description                                              |
-| --------- | ------ | -------------------------------------------------------- |
-| id        | number | user's id                                                 |
-| email     | string | user's email                                              |
-| name      | string | user's name                                               |
-| phone     | string | user's phone number                                       |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
 
@@ -2809,14 +2855,7 @@ GET user/1/role
        [
           {
             "id": 1,
-            "user": {
-              "id": 1,
-              "email": "123@isunfa.com",
-                "name": "isunfa",
-                "phone": "0912345678",
-                "createdAt": 1630000001,
-                "updatedAt": 1630000001
-            },
+            "userId": 1,
             "role": {
               "id": 1,
               "name": "bookkeeper",
@@ -2844,7 +2883,7 @@ GET user/1/role
 }
 ```
 
-# selectRole
+# selectUserRole
 
 - description: select a role for user
 
@@ -2853,7 +2892,7 @@ GET user/1/role
 ### Request url
 
 ```typescript
-PUT user/:userId/role/:roleId
+PUT user/:userId/role/:roleId/select
 ```
 
 ### Parameters
@@ -2861,21 +2900,12 @@ PUT user/:userId/role/:roleId
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
 | userId           | string | id of the user                                           | true     | --      |
-
-### Body
-
-| name             | type   | description                                              | required | default |
-| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| roleName        | string | role's name                                              | true     | --      |
+| roleId           | string | id of the role                                           | true     | --      |
 
 ### Request Example
 
 ```typescript
-PUT user/1/role/1
-
-const body = {
-          "roleName": "bookkeeper"
-       }
+PUT user/1/role/1/select
 ```
 
 ## Response
@@ -2895,20 +2925,9 @@ const body = {
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
 | id        | number | userRole's id                                                 |
-| user      | user   | user related info                                              |
+| userId      | number   | user's id                                             |
 | role     | role   | role related info                                              |
 | lastLoginAt | number | last login time                                              |
-| createdAt | number | create time                                              |
-| updatedAt | number | update time                                              |
-
-#### user
-
-| name      | type   | description                                              |
-| --------- | ------ | -------------------------------------------------------- |
-| id        | number | user's id                                                 |
-| email     | string | user's email                                              |
-| name      | string | user's name                                               |
-| phone     | string | user's phone number                                       |
 | createdAt | number | create time                                              |
 | updatedAt | number | update time                                              |
 
@@ -2936,14 +2955,7 @@ const body = {
        
           {
             "id": 1,
-            "user": {
-              "id": 1,
-              "email": "123@isunfa.com",
-                "name": "isunfa",
-                "phone": "0912345678",
-                "createdAt": 1630000001,
-                "updatedAt": 1630000001
-            },
+            "userId": 1,
             "role": {
               "id": 1,
               "name": "bookkeeper",
@@ -7157,18 +7169,18 @@ GET `user/:userId/todo`
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | Todo[]  | response data                |
+| payload | ITodoCompany[]  | response data                |
 
-### Todo
+### ITodoCompany
 
 | name          | type   | description           |
 | ------------- | ------ | --------------------- |
 | id            | number | unique number of todo |
-| title         | string | title of the todo     |
-| content       | string | content of the todo   |
-| type         | string | type of the todo      |
-| time         | number | time of the todo      |
-| status        | string | status of the todo    |
+| company       | ICompany | company of the todo |
+| name         | string | name of the todo     |
+| deadline         | number | deadline of the todo      |
+| note         | string | note of the todo    |
+| status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
 
@@ -7186,27 +7198,38 @@ GET `user/:userId/todo`
         [
           {
             "id": 1,
-            "title": "title",
-            "content": "content",
-            "type": "type",
-            "time": 1000000,
-            "status": "status",
+            "company": {
+              "id": 1,
+              "name": "company1",
+              "createdAt": 1723538422,
+              "updatedAt": 1723538422
+            },
+            "name": "name",
+            "deadline": 1000000,
+            "note": "note",
+            "status": true,
             "createdAt": 1723538422,
             "updatedAt": 1723538422
           },
           {
             "id": 2,
-            "title": "title",
-            "content": "content",
-            "type": "type",
-            "time": 1000000,
-            "status": "status",
+            "company": {
+              "id": 2,
+              "name": "company2",
+              "createdAt": 1723538422,
+              "updatedAt": 1723538422
+            },
+            "name": "name",
+            "deadline": 1000000,
+            "note": "note",
+            "status": true,
             "createdAt": 1723538422,
             "updatedAt": 1723538422
           }
         ],
     }
 ```
+
 
 - 失敗的回傳
 
@@ -7242,11 +7265,10 @@ POST `user/:userId/todo`
 
 | name     | type   | description           |
 | -------- | ------ | --------------------- |
-| title    | string | title of the todo     |
-| content  | string | content of the todo   |
 | type     | string | type of the todo      |
-| time     | number | time of the todo      |
-| status   | string | status of the todo    |
+| name     | string | name of the todo      |
+| deadline | number | deadline of the todo  |
+| note     | string | note of the todo      |
 
 ### Request Example
 
@@ -7254,11 +7276,10 @@ POST `user/:userId/todo`
 POST `user/:userId/todo`
 
 const body = {
-      title: 'title',
-      content: 'content',
       type: 'type',
-      time: 1000000,
-      status: 'status',
+      name: 'name',
+      deadline: 1000000,
+      note: 'note',
     }
 ```
 
@@ -7272,18 +7293,18 @@ const body = {
 | success | boolean | true or false                |
 | code    | string  | response code                |
 | message | string  | description of response data |
-| payload | Todo    | response data                |
+| payload | ITodoCompany  | response data                |
 
-### Todo
+### ITodoCompany
 
 | name          | type   | description           |
 | ------------- | ------ | --------------------- |
 | id            | number | unique number of todo |
-| title         | string | title of the todo     |
-| content       | string | content of the todo   |
-| type         | string | type of the todo      |
-| time         | number | time of the todo      |
-| status        | string | status of the todo    |
+| company       | ICompany | company of the todo |
+| name         | string | name of the todo     |
+| deadline         | number | deadline of the todo      |
+| note         | string | note of the todo    |
+| status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
 
@@ -7300,11 +7321,306 @@ const body = {
       "payload": 
         {
           "id": 1,
-          "title": "title",
-          "content": "content",
-          "type": "type",
-          "time": 1000000,
-          "status": "status",
+          "company": {
+            "id": 1,
+            "name": "company1",
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
+          },
+          "name": "name",
+          "deadline": 1000000,
+          "note": "note",
+          "status": true,
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422
+        },
+    }
+```
+
+- 失敗的回傳
+
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+  }
+  ```
+
+# gettodobyid
+
+- description: This API provides the functionality to get a todo.
+
+## Request
+
+### Request url
+
+```typescript
+GET `user/:userId/todo/:todoId`
+```
+
+### Query
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+| todoId | string | specific todo number | yes      | -       |
+
+### Request Example
+
+```typescript
+GET `user/:userId/todo/:todoId`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | ITodoCompany  | response data                |
+
+### ITodoCompany
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of todo |
+| company       | ICompany | company of the todo |
+| name         | string | name of the todo     |
+| deadline         | number | deadline of the todo      |
+| note         | string | note of the todo    |
+| status        | boolean | status of the todo    |
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Get Todo sucessfully",
+      "payload": 
+        {
+          "id": 1,
+          "company": {
+            "id": 1,
+            "name": "company1",
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
+          },
+          "name": "name",
+          "deadline": 1000000,
+          "note": "note",
+          "status": true,
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422
+        },
+    }
+```
+
+- 失敗的回傳
+
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+  }
+  ```
+
+
+# updateTodo
+
+- description: This API provides the functionality to update a todo.
+
+## Request
+
+### Request url
+
+```typescript
+PUT `user/:userId/todo/:todoId`
+```
+
+### Query
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+| todoId | string | specific todo number | yes      | -       |
+
+### Body
+
+| name     | type   | description           |
+| -------- | ------ | --------------------- |
+| type     | string | type of the todo      |
+| name     | string | name of the todo      |
+| deadline | number | deadline of the todo  |
+| note     | string | note of the todo      |
+
+### Request Example
+
+```typescript
+PUT `user/:userId/todo/:todoId`
+
+const body = {
+      type: 'type',
+      name: 'name',
+      deadline: 1000000,
+      note: 'note',
+    }
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | ITodoCompany  | response data                |
+
+### ITodoCompany
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of todo |
+| company       | ICompany | company of the todo |
+| name         | string | name of the todo     |
+| deadline         | number | deadline of the todo      |
+| note         | string | note of the todo    |
+| status        | boolean | status of the todo    |
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Update Todo sucessfully",
+      "payload": 
+        {
+          "id": 1,
+          "company": {
+            "id": 1,
+            "name": "company1",
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
+          },
+          "name": "name",
+          "deadline": 1000000,
+          "note": "note",
+          "status": true,
+          "createdAt": 1723538422,
+          "updatedAt": 1723538422
+        },
+    }
+```
+
+- 失敗的回傳
+
+  ```json
+  {
+    "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "404",
+  "message": "Resource not found",
+  "payload": {} 
+  }
+  ```
+
+# deleteTodo
+
+- description: This API provides the functionality to delete a todo.
+
+## Request
+
+### Request url
+
+```typescript
+DELETE `user/:userId/todo/:todoId`
+```
+
+### Query
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | specific user number | yes      | -       |
+| todoId | string | specific todo number | yes      | -       |
+
+### Request Example
+
+```typescript
+DELETE `user/:userId/todo/:todoId`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | ITodoCompany  | response data                |
+
+### ITodoCompany
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of todo |
+| company       | ICompany | company of the todo |
+| name         | string | name of the todo     |
+| deadline         | number | deadline of the todo      |
+| note         | string | note of the todo    |
+| status        | boolean | status of the todo    |
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+    {
+      "powerby": "iSunFA v0.1.2+50",
+      "success": true,
+      "code":  "200",
+      "message": "Delete Todo sucessfully",
+      "payload": 
+        {
+          "id": 1,
+          "company": {
+            "id": 1,
+            "name": "company1",
+            "createdAt": 1723538422,
+            "updatedAt": 1723538422
+          },
+          "name": "name",
+          "deadline": 1000000,
+          "note": "note",
+          "status": true,
           "createdAt": 1723538422,
           "updatedAt": 1723538422
         },
@@ -7430,6 +7746,7 @@ POST /company/:companyId/export
 #### filters Object
 
 #### Asset Filters
+
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
 | type | string | Asset type | no | -- |
@@ -7448,7 +7765,6 @@ POST /company/:companyId/export
 | timezone | string | Timezone offset (e.g., +0800, -0500) | no | +0800 |
 | fields | string[] | Specified export fields | no | all fields |
 
-
 #### Asset Fields
 
 | field | description |
@@ -7466,6 +7782,7 @@ POST /company/:companyId/export
 #### Sort Option
 
 Sort option format explanation:
+
 - Use `by:order-by:order` format, multiple sort conditions connected by `-`
 - `by` is the sort field, `order` is the sort direction (asc/desc)
 - Example: `acquisitionDate:desc-purchasePrice:asc`
@@ -7508,9 +7825,11 @@ const body = {
 ## Response
 
 ### Success Response
+
 return File Stream
 
 #### Response Headers
+
 ```
 Content-Type: text/csv
 Content-Disposition: attachment; filename=assets_20240101123456.csv
@@ -7526,6 +7845,7 @@ MacBook Pro,45000,2023/12/01
 ```
 
 ### Error Response
+
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
