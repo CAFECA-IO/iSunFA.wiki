@@ -42,6 +42,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `company list`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `user normal setting`, `company list`
 - [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- [E010001](#exportFile) - `POST /company/:companyId/export` - `export file according to exportType`
 - Not yet [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - Not yet [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - Not yet [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
@@ -7388,6 +7389,143 @@ GET /company/1/asset/suggested_number?assetType=equipment
 
 - Failed response
 
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code": "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# exportFile
+
+- description: Export specified data. Currently supports exporting asset list data.
+
+## Request
+
+### Request url
+
+```typescript
+POST /company/:companyId/export
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes      | --      |
+
+### Body
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| exportType | string | Export type (assets) | yes | -- |
+| fileType | string | File type (csv) | yes | -- |
+| filters | object | Filter conditions | no | -- |
+| sortOption | string | Sort options, format: `by:order-by:order` | no | -- |
+| options | object | Export options | no | -- |
+
+#### filters Object
+
+#### Asset Filters
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| type | string | Asset type | no | -- |
+| status | string | Asset status | no | -- |
+| startDate | number | Start of time range (timestamp, seconds) | no | -- |
+| endDate | number | End of time range (timestamp, seconds) | no | -- |
+| searchQuery | string | Search keyword | no | -- |
+
+#### options Object
+
+#### Asset Options
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| language | string | Export file language (zh-TW, en-US) | no | zh-TW |
+| timezone | string | Timezone offset (e.g., +0800, -0500) | no | +0800 |
+| fields | string[] | Specified export fields | no | all fields |
+
+
+#### Asset Fields
+
+| field | description |
+| --- | --- |
+| name | Asset name |
+| type | Asset type |
+| status | Asset status |
+| assetNumber | Asset number |
+| acquisitionDate | Acquisition date |
+| purchasePrice | Purchase price |
+| accumulatedDepreciation | Accumulated depreciation |
+| residualValue | Residual value |
+| remainingLife | Remaining useful life (timestamp, seconds) |
+
+#### Sort Option
+
+Sort option format explanation:
+- Use `by:order-by:order` format, multiple sort conditions connected by `-`
+- `by` is the sort field, `order` is the sort direction (asc/desc)
+- Example: `acquisitionDate:desc-purchasePrice:asc`
+- Sort fields vary by exportType:
+
+#### Assets
+
+| field | description |
+| --- | --- |
+| acquisitionDate | Acquisition date |
+| purchasePrice | Purchase price |
+| accumulatedDepreciation | Accumulated depreciation |
+| residualValue | Residual value |
+| remainingLife | Remaining useful life (timestamp, seconds) |
+
+### Request Example
+
+```typescript
+POST /company/1/export
+
+const body = {
+    "exportType": "assets",
+    "fileType": "csv",
+    "filters": {
+        "startDate": 1672531200,
+        "endDate": 1704067199,
+        "type": "equipment",
+        "status": "normal",
+        "searchQuery": "computer"
+    },
+    "sortOption": "acquisitionDate:desc-purchasePrice:asc",
+    "options": {
+        "language": "zh-TW",
+        "timezone": "+0800",
+        "fields": ["name", "purchasePrice", "acquisitionDate"]
+    }
+}
+```
+
+## Response
+
+### Success Response
+return File Stream
+
+#### Response Headers
+```
+Content-Type: text/csv
+Content-Disposition: attachment; filename=assets_20240101123456.csv
+```
+
+#### Response Body Example
+
+```csv
+資產名稱,購買價格,取得日期
+MacBook Pro,45000,2023/12/01
+辦公桌,12000,2023/11/15
+印表機,35000,2023/10/30
+```
+
+### Error Response
 ```json
 {
     "powerby": "iSunFA v2.0.0+1",
