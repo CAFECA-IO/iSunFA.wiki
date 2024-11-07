@@ -7532,6 +7532,6 @@ MacBook Pro,45000,2023/12/01
     "success": false,
     "code": "405",
     "message": "Method not allowed",
-    "payload": {}
+    "payload": null
 }
 ```
