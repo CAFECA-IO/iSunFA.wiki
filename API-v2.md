@@ -7946,7 +7946,7 @@ POST /company/:companyId/export
 | exportType | string | Export type (assets) | yes | -- |
 | fileType | string | File type (csv) | yes | -- |
 | filters | object | Filter conditions | no | -- |
-| sortOption | string | Sort options, format: `by:order-by:order` | no | -- |
+| sort | Sort[] | Sort options | no | -- |
 | options | object | Export options | no | -- |
 
 #### filters Object
@@ -7985,16 +7985,14 @@ POST /company/:companyId/export
 | residualValue | Residual value |
 | remainingLife | Remaining useful life (timestamp, seconds) |
 
-#### Sort Option
+#### Sort Object
 
-Sort option format explanation:
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| by | string | Sort field | yes | -- |
+| order | "asc" \| "desc" | Sort direction | yes | -- |
 
-- Use `by:order-by:order` format, multiple sort conditions connected by `-`
-- `by` is the sort field, `order` is the sort direction (asc/desc)
-- Example: `acquisitionDate:desc-purchasePrice:asc`
-- Sort fields vary by exportType:
-
-#### Assets
+#### Assets Sort Fields
 
 | field | description |
 | --- | --- |
@@ -8019,7 +8017,16 @@ const body = {
         "status": "normal",
         "searchQuery": "computer"
     },
-    "sortOption": "acquisitionDate:desc-purchasePrice:asc",
+    "sort": [
+        {
+            "by": "acquisitionDate",
+            "order": "desc"
+        },
+        {
+            "by": "purchasePrice", 
+            "order": "asc"
+        }
+    ],
     "options": {
         "language": "zh-TW",
         "timezone": "+0800",
