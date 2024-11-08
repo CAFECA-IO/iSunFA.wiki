@@ -2724,6 +2724,18 @@ POST /company/1/payment
 GET role
 ```
 
+### Query
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| type            | string | type of the role                                          | false    | --      |
+
+### Request Example
+
+```typescript
+GET role?type=User
+```
+
 ## Response
 
 ### Response Parameters
@@ -2762,8 +2774,16 @@ GET role
           {
             "id": 1,
             "name": "bookkeeper",
-            "type": "user",
+            "type": "User",
             "permissionList": "read,write",
+            "createdAt": 1630000001,
+            "updatedAt": 1630000001
+          },
+          {
+            "id": 2,
+            "name": "admin",
+            "type": "System",
+            "permissionList": "all",
             "createdAt": 1630000001,
             "updatedAt": 1630000001
           }
