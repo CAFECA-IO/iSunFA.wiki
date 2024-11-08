@@ -8039,7 +8039,7 @@ const body = {
 
 ### Success Response
 
-return File Stream
+return file
 
 #### Response Headers
 
