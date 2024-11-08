@@ -7977,7 +7977,7 @@ POST /company/:companyId/export
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
 | language | string | Export file language (zh-TW, en-US) | no | zh-TW |
-| timezone | string | Timezone offset (e.g., +0800, -0500) | no | +0800 |
+| timezone | string | Timezone offset (e.g., +0800, -0530) | no | +0800 |
 | fields | string[] | Specified export fields | no | all fields |
 
 #### Asset Fields
