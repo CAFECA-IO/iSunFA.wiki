@@ -1630,6 +1630,7 @@ POST user/:userId/company
 | ----- | ------ | --------------------- |
 | name  | string | name of the company   |
 | taxId | string | tax Id of the company |
+| tag   | string | tag of the company    |
 
 ### Request Example
 
@@ -1639,7 +1640,7 @@ POST user/1/company
 const body = {
         "name": "iSunFA",
         "taxId": "1234",
-        "tag": "both",
+        "tag": "all",
 }
 ```
 
