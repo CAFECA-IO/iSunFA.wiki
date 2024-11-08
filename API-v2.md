@@ -36,12 +36,12 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C030002](#get-one-certificate) - `GET /company/certificate/[certificateId] -`get one certificate`
 - [C030003](#post-certificate) - `POST /company/certificate`  - `post certificate`
 - [C030004](#delete-certificate-by-id) - `DELETE /certificate/[certificateId]` - `Delete Certificate By id`
-- [C040001](#listcompany) - `GET /company?userId=` - `user normal setting`, `company list`
-- [C040002](#createcompany) - `POST /company` - `user normal setting`, `company list`
+- [C040001](#listusercompany) - `GET user/:userId/company` - `user normal setting`, `company list`
+- [C040002](#createusercompany) - `POST user/:userId/company` - `user normal setting`, `company list`
 - [C041001](#getcompany) - `GET /company/:companyId` - `user normal setting`, `company list`
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `company list`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `user normal setting`, `company list`
-- [C042001](#selectcompany) - `PUT /company/:companyId/select` - `ISFMK00004`
+- [C042001](#selectusercompany) - `PUT /user/:user/selected_company` - `ISFMK00004`
 - [E010001](#exportfile) - `POST /company/:companyId/export` - `export file according to exportType`
 - Not yet [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - Not yet [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
@@ -58,17 +58,17 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010002](#createpayment) - `POST /company/:companyId/payment`
 - [R010001](#createuserrole) - `POST user/:userId/role` - `create role for user`
 - [R010002](#listuserrole) - `GET user/:userId/role` - `list role for user`
-- [R020001](#selectuserrole) - `PUT /user/:userId/role/:roleId` - `select role for user`
+- [R020001](#selectuserrole) - `PUT /user/:userId/selected_role` - `select role for user`
 - [R021001](#getreport) - `GET /company/:companyId/report` - `ISFMK00066`
 - [R031002](#listrole) - `GET /role`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
 - [T010001](#listtrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
-- [T020001](#listtodo) - `GET /user/:userId/todo` - `List all todo items`
-- [T020002](#createtodo) - `POST /user/:userId/todo` - `Create a todo item`
-- [T020003](#gettodobyid) - `GET /user/:userId/todo/:todoId` - `Get a todo item by ID`
-- [T020004](#updatetodo) - `PUT /user/:userId/todo/:todoId` - `Update a todo item`
-- [T020005](#deletetodo) - `DELETE /user/:userId/todo/:todoId` - `Delete a todo item`
+- [T020001](#listusertodo) - `GET /user/:userId/todo` - `List all todo items`
+- [T020002](#createusertodo) - `POST /user/:userId/todo` - `Create a todo item`
+- [T020003](#gettodobyid) - `GET /todo/:todoId` - `Get a todo item by ID`
+- [T020004](#updatetodo) - `PUT /todo/:todoId` - `Update a todo item`
+- [T020005](#deletetodo) - `DELETE /todo/:todoId` - `Delete a todo item`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -76,7 +76,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011005](#updateusersetting) - `PUT /user/:userId/user_setting` - `user normal setting`
 - [U011006](#deleteuser) - `DELETE /user/:userId/user_setting` - `user normal setting`
 - [U011007](#getuseractionlog) - `GET /user/:userId/user_action_log` - `user normal setting`
-- [U011008](#createuseragreement) - `GET /user/:userId/user_agreement` - `login page`
+- [U011008](#createuseragreement) - `GET /user/:userId/agreement` - `login page`
 - [V010001](#get-all-voucher) - `GET /company/voucher` - `Get all voucher`
 - [V010002](#get-one-voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
 - [V010003](#post-check-already-read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
@@ -1612,7 +1612,7 @@ POST `/user/1/agreement`
     }
     ```
 
-# createCompany
+# createUserCompany
 
 - description: create a new company
 
@@ -1621,7 +1621,7 @@ POST `/user/1/agreement`
 ### Request url
 
 ```typescript
-POST /company
+POST user/:userId/company
 ```
 
 ### body
@@ -1634,7 +1634,7 @@ POST /company
 ### Request Example
 
 ```typescript
-POST /company
+POST user/1/company
 
 const body = {
         "name": "iSunFA",
@@ -1732,7 +1732,7 @@ const body = {
 }
 ```
 
-# listCompany
+# listUserCompany
 
 - description: get all companies of the user
 
@@ -1741,7 +1741,7 @@ const body = {
 ### Request url
 
 ```typescript
-GET /company?userId=
+GET user/:userId/company
 ```
 
 ### Query
@@ -2197,7 +2197,7 @@ DELETE /company/1
 }
 ```
 
-# selectCompany
+# selectUserCompany
 
 - description: This API provides the functionality to select a company.
 
@@ -2206,7 +2206,7 @@ DELETE /company/1
 ### Request URL
 
 ```typescript
-PUT `/company/:companyId/select`
+PUT /user/userId/selected_company
 ```
 
 ### Query
@@ -3020,7 +3020,7 @@ GET user/1/role
 ### Request url
 
 ```typescript
-PUT user/:userId/role/:roleId/select
+PUT /user/:userId/selected_role
 ```
 
 ### Parameters
@@ -3028,12 +3028,21 @@ PUT user/:userId/role/:roleId/select
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
 | userId           | string | id of the user                                           | true     | --      |
-| roleId           | string | id of the role                                           | true     | --      |
+
+### body
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| roleId      | string | role's id                                              |
 
 ### Request Example
 
 ```typescript
-PUT user/1/role/1/select
+PUT /user/1/selected_role
+
+const body = {
+          "roleId": 1
+       }
 ```
 
 ## Response
@@ -7263,7 +7272,7 @@ const body = {
   }
   ```
 
-# listTodo
+# listUserTodo
 
 - description: This API provides the functionality to list all todo.
 
@@ -7272,7 +7281,7 @@ const body = {
 ### Request url
 
 ```typescript
-GET `/todo`
+GET /user/:userId/todo
 ```
 
 ### Query
@@ -7284,7 +7293,7 @@ GET `/todo`
 ### Request Example
 
 ```typescript
-GET `user/:userId/todo`
+GET user/1/todo
 ```
 
 ## Response
@@ -7389,7 +7398,7 @@ GET `user/:userId/todo`
   }
   ```
 
-# createTodo
+# createUserTodo
 
 - description: This API provides the functionality to create a todo.
 
@@ -7519,7 +7528,7 @@ const body = {
 ### Request url
 
 ```typescript
-GET `user/:userId/todo/:todoId`
+GET `todo/:todoId`
 ```
 
 ### Query
@@ -7532,7 +7541,7 @@ GET `user/:userId/todo/:todoId`
 ### Request Example
 
 ```typescript
-GET `user/:userId/todo/:todoId`
+GET todo/1
 ```
 
 ## Response
@@ -7626,7 +7635,7 @@ GET `user/:userId/todo/:todoId`
 ### Request url
 
 ```typescript
-PUT `user/:userId/todo/:todoId`
+PUT todo/:todoId
 ```
 
 ### Query
@@ -7648,7 +7657,7 @@ PUT `user/:userId/todo/:todoId`
 ### Request Example
 
 ```typescript
-PUT `user/:userId/todo/:todoId`
+PUT /todo/1
 
 const body = {
       type: 'type',
