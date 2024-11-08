@@ -1653,9 +1653,18 @@ const body = {
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | ICompany       | response data                                 |
+| payload | ICompanyAndRole       | response data                                 |
 
-### ICompany
+### ICompanyAndRole
+
+| name              | type                    | description                                   |
+|-------------------|-------------------------|-----------------------------------------------|
+| company           | ICompany                | Company information                           |
+| role              | IRole                   | Role information                              |
+| tag               | string                  | Tag or label associated with the company      |
+| order             | number                  | Order of the company                          |
+
+#### ICompany
 
 | name       | type    | description                            |
 |------------|---------|----------------------------------------|
@@ -1663,8 +1672,17 @@ const body = {
 | imageId    | string  | ID of the associated image             |
 | name       | string  | Name of the company                    |
 | taxId      | string  | Tax identification number              |
-| tag        | string  | Tag or label associated with the company |
 | startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
+
+#### IRole
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| name       | string  | Name of the role                       |
+| permission | string  | Permission of the role                 |
 | createdAt  | number  | Timestamp when created                 |
 | updatedAt  | number  | Timestamp when updated                 |
 
@@ -1677,18 +1695,28 @@ const body = {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
     "code":  "201",
-    "message": "Create a company successfully",
+    "message": "Create a new company successfully",
     "payload": 
-       {
-        "id": 1,
-        "imageId": "abc123",
-        "name": "iSunFA",
-        "taxId": "1234",
+    {
+        "company": {
+            "id": 1,
+            "imageId": "abc123",
+            "name": "iSunFA",
+            "taxId": "1234",
+            "startDate": 1633036800,
+            "createdAt": 1633036800,
+            "updatedAt": 1633036800
+        },
+        "role": {
+            "id": 1,
+            "name": "admin",
+            "permission": "all",
+            "createdAt": 1633036800,
+            "updatedAt": 1633036800
+        },
         "tag": "accounting",
-        "startDate": 1633036800,
-        "createdAt": 1633036800,
-        "updatedAt": 1633036800
-       },
+        "order": 1
+    }
 }
 ```
 
@@ -1738,7 +1766,7 @@ GET /company?userId=1
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | IPaginatedData<ICompanyBeta[]>  | response data                                 |
+| payload | IPaginatedData<ICompanyAndRole[]>  | response data                                 |
 
 ### IPaginatedData
 
@@ -1753,7 +1781,16 @@ GET /company?userId=1
 | hasPreviousPage | boolean            | Indicates if there is a previous page |
 | sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
-### ICompany
+### ICompanyAndRole
+
+| name              | type                    | description                                   |
+|-------------------|-------------------------|-----------------------------------------------|
+| company           | ICompany                | Company information                           |
+| role              | IRole                   | Role information                              |
+| tag               | string                  | Tag or label associated with the company      |
+| order             | number                  | Order of the company                          |
+
+#### ICompany
 
 | name       | type    | description                            |
 |------------|---------|----------------------------------------|
@@ -1761,8 +1798,17 @@ GET /company?userId=1
 | imageId    | string  | ID of the associated image             |
 | name       | string  | Name of the company                    |
 | taxId      | string  | Tax identification number              |
-| tag        | string  | Tag or label associated with the company |
 | startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
+
+#### IRole
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| name       | string  | Name of the role                       |
+| permission | string  | Permission of the role                 |
 | createdAt  | number  | Timestamp when created                 |
 | updatedAt  | number  | Timestamp when updated                 |
 
@@ -1777,32 +1823,42 @@ GET /company?userId=1
     "code":  "200",
     "message": "Get all companies of the user successfully",
     "payload": 
-       {
-    "data": [
-      {
-        "id": 1,
-        "imageId": "abc123",
-        "name": "iSunFA",
-        "taxId": "1234",
-        "tag": "accounting",
-        "startDate": 1633036800,
-        "createdAt": 1633036800,
-        "updatedAt": 1633036800
-      }
-    ],
-    "page": 1,
-    "totalPages": 5,
-    "totalCount": 23,
-    "pageSize": 5,
-    "hasNextPage": true,
-    "hasPreviousPage": false,
-    "sort": [
-      {
-        "sortBy": "startDate",
-        "sortOrder": "desc"
-      }
-    ]
-       },
+    {
+        "data": [
+            {
+                "company": {
+                    "id": 1,
+                    "imageId": "abc123",
+                    "name": "iSunFA",
+                    "taxId": "1234",
+                    "startDate": 1633036800,
+                    "createdAt": 1633036800,
+                    "updatedAt": 1633036800
+                },
+                "role": {
+                    "id": 1,
+                    "name": "admin",
+                    "permission": "all",
+                    "createdAt": 1633036800,
+                    "updatedAt": 1633036800
+                },
+                "tag": "accounting",
+                "order": 1
+            }
+        ],
+        "page": 1,
+        "totalPages": 3,
+        "totalCount": 30,
+        "pageSize": 10,
+        "hasNextPage": true,
+        "hasPreviousPage": true,
+        "sort": [
+            {
+                "sortBy": "createAt",
+                "sortOrder": "desc"
+            }
+        ]
+    }
 }
 ```
 
@@ -1852,20 +1908,38 @@ GET /company/1
 | success | boolean     | true or false                                 |
 | code    | string      | response code                                 |
 | message | string      | a message detailing the result of the request |
-| payload | company | response data                                 |
+| payload | ICompanyAndRole | response data                                 |
 
-#### company
+### ICompanyAndRole
 
-| name              | type   | description                       |
-| ----------------- | ------ | --------------------------------- |
-| id                | number | id of the company                 |
-| imageId           | string | ID of the associated image        |
-| name              | string | name of the company               |
-| taxId             | string | tax Id of the company             |
-| tag              | string | tag or label associated with the company |
-| startDate         | number | start date of the company         |
-| createdAt         | number | timestamp when created            |
-| updatedAt         | number | timestamp when updated            |
+| name              | type                    | description                                   |
+|-------------------|-------------------------|-----------------------------------------------|
+| company           | ICompany                | Company information                           |
+| role              | IRole                   | Role information                              |
+| tag               | string                  | Tag or label associated with the company      |
+| order             | number                  | Order of the company                          |
+
+#### ICompany
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
+
+#### IRole
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| name       | string  | Name of the role                       |
+| permission | string  | Permission of the role                 |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -1879,15 +1953,25 @@ GET /company/1
     "message": "Get a company info of the user successfully",
     "payload": 
     {
-        "id": 1,
-        "imageId": "abc123",
-        "name": "iSunFA",
-        "taxId": "1234",
+        "company": {
+            "id": 1,
+            "imageId": "abc123",
+            "name": "iSunFA",
+            "taxId": "1234",
+            "startDate": 1633036800,
+            "createdAt": 1633036800,
+            "updatedAt": 1633036800
+        },
+        "role": {
+            "id": 1,
+            "name": "admin",
+            "permission": "all",
+            "createdAt": 1633036800,
+            "updatedAt": 1633036800
+        },
         "tag": "accounting",
-        "startDate": 1633036800,
-        "createdAt": 1633036800,
-        "updatedAt": 1633036800
-    },
+        "order": 1
+    }
 }
 ```
 
@@ -1951,20 +2035,38 @@ const body = {
 | success | boolean     | true or false                                 |
 | code    | string      | response code                                 |
 | message | string      | a message detailing the result of the request |
-| payload | company | response data                                 |
+| payload | ICompanyAndRole | response data                                 |
 
-#### company
+### ICompanyAndRole
 
-| name              | type   | description                       |
-| ----------------- | ------ | --------------------------------- |
-| id                | number | id of the company                 |
-| imageId           | string | ID of the associated image        |
-| name              | string | name of the company               |
-| taxId             | string | tax Id of the company             |
-| tag              | string | tag or label associated with the company |
-| startDate         | number | start date of the company         |
-| createdAt         | number | timestamp when created            |
-| updatedAt         | number | timestamp when updated            |
+| name              | type                    | description                                   |
+|-------------------|-------------------------|-----------------------------------------------|
+| company           | ICompany                | Company information                           |
+| role              | IRole                   | Role information                              |
+| tag               | string                  | Tag or label associated with the company      |
+| order             | number                  | Order of the company                          |
+
+#### ICompany
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
+
+#### IRole
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| name       | string  | Name of the role                       |
+| permission | string  | Permission of the role                 |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -1978,15 +2080,25 @@ const body = {
     "message": "Update a company info of the user successfully",
     "payload": 
     {
-        "id": 1,
-        "imageId": "abc123",
-        "name": "iSunFAAAA",
-        "taxId": "12345678",
+        "company": {
+            "id": 1,
+            "imageId": "abc123",
+            "name": "iSunFAAAA",
+            "taxId": "12345678",
+            "startDate": 1633036800,
+            "createdAt": 1633036800,
+            "updatedAt": 1633036800
+        },
+        "role": {
+            "id": 1,
+            "name": "admin",
+            "permission": "all",
+            "createdAt": 1633036800,
+            "updatedAt": 1633036800
+        },
         "tag": "accounting",
-        "startDate": 1633036800,
-        "createdAt": 1633036800,
-        "updatedAt": 1633036800
-    },
+        "order": 1
+    }
 }
 ```
 
@@ -2046,7 +2158,6 @@ DELETE /company/1
 | imageId           | string | ID of the associated image        |
 | name              | string | name of the company               |
 | taxId             | string | tax Id of the company             |
-| tag              | string | tag or label associated with the company |
 | startDate         | number | start date of the company         |
 | createdAt         | number | timestamp when created            |
 | updatedAt         | number | timestamp when updated            |
@@ -2067,7 +2178,6 @@ DELETE /company/1
         "imageId": "abc123",
         "name": "iSunFAAAA",
         "taxId": "12345678",
-        "tag": "accounting",
         "startDate": 1633036800,
         "createdAt": 1633036800,
         "updatedAt": 1633036800
@@ -2131,7 +2241,6 @@ PUT `/company/1/select`
 | imageId           | string | ID of the associated image        |
 | name              | string | name of the company               |
 | taxId             | string | tax Id of the company             |
-| tag              | string | tag or label associated with the company |
 | startDate         | number | start date of the company         |
 | createdAt         | number | timestamp when created            |
 | updatedAt         | number | timestamp when updated            |
@@ -2152,7 +2261,6 @@ PUT `/company/1/select`
         "imageId": "abc123",
         "name": "iSunFAAAA",
         "taxId": "12345678",
-        "tag": "accounting",
         "startDate": 1633036800,
         "createdAt": 1633036800,
         "updatedAt": 1633036800
@@ -7176,13 +7284,25 @@ GET `user/:userId/todo`
 | name          | type   | description           |
 | ------------- | ------ | --------------------- |
 | id            | number | unique number of todo |
-| company       | ICompany | company of the todo |
+| company       | Company | company of the todo |
 | name         | string | name of the todo     |
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
+
+### Company
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -7199,10 +7319,13 @@ GET `user/:userId/todo`
           {
             "id": 1,
             "company": {
-              "id": 1,
-              "name": "company1",
-              "createdAt": 1723538422,
-              "updatedAt": 1723538422
+                "id": 1,
+                "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
+                "name": "company1",
+                "taxId": "12345678",
+                "startDate": 1723538422,
+                "createdAt": 1723538422,
+                "updatedAt": 1723538422
             },
             "name": "name",
             "deadline": 1000000,
@@ -7215,7 +7338,10 @@ GET `user/:userId/todo`
             "id": 2,
             "company": {
               "id": 2,
+              "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
               "name": "company2",
+              "taxId": "12345678",
+              "startDate": 1723538422,
               "createdAt": 1723538422,
               "updatedAt": 1723538422
             },
@@ -7300,13 +7426,25 @@ const body = {
 | name          | type   | description           |
 | ------------- | ------ | --------------------- |
 | id            | number | unique number of todo |
-| company       | ICompany | company of the todo |
+| company       | Company | company of the todo |
 | name         | string | name of the todo     |
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
+
+### Company
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -7323,7 +7461,10 @@ const body = {
           "id": 1,
           "company": {
             "id": 1,
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
             "name": "company1",
+            "taxId": "12345678",
+            "startDate": 1723538422,
             "createdAt": 1723538422,
             "updatedAt": 1723538422
           },
@@ -7391,13 +7532,25 @@ GET `user/:userId/todo/:todoId`
 | name          | type   | description           |
 | ------------- | ------ | --------------------- |
 | id            | number | unique number of todo |
-| company       | ICompany | company of the todo |
+| company       | Company | company of the todo |
 | name         | string | name of the todo     |
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
+
+### Company
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -7414,7 +7567,10 @@ GET `user/:userId/todo/:todoId`
           "id": 1,
           "company": {
             "id": 1,
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
             "name": "company1",
+            "taxId": "12345678",
+            "startDate": 1723538422,
             "createdAt": 1723538422,
             "updatedAt": 1723538422
           },
@@ -7499,13 +7655,25 @@ const body = {
 | name          | type   | description           |
 | ------------- | ------ | --------------------- |
 | id            | number | unique number of todo |
-| company       | ICompany | company of the todo |
+| company       | Company | company of the todo |
 | name         | string | name of the todo     |
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
+
+### Company
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -7522,7 +7690,10 @@ const body = {
           "id": 1,
           "company": {
             "id": 1,
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
             "name": "company1",
+            "taxId": "12345678",
+            "startDate": 1723538422,
             "createdAt": 1723538422,
             "updatedAt": 1723538422
           },
@@ -7590,13 +7761,25 @@ DELETE `user/:userId/todo/:todoId`
 | name          | type   | description           |
 | ------------- | ------ | --------------------- |
 | id            | number | unique number of todo |
-| company       | ICompany | company of the todo |
+| company       | Company | company of the todo |
 | name         | string | name of the todo     |
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
+
+### Company
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
 
 ### Response Example
 
@@ -7613,7 +7796,10 @@ DELETE `user/:userId/todo/:todoId`
           "id": 1,
           "company": {
             "id": 1,
+            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
             "name": "company1",
+            "taxId": "12345678",
+            "startDate": 1723538422,
             "createdAt": 1723538422,
             "updatedAt": 1723538422
           },
