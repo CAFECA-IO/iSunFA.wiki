@@ -2826,7 +2826,7 @@ POST user/:userId/role
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
-| roleName      | string | role's name                                              |
+| roleId    | number | role's id                                                |
 
 ### Request Example
 
@@ -2834,7 +2834,7 @@ POST user/:userId/role
 POST user/1/role
 
 const body = {
-          "roleName": "bookkeeper"
+          "roleId": 1
        }
 ```
 
