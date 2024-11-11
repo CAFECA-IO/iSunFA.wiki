@@ -173,6 +173,7 @@
     - ![image](https://github.com/user-attachments/assets/57ff2f45-f9e1-460f-b162-550cb6641ac2)
 
 3. Add Asset to voucher
+    - Asset 在建立的時候要一起建立 折舊費用
     - Add Asset 的時候要紀錄折舊方法，會有下拉選單，但是會預設是直線法，
     - 需要紀錄殘值，填一個數字但預設是0
     - 建立Asset之後需要提醒它幾天之後就不可以刪除了(送出的時候)
