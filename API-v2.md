@@ -2214,12 +2214,22 @@ PUT /user/userId/selected_company
 
 | name      | type   | description             | required | default |
 | --------- | ------ | ----------------------- | -------- | ------- |
-| companyId | string | specific company number | yes      | -       |
+| userId    | number | specific user    number | yes      | -       |
+
+### Body
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| companyId | number | specific company number | yes      | -       |
 
 ### Request Example
 
 ```typescript
-PUT `/company/1/select`
+PUT /user/1/selected_company
+
+const body = {
+    "companyId": 1
+}
 ```
 
 ## Response
