@@ -42,7 +42,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `company list`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `user normal setting`, `company list`
 - [C042001](#selectusercompany) - `PUT /user/:user/selected_company` - `ISFMK00004`
-- [E010001](#exportfile) - `POST /company/:companyId/export` - `export file according to exportType`
+- [E010001](#exportAsset) - `POST /company/:companyId/asset/export` - `export asset list`
 - Not yet [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - Not yet [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - Not yet [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
@@ -7931,16 +7931,16 @@ GET /company/1/asset/suggested_number?assetType=equipment
 }
 ```
 
-# exportFile
+# exportAsset
 
-- description: Export specified data. Currently supports exporting asset list data.
+- description: Export asset list data
 
 ## Request
 
 ### Request url
 
 ```typescript
-POST /company/:companyId/export
+POST /company/:companyId/asset/export
 ```
 
 ### Parameters
@@ -7953,7 +7953,6 @@ POST /company/:companyId/export
 
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
-| exportType | string | Export type (assets) | yes | -- |
 | fileType | string | File type (csv) | yes | -- |
 | filters | object | Filter conditions | no | -- |
 | sort | Sort[] | Sort options | no | -- |
@@ -7967,8 +7966,8 @@ POST /company/:companyId/export
 | --- | --- | --- | --- | --- |
 | type | string | Asset type | no | -- |
 | status | string | Asset status | no | -- |
-| startDate | number | Start of time range (timestamp, seconds) | no | -- |
-| endDate | number | End of time range (timestamp, seconds) | no | -- |
+| startDate | number | Start of time range based on acquisition date (timestamp, seconds) | no | -- |
+| endDate | number | End of time range based on acquisition date (timestamp, seconds) | no | -- |
 | searchQuery | string | Search keyword | no | -- |
 
 #### options Object
@@ -8011,14 +8010,12 @@ POST /company/:companyId/export
 | accumulatedDepreciation | Accumulated depreciation |
 | residualValue | Residual value |
 | remainingLife | Remaining useful life (timestamp, seconds) |
-
 ### Request Example
 
 ```typescript
-POST /company/1/export
+POST /company/1/asset/export
 
 const body = {
-    "exportType": "assets",
     "fileType": "csv",
     "filters": {
         "startDate": 1672531200,
