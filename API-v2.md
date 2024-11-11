@@ -3034,7 +3034,7 @@ PUT /user/:userId/selected_role
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
-| roleId      | string | role's id                                              |
+| roleId      | number | role's id                                              |
 
 ### Request Example
 
