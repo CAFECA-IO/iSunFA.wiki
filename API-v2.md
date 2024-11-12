@@ -5510,8 +5510,8 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 | debitAmount     | number | Debit amount       |
 | creditAmount    | number | Credit amount      |
 | balance         | number | Balance            |
-| createAt        | number | Creation timestamp, seconds |
-| updateAt        | number | Last update timestamp, seconds |
+| createdAt        | number | Creation timestamp, seconds |
+| updatedAt        | number | Last update timestamp, seconds |
 
 ### ILedgerTotal
 
@@ -5519,8 +5519,8 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 | --------------- | ------ | ---------------------------------- |
 | totalDebitAmount | number | Total debit amount           |
 | totalCreditAmount | number | Total credit amount           |
-| createAt        | number | Creation timestamp, seconds        |
-| updateAt        | number | Last update timestamp, seconds     |
+| createdAt        | number | Creation timestamp, seconds        |
+| updatedAt        | number | Last update timestamp, seconds     |
 
 ### Response Example
 
@@ -5546,8 +5546,8 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
                     "debitAmount": 300000,
                     "creditAmount": 0,
                     "balance": 420000,
-                    "createAt": 1706745600,
-                    "updateAt": 1706745600
+                    "createdAt": 1706745600,
+                    "updatedAt": 1706745600
                 },
                 {
                     "id": 2,
@@ -5559,8 +5559,8 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
                     "debitAmount": 500000,
                     "creditAmount": 0,
                     "balance": 500000,
-                    "createAt": 1706745600,
-                    "updateAt": 1706745600
+                    "createdAt": 1706745600,
+                    "updatedAt": 1706745600
                 }
             ],
             "page": 1,
@@ -5579,8 +5579,8 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
         "total": {
             "totalDebitAmount": 800000,
             "totalCreditAmount": 800000,
-            "createAt": 1706745600,
-            "updateAt": 1708854635
+            "createdAt": 1706745600,
+            "updatedAt": 1708854635
         }
     }
 }
@@ -5594,7 +5594,7 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
     "success": false,
     "code": "405ISF0000",
     "message": "Method not allowed",
-    "payload": {}
+    "payload": null
 }
 ```
 
