@@ -2011,7 +2011,7 @@ PUT /company/:companyId
 | name             | type   | description                                              |
 | ---------------- | ------ | -------------------------------------------------------- |
 | name             | string | name of the company                                      |
-| taxId            | string | tax Id of the company                                    |
+| action           | string | action to update the company  e.g. setToTop, updateupdateTag             |
 | tag              | string | tag or label associated with the company                 |
 
 ### Request Example
@@ -2021,8 +2021,8 @@ PUT /company/1
 
 const body = {
         "name": "iSunFAAAA",
-        "taxId": "12345678",
-        "tag": "accounting"
+        "action": "updateTag",
+        "tag": "accounting",
 }
 ```
 
