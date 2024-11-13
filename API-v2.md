@@ -5235,7 +5235,7 @@ GET /company/:companyId/trial_balance
 ### Request Example
 
 ```typescript
-GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&pageSize=infinity&sortBy=createAt&sortOrder=asc
+GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&pageSize=10&sortBy=createAt&sortOrder=asc
 ```
 
 ## Response
@@ -5456,7 +5456,7 @@ GET /company/:companyId/ledger
 | endAccountNo   | string  | Ending account number                                    | No       | --      |
 | labelType      | string  | Label type (general/detailed/all)                        | No       | general |
 | page           | number  | Page number                                              | No       | 1       |
-| pageSize       | number  | Items per page                                           | No       | infinity|
+| pageSize       | number  | Items per page                                           | No       | 10|
 
 ### Request Example
 
