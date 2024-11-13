@@ -27,11 +27,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040005](#deleteasset) - `DELETE /company/:companyId/assets/:assetId` - `Delete asset`
 - [A040006](#getsuggestedassetnumber) - `GET /company/:companyId/asset/suggested_number` - `Get suggested asset number for reference`
 
-- [C010001](#listcustomervendor) - `GET /company/:companyId/customer_vendor` - `customer/vendor setting`
-- [C010002](#createcustomervendor) - `POST /company/:companyId/customer_vendor` - `customer/vendor setting`
-- [C011001](#getcustomervendorbyid) - `GET /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
-- [C011002](#updatecustomervendorbyid) - `PUT /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
-- [C011003](#deletecustomervendorbyid) - `DELETE /company/:companyId/customer_vendor_setting/:customerVendorId` - `customer/vendor setting`
+- [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
+- [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
+- [C011001](#getcounterpartybyid) - `GET /company/:companyId/counterparty_setting/:counterpartyId` - `counterparty setting`
+- [C011002](#updatecounterpartybyid) - `PUT /company/:companyId/counterparty_setting/:counterpartyId` - `counterparty setting`
+- [C011003](#deletecounterpartybyid) - `DELETE /company/:companyId/counterparty_setting/:counterpartyId` - `counterparty setting`
 - [C030001](#get-all-certificate) - `GET /company/certificate` - `get all certificate`
 - [C030002](#get-one-certificate) - `GET /company/certificate/[certificateId] -`get one certificate`
 - [C030003](#post-certificate) - `POST /company/certificate`  - `post certificate`
@@ -328,7 +328,7 @@ GET /ask_ai/:resultId?reason=certificate
 }
 ```
 
-# listCustomerVendor
+# listCounterparty
 
 - description: list all customers and vendors
 
@@ -337,7 +337,7 @@ GET /ask_ai/:resultId?reason=certificate
 ### Request url
 
 ```typescript
-GET /company/:companyId/customer_vendor_setting
+GET /company/:companyId/counterparty_setting
 ```
 
 ### Parameters
@@ -349,7 +349,7 @@ GET /company/:companyId/customer_vendor_setting
 ### Request Example
 
 ```typescript
-GET /company/1000/customer_vendor_setting
+GET /company/1000/counterparty_setting
 ```
 
 ## Response
@@ -362,13 +362,13 @@ GET /company/1000/customer_vendor_setting
 | success | boolean          | true or false                                 |
 | code    | string           | response code                                 |
 | message | string           | a message detailing the result of the request |
-| payload | IPaginatedData<CustomerVendor[]> | response data                                 |
+| payload | IPaginatedData<Counterparty[]> | response data                                 |
 
 ### IPaginatedData
 
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
-| data            | CustomerVendor[] | The journal data                      |
+| data            | Counterparty[] | The journal data                      |
 | page            | number             | The page number                       |
 | totalPages      | number             | The total number of pages             |
 | totalCount      | number             | The total number of items             |
@@ -377,7 +377,7 @@ GET /company/1000/customer_vendor_setting
 | hasPreviousPage | boolean            | Indicates if there is a previous page |
 | sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
-#### CustomerVendor
+#### Counterparty
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
@@ -453,7 +453,7 @@ GET /company/1000/customer_vendor_setting
 }
 ```
 
-# createCustomerVendor
+# createCounterparty
 
 - description: create a customer or vendor
 
@@ -462,7 +462,7 @@ GET /company/1000/customer_vendor_setting
 ### Request url
 
 ```typescript
-POST /company/:companyId/customer_vendor_setting
+POST /company/:companyId/counterparty
 ```
 
 ### Parameters
@@ -485,7 +485,7 @@ POST /company/:companyId/customer_vendor_setting
 ### Request Example
 
 ```typescript
-POST /company/1000/customer_vendor_setting
+POST /company/1000/counterparty_setting
 
 const body = {
           "name": "cafecaWW",
@@ -507,9 +507,9 @@ const body = {
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | CustomerVendor | response data                                 |
+| payload | Counterparty | response data                                 |
 
-#### CustomerVendor
+#### Counterparty
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
@@ -562,7 +562,7 @@ const body = {
 }
 ```
 
-# getCustomerVendorById
+# getCounterpartyById
 
 - description: get a customer or vendor by id
 
@@ -571,7 +571,7 @@ const body = {
 ### Request url
 
 ```typescript
-GET /company/:companyId/customer_vendor_setting/:customerVendorId
+GET /company/:companyId/counterparty_setting/:counterpartyId
 ```
 
 ### Parameters
@@ -579,12 +579,12 @@ GET /company/:companyId/customer_vendor_setting/:customerVendorId
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
 | companyId        | string | id of the company associated with the customer or vendor | true     | --      |
-| customerVendorId | string | id of the customer or vendor                             | true     | --      |
+| counterpartyId | string | id of the customer or vendor                             | true     | --      |
 
 ### Request Example
 
 ```typescript
-GET /company/1000/customer_vendor_setting/1
+GET /company/1000/counterparty_setting/1
 ```
 
 ## Response
@@ -597,9 +597,9 @@ GET /company/1000/customer_vendor_setting/1
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | CustomerVendor | response data                                 |
+| payload | Counterparty | response data                                 |
 
-#### CustomerVendor
+#### Counterparty
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
@@ -652,7 +652,7 @@ GET /company/1000/customer_vendor_setting/1
 }
 ```
 
-# updateCustomerVendorById
+# updateCounterpartyById
 
 - description: update a customer or vendor by id
 
@@ -661,7 +661,7 @@ GET /company/1000/customer_vendor_setting/1
 ### Request url
 
 ```typescript
-PUT /company/:companyId/customer_vendor_setting/:customerVendorId
+PUT /company/:companyId/counterparty_setting/:counterpartyId
 ```
 
 ### Parameters
@@ -669,7 +669,7 @@ PUT /company/:companyId/customer_vendor_setting/:customerVendorId
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
 | companyId        | string | id of the company associated with the customer or vendor | true     | --      |
-| customerVendorId | string | id of the customer or vendor                             | true     | --      |
+| counterpartyId | string | id of the customer or vendor                             | true     | --      |
 
 ### body
 
@@ -684,7 +684,7 @@ PUT /company/:companyId/customer_vendor_setting/:customerVendorId
 ### Request Example
 
 ```typescript
-PUT /company/1000/customer_vendor_setting/1
+PUT /company/1000/counterparty_setting/1
 
 const body = {
           "name": "MOon",
@@ -705,9 +705,9 @@ const body = {
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | CustomerVendor | response data                                 |
+| payload | Counterparty | response data                                 |
 
-#### CustomerVendor
+#### Counterparty
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
@@ -760,7 +760,7 @@ const body = {
 }
 ```
 
-# deleteCustomerVendorById
+# deleteCounterpartyById
 
 - description: soft delete a customer or vendor by id through update the delete time
 
@@ -769,7 +769,7 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE /company/:companyId/customer_vendor_setting/:customerVendorId
+DELETE /company/:companyId/counterparty_setting/:counterpartyId
 ```
 
 ### Parameters
@@ -777,12 +777,12 @@ DELETE /company/:companyId/customer_vendor_setting/:customerVendorId
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
 | companyId        | string | id of the company associated with the customer or vendor | true     | --      |
-| customerVendorId | string | id of the customer or vendor                             | true     | --      |
+| counterpartyId | string | id of the customer or vendor                             | true     | --      |
 
 ### Request Example
 
 ```typescript
-DELETE /company/1000/customer_vendor_setting/1
+DELETE /company/1000/counterparty_setting/1
 ```
 
 ## Response
@@ -795,9 +795,9 @@ DELETE /company/1000/customer_vendor_setting/1
 | success | boolean        | true or false                                 |
 | code    | string         | response code                                 |
 | message | string         | a message detailing the result of the request |
-| payload | CustomerVendor | response data                                 |
+| payload | Counterparty | response data                                 |
 
-#### CustomerVendor
+#### Counterparty
 
 | name      | type   | description                                              |
 | --------- | ------ | -------------------------------------------------------- |
@@ -2010,7 +2010,6 @@ PUT /company/:companyId
 
 | name             | type   | description                                              |
 | ---------------- | ------ | -------------------------------------------------------- |
-| name             | string | name of the company                                      |
 | action           | string | action to update the company  e.g. setToTop, updateupdateTag             |
 | tag              | string | tag or label associated with the company                 |
 
@@ -2020,7 +2019,6 @@ PUT /company/:companyId
 PUT /company/1
 
 const body = {
-        "name": "iSunFAAAA",
         "action": "updateTag",
         "tag": "accounting",
 }
@@ -6405,7 +6403,7 @@ To be continue
     "updatedAt": 1000000
   },
   "counterParty": {
-    // ICustomerVendor
+    // ICounterparty
     "id": 1001,
     "companyId": 1001,
     "name": "Cool LLC",
@@ -6632,7 +6630,7 @@ To be continue
     "updatedAt": 1000000
   },
   "counterParty": {
-    // ICustomerVendor
+    // ICounterparty
     "id": 1001,
     "companyId": 1001,
     "name": "Cool LLC",
@@ -6828,7 +6826,7 @@ Session data will be get from session, so not needed to be provided.
 | voucherDate     | integer                                | voucher occur day in second                                                                   | -                  | true                             |
 | type            | "payment" \| "receiving" \| "transfer" | voucher type                                                                                  | -                  | true                             |
 | note            | string                                 | note on voucher, can be empty string                                                          | -                  | true                             |
-| counterPartyId  | integer                                | id of counterPartyId, id should come from `ICustomerVendor`, 只有在要用 revert功能的時候提供                                   | -                  | false                             |
+| counterPartyId  | integer                                | id of counterPartyId, id should come from `ICounterparty`, 只有在要用 revert功能的時候提供                                   | -                  | false                             |
 | lineItems       | lineItem\[\]                           | lineItems of voucher, need to make sure tax is same as  certificate and credit debit is equal | -                  | true, empty array is not allowed |
 | recurringInfo   | recurringInfo \| undefined             | if is recurring entry, then add this object, if not please use undefined                      | undefined          | false                            |
 | assetIds        | integer\[\]                            | asset to be connect to, empty array if not to connect                                         | -                  | true                             |
