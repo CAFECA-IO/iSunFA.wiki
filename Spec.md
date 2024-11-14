@@ -120,7 +120,11 @@
     * 需要設定cronJob自動將upcoming變成uploaded
     * 如果put Recurring event, 要修改所有 "Upcoming event"的voucher, 不要修改"uploaded event"
     * 目前暫定 如果 put/delete的時候voucher date 壓當天
-  
+    - [Put Voucher的邏輯拆分如下](https://github.com/CAFECA-IO/EventReport/blob/main/meeting/20241114_isunfa_Put_Voucher.md) 2024/11/14
+        - 如果畫面中`lineItem`的部份被更改的話，請前端直接call `Delete Voucher` 加上 `Post Voucher`, 這個時候會直接把原本的分錄創一個反轉的分錄產生對沖的效果 (但最原始的voucher與lineItem還是保持成未刪除狀態), 然後再創一個新的voucher
+        - 如果是修改lineItems以外的部份(也就是說像是voucherDate,Description, voucherType, CounterParty, Asset, Reverse之間的關係)就用`Put Voucher`然後修改原本的voucher
+![image](https://github.com/user-attachments/assets/306446da-d58c-4d01-ae1b-8d651ac82133)
+
 6. Delete Voucher
     - Delete voucher不可以真的刪掉，而是做一個迴轉voucher, 被"delete"的voucher需要更新deleteAt，並且迴轉voucher需要與被"delete" voucher連接(2024/09/27更新)
 7. Check Read
