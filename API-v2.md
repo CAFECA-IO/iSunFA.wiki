@@ -5225,7 +5225,7 @@ GET /company/:companyId/trial_balance
 | ------------------- | ------- | ------------------------------------- | -------- | ------- |
 | startDate           | number  | Start date (timestamp, seconds)       | Yes      | --      |
 | endDate             | number  | End date (timestamp, seconds)         | Yes      | --      |
-| sortOption          | string  | 排序選項，格式為 `sortBy:sortOrder` 多個條件用 `-` 分隔 | 否   | `beginningCreditAmount:desc` |
+| sortOption          | string  | Sort options `sortBy:sortOrder` multiple conditions separated by `-` | No       | `beginningCreditAmount:desc` |
 | page                | number  | Page number                           | No       | 1       |
 | pageSize            | number  | Items per page                        | No       | 10|
 
