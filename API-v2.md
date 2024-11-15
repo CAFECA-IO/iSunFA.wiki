@@ -5225,15 +5225,14 @@ GET /company/:companyId/trial_balance
 | ------------------- | ------- | ------------------------------------- | -------- | ------- |
 | startDate           | number  | Start date (timestamp, seconds)       | Yes      | --      |
 | endDate             | number  | End date (timestamp, seconds)         | Yes      | --      |
-| sortBy              | string  | Sort by field                       | No       | createAt      |
-| sortOrder           | string  | Sort order                          | No       | desc    |
+| sortOption          | string  | Sort options `sortBy:sortOrder` multiple conditions separated by `-` | No       | `beginningCreditAmount:desc` |
 | page                | number  | Page number                           | No       | 1       |
 | pageSize            | number  | Items per page                        | No       | 10|
 
 ### Request Example
 
 ```typescript
-GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&pageSize=10&sortBy=createAt&sortOrder=asc
+GET /company/10000/trial_balance?startDate=1728802871&endDate=1731524471&page=1&pageSize=10&sortOption=EndingDebitAmount:desc
 ```
 
 ## Response
@@ -5306,109 +5305,93 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
 
 ```json
 {
-    "powerby": "iSunFA v2.0.0+1",
+    "powerby": "iSunFA v0.8.5+73",
     "success": true,
-    "code": "200ISF0000",
-    "message": "Success",
+    "code": "200ISF0001",
+    "message": "List successfully",
     "payload": {
         "currencyAlias": "TWD",
         "items": {
             "data": [
                 {
-                    "id": 1,
-                    "no": "1141",
-                    "accountingTitle": "應收帳款",
+                    "id": 10000345,
+                    "no": "6112",
+                    "accountingTitle": "推銷費用 - 文具用品",
                     "beginningCreditAmount": 0,
-                    "beginningDebitAmount": 1785000,
+                    "beginningDebitAmount": 300,
                     "midtermCreditAmount": 0,
-                    "midtermDebitAmount": 1785000,
+                    "midtermDebitAmount": 0,
                     "endingCreditAmount": 0,
-                    "endingDebitAmount": 1785000,
-                    "createAt": 1704067200,
-                    "updateAt": 1704067200,
-                    "subAccounts": [
-                        {
-                            "id": 114100, // generate in backend instead of getting from db
-                            "no": "114100",
-                            "accountingTitle": "應收帳款", // shadow the default accounting title
-                            "beginningCreditAmount": 0,
-                            "beginningDebitAmount": 1785000,
-                            "midtermCreditAmount": 0,
-                            "midtermDebitAmount": 1785000,
-                            "endingCreditAmount": 0,
-                            "endingDebitAmount": 1785000,
-                            "createAt": 1704067200,
-                            "updateAt": 1704067200,
-                            "subAccounts": []
-                        },
-                        {
-                            "id": 2,
-                            "no": "114101",
-                            "accountingTitle": "應收帳款-A公司",
-                            "beginningCreditAmount": 0,
-                            "beginningDebitAmount": 1785000,
-                            "midtermCreditAmount": 0,
-                            "midtermDebitAmount": 1785000,
-                            "endingCreditAmount": 0,
-                            "endingDebitAmount": 1785000,
-                            "createAt": 1704067200,
-                            "updateAt": 1704067200,
-                            "subAccounts": []
-                        }
-                    ]
+                    "endingDebitAmount": 300,
+                    "createAt": 0,
+                    "updateAt": 0,
+                    "subAccounts": []
                 },
                 {
-                    "id": 3,
-                    "no": "1151",
-                    "accountingTitle": "其他應收款",
+                    "id": 10000347,
+                    "no": "6114",
+                    "accountingTitle": "推銷費用 - 運費",
                     "beginningCreditAmount": 0,
-                    "beginningDebitAmount": 500000,
+                    "beginningDebitAmount": 0,
                     "midtermCreditAmount": 0,
-                    "midtermDebitAmount": 500000,
+                    "midtermDebitAmount": 50,
                     "endingCreditAmount": 0,
-                    "endingDebitAmount": 500000,
-                    "createAt": 1704067200,
-                    "updateAt": 1704067200,
-                    "subAccounts": [
-                        {
-                            "id": 115100,
-                            "no": "115100",
-                            "accountingTitle": "其他應收款", // shadow the default accounting title
-                            "beginningCreditAmount": 0,
-                            "beginningDebitAmount": 500000,
-                            "midtermCreditAmount": 0,
-                            "midtermDebitAmount": 500000,
-                            "endingCreditAmount": 0,
-                            "endingDebitAmount": 1785000,
-                            "createAt": 1704067200,
-                            "updateAt": 1704067200,
-                            "subAccounts": []
-                        },
-                    ]
+                    "endingDebitAmount": 50,
+                    "createAt": 0,
+                    "updateAt": 0,
+                    "subAccounts": []
+                },
+                {
+                    "id": 10000601,
+                    "no": "1101",
+                    "accountingTitle": "庫存現金",
+                    "beginningCreditAmount": 300,
+                    "beginningDebitAmount": 0,
+                    "midtermCreditAmount": 0,
+                    "midtermDebitAmount": 0,
+                    "endingCreditAmount": 300,
+                    "endingDebitAmount": 0,
+                    "createAt": 0,
+                    "updateAt": 0,
+                    "subAccounts": []
+                },
+                {
+                    "id": 10000602,
+                    "no": "1102",
+                    "accountingTitle": "零用金／週轉金",
+                    "beginningCreditAmount": 0,
+                    "beginningDebitAmount": 0,
+                    "midtermCreditAmount": 50,
+                    "midtermDebitAmount": 0,
+                    "endingCreditAmount": 50,
+                    "endingDebitAmount": 0,
+                    "createAt": 0,
+                    "updateAt": 0,
+                    "subAccounts": []
                 }
             ],
             "page": 1,
             "totalPages": 1,
-            "totalCount": 2, // exclude subAccounts
+            "totalCount": 4,
             "pageSize": 10,
             "hasNextPage": false,
             "hasPreviousPage": false,
             "sort": [
                 {
-                    "sortBy": "no",
-                    "sortOrder": "asc"
+                    "sortBy": "EndingDebitAmount",
+                    "sortOrder": "desc"
                 }
             ]
         },
         "total": {
-            "beginningCreditAmount": 0,
-            "beginningDebitAmount": 2285000,
-            "midtermCreditAmount": 0,
-            "midtermDebitAmount": 2285000,
-            "endingCreditAmount": 0,
-            "endingDebitAmount": 2285000,
-            "createAt": 1704067200,
-            "updateAt": 1704067200
+            "beginningCreditAmount": 300,
+            "beginningDebitAmount": 300,
+            "midtermCreditAmount": 50,
+            "midtermDebitAmount": 50,
+            "endingCreditAmount": 350,
+            "endingDebitAmount": 350,
+            "createAt": 1731554218,
+            "updateAt": 1731554218
         }
     }
 }
@@ -5425,6 +5408,7 @@ GET /company/1/trial_balance?startDate=1704067200&endDate=1706745599&page=1&page
     "payload": {}
 }
 ```
+
 
 # listLedger
 
