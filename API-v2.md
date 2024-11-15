@@ -2129,7 +2129,7 @@ DELETE /company/:companyId
 
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| companyId        | string | id of the company                                        | true     | --      |
+| companyId        | number | id of the company                                        | true     | --      |
 
 ### Request Example
 
