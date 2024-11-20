@@ -1749,12 +1749,12 @@ GET user/:userId/company
 
 | name             | type   | description                                              | required | default |
 | ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
-| userId           | string | id of the user                                           | true     | --      |
+| userId           | number | id of the user                                           | true     | --      |
 
 ### Request Example
 
 ```typescript
-GET /company?userId=1
+GET user/1000/company
 ```
 
 ## Response
