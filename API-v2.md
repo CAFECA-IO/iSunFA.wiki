@@ -42,10 +42,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `company list`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `user normal setting`, `company list`
 - [C042001](#selectusercompany) - `PUT /user/:user/selected_company` - `ISFMK00004`
-- [E010001](#exportAsset) - `POST /company/:companyId/asset/export` - `export asset list`
-- Not yet [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
-- Not yet [F011001](#getFileById) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
-- Not yet [F011002](#deleteFileById) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
+- [E010001](#exportasset) - `POST /company/:companyId/asset/export` - `export asset list`
+- [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
+- [F011001](#getfilebyid) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
+- [F011002](#deletefilebyid) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
+- [I010001](#getimagebyid) - `GET /company/:companyId/image/:imageId` - `ISFMK00058`
 - [J010001](#listalljobs) - `GET /job` - `List all jobs`
 - [J010002](#getajobbyid) - `GET /job/:jobId` - `Get details of a specific job`
 
@@ -56,11 +57,17 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [O010002](#createorder) - `POST /company/:companyId/order`
 - [P010001](#getpaymentbyorderid) - `GET /company/:companyId/payment?orderId=`
 - [P010002](#createpayment) - `POST /company/:companyId/payment`
+- [P020001](#listcompanypendingtask) - `GET /company/:companyId/pending_task` - `List all pending tasks`
+- [P030001](#listuserpendingtask) - `GET /user/:userId/pending_task` - `List all pending tasks`
 - [R010001](#createuserrole) - `POST user/:userId/role` - `create role for user`
 - [R010002](#listuserrole) - `GET user/:userId/role` - `list role for user`
 - [R020001](#selectuserrole) - `PUT /user/:userId/selected_role` - `select role for user`
 - [R021001](#getreport) - `GET /company/:companyId/report` - `ISFMK00066`
 - [R031002](#listrole) - `GET /role`
+- [R040001](#createroom) - `POST /room` - `create room`
+- [R040002](#listroom) - `GET /room` - `list room`
+- [R041001](#getroombyid) - `GET /room/:roomId` - `get room by id`
+- [R041002](#deleteroombyid) - `DELETE /room/:roomId` - `delete room by id`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
 - [T010001](#listtrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
@@ -74,9 +81,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
 - [U011004](#getusersetting) - `GET /user/:userId/user_setting` - `user normal setting`
 - [U011005](#updateusersetting) - `PUT /user/:userId/user_setting` - `user normal setting`
-- [U011006](#deleteuser) - `DELETE /user/:userId/user_setting` - `user normal setting`
 - [U011007](#getuseractionlog) - `GET /user/:userId/user_action_log` - `user normal setting`
 - [U011008](#createuseragreement) - `GET /user/:userId/agreement` - `login page`
+- [U011009](#putuserdeletion) - `PUT /user/:userId/deletion` - `normal setting page`
 - [V010001](#get-all-voucher) - `GET /company/voucher` - `Get all voucher`
 - [V010002](#get-one-voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
 - [V010003](#post-check-already-read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
@@ -112,25 +119,11 @@ POST /askAi
 
 | name   | type                                      | description                                                                                                                                            | required | default |
 | ------ | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | -------- | ------- |
-| reason | string ('help', 'certificate', 'voucher') | the reason for asking AI, help is for stream chat, certificate is for analysis certificate ad return invoice json, voucher is will return voucher json | true     | --      |
+| reason | string ('certificate', 'voucher') | the reason for asking AI, help is for stream chat, certificate is for analysis certificate ad return invoice json, voucher is will return voucher json | true     | --      |
 
 ### body
 
-#### 1. Help
-
-| name    | type   | description               |
-| ------- | ------ | ------------------------- |
-| content | string | the content for asking AI |
-
-```typescript
-POST /askAi?reason=help
-
-const body = {
-  "content": "what is the meaning of life?"
-}
-```
-
-#### 2. Certificate
+#### 1. Certificate
 
 | name   | type   | description                                                                                 |
 | ------ | ------ | ------------------------------------------------------------------------------------------- |
@@ -140,11 +133,11 @@ const body = {
 POST /askAi?reason=certificate
 
 const body = {
-  "fileId": 1001
+  "targetIdList": 1001
 }
 ```
 
-#### 3. Voucher
+#### 2. Voucher
 
 | name          | type   | description                                                                                               |
 | ------------- | ------ | --------------------------------------------------------------------------------------------------------- |
@@ -168,29 +161,7 @@ const body = {
 | success | boolean     | true or false                                                      |
 | code    | string      | response code                                                      |
 | message | string      | a message detailing the result of the request                      |
-| payload | AI / result | response data(AI if use "helper", result if  "invoice", "voucher") |
-
-#### AI
-
-| name    | type   | description               |
-| ------- | ------ | ------------------------- |
-| reason  | string | the reason for asking AI  |
-| content | string | the content for asking AI |
-| answer  | string | the answer for asking AI  |
-
-```json
-{
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Success",
-    "payload": {
-     "reason": "helper",
-     "content": "what is the meaning of life?",
-     "answer": "It os 42"
-    }
-}
-```
+| payload | result      | response data(AI if use "helper", result if  "invoice", "voucher") |
 
 #### Result
 
@@ -198,6 +169,7 @@ const body = {
 | -------- | ------ | ------------------------ |
 | reason   | string | the reason for asking AI |
 | resultId | string | resultId for pusher sub  |
+| progressStatus | string | the status of the progress |
 
 ```json
 {
@@ -206,8 +178,9 @@ const body = {
     "code":  "200",
     "message": "Success",
     "payload": {
-     "reason": "helper",
-     "resultId": "a1b2c3d4f5g6h7i8j9k0"
+     "reason": "voucher",
+     "resultId": "a1b2c3d4f5g6h7i8j9k0",
+     "progressStatus": "processing"
     }
 }
 ```
@@ -1612,6 +1585,90 @@ POST `/user/1/agreement`
     }
     ```
 
+# putuserdeletion
+
+- description: This API provides the functionality to delete an user.
+
+## Request
+
+### Request url
+
+```typescript
+PUT `/user/:userId/deletion`
+```
+
+### Parameters
+
+| name     | type   | description           |
+| -------- | ------ | --------------------- |
+| userId | number | id of the user |
+
+### Request Example
+
+```typescript
+PUT `/user/1/deletion`
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                | description                  |
+| ------- | ------------------- | ---------------------------- |
+| powerby | string              | iSunFA v0.1.2+50             |
+| success | boolean             | true or false                |
+| code    | string              | response code                |
+| message | string              | description of response data |
+| payload | IUser \| {} | response data                |
+
+### User
+
+| name          | type   | description           |
+| ------------- | ------ | --------------------- |
+| id            | number | unique number of user |
+| name          | string | user name             |
+| email         | string | user email            |
+| imageId       | string | user image id         |
+| agreementList | string[] | list of agreement hash|
+| createdAt     | number | creation timestamp    |
+| updatedAt     | number | update timestamp      |
+| deletedAt     | number | delete timestamp      |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.8+52",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Deleted successfully",
+    "payload": {
+        "id": 10000001,
+        "name": "book",
+        "email": "aaa@example;com",
+        "imageId": "0x1234567890",
+        "agreementList": ["0x1234567890"],
+        "createdAt": 1721635489,
+        "updatedAt": 1721635489,
+        "deletedAt": 0,
+    }
+}
+```
+
+- 失敗的回傳
+
+    ```json
+    {
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": {}
+    }
+    ```
+
 # createUserCompany
 
 - description: create a new company
@@ -2289,6 +2346,340 @@ const body = {
 }
 ```
 
+# createfile
+
+- description: create a file
+
+## Request
+
+### Request url
+
+```typescript
+POST /file
+```
+
+### Query
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| type     | string | type of the file        | yes      | -       |
+| targetId | number | id of the target        | yes      | -       |
+
+### Body
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| formData | formData | form data of the file   | yes      | -       |
+
+#### formData
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| file     | file | file to upload          | yes      | -       |
+| encryptedSymmetricKey | string | encrypted symmetric key | yes      | -       |
+| iv | string | iv of the file          | yes      | -       |
+
+### Request Example
+
+```typescript
+POST /file?type=company&targetId=1
+
+const body = {
+    "formData": {
+        "file": file,
+        "encryptedSymmetricKey": "1234567890",
+        "iv": "1234567890"
+    }
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | file | response data or {}          |
+
+#### file
+
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the file                    |
+| name              | string | name of the file                  |
+| size              | number | size of the file                  |
+| existed           | boolean| existed or not                    |
+| url               | string | url of the file                   |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "201",
+    "message": "Created successfully",
+    "payload": 
+    {
+        "id": 1,
+        "name": "file1",
+        "size": 123456,
+        "existed": true,
+        "url": "https://www.isunfa.com/file/1"
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "400",
+    "message": "bad request",
+    "payload": {}
+}
+```
+
+# getFileById
+
+- description: get a file by id of the file
+
+## Request
+
+### Request url
+
+```typescript
+GET /file/:fileId
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| fileId           | number | id of the file                                           | true     | --      |
+
+### Request Example
+
+```typescript
+GET /file/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | file | response data or {}          |
+
+#### file
+
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the file                    |
+| name              | string | name of the file                  |
+| size              | number | size of the file                  |
+| existed           | boolean| existed or not                    |
+| url               | string | url of the file                   |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Get a file successfully",
+    "payload": 
+    {
+        "id": 1,
+        "name": "file1",
+        "size": 123456,
+        "existed": true,
+        "url": "https://www.isunfa.com/file/1"
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "404",
+    "message": "Not found",
+    "payload": {}
+}
+```
+
+# deleteFileById
+
+- description: delete a file by id of the file
+
+## Request
+
+### Request url
+
+```typescript
+DELETE /file/:fileId
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| fileId           | number | id of the file                                           | true     | --      |
+
+### Request Example
+
+```typescript
+DELETE /file/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | file | response data or {}          |
+
+#### file
+
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the file                    |
+| name              | string | name of the file                  |
+| size              | number | size of the file                  |
+| existed           | boolean| existed or not                    |
+| url               | string | url of the file                   |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Delete a file successfully",
+    "payload": 
+    {
+        "id": 1,
+        "name": "file1",
+        "size": 123456,
+        "existed": true,
+        "url": "https://www.isunfa.com/file/1"
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "404",
+    "message": "Not found",
+    "payload": {}
+}
+```
+
+# getimageById
+
+- description: get a image by id of the image
+
+## Request
+
+### Request url
+
+```typescript
+GET /image/:imageId
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| imageId          | number | id of the image                                          | true     | --      |
+
+### Request Example
+
+```typescript
+GET /image/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA v0.1.2+50             |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | buffer  | response data                |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Get a image successfully",
+    "payload": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABjElEQVRIS+2Vv0oDQRDG"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": false,
+    "code":  "400",
+    "message": "bad request",
+    "payload": {}
+}
+```
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.2+50",
+    "success": true,
+    "code":  "200",
+    "message": "Get a image successfully",
+    "payload": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABjElEQVRIS+2Vv0oDQRDG
+
 # createKYC
 
 - description: create a kyc
@@ -2720,6 +3111,220 @@ POST /company/1/payment
         "payload": ""
 }
 ```  
+
+# listCompanyPendingTask
+
+- description: get all pending tasks of the company
+
+## Request
+
+### Request url
+
+```typescript
+GET company/:companyId/pending_task
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| companyId        | string | id of the company                                        | true     | --      |
+
+### Request Example
+
+```typescript
+GET company/1/pending_task
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IPendingTask  | response data                                 |
+
+### IPendingTask
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| companyId | number | id of the company                                        |
+| missingCertificate | IMissingCertificate | missing certificate info                                       |
+| missingCertificatePercentage | number | missing certificate percentage                                       |
+| unpostedVoucher | IUnpostedVoucher | unposted voucher info                                       |
+| unpostedVoucherPercentage | number | unposted voucher percentage                                       |
+
+#### IMissingCertificate
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| companyId | number | id of the company                                        |
+| companyName | string | name of the company                                        |
+| count | number | count of missing certificate                                        |
+
+#### IUnpostedVoucher
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| companyId | number | id of the company                                        |
+| companyName | string | name of the company                                        |
+| count | number | count of unposted voucher                                        |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get all pending tasks of the company successfully",
+    "payload": 
+    {
+        "companyId": 1,
+        "missingCertificate": {
+            "companyId": 1,
+            "companyName": "iSunFA",
+            "count": 1
+        },
+        "missingCertificatePercentage": 0.1,
+        "unpostedVoucher": {
+            "companyId": 1,
+            "companyName": "iSunFA",
+            "count": 2
+        },
+        "unpostedVoucherPercentage": 0.2
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# listUserPendingTask
+
+- description: get all pending tasks of the user
+
+## Request
+
+### Request url
+
+```typescript
+GET user/:userId/pending_task
+```
+
+### Parameters
+
+| name             | type   | description                                              | required | default |
+| ---------------- | ------ | -------------------------------------------------------- | -------- | ------- |
+| userId           | string | id of the user                                           | true     | --      |
+
+### Request Example
+
+```typescript
+GET user/1/pending_task
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IPendingTask  | response data                                 |
+
+### IPendingTask
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| userId    | number | id of the user                                           |
+| totalMissingCertificate | number | total missing certificate                                        |
+| totalMissingCertificatePercentage | number | total missing certificate percentage                                        |
+| missingCertificateList | IMissingCertificate[] | missing certificate list                                        |
+| totalUnpostedVoucher | number | total unposted voucher                                        |
+| totalUnpostedVoucherPercentage | number | total unposted voucher percentage                                        |
+| unpostedVoucherList | IUnpostedVoucher[] | unposted voucher list                                        |
+
+#### IMissingCertificate
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| companyId | number | id of the company                                        |
+| companyName | string | name of the company                                        |
+| count | number | count of missing certificate                                        |
+
+#### IUnpostedVoucher
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| companyId | number | id of the company                                        |
+| companyName | string | name of the company                                        |
+| count | number | count of unposted voucher                                        |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get all pending tasks of the user successfully",
+    "payload": 
+    {
+        "userId": 1,
+        "totalMissingCertificate": 1,
+        "totalMissingCertificatePercentage": 0.1,
+        "missingCertificateList": [
+            {
+                "companyId": 1,
+                "companyName": "iSunFA",
+                "count": 1
+            }
+        ],
+        "totalUnpostedVoucher": 2,
+        "totalUnpostedVoucherPercentage": 0.2,
+        "unpostedVoucherList": [
+            {
+                "companyId": 1,
+                "companyName": "iSunFA",
+                "count": 2
+            }
+        ]
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
 
 # listrole
 
@@ -3425,6 +4030,285 @@ GET /company/10000009/report?startDate=1704070800&endDate=1706745599&language=en
             }
         ]
     }
+}
+```
+
+# createroom
+
+- description: create a room
+
+## Request
+
+### Request url
+
+```typescript
+POST /room
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IRoom | response data                                 |
+
+### IRoom
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | string | room's id                                                 |
+| password  | string | room's password                                           |
+| fileList  | IFileBeta[] | list of files in the room                                 |
+
+### IFileBeta
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | string | file's id                                                 |
+| name      | string | file's name                                               |
+| size      | number | file's size                                               |
+| type      | string | file's type                                               |
+| url       | string | file's url                                                |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Create a room successfully",
+    "payload": 
+    {
+        "id": 1,
+        "password": "123456",
+        "fileList": [
+            {
+                "id": 1,
+                "name": "file1",
+                "size": 1000,
+                "type": "pdf",
+                "url": "https://www.example.com/file1.pdf"
+            }
+        ]
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# getroombyid
+
+- description: get a room by id
+
+## Request
+
+### Request url
+
+```typescript
+POST /room/:roomId
+```
+
+note: use POST method to get room by id for security reason
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| roomId    | string | id of the room    | true     | --      |
+
+### body
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| password  | string | room's password   | true     | --      |
+
+### Request Example
+
+```typescript
+POST /room/1
+
+const body = {
+          "password":"123321"
+          }
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IRoom | response data                                 |
+
+### IRoom
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | string | room's id                                                 |
+| password  | string | room's password                                           |
+| fileList  | IFileBeta[] | list of files in the room                                 |
+
+### IFileBeta
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | string | file's id                                                 |
+| name      | string | file's name                                               |
+| size      | number | file's size                                               |
+| type      | string | file's type                                               |
+| url       | string | file's url                                                |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Get a room successfully",
+    "payload": 
+    {
+        "id": 1,
+        "password": "123456",
+        "fileList": [
+            {
+                "id": 1,
+                "name": "file1",
+                "size": 1000,
+                "type": "pdf",
+                "url": "https://www.example.com/file1.pdf"
+            }
+        ]
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
+
+# deleteroombyid
+
+- description: delete a room by id
+
+## Request
+
+### Request url
+
+```typescript
+DELETE /room/:roomId
+```
+
+### Parameters
+
+| name      | type   | description       | required | default |
+| --------- | ------ | ----------------- | -------- | ------- |
+| roomId    | string | id of the room    | true     | --      |
+
+### Request Example
+
+```typescript
+DELETE /room/1
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | IRoom | response data                                 |
+
+### IRoom
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | string | room's id                                                 |
+| password  | string | room's password                                           |
+| fileList  | IFileBeta[] | list of files in the room                                 |
+
+### IFileBeta
+
+| name      | type   | description                                              |
+| --------- | ------ | -------------------------------------------------------- |
+| id        | string | file's id                                                 |
+| name      | string | file's name                                               |
+| size      | number | file's size                                               |
+| type      | string | file's type                                               |
+| url       | string | file's url                                                |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code":  "200",
+    "message": "Delete a room successfully",
+    "payload": 
+    {
+        "id": 1,
+        "password": "123456",
+        "fileList": [
+            {
+                "id": 1,
+                "name": "file1",
+                "size": 1000,
+                "type": "pdf",
+                "url": "https://www.example.com/file1.pdf"
+            }
+        ]
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
 }
 ```
 
@@ -5409,7 +6293,6 @@ GET /company/10000/trial_balance?startDate=1728802871&endDate=1731524471&page=1&
 }
 ```
 
-
 # listLedger
 
 - Description: List ledger details for a specific accounting account range
@@ -7378,7 +8261,6 @@ GET user/1/todo
     }
 ```
 
-
 - 失敗的回傳
 
   ```json
@@ -7617,7 +8499,6 @@ GET todo/1
   "payload": {} 
   }
   ```
-
 
 # updateTodo
 
@@ -8002,6 +8883,7 @@ POST /company/:companyId/asset/export
 | accumulatedDepreciation | Accumulated depreciation |
 | residualValue | Residual value |
 | remainingLife | Remaining useful life (timestamp, seconds) |
+
 ### Request Example
 
 ```typescript
