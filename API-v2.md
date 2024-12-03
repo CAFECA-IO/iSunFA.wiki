@@ -6393,7 +6393,7 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 
 ```json
 {
-    "powerby": "iSunFA v0.8.2+29",
+    "powerby": "iSunFA v0.8.5+144",
     "success": true,
     "code": "200ISF0001",
     "message": "List successfully",
@@ -6402,35 +6402,73 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
         "items": {
             "data": [
                 {
-                    "id": 1,
-                    "voucherDate": 1706745600,
-                    "no": "1141",
-                    "accountingTitle": "應收帳款",
-                    "voucherNumber": "ZV2024-001",
-                    "particulars": "設備採購",
-                    "debitAmount": 300000,
-                    "creditAmount": 0,
-                    "balance": 420000,
-                    "createdAt": 1706745600,
-                    "updatedAt": 1706745600
+                    "id": 10000372,
+                    "accountId": 1601,
+                    "voucherId": 10000111,
+                    "voucherDate": 1728489600,
+                    "no": "1101",
+                    "accountingTitle": "庫存現金",
+                    "voucherNumber": "20241025001",
+                    "voucherType": "expense",
+                    "particulars": "",
+                    "debitAmount": 0,
+                    "creditAmount": 300,
+                    "balance": -300,
+                    "createdAt": 1729823017,
+                    "updatedAt": 1729823017
                 },
                 {
-                    "id": 2,
-                    "voucherDate": 1706745600,
-                    "no": "1142",
-                    "accountingTitle": "應收票據",
-                    "voucherNumber": "ZV2024-002",
-                    "particulars": "開立發票",
-                    "debitAmount": 500000,
+                    "id": 10000374,
+                    "accountId": 1602,
+                    "voucherId": 10000112,
+                    "voucherDate": 1729785600,
+                    "no": "1102",
+                    "accountingTitle": "零用金／週轉金",
+                    "voucherNumber": "20241025002",
+                    "voucherType": "expense",
+                    "particulars": "",
+                    "debitAmount": 0,
+                    "creditAmount": 50,
+                    "balance": -350,
+                    "createdAt": 1729847360,
+                    "updatedAt": 1729847360
+                },
+                {
+                    "id": 10000373,
+                    "accountId": 1345,
+                    "voucherId": 10000111,
+                    "voucherDate": 1728489600,
+                    "no": "6112",
+                    "accountingTitle": "推銷費用 - 文具用品",
+                    "voucherNumber": "20241025001",
+                    "voucherType": "expense",
+                    "particulars": "",
+                    "debitAmount": 300,
                     "creditAmount": 0,
-                    "balance": 500000,
-                    "createdAt": 1706745600,
-                    "updatedAt": 1706745600
+                    "balance": -50,
+                    "createdAt": 1729823017,
+                    "updatedAt": 1729823017
+                },
+                {
+                    "id": 10000375,
+                    "accountId": 1347,
+                    "voucherId": 10000112,
+                    "voucherDate": 1729785600,
+                    "no": "6114",
+                    "accountingTitle": "推銷費用 - 運費",
+                    "voucherNumber": "20241025002",
+                    "voucherType": "expense",
+                    "particulars": "",
+                    "debitAmount": 50,
+                    "creditAmount": 0,
+                    "balance": 0,
+                    "createdAt": 1729847360,
+                    "updatedAt": 1729847360
                 }
             ],
             "page": 1,
             "totalPages": 1,
-            "totalCount": 2,
+            "totalCount": 4,
             "pageSize": 10,
             "hasNextPage": false,
             "hasPreviousPage": false,
@@ -6442,10 +6480,10 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
             ]
         },
         "total": {
-            "totalDebitAmount": 800000,
-            "totalCreditAmount": 800000,
-            "createdAt": 1706745600,
-            "updatedAt": 1708854635
+            "totalDebitAmount": 350,
+            "totalCreditAmount": 350,
+            "createdAt": 0,
+            "updatedAt": 0
         }
     }
 }
