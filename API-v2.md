@@ -43,6 +43,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `user normal setting`, `company list`
 - [C042001](#selectusercompany) - `PUT /user/:user/selected_company` - `ISFMK00004`
 - [E010001](#exportasset) - `POST /company/:companyId/asset/export` - `export asset list`
+- [E020001](#exporttrialbalance) - `POST /company/:companyId/trial_balance/export` - `export trial balance list`
+- E030001
 - [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - [F011001](#getfilebyid) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - [F011002](#deletefilebyid) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
@@ -8974,6 +8976,138 @@ Content-Disposition: attachment; filename=assets_20240101123456.csv
 MacBook Pro,45000,2023/12/01
 辦公桌,12000,2023/11/15
 印表機,35000,2023/10/30
+```
+
+### Error Response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code": "405",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
+
+# exportTrialBalance
+
+- description: Export trial balance list data
+
+## Request
+
+### Request url
+
+```typescript
+POST /company/:companyId/trial_balance/export
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes      | --      |
+
+### Body
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| fileType | string | File type (csv) | yes | -- |
+| filters | object | Filter conditions | no | -- |
+| sort | Sort[] | Sort options | no | -- |
+| options | object | Export options | no | -- |
+
+#### filters Object
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| startDate | number | Start of time range based on acquisition date (timestamp, seconds) | no | -- |
+| endDate | number | End of time range based on acquisition date (timestamp, seconds) | no | -- |
+
+#### options Object
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| language | string | Export file language (zh-TW, en-US) | no | zh-TW |
+| timezone | string | Timezone offset (e.g., +0800, -0530) | no | +0800 |
+| fields | string[] | Specified export fields | no | all fields |
+
+#### Fields
+
+| field | description |
+| --- | --- |
+| accountingTitle     | account name                 |
+| beginningCreditAmount| beginning credit amount                 |
+| beginningDebitAmount | beginning debit amount                 |
+| midtermCreditAmount | midterm credit amount               |
+| midtermDebitAmount  | midterm debit amount               |
+| endingCreditAmount  | ending credit amount                 |
+| endingDebitAmount   | ending debit amount                 |
+
+#### Sort Object
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| by | string | Sort field | yes | -- |
+| order | "asc" \| "desc" | Sort direction | yes | -- |
+
+#### Sort Fields
+
+| field | description |
+| --- | --- |
+| beginningCreditAmount| beginning credit amount                 |
+| beginningDebitAmount | beginning debit amount                 |
+| midtermCreditAmount | midterm credit amount               |
+| midtermDebitAmount  | midterm debit amount               |
+| endingCreditAmount  | ending credit amount                 |
+| endingDebitAmount   | ending debit amount                 |
+
+### Request Example
+
+```typescript
+POST /company/1002/trial_balance/export
+
+const body = {
+    "fileType": "csv",
+    "filters": {
+        "startDate": 1672531200,
+        "endDate": 1704067199
+    },
+    "sort": [
+        {
+            "by": "beginningCreditAmount",
+            "order": "desc"
+        },
+    ],
+    "options": {
+        "language": "zh-TW",
+        "timezone": "+0800",
+        "fields": ["accountingTitle", "beginningCreditAmount", "beginningDebitAmount"]
+    }
+}
+```
+
+## Response
+
+### Success Response
+
+return file
+
+#### Response Headers
+
+```
+Content-Type: text/csv
+Content-Disposition: attachment; filename=trial_balance_20240101123456.csv
+```
+
+#### Response Body Example
+
+```csv
+會計科目,期初貸方餘額,期初借方餘額
+庫存現金,0,300
+零用金／週轉金,0,50
+推銷費用 - 文具用品,0,300
+推銷費用 - 運費,0,50
 ```
 
 ### Error Response
