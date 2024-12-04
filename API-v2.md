@@ -6853,7 +6853,7 @@ const body = {
 | message | string  | Response message         |
 | payload | Asset   | Newly created asset data |
 
-### IAsset
+### Payload
 
 | name      | type    | description                           |
 | --------- | ------- | ------------------------------------- |
