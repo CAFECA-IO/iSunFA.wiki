@@ -6802,6 +6802,7 @@ POST /company/:companyId/asset
 | assetNumber     | string | Property number      | yes     |
 | acquisitionDate        | string | Acquisition time, timestamp in seconds | yes     |
 | purchasePrice      | number | Purchase price       | yes     |
+| residualValue | number | Residual value | yes     |
 | amount | number | Amount | yes     |  
 | depreciationStart  | string | Depreciation start time, timestamp in seconds | no  |
 | depreciationMethod | string | Depreciation method  | no     |
@@ -6819,6 +6820,7 @@ const body = {
     "assetNumber": "EQ-002", 
     "acquisitionDate": 1234567890,
     "purchasePrice": 30000,
+    "residualValue": 30000,
     "amount": 30000,
     "depreciationStart": 1234567890,
     "depreciationMethod": "straight-line",
@@ -6833,6 +6835,7 @@ const body = {
     "assetNumber": "L-001",
     "acquisitionDate": 1234567890,
     "purchasePrice": 1000000,
+    "residualValue": 1000000,
     "amount": 1000000,
     "note": "Land for new office"
 }
@@ -6852,32 +6855,16 @@ const body = {
 
 ### IAsset
 
-| name                | type   | description                        |
-| ------------------- | ------ | ---------------------------------- |
-| id | number | Asset ID |
-| acquisitionDate | number | Acquisition date (timestamp, seconds) |
-| assetType | string | Asset type |
-| assetNumber | string | Asset number |
-| assetName | string | Asset name |
-| purchasePrice | number | Purchase price |
-| accumulatedDepreciation| number | Accumulated depreciation |
-| residualValue | number | Residual value |
-| remainingLife | number | Remaining useful life (timestamp, seconds) |
-| assetStatus | string | Asset status |
-| depreciationStart   | number | Depreciation start time, timestamp in seconds |
-| depreciationMethod  | string | Depreciation method |
-| usefulLife | number | Useful life (timestamp, seconds) |
-| note | string | Remarks |
-| createdAt | number | Creation time (timestamp, seconds) |
-| updatedAt | number | Update time (timestamp, seconds) |
-| deletedAt | number | Deletion time (timestamp, seconds) |
-
-### IRelatedVoucher
-
-| name | type | description |
-| ---------------------- | ------ | ------------------------------ |
-| id | number | Voucher ID |
-| number | string | Voucher number |
+| name      | type    | description                           |
+| --------- | ------- | ------------------------------------- |
+| id        | number  | Asset ID                              |
+| name      | string  | Asset Name                            |
+| number    | string  | Asset Number                          |
+| companyId | number  | Company ID                            |
+| status    | string  | Asset Status                          |
+| createdAt | number  | Creation Time (timestamp, seconds)    |
+| updatedAt | number  | Update Time (timestamp, seconds)      |
+| note      | string  | Remarks                               |
 
 ### Response Example
 
@@ -6887,26 +6874,17 @@ const body = {
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": true,
-    "code": "200",
+    "code": "200ISF0001",
     "message": "Asset created successfully",
     "payload": {
         "id": 2,
-        "acquisitionDate": 1234567890,
-        "assetType": "Equipment",
-        "assetNumber": "EQ-002",
-        "assetName": "New Office Laptop",
-        "purchasePrice": 30000,
-        "accumulatedDepreciation": 0,
-        "residualValue": 30000,
-        "remainingLife": 36000,
-        "assetStatus": "normal",
-        "depreciationStart": 1234567890,
-        "depreciationMethod": "straight-line",
-        "usefulLife": 36000,
-        "note": "Laptop for new employee",
+        "name": "New Office Laptop",
+        "number": "EQ-002",
+        "companyId": 1,
+        "status": "normal",
         "createdAt": 1234567000,
         "updatedAt": 1234568000,
-        "deletedAt": null
+        "note": "Laptop for new employee"
     }
 }
 ```
@@ -6917,9 +6895,9 @@ const body = {
 {
     "powerby": "iSunFA v2.0.0+1",
     "success": false,
-    "code":  "405",
+    "code":  "405ISF0000",
     "message": "Method not allowed",
-    "payload": {}
+    "payload": null
 }
 ```
 
