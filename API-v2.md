@@ -6802,7 +6802,6 @@ POST /company/:companyId/asset
 | assetNumber     | string | Property number      | yes     |
 | acquisitionDate        | string | Acquisition time, timestamp in seconds | yes     |
 | purchasePrice      | number | Purchase price       | yes     |
-| currencyAlias           | string | Currency             | yes     |
 | amount | number | Amount | yes     |  
 | depreciationStart  | string | Depreciation start time, timestamp in seconds | no  |
 | depreciationMethod | string | Depreciation method  | no     |
@@ -6820,7 +6819,6 @@ const body = {
     "assetNumber": "EQ-002", 
     "acquisitionDate": 1234567890,
     "purchasePrice": 30000,
-    "currencyAlias": "TWD",
     "amount": 30000,
     "depreciationStart": 1234567890,
     "depreciationMethod": "straight-line",
@@ -6835,7 +6833,6 @@ const body = {
     "assetNumber": "L-001",
     "acquisitionDate": 1234567890,
     "purchasePrice": 1000000,
-    "currencyAlias": "TWD",
     "amount": 1000000,
     "note": "Land for new office"
 }
@@ -6853,7 +6850,7 @@ const body = {
 | message | string  | Response message         |
 | payload | Asset   | Newly created asset data |
 
-### IAssetDetails
+### IAsset
 
 | name                | type   | description                        |
 | ------------------- | ------ | ---------------------------------- |
@@ -6867,11 +6864,9 @@ const body = {
 | residualValue | number | Residual value |
 | remainingLife | number | Remaining useful life (timestamp, seconds) |
 | assetStatus | string | Asset status |
-| currencyAlias | string | Currency |
 | depreciationStart   | number | Depreciation start time, timestamp in seconds |
 | depreciationMethod  | string | Depreciation method |
 | usefulLife | number | Useful life (timestamp, seconds) |
-| relatedVouchers | IRelatedVoucher[] | Related vouchers |
 | note | string | Remarks |
 | createdAt | number | Creation time (timestamp, seconds) |
 | updatedAt | number | Update time (timestamp, seconds) |
@@ -6905,13 +6900,9 @@ const body = {
         "residualValue": 30000,
         "remainingLife": 36000,
         "assetStatus": "normal",
-        "currencyAlias": "TWD",
         "depreciationStart": 1234567890,
         "depreciationMethod": "straight-line",
         "usefulLife": 36000,
-        "relatedVouchers": [
-            {"id": 101, "number": "V-2023-001"},
-        ],
         "note": "Laptop for new employee",
         "createdAt": 1234567000,
         "updatedAt": 1234568000,
