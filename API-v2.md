@@ -8312,8 +8312,8 @@ POST `/user/:userId/todo`
 | type     | string | type of the todo      |
 | name     | string | name of the todo      |
 | deadline | number | deadline of the todo  |
-| startTime| number | start time of the todo, 這個寫millisecond(13位數)或是second(10位數)都可以  |
-| endTime  | number | end time of the todo, 這個會是millisecond(13位數)或是second(10位數)都可以  |
+| startTime| number \| undefined | start time of the todo, 這個寫millisecond(13位數)或是second(10位數)都可以, 不填的話會是呼叫當下的時間  |
+| endTime  | number \| undefined| end time of the todo, 這個會是millisecond(13位數)或是second(10位數)都可以 , 不填的話會是呼叫當天的時間的最後一秒 |
 | note     | string | note of the todo      |
 
 ### Request Example
