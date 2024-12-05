@@ -8459,6 +8459,8 @@ GET todo/1
 | name         | string | name of the todo     |
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
+| startTime         | number | start time of the todo, 這個會是millisecond(13位數)  |
+| endTime         | number | end time of the todo, 這個會是millisecond(13位數)  |
 | status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
@@ -8501,6 +8503,8 @@ GET todo/1
           "deadline": 1000000,
           "note": "note",
           "status": true,
+          "startTime": 1772617600000,
+          "endTime": 1772617600000,
           "createdAt": 1723538422,
           "updatedAt": 1723538422
         },
@@ -8528,7 +8532,7 @@ GET todo/1
 ### Request url
 
 ```typescript
-PUT todo/:todoId
+PUT /todo/:todoId
 ```
 
 ### Query
@@ -8545,6 +8549,8 @@ PUT todo/:todoId
 | type     | string | type of the todo      |
 | name     | string | name of the todo      |
 | deadline | number | deadline of the todo  |
+| startTime| number \| undefined | start time of the todo, 這個寫millisecond(13位數)或是second(10位數)都可以, 不填的話會是呼叫當下的時間  |
+| endTime  | number \| undefined| end time of the todo, 這個會是millisecond(13位數)或是second(10位數)都可以 , 不填的話會是呼叫當天的時間的最後一秒 |
 | note     | string | note of the todo      |
 
 ### Request Example
@@ -8556,6 +8562,8 @@ const body = {
       type: 'type',
       name: 'name',
       deadline: 1000000,
+      startTime: 100000000000,
+      endTime: 100000000000,
       note: 'note',
     }
 ```
@@ -8582,6 +8590,8 @@ const body = {
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
+| startTime         | number | start time of the todo, 這個會是millisecond(13位數)  |
+| endTime         | number | end time of the todo, 這個會是millisecond(13位數)  |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
 
@@ -8621,6 +8631,8 @@ const body = {
           },
           "name": "name",
           "deadline": 1000000,
+          "startTime": 1772617600000,
+          "endTime": 1772617600000,
           "note": "note",
           "status": true,
           "createdAt": 1723538422,
@@ -8650,7 +8662,7 @@ const body = {
 ### Request url
 
 ```typescript
-DELETE `user/:userId/todo/:todoId`
+DELETE `/todo/:todoId`
 ```
 
 ### Query
@@ -8663,7 +8675,7 @@ DELETE `user/:userId/todo/:todoId`
 ### Request Example
 
 ```typescript
-DELETE `user/:userId/todo/:todoId`
+DELETE `/todo/:todoId`
 ```
 
 ## Response
@@ -8688,6 +8700,8 @@ DELETE `user/:userId/todo/:todoId`
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
+| startTime         | number | start time of the todo, 這個會是millisecond(13位數)  |
+| endTime         | number | end time of the todo, 這個會是millisecond(13位數)  |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
 
@@ -8727,6 +8741,8 @@ DELETE `user/:userId/todo/:todoId`
           },
           "name": "name",
           "deadline": 1000000,
+          "startTime": 1772617600000,
+          "endTime": 1772617600000,
           "note": "note",
           "status": true,
           "createdAt": 1723538422,
