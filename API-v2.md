@@ -8203,6 +8203,8 @@ GET user/1/todo
 | deadline         | number | deadline of the todo      |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
+| startTime         | number | start time of the todo, 這個會是millisecond(13位數)  |
+| endTime         | number | end time of the todo, 這個會是millisecond(13位數)  |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
 
@@ -8224,49 +8226,52 @@ GET user/1/todo
 
 ```json
     {
-      "powerby": "iSunFA v0.1.2+50",
+      "powerby": "iSunFA v0.8.5+153",
       "success": true,
-      "code":  "200",
-      "message": "List Todo sucessfully",
-      "payload": 
-        [
-          {
-            "id": 1,
-            "company": {
-                "id": 1,
-                "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
-                "name": "company1",
-                "taxId": "12345678",
-                "startDate": 1723538422,
-                "createdAt": 1723538422,
-                "updatedAt": 1723538422
-            },
-            "name": "name",
-            "deadline": 1000000,
-            "note": "note",
-            "status": true,
-            "createdAt": 1723538422,
-            "updatedAt": 1723538422
-          },
-          {
-            "id": 2,
-            "company": {
-              "id": 2,
-              "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
-              "name": "company2",
-              "taxId": "12345678",
-              "startDate": 1723538422,
-              "createdAt": 1723538422,
-              "updatedAt": 1723538422
-            },
-            "name": "name",
-            "deadline": 1000000,
-            "note": "note",
-            "status": true,
-            "createdAt": 1723538422,
-            "updatedAt": 1723538422
+      "code": "200ISF0001",
+      "message": "List successfully",
+      "payload": [
+        {
+          "id": 10000000,
+          "name": "Test Todo",
+          "deadline": 1772617600,
+          "note": "NaN",
+          "status": true,
+          "createdAt": 1733379398,
+          "updatedAt": 1733379398,
+          "startTime": 1772617600000,
+          "endTime": 1772617600000,
+          "company": {
+            "id": 555,
+            "name": "N/A",
+            "taxId": "555",
+            "startDate": 0,
+            "createdAt": 0,
+            "updatedAt": 0,
+            "imageId": "N/A"
           }
-        ],
+        },
+        {
+          "id": 10000001,
+          "name": "Test Todo",
+          "deadline": 1772617600,
+          "note": "NaN",
+          "status": true,
+          "createdAt": 1733379575,
+          "updatedAt": 1733379575,
+          "startTime": 1772617600000,
+          "endTime": 1772617600000,
+          "company": {
+            "id": 555,
+            "name": "N/A",
+            "taxId": "555",
+            "startDate": 0,
+            "createdAt": 0,
+            "updatedAt": 0,
+            "imageId": "N/A"
+          }
+        }
+      ]
     }
 ```
 
@@ -8291,7 +8296,7 @@ GET user/1/todo
 ### Request url
 
 ```typescript
-POST `user/:userId/todo`
+POST `/user/:userId/todo`
 ```
 
 ### Query
@@ -8307,6 +8312,8 @@ POST `user/:userId/todo`
 | type     | string | type of the todo      |
 | name     | string | name of the todo      |
 | deadline | number | deadline of the todo  |
+| startTime| number | start time of the todo, 這個寫millisecond(13位數)或是second(10位數)都可以  |
+| endTime  | number | end time of the todo, 這個會是millisecond(13位數)或是second(10位數)都可以  |
 | note     | string | note of the todo      |
 
 ### Request Example
@@ -8342,6 +8349,8 @@ const body = {
 | company       | Company | company of the todo |
 | name         | string | name of the todo     |
 | deadline         | number | deadline of the todo      |
+| startTime         | number | start time of the todo, 這個會是millisecond(13位數)  |
+| endTime         | number | end time of the todo, 這個會是millisecond(13位數)  |
 | note         | string | note of the todo    |
 | status        | boolean | status of the todo    |
 | createdAt     | number | creation timestamp    |
@@ -8364,30 +8373,31 @@ const body = {
 - 成功的回傳
 
 ```json
-    {
-      "powerby": "iSunFA v0.1.2+50",
-      "success": true,
-      "code":  "200",
-      "message": "Create Todo sucessfully",
-      "payload": 
-        {
-          "id": 1,
-          "company": {
-            "id": 1,
-            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
-            "name": "company1",
-            "taxId": "12345678",
-            "startDate": 1723538422,
-            "createdAt": 1723538422,
-            "updatedAt": 1723538422
-          },
-          "name": "name",
-          "deadline": 1000000,
-          "note": "note",
-          "status": true,
-          "createdAt": 1723538422,
-          "updatedAt": 1723538422
-        },
+   {
+      powerby: 'iSunFA v0.8.5+153',
+      success: true,
+      code: '201ISF0000',
+      message: 'Created successfully',
+      payload: {
+        id: 10000001,
+        name: 'Test Todo',
+        deadline: 1772617600,
+        note: '1772617600-1772617600-',
+        status: true,
+        createdAt: 1733379575,
+        updatedAt: 1733379575,
+        startTime: 1772617600000,
+        endTime: 1772617600000,
+        company: {
+          id: 555,
+          name: 'N/A',
+          taxId: '555',
+          startDate: 0,
+          createdAt: 0,
+          updatedAt: 0,
+          imageId: 'N/A'
+        }
+      }
     }
 ```
 
