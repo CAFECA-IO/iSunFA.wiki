@@ -26,6 +26,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040004](#updateasset) - `PUT /company/:companyId/assets/:assetId` - `Update asset`
 - [A040005](#deleteasset) - `DELETE /company/:companyId/assets/:assetId` - `Delete asset`
 - [A040006](#getsuggestedassetnumber) - `GET /company/:companyId/asset/suggested_number` - `Get suggested asset number for reference`
+- [A040007](#createassetbulk) - `POST /company/:companyId/asset/bulk` - `Create multiple assets`
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
@@ -9112,6 +9113,144 @@ Content-Disposition: attachment; filename=trial_balance_20240101123456.csv
     "powerby": "iSunFA v2.0.0+1",
     "success": false,
     "code": "405",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
+
+# createAssetBulk
+
+- description: Create multiple assets
+
+## Request
+
+### Request url
+
+```typescript
+POST /company/:companyId/asset/bulk
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes     | --      |
+
+### Body
+
+| name               | type   | description          | required |
+| ------------------ | ------ | -------------------- | -------- |
+| assetName               | string | Name                 | yes     |
+| assetType               | string | Accounting subject  | yes     |
+| assetNumber     | string | Property number      | yes     |
+| acquisitionDate        | string | Acquisition time, timestamp in seconds | yes     |
+| purchasePrice      | number | Purchase price       | yes     |
+| residualValue | number | Residual value | yes     |
+| amount | number | Amount | yes     |  
+| depreciationStart  | string | Depreciation start time, timestamp in seconds | no  |
+| depreciationMethod | string | Depreciation method  | no     |
+| usefulLife           | number | Useful life (timestamp, seconds) | no     |
+| note               | string | Remarks              | no    |
+
+### Request Example
+
+```typescript
+POST /company/1002/asset/bulk
+
+const body = {
+    "assetName": "New Office Laptop",
+    "assetType": "Equipment",
+    "assetNumber": "EQ", 
+    "acquisitionDate": 1234567890,
+    "purchasePrice": 30000,
+    "residualValue": 30000,
+    "amount": 30000,
+    "depreciationStart": 1234567890,
+    "depreciationMethod": "straight-line",
+    "usefulLife": 36000,
+    "note": "Laptop for new employee"
+}
+
+// example for land, no need for depreciationMethod, depreciationStart, usefulLife
+const body = {
+    "assetName": "Property Land",
+    "assetType": "Land",
+    "assetNumber": "L",
+    "acquisitionDate": 1234567890,
+    "purchasePrice": 1000000,
+    "residualValue": 1000000,
+    "amount": 2,
+    "note": "Land for new office"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description              |
+| ------- | ------- | ------------------------ |
+| powerby | string  | API version              |
+| success | boolean | Success status           |
+| code    | string  | Response code            |
+| message | string  | Response message         |
+| payload | Asset   | Newly created asset data |
+
+### Payload
+
+| name      | type    | description                           |
+| --------- | ------- | ------------------------------------- |
+| id        | number  | Asset ID                              |
+| name      | string  | Asset Name                            |
+| number    | string  | Asset Number                          |
+| companyId | number  | Company ID                            |
+| status    | string  | Asset Status                          |
+| createdAt | number  | Creation Time (timestamp, seconds)    |
+| updatedAt | number  | Update Time (timestamp, seconds)      |
+| note      | string  | Remarks                               |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "200ISF0001",
+    "message": "Assets created successfully",
+    "payload": [
+        {
+            "id": 2,
+            "name": "Property Land",
+            "number": "L-000001",
+            "companyId": 1002,
+            "status": "normal",
+            "createdAt": 1234567000,
+            "updatedAt": 1234568000,
+            "note": "Land for new office"
+        },
+        {
+            "id": 3,
+            "name": "Property Land",
+            "number": "L-000002",
+            "companyId": 1002,
+            "status": "normal",
+            "createdAt": 1234567000,
+            "updatedAt": 1234568000,
+            "note": "Land for new office"
+        }
+    ]
+}
+```
+
+- Failed response
+
+```tsx
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405ISF0000",
     "message": "Method not allowed",
     "payload": null
 }
