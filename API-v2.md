@@ -6817,28 +6817,16 @@ POST /company/1/asset
 
 const body = {
     "assetName": "New Office Laptop",
-    "assetType": "Equipment",
-    "assetNumber": "EQ-002", 
+    "assetType": "1602",
+    "assetNumber": "NEW office eq", 
     "acquisitionDate": 1234567890,
     "purchasePrice": 30000,
     "residualValue": 30000,
-    "amount": 30000,
+    "amount": 1,
     "depreciationStart": 1234567890,
-    "depreciationMethod": "straight-line",
+    "depreciationMethod": "straight_line",
     "usefulLife": 36000,
     "note": "Laptop for new employee"
-}
-
-// example for land, no need for depreciationMethod, depreciationStart, usefulLife
-const body = {
-    "assetName": "Property Land",
-    "assetType": "Land",
-    "assetNumber": "L-001",
-    "acquisitionDate": 1234567890,
-    "purchasePrice": 1000000,
-    "residualValue": 1000000,
-    "amount": 1000000,
-    "note": "Land for new office"
 }
 ```
 
@@ -6873,18 +6861,18 @@ const body = {
 
 ```json
 {
-    "powerby": "iSunFA v2.0.0+1",
+    "powerby": "iSunFA v0.8.5+157",
     "success": true,
-    "code": "200ISF0001",
-    "message": "Asset created successfully",
+    "code": "201ISF0000",
+    "message": "Created successfully",
     "payload": {
-        "id": 2,
+        "id": 10122865,
         "name": "New Office Laptop",
-        "number": "EQ-002",
-        "companyId": 1,
+        "number": "NEW office eq-5e392086-fb33-409e-a2d9-39e0be9b9014-000001",
+        "companyId": 10000003,
         "status": "normal",
-        "createdAt": 1234567000,
-        "updatedAt": 1234568000,
+        "createdAt": 1733471154,
+        "updatedAt": 1733471154,
         "note": "Laptop for new employee"
     }
 }
@@ -9159,29 +9147,18 @@ POST /company/1002/asset/bulk
 
 const body = {
     "assetName": "New Office Laptop",
-    "assetType": "Equipment",
-    "assetNumber": "EQ", 
+    "assetType": "1602",
+    "assetNumber": "EQ-20241006", 
     "acquisitionDate": 1234567890,
     "purchasePrice": 30000,
     "residualValue": 30000,
-    "amount": 30000,
+    "amount": 2,
     "depreciationStart": 1234567890,
-    "depreciationMethod": "straight-line",
+    "depreciationMethod": "straight_line",
     "usefulLife": 36000,
     "note": "Laptop for new employee"
 }
 
-// example for land, no need for depreciationMethod, depreciationStart, usefulLife
-const body = {
-    "assetName": "Property Land",
-    "assetType": "Land",
-    "assetNumber": "L",
-    "acquisitionDate": 1234567890,
-    "purchasePrice": 1000000,
-    "residualValue": 1000000,
-    "amount": 2,
-    "note": "Land for new office"
-}
 ```
 
 ## Response
@@ -9215,30 +9192,30 @@ const body = {
 
 ```json
 {
-    "powerby": "iSunFA v2.0.0+1",
+    "powerby": "iSunFA v0.8.5+157",
     "success": true,
-    "code": "200ISF0001",
-    "message": "Assets created successfully",
+    "code": "201ISF0000",
+    "message": "Created successfully",
     "payload": [
         {
-            "id": 2,
-            "name": "Property Land",
-            "number": "L-000001",
-            "companyId": 1002,
+            "id": 10122863,
+            "name": "New Office Laptop",
+            "number": "EQ-20241006-6fdee94c-a984-428b-ab86-4ffcef3de221-000001",
+            "companyId": 10000003,
             "status": "normal",
-            "createdAt": 1234567000,
-            "updatedAt": 1234568000,
-            "note": "Land for new office"
+            "createdAt": 1733471083,
+            "updatedAt": 1733471083,
+            "note": "Laptop for new employee"
         },
         {
-            "id": 3,
-            "name": "Property Land",
-            "number": "L-000002",
-            "companyId": 1002,
+            "id": 10122864,
+            "name": "New Office Laptop",
+            "number": "EQ-20241006-6fdee94c-a984-428b-ab86-4ffcef3de221-000002",
+            "companyId": 10000003,
             "status": "normal",
-            "createdAt": 1234567000,
-            "updatedAt": 1234568000,
-            "note": "Land for new office"
+            "createdAt": 1733471083,
+            "updatedAt": 1733471083,
+            "note": "Laptop for new employee"
         }
     ]
 }
