@@ -6913,9 +6913,17 @@ PUT /company/:companyId/asset/:assetId
 
 | name               | type   | description          | required |
 | ------------------ | ------ | -------------------- | -------- |
-| updatedAt | number | Update time (timestamp, seconds) | yes     |
-| assetStatus           | string | Asset status             | no     |
-| note               | string | Remarks              | no    |
+| assetStatus | string | Asset status | no |
+| note | string | Note | no |
+| depreciationMethod | string | Depreciation method | no |
+| usefulLife | number | Useful life (seconds) | no |
+| residualValue | number | Residual value | no |
+| assetName | string | Asset name | no |
+| acquisitionDate | number | Acquisition time, timestamp in seconds | no |
+| purchasePrice | number | Purchase price | no |
+| depreciationStart | number | Depreciation start time, timestamp in seconds | no |
+| depreciationMethod | string | Depreciation method | no |
+| usefulLife | number | Useful life, timestamp in seconds | no |
 
 ### Request Example
 
@@ -6923,9 +6931,16 @@ PUT /company/:companyId/asset/:assetId
 PUT /company/1/asset/2
 
 const body = {
-    "updatedAt": 1234567890,
+    "assetStatus": "normal",
     "note": "Updated: Laptop for marketing team",
-    "assetStatus": "missing"
+    "depreciationMethod": "straight_line",
+    "usefulLife": 31536000, // 1 year (in seconds)
+    "residualValue": 5000,
+    "assetName": "Marketing Laptop",
+    "acquisitionDate": 1672531200, // 2023-01-01 00:00:00
+    "purchasePrice": 30000,
+    "depreciationStart": 1672531200 // 2023-01-01 00:00:00
+
 }
 ```
 
