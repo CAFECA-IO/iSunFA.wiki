@@ -6922,6 +6922,7 @@ PUT /company/:companyId/asset/:assetId
 | usefulLife | number | Useful life (seconds) | no |
 | residualValue | number | Residual value | no |
 | note | string | Note | no |
+| updateDate | number | Update time for asset status, timestamp in seconds | no |
 
 
 ### Request Example
@@ -6938,7 +6939,8 @@ const body = {
     "depreciationMethod": "straight_line",
     "usefulLife": 2592000,
     "residualValue": 30000,
-    "note": "new note by updating asset API"
+    "note": "new note by updating asset API",
+    "updateDate": 1733889697
 }
 ```
 
