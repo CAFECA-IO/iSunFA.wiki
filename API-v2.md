@@ -45,7 +45,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C042001](#selectusercompany) - `PUT /user/:user/selected_company` - `ISFMK00004`
 - [E010001](#exportasset) - `POST /company/:companyId/asset/export` - `export asset list`
 - [E020001](#exporttrialbalance) - `POST /company/:companyId/trial_balance/export` - `export trial balance list`
-- E030001
+- [E030001](#exportledger) - `POST /company/:companyId/ledger/export` - `export ledger list`
 - [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - [F011001](#getfilebyid) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - [F011002](#deletefilebyid) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
@@ -9243,6 +9243,116 @@ const body = {
     "powerby": "iSunFA v2.0.0+1",
     "success": false,
     "code":  "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
+
+# exportLedger
+
+- description: Export ledger list data
+
+## Request
+
+### Request url
+
+```typescript
+POST /company/:companyId/ledger/export
+```
+
+### Parameters
+
+| name      | type   | description | required | default |
+| --------- | ------ | ----------- | -------- | ------- |
+| companyId | string | Company ID  | yes     | --      |
+
+### Body
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| fileType | string | File type (csv) | yes | -- |
+| filters | object | Filter conditions | no | -- |
+| options | object | Export options | no | -- |
+
+
+### Filters
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| startDate | number | Start of time range based on acquisition date (timestamp, seconds) | no | -- |
+| endDate | number | End of time range based on acquisition date (timestamp, seconds) | no | -- |
+| startAccountNo | number | Starting account number | no | -- |
+| endAccountNo | number | Ending account number | no | -- |
+| labelType | string | Label type (general/detailed/all) | no | general |
+
+### Options
+
+| name | type | description | required | default |
+| --- | --- | --- | --- | --- |
+| language | string | Export file language (zh-TW, en-US) | no | zh-TW |
+| timezone | string | Timezone offset (e.g., +0800, -0530) | no | +0800 |
+| fields | string[] | Specified export fields | no | all fields |
+
+### Accounting Subject Fields
+
+| Field Name | Description |
+|-------------------|-------------------------|
+| voucherDate | Voucher date |
+| accountTitle | Name of the accounting subject |
+| debitAmount | Debit amount |
+| creditAmount | Credit amount |
+| balance |  balance |
+| description | Description |
+
+#### Response Example
+
+```ts
+POST /company/1002/ledger/export
+
+const body = {
+    "fileType": "csv",
+    "filters": {
+        "startDate": 1672531200,
+        "endDate": 1704067199,
+        "accountId": 2001,
+        "searchQuery": "Office Supplies"
+    },
+    "sort": [],
+    "options": {
+        "language": "zh-TW",
+        "timezone": "+0800",
+        "fields": ["accountTitle", "debitAmount", "creditAmount", "voucherDate"]
+    }
+}
+```
+
+## Response
+
+### Success Response
+
+return file
+
+#### Response Headers
+
+```
+Content-Type: text/csv
+Content-Disposition: attachment; filename=ledger_20240101123456.csv
+```
+
+#### Response Body Example
+
+```csv
+會計科目,貸方餘額,借方餘額,傳票日期,餘額
+庫存現金,0,300,2024-01-01,300
+```
+
+### Error Response
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code": "405",
     "message": "Method not allowed",
     "payload": null
 }
