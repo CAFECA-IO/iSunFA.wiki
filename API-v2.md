@@ -9297,12 +9297,15 @@ POST /company/:companyId/ledger/export
 
 | Field Name | Description |
 |-------------------|-------------------------|
-| voucherDate | Voucher date |
+| accountId | Accounting subject ID |
+| no | Account number |
 | accountTitle | Name of the accounting subject |
+| voucherDate | Voucher date |
+| voucherNumber | Voucher number |
 | debitAmount | Debit amount |
 | creditAmount | Credit amount |
 | balance |  balance |
-| description | Description |
+| particulars | Description |
 
 #### Response Example
 
