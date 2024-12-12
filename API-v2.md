@@ -9314,10 +9314,10 @@ const body = {
     "filters": {
         "startDate": 1672531200,
         "endDate": 1704067199,
-        "accountId": 2001,
-        "searchQuery": "Office Supplies"
+        "startAccountNo": 1001,
+        "endAccountNo": 2002,
+        "labelType": "general"
     },
-    "sort": [],
     "options": {
         "language": "zh-TW",
         "timezone": "+0800",
