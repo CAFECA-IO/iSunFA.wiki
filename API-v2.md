@@ -9012,7 +9012,7 @@ POST /company/:companyId/trial_balance/export
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
 | fileType | string | File type (csv) | yes | -- |
-| filters | object | Filter conditions | no | -- |
+| filters | object | Filter conditions | yes | -- |
 | sort | Sort[] | Sort options | no | -- |
 | options | object | Export options | no | -- |
 
@@ -9020,8 +9020,8 @@ POST /company/:companyId/trial_balance/export
 
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
-| startDate | number | Start of time range based on acquisition date (timestamp, seconds) | no | -- |
-| endDate | number | End of time range based on acquisition date (timestamp, seconds) | no | -- |
+| startDate | number | Start of time range based on acquisition date (timestamp, seconds) | yes | -- |
+| endDate | number | End of time range based on acquisition date (timestamp, seconds) | yes | -- |
 
 #### options Object
 
@@ -9271,7 +9271,7 @@ POST /company/:companyId/ledger/export
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
 | fileType | string | File type (csv) | yes | -- |
-| filters | object | Filter conditions | no | -- |
+| filters | object | Filter conditions | yes | -- |
 | options | object | Export options | no | -- |
 
 
@@ -9279,8 +9279,8 @@ POST /company/:companyId/ledger/export
 
 | name | type | description | required | default |
 | --- | --- | --- | --- | --- |
-| startDate | number | Start of time range based on acquisition date (timestamp, seconds) | no | -- |
-| endDate | number | End of time range based on acquisition date (timestamp, seconds) | no | -- |
+| startDate | number | Start of time range based on acquisition date (timestamp, seconds) | yes | -- |
+| endDate | number | End of time range based on acquisition date (timestamp, seconds) | yes | -- |
 | startAccountNo | number | Starting account number | no | -- |
 | endAccountNo | number | Ending account number | no | -- |
 | labelType | string | Label type (general/detailed/all) | no | general |
