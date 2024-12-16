@@ -1,8 +1,6 @@
 # 產品需求文件 (Teams 與 Roles)
 
 > [!note]
-> - [【SOP不藏私】系列＃EP1「連猴子也會的PRD指南」](https://medium.com/as-a-product-designer/sop-ep01-prd-3c6d33880c34)
-> - [關於寫PRD的小小心得](https://medium.com/as-a-product-designer/%E9%97%9C%E6%96%BC%E5%AF%ABprd%E7%9A%84%E5%B0%8F%E5%B0%8F%E5%BF%83%E5%BE%97-14b0a50063b2)
 > - [Figma連結](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5-12192&p=f&t=BvbeEKg3ixJALaFx-0)
 
 ## 1. 文件概況
