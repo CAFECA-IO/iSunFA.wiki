@@ -235,3 +235,6 @@ export default AdminPage;
 
 ### 4.2 API應該回傳的Interface
 > 尚未完工
+
+## 5. 驗收標準
+> 尚未完工
