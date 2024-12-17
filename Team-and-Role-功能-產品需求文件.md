@@ -78,11 +78,11 @@
 	- 我希望在未註冊 ISunFa 帳戶的情況下也能被邀請加入 `Team`，
 	- 所以我需要邀請者能通過 Email 發送邀請連結給我，若我已有帳戶，則在邀請輸入欄位顯示我的頭像與名稱。(如果被邀請的用戶有在setting裡面打開寄送email通知才會收到，如果沒有則在小鈴鐺顯示)
 3. 管理 Team 成員
-	- 身為一個 `一般Team` 的 `Owner`，
+	- 身為一個 `Team` 的 `Owner`，
 	- 我希望可以管理 `Team` 的成員權限，
-	- 所以我需要能設定成員的 `Team Authorisation`，包括 `Owner`、`Administrator` 和 `Viewer` 等級。
+	- 所以我需要能設定成員的 `Team Authorisation`，包括 `Administrator` 和 `Viewer` 等級。
 4. Owner 的權限
-	- 身為 `一般Team`中為 `Owner`的`User`
+	- 身為 `Team`中為 `Owner`的`User`
 	- 我希望可以全面管理 `Team`，
 	- 所以我需要以下權限：
 		- 邀請和刪除`User`
@@ -92,13 +92,13 @@
 		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
 		- 以及其他 `Administrator`、`Viewer`的功能
 5. Administrator 的權限
-	- 身為 `一般Team`中為 `Administrator`
+	- 身為 `Team`中為 `Administrator`
 	- 我希望可以負責管理`Owner`、`Administrator`以外的成員 (目前僅有 `Viewer`)
 	- 所以我需要以下權限:
 		- 所以我需要能邀請或刪除 `Viewer`
 		- 以及其他 `Viewer`的功能
 6. Viewer 的權限
-	- 身為 `一般Team`中為 `Viewer`的`User` 
+	- 身為 `Team`中為 `Viewer`的`User` 
 	- 我希望能使用 ISunFa 的記帳功能，
 	- 所以我需要以下權限
 		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
