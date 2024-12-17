@@ -90,6 +90,7 @@
 		- 使用Team接案
 		- 設定收款管道
 		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
+                - Owner目前不能轉移Owner權限
 		- 以及其他 `Administrator`、`Viewer`的功能
 5. Administrator 的權限
 	- 身為 `Team`中為 `Administrator`
