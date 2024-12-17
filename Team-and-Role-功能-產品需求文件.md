@@ -37,7 +37,6 @@
 > - 本篇不執行媒合與訂閱功能
 
 ### 2.2.1 名詞解釋
-
 - `User`: ISunFa的使用者
 - `Role`: `User` 點進ISunFa之後選擇的身份，會影響到`User`可以用ISunFa的哪些功能，有:
 	1. Accountant
@@ -51,9 +50,12 @@
 - `Team Authorisation`:  `一位User` 在 一個 `Team` 中，被授權的等級，影響`User` 是否可以對`Team`進行特定功能的操作，以及可以看到`Team`中的哪些東西，有以下等級:
 	- `Owner`
 	- `Administrator`
+	- `Editor`
 	- `Viewer`
 	
-- `ledger`: 帳本(Alpha 版中的 `Company`)，ISunFa功能操作時的目標對象，一個`個人Team` 可以新增管理多個 `Ledger`， 一般`Team` 會自動擁有旗下 User 的`個人Team`裡面的`ledger`，並管理編輯、閱覽權限
+- `ledger`: 帳本(Alpha 版中的 `Company`)，ISunFa功能操作時的目標對象，一個`個人Team` 可以新增管理多個 `Ledger`， 一般`Team` 會自動(需要討論)擁有旗下 User 的`個人Team`裡面的`ledger`，並管理編輯、閱覽權限
+
+
 ### 2.2.2 Role 與 KYC相關
 
 1. 選擇與切換 Role
