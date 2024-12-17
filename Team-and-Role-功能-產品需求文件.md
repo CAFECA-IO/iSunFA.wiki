@@ -55,7 +55,6 @@
 	
 - `ledger`: 帳本(Alpha 版中的 `Company`)，ISunFa功能操作時的目標對象，一個`個人Team` 可以新增管理多個 `Ledger`， 一般`Team` 會自動(需要討論)擁有旗下 User 的`個人Team`裡面的`ledger`，並管理編輯、閱覽權限
 
-
 ### 2.2.2 Role 與 KYC相關
 
 1. 選擇與切換 Role
@@ -71,66 +70,71 @@
 
 ### 2.2.3 Team 相關
  
- 1. 建立與加入 Team
+ 1. 建立與加入 `Team`
 	- 身為一個`User`
 	- 我希望能與其他 `User` 合作處理業務和管理 `ledger`，
 	- 所以我需要能夠建立 `Team` 邀請他人加入，或被邀請加入其他人建立的 `Team`。
-2. 邀請未註冊的 User
+2. 邀請未註冊的 `User`
 	- 身為一個`User`
 	- 我希望在未註冊 ISunFa 帳戶的情況下也能被邀請加入 `Team`，
-	- 所以我需要邀請者能通過 Email 發送邀請連結給我，若我已有帳戶，則在邀請輸入欄位顯示我的頭像與名稱。(如果被邀請的用戶有在setting裡面打開寄送email通知才會收到，如果沒有則在小鈴鐺顯示)
-3. 管理 Team 成員
+	- 所以我需要邀請者能通過 Email 發送邀請連結給我，若我已有帳戶，則在邀請輸入欄位顯示我的頭像與名稱。(如果被邀請的用戶有在user setting裡面打開寄送email通知才會收到，如果沒有則在小鈴鐺顯示)
+3. 管理 `Team` 成員
 	- 身為一個 `Team` 的 `Owner`，
 	- 我希望可以管理 `Team` 的成員權限，
 	- 所以我需要能設定成員的 `Team Authorisation`，包括 `Administrator` 和 `Viewer` 等級。
-4. Owner 的權限
+4. `Owner` 的權限
 	- 身為 `Team`中為 `Owner`的`User`
 	- 我希望可以全面管理 `Team`，
 	- 所以我需要以下權限：
-                - 一個team只有一個owner
+		- 一個`team`只有一個`owner`
 		- 邀請和刪除`User`
-		- 更改Team的Meta資料 (Team name, Team Website, Team Description)
-		- 使用Team接案
+		- 更改`Team`的Meta資料 (Team name, Team Website, Team Description)
+		- 使用`Team`接案
+		- 可以創`ledger`
 		- 設定收款管道
-		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
-                - Owner目前不能轉移Owner權限
-		- 以及其他 `Administrator`、`Viewer`的功能
+		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定` ledger`會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
+        - `Owner`目前不能轉移`Owner`權限
+		- 以及其他 `Administrator`、`Editor`、`Viewer`的功能
 5. Administrator 的權限
-	- 身為 `Team`中為 `Administrator`
+	- 身為 `Team`中為 `Administrator`，我是事務所/公司的成員
 	- 我希望可以負責管理`Owner`、`Administrator`以外的成員 (目前僅有 `Viewer`)
 	- 所以我需要以下權限:
 		- 所以我需要能邀請或刪除 `Viewer`
-		- 也可以用Teams接案
-		- 以及其他 `Viewer`的功能
-                - 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
+		- 可以用Teams接案
+		- 可以創`ledger`
+		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
+    	- 以及其他`Editor`、 `Viewer`的功能
+6. Editor 的權限
+	- 身為 `Team`中為 `Editor`，我是事務所/公司的成員
+	- 我希望
+	-  可以創`ledger`
+	- 可以用`Teams`接案
+	- `Viewer`的功能
 
-5-1. 編輯者 (- 也可以用Teams接案)
-- 前三個都可以創公司
-
-6. Viewer 的權限
+8. Viewer 的權限
 	- 身為 `Team`中為 `Viewer`的`User` 
 	- 我希望能使用 ISunFa 的記帳功能，
 	- 所以我需要以下權限
 		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
-                - viewer它不能在team中做任何管理編輯新增的工作
-		- 在 `Owner` 開啟`ledger`權限時，使用 `ledger` 的記帳功能與開 `Todo`。
-7. 分享個人 Team 的帳本
+        - viewer它不能在team中做任何管理編輯新增的工作
+		- 在 `Owner`或`Administrator` 開啟`ledger`權限時，使用 `ledger` 的記帳功能與開 `Todo`。
+9. 分享個人 Team 的帳本 (關於是否 "自動加入"需要討論)
 	- 身為一個 `個人Team` 的 `User`，  
 	- 我希望能將 `個人Team` 的帳本分享給 `一般Team` 並與其成員協作，  
 	- 所以我需要在被加入 `一般Team` 時，個人 `ledger` 自動加入該 `Team`，並由 `Owner` 管理閱覽權限。 （`一般Team`內擁有某`ledger`閱覽權限的User可以對 該 `ledger`記帳。在該 `一般Team`中 `Owner`與`Administrator`可以調整該`ledger` 的 閱讀與連結權限。）
 
-8. 重大操作的通知
+10. 重大操作的通知
 	- 身為一個 `User`，  
 	- 我希望在 `Team` 中有重大操作時能即時收到通知，  
 	- 所以我需要在以下情況下收到通知：
-            - 有人邀請我加入某個 `Team`。
-            - 有人為我開啟或關閉某個 `ledger` 的權限。(討論)
-            - 有人調整我在 `一般Team` 的權限等級。(討論)
-            - 當我是 `Team Owner` 時，有人的ledger加入我的 `Team`。
+		- 有人邀請我加入某個 `Team`。
+		- 有人為我開啟或關閉某個 `ledger` 的權限。(需要討論)
+		- 有人調整我在 `一般Team` 的權限等級。(需要討論)
+		- 當我是 `Team Owner` 時，有人的ledger加入我的 `Team`。
 
 ### 2.2.4 媒合 (Matching)
 
->於下次執行，這邊先紀錄，
+>於下次執行，這邊先紀錄，仍需要討論
 
 1. Role 與 發布工作的權限
 	- 身為一個 `Role` 是`資方 或 accountant`的 `User` 
@@ -152,10 +156,12 @@
 	- 身為一個 `Role` 是 `工讀生` 或 `Accountant` 的 `User`，  
 	- 我希望在接案前完成個人 KYC 認證，  
 	- 所以我需要在媒合之前通過審核，才有資格承接工作。
+6. 
 
 ### 2.2.4 Subscription
 
 >於下次撰寫與執行
+
 
 
 ## 3. 產品架構
