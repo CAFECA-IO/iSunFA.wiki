@@ -44,7 +44,7 @@
 	4. 資方
 	
 - `Team`:  團隊，一個或複數個`User`的集合，一個`User`會參與 一至多個`Team`，分成以下兩種：
-	- 個人`Team`: 每個`User`加入ISunFa時會被綁定在一個只有該`User`的`Team`
+	- 個人`Team`: 每個`User`加入ISunFa時會被綁定在一個預設只有該`User`的`Team`(但之後還是可以增加`User`)
 	- 一般`Team`: 可由`User`創立，可以增加複數位`User`
 
 - `Team Authorisation`:  `一位User` 在 一個 `Team` 中，被授權的等級，影響`User` 是否可以對`Team`進行特定功能的操作，以及可以看到`Team`中的哪些東西，有以下等級:
