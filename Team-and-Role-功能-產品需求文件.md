@@ -101,12 +101,16 @@
 		- 也可以用Teams接案
 		- 以及其他 `Viewer`的功能
                 - 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
+
 5-1. 編輯者 (- 也可以用Teams接案)
+- 前三個都可以創公司
+
 6. Viewer 的權限
 	- 身為 `Team`中為 `Viewer`的`User` 
 	- 我希望能使用 ISunFa 的記帳功能，
 	- 所以我需要以下權限
 		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
+                - viewer它不能在team中做任何管理編輯新增的工作
 		- 在 `Owner` 開啟`ledger`權限時，使用 `ledger` 的記帳功能與開 `Todo`。
 7. 分享個人 Team 的帳本
 	- 身為一個 `個人Team` 的 `User`，  
