@@ -85,6 +85,7 @@
 	- 身為 `Team`中為 `Owner`的`User`
 	- 我希望可以全面管理 `Team`，
 	- 所以我需要以下權限：
+                - 一個team只有一個owner
 		- 邀請和刪除`User`
 		- 更改Team的Meta資料 (Team name, Team Website, Team Description)
 		- 使用Team接案
