@@ -100,7 +100,7 @@
 		- 所以我需要能邀請或刪除 `Viewer`
 		- 也可以用Teams接案
 		- 以及其他 `Viewer`的功能
-5-1 編輯者 (- 也可以用Teams接案)
+5-1. 編輯者 (- 也可以用Teams接案)
 6. Viewer 的權限
 	- 身為 `Team`中為 `Viewer`的`User` 
 	- 我希望能使用 ISunFa 的記帳功能，
