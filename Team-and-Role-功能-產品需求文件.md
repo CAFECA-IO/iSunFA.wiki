@@ -95,35 +95,36 @@
 		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定` ledger`會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
         - `Owner`目前不能轉移`Owner`權限
 		- 以及其他 `Administrator`、`Editor`、`Viewer`的功能
-5. Administrator 的權限
+5. `Administrator` 的權限
 	- 身為 `Team`中為 `Administrator`，我是事務所/公司的成員
-	- 我希望可以負責管理`Owner`、`Administrator`以外的成員 (目前僅有 `Viewer`)
+	- 我希望可以負責管理`Owner`、`Administrator`以外的成員 (`Editor`、 `Viewer`)
 	- 所以我需要以下權限:
-		- 所以我需要能邀請或刪除 `Viewer`
+		- 能邀請或刪除 `Editor`、`Viewer`
 		- 可以用Teams接案
 		- 可以創`ledger`
 		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
     	- 以及其他`Editor`、 `Viewer`的功能
-6. Editor 的權限
+6. `Editor` 的權限
 	- 身為 `Team`中為 `Editor`，我是事務所/公司的成員
-	- 我希望
-	-  可以創`ledger`
-	- 可以用`Teams`接案
-	- `Viewer`的功能
+	- 我希望可以主要負責管理`ledger`
+	- 所以我需要以下的權限：
+		-  可以創`ledger`
+		- 可以用`Teams`接案
+		- 以及其他`Viewer`的功能
 
-8. Viewer 的權限
-	- 身為 `Team`中為 `Viewer`的`User` 
+7. `Viewer` 的權限
+	- 身為 `Team`中為 `Viewer`的`User` ，我是屬於事務所/公司之外的成員 (例如工讀生)
 	- 我希望能使用 ISunFa 的記帳功能，
 	- 所以我需要以下權限
 		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
-        - viewer它不能在team中做任何管理編輯新增的工作
 		- 在 `Owner`或`Administrator` 開啟`ledger`權限時，使用 `ledger` 的記帳功能與開 `Todo`。
-9. 分享個人 Team 的帳本 (關於是否 "自動加入"需要討論)
+	- 但`Viewer`並不具備管理、新增、刪除 `ledger`與管理、新增、刪除、修改`Team`的任何相關功能
+8. 分享個人 `Team` 的帳本 (關於是否 "自動加入"需要討論)
 	- 身為一個 `個人Team` 的 `User`，  
 	- 我希望能將 `個人Team` 的帳本分享給 `一般Team` 並與其成員協作，  
 	- 所以我需要在被加入 `一般Team` 時，個人 `ledger` 自動加入該 `Team`，並由 `Owner` 管理閱覽權限。 （`一般Team`內擁有某`ledger`閱覽權限的User可以對 該 `ledger`記帳。在該 `一般Team`中 `Owner`與`Administrator`可以調整該`ledger` 的 閱讀與連結權限。）
 
-10. 重大操作的通知
+9. 重大操作的通知
 	- 身為一個 `User`，  
 	- 我希望在 `Team` 中有重大操作時能即時收到通知，  
 	- 所以我需要在以下情況下收到通知：
