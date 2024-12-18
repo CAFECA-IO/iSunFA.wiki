@@ -39,6 +39,7 @@
 > - 本篇不執行媒合與訂閱功能
 
 ### 2.2.1 名詞解釋
+
 - `User`: ISunFa的使用者
 - `Role`: `User` 點進ISunFa之後選擇的身份，會影響到`User`可以用ISunFa的哪些功能，有:
 	1. Accountant
@@ -58,7 +59,6 @@
 - `ledger`: 帳本(Alpha 版中的 `Company`)，ISunFa功能操作時的目標對象，一個`個人Team` 可以新增管理多個 `Ledger`， 一般`Team` 會自動(需要討論)擁有旗下 User 的`個人Team`裡面的`ledger`，並管理編輯、閱覽權限
 
 ### 2.2.2 Role 與 KYC相關
-
 1. 選擇與切換 Role
 	- 身為一個 `User` 
 		- 我希望可以依據我的使用需求選擇適合的 `Role`，並且切換不同的 `Role` 以使用對應的功能，
@@ -79,22 +79,22 @@
 2. 邀請未註冊的 `User`
 	- 身為一個`User`
 	- 我希望在未註冊 ISunFa 帳戶的情況下也能被邀請加入 `Team`，
-	- 所以我需要邀請者能通過 Email 發送邀請連結給我，若我已有帳戶，則在邀請輸入欄位顯示我的頭像與名稱。(如果被邀請的用戶有在user setting裡面打開寄送email通知才會收到，如果沒有則在小鈴鐺顯示)
-3. 管理 `Team` 成員
-	- 身為一個 `Team` 的 `Owner`，
-	- 我希望可以管理 `Team` 的成員權限，
-	- 所以我需要能設定成員的 `Team Authorisation`，包括 `Administrator` 和 `Viewer` 等級。
+	- 所以我需要邀請者能通過 Email 發送邀請連結給我，若我已有帳戶，則在邀請輸入欄位顯示我的頭像與名稱。
+	- 邀請加入team的Email，不論是不是在`ISunFa`有帳號，都應該要使用 `loginUrl?token=haskTeamToken`的方法實做，藉由google oath2 傳遞token, 在登入時session(或別的地方)同時存在token與User, 就可以直接把team加入該User。
+	- 如果已經在IsunFa內的帳號，邀請時只有打開Email通知的用戶才會收到邀請email
+	- 如果已經在IsunFa內的帳號，不論是否打開Email通知，都應該要收到小鈴鐺通知，並且可以從小鈴鐺通知裡加入team
+3. `Ledger`公開與非公開
+	- 身為一個 `Team` 的 `Owner`或是`Admin`
+	- 我希望可以管理 `Team` 中`ledger`是誰可以access，
+	- 所以我需要能建立在`Team`上的`Ledger`，如果是公開，`Team`的`User`都能查看，非`Viewr`的`User`可以進行編輯，設為非公開的`Ledger`只有`Owner`跟`Administrator`才能看到。
 4. `Owner` 的權限
 	- 身為 `Team`中為 `Owner`的`User`
 	- 我希望可以全面管理 `Team`，
 	- 所以我需要以下權限：
 		- 一個`team`只有一個`owner`
 		- 邀請和刪除`User`
-		- 更改`Team`的Meta資料 (Team name, Team Website, Team Description)
-		- 使用`Team`接案
-		- 可以創`ledger`
+		- 可以調整`User`成為 `Administrator` 、`Editor`、`Viewer`
 		- 設定收款管道
-		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定` ledger`會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
         - `Owner`目前不能轉移`Owner`權限
 		- 以及其他 `Administrator`、`Editor`、`Viewer`的功能
 5. `Administrator` 的權限
@@ -102,25 +102,25 @@
 	- 我希望可以負責管理`Owner`、`Administrator`以外的成員 (`Editor`、 `Viewer`)
 	- 所以我需要以下權限:
 		- 能邀請或刪除 `Editor`、`Viewer`
-		- 可以用Teams接案
+		- 更改`Team`的Meta資料 (Team name, Team Website, Team Description)
 		- 可以創`ledger`
+		- 可以編輯`ledger`的`metadata`
+		- 可以用`Teams`接案
 		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
     	- 以及其他`Editor`、 `Viewer`的功能
 6. `Editor` 的權限
 	- 身為 `Team`中為 `Editor`，我是事務所/公司的成員
 	- 我希望可以主要負責管理`ledger`
 	- 所以我需要以下的權限：
-		-  可以創`ledger`
-		- 可以用`Teams`接案
+		- 可以編輯`ledger`(不含metadata)
 		- 以及其他`Viewer`的功能
 
 7. `Viewer` 的權限
-	- 身為 `Team`中為 `Viewer`的`User` ，我是屬於事務所/公司之外的成員 (例如工讀生)
+	- 身為 `Team`中為 `Viewer`的`User` ，我是屬於事務所/公司之外的成員 
 	- 我希望能使用 ISunFa 的記帳功能，
 	- 所以我需要以下權限
 		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
-		- 在 `Owner`或`Administrator` 開啟`ledger`權限時，使用 `ledger` 的記帳功能與開 `Todo`。
-	- 但`Viewer`並不具備管理、新增、刪除 `ledger`與管理、新增、刪除、修改`Team`的任何相關功能
+		- 可以查看 `ledger`
 8. 分享個人 `Team` 的帳本 (關於是否 "自動加入"需要討論)
 	- 身為一個 `個人Team` 的 `User`，  
 	- 我希望能將 `個人Team` 的帳本分享給 `一般Team` 並與其成員協作，  
@@ -134,6 +134,27 @@
 		- 有人為我開啟或關閉某個 `ledger` 的權限。(需要討論)
 		- 有人調整我在 `一般Team` 的權限等級。(需要討論)
 		- 當我是 `Team Owner` 時，有人的ledger加入我的 `Team`。
+10. Teams數量的限制
+	- 身為ISunFa的營運商
+	- 我希望可以限制`User`可以擁有的`Team`的數量
+	- 所以我需要 以 `User`的`Role`去計算，每個Role 最多只能有三個`Team`，其中一個是`個人Team`，另外兩個是`一般Team
+11. Ledger數量限制
+	- 身為ISunFa的營運商
+	- 我希望可以限制用戶可以建立的`Ledger`數量
+	- 所以我需要以 `Team`去計算，免費版`Team`只可以建立一個`ledger`，付費版不限制Ledger
+12. AI使用次數上限
+	- 身為ISunFa的營運商
+	- 我希望可以限制免費版用戶可以使用的AI分析次數
+	- 所以我需要可以紀錄免費版的team使用多少次的AI分析紀錄
+13. `ledger`可以進行`team`之間的轉移
+	- 身為`Team`的`Owner`或`Administrator`
+	- 我希望可以將`ledger`移轉到不同`team`之下，方便我移轉工作給不同的事務所/公司或是個人
+	- 所以我希望可以填寫我想藉由填寫轉移的`Team`的`Team ID` 進行`ledger`轉移。另外我希望是由對方`team`的`Owner`或`Administrator`按下確認才進行轉移。
+14. `Team`只要填寫名稱就可以建立
+	- 身為`Team`的`Owner`
+	- 我希望建立`Team`流程可以更加的簡潔
+	- 建立`Team`一開始只需填寫其`Team` name 即可完成建立。其他資訊皆為後續點擊`Team`詳細資訊進行選填:團隊簡介(選填)、團隊相關連結(選填)、團隊銀行帳戶(媒合使用選填)。
+
 
 ### 2.2.4 媒合 (Matching)
 
