@@ -20,6 +20,7 @@
 | ---------- | ----- | ----------------- | --- |
 | 2024/12/17 | Murky & Straw | 確認UserStory與api劃分 | [Link](hthttps://github.com/CAFECA-IO/EventReport/blob/main/meeting/20241218_isunfa_team&Sub.mdtps://github.com/CAFECA-IO/EventReport/blob/main/meeting/20241216_isunfa_team_userstory_api.md)|
 | 2024/12/18 | Straw & Jodie | 討論Teams功能細節  |  [Link](https://github.com/CAFECA-IO/EventReport/blob/main/meeting/20241218_isunfa_team&Sub.md)   |
+| 2024/12/18 | Murky & Shirely | 依照上一場會議內容以後端角度確認User Story| [Link](https://github.com/CAFECA-IO/EventReport/issues/50) |
 
 
 
