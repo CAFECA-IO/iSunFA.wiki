@@ -121,7 +121,7 @@
 	- 所以我需要以下權限
 		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
 		- 可以查看 `ledger`
-8. 分享個人 `Team` 的帳本 (關於是否 "自動加入"需要討論)
+8. 分享個人 `Team` 的帳本
 	- 身為一個 `個人Team` 的 `User`，  
 	- 我希望能將 `個人Team` 的帳本分享給 `一般Team` 並與其成員協作，  
 	- 所以我需要在被加入 `一般Team` 時，個人 `ledger` 自動加入該 `Team`，並由 `Owner` 管理閱覽權限。 （`一般Team`內擁有某`ledger`閱覽權限的User可以對 該 `ledger`記帳。在該 `一般Team`中 `Owner`與`Administrator`可以調整該`ledger` 的 閱讀與連結權限。）
