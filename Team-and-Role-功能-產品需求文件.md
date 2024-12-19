@@ -106,7 +106,7 @@
 		- 可以創`ledger`
 		- 可以編輯`ledger`的`metadata`
 		- 可以用`Teams`接案
-		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger)
+		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger) => 請與Straw再次確認，我可能寫錯了)
     	- 以及其他`Editor`、 `Viewer`的功能
 6. `Editor` 的權限
 	- 身為 `Team`中為 `Editor`，我是事務所/公司的成員
