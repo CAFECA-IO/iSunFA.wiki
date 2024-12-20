@@ -4,7 +4,7 @@
 > - [Figma連結](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5-12192&p=f&t=BvbeEKg3ixJALaFx-0)
 > - [Figma團隊機制(用來參考)](https://help.figma.com/hc/en-us/articles/360039484194-Create-and-explore-a-team)
 > - [制定isunFA 訂閱制的方案](https://github.com/CAFECA-IO/Documents/issues/1041#top)
-> - [Role&KYC&Team API Google Sheet](https://docs.google.com/spreadsheets/d/1QVkXKOuyYeOm90NZOQVYI0fx0NAL284tkagxg1mKrMk/edit?gid=0#gid=0)
+> - [Role&KYC&Team API Google Sheet](https://docs.google.com/spreadsheets/d/1QVkXKOuyYeOm90NZOQVYI0fx0NAL284tkagxg1mKrMk)
 
 ## 1. 文件概況
 ### 1.1 修訂紀錄
