@@ -58,7 +58,7 @@
 	
 - `ledger`: 帳本(Alpha 版中的 `Company`)，ISunFa功能操作時的目標對象，一個`個人Team` 可以新增管理多個 `Ledger`， 一般`Team` 會自動(需要討論)擁有旗下 User 的`個人Team`裡面的`ledger`，並管理編輯、閱覽權限
 
-### 2.2.2 Role 與 KYC相關
+### 2.2.2 Role
 1. 選擇與切換 Role
 	- 身為一個 `User` 
 		- 我希望可以依據我的使用需求選擇適合的 `Role`，並且切換不同的 `Role` 以使用對應的功能，
@@ -75,7 +75,7 @@
  1. 建立與加入 `Team`
 	- 身為一個`User`
 	- 我希望能與其他 `User` 合作處理業務和管理 `ledger`，
-	- 所以我需要能夠建立 `Team` 邀請他人加入，或被邀請加入其他人建立的 `Team`。
+	- 所以我需要能夠建立 `Team` 邀請他人加入，或被邀請加入其他人建立的 `Team`，此外`Team`需要有獨立的`UUID`(不是database的id，要再多一個String的 index)
 2. 邀請未註冊的 `User`
 	- 身為一個`User`
 	- 我希望在未註冊 ISunFa 帳戶的情況下也能被邀請加入 `Team`，
@@ -84,9 +84,9 @@
 	- 如果已經在IsunFa內的帳號，邀請時只有打開Email通知的用戶才會收到邀請email
 	- 如果已經在IsunFa內的帳號，不論是否打開Email通知，都應該要收到小鈴鐺通知，並且可以從小鈴鐺通知裡加入team
 3. `Ledger`公開與非公開
-	- 身為一個 `Team` 的 `Owner`或是`Admin`
-	- 我希望可以管理 `Team` 中`ledger`是誰可以access，
-	- 所以我需要能建立在`Team`上的`Ledger`，如果是公開，`Team`的`User`都能查看，非`Viewr`的`User`可以進行編輯，設為非公開的`Ledger`只有`Owner`跟`Administrator`才能看到。
+	- 身為一個 `Team` 的 `User`
+	- 我希望可以與`Team`的其他User共同協助記帳，並在必要時可以將自己的`ledger`移交到其他`Team`
+	- 所以我需要`ledger`的共編與轉移的功能(請看 `8`與`13`項)
 4. `Owner` 的權限
 	- 身為 `Team`中為 `Owner`的`User`
 	- 我希望可以全面管理 `Team`，
@@ -94,38 +94,53 @@
 		- 一個`team`只有一個`owner`
 		- 邀請和刪除`User`
 		- 可以調整`User`成為 `Administrator` 、`Editor`、`Viewer`
+		- 刪除`Team`
+		- 檢視`team` Meta Data(`Team` Icon, `Team` name, ,`Team` Website link, `Team` Description, Total Count of `User`, Total Count of ledger)
+		- 修改`team` Meta Data(`Team` Icon, `Team` name, ,`Team` Website link, `Team` Description)
+		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
+		- 新增與編輯 `ledger` (編輯指的是使用ISunFa的記帳功能)
+		- 編輯`ledger` Meta data
 		- 設定收款管道
+		- 調整`Team`的訂閱方案 (`Team` Plan)
         - `Owner`目前不能轉移`Owner`權限
 		- 以及其他 `Administrator`、`Editor`、`Viewer`的功能
 5. `Administrator` 的權限
 	- 身為 `Team`中為 `Administrator`，我是事務所/公司的成員
 	- 我希望可以負責管理`Owner`、`Administrator`以外的成員 (`Editor`、 `Viewer`)
 	- 所以我需要以下權限:
-		- 能邀請或刪除 `Editor`、`Viewer`
-		- 更改`Team`的Meta資料 (Team name, Team Website, Team Description)
-		- 可以創`ledger`
+		- 能新增`User`,`User`可以成為 `Editor`、`Viewer`
+		- 檢視`team` Meta Data(`Team` Icon, `Team` name, ,`Team` Website link, `Team` Description, Total Count of `User`, Total Count of ledger)
+		- 修改`team` Meta Data(`Team` Icon, `Team` name, ,`Team` Website link, `Team` Description)
+		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
+		- 新增與編輯 `ledger` (編輯指的是使用ISunFa的記帳功能)
+		- 編輯`ledger` Meta data
 		- 可以編輯`ledger`的`metadata`
 		- 可以用`Teams`接案
-		- 管理`ledger` 的閱覽權限 (編輯閱覽權限可以直接決定 ledger會出現在哪些`Team`的`User`的閱覽畫面裡面，因此也會同時決定誰可以編輯這個ledger) => 請與Straw再次確認，我可能寫錯了)
     	- 以及其他`Editor`、 `Viewer`的功能
 6. `Editor` 的權限
 	- 身為 `Team`中為 `Editor`，我是事務所/公司的成員
 	- 我希望可以主要負責管理`ledger`
 	- 所以我需要以下的權限：
-		- 可以編輯`ledger`(不含metadata)
+		- 可以新增與編輯`ledger` (編輯指的是使用ISunFa的記帳功能)
+
+		- 編輯`ledger` Meta data
+		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
 		- 以及其他`Viewer`的功能
 
 7. `Viewer` 的權限
 	- 身為 `Team`中為 `Viewer`的`User` ，我是屬於事務所/公司之外的成員 
-	- 我希望能使用 ISunFa 的記帳功能，
+	- 我希望能檢視ISunFa 的帳本，並幫忙記帳(ex: 工讀生)，
 	- 所以我需要以下權限
+		- 檢視`team` Meta Data(`Team` Icon, `Team` name, ,`Team` Website link, `Team` Description, Total Count of `User`, Total Count of ledger)
 		- 可以看到`Team`裡面有哪些`User`以及這些`User`的權限
+		- 編輯`ledger` (編輯指的是使用ISunFa的記帳功能)
 		- 可以查看 `ledger`
-8. 分享個人 `Team` 的帳本
-	- 身為一個 `個人Team` 的 `User`，  
-	- 我希望能將 `個人Team` 的帳本分享給 `一般Team` 並與其成員協作，  
-	- 所以我需要在被加入 `一般Team` 時，個人 `ledger` 自動加入該 `Team`，並由 `Owner` 管理閱覽權限。 （`一般Team`內擁有某`ledger`閱覽權限的User可以對 該 `ledger`記帳。在該 `一般Team`中 `Owner`與`Administrator`可以調整該`ledger` 的 閱讀與連結權限。）
-
+8. `ledger` 共同編輯 
+	- 身為 `Team`的`User`
+	- 我希望可以跟其他`User`一起進行記帳活動，但又希望可以區分給全部`User`或僅有部分`User`可以操作
+	- 所以我需要可以設定 `ledger`在 `Team` 中的共享狀態，分為公開與非公開，並由 `Owner`或 `Admin`或創立`ledger`的`User`可以更改共享狀態
+		- 公開：`Team`裡面的`User`接可以連接到`公開`的`ledger`，並可以查看與編輯`ledger`
+		- 非公開：只有 1. `Owner`  2. `Admin` 3. 創立`ledger`的`User`可以查看與編輯`ledger`
 9. 重大操作的通知
 	- 身為一個 `User`，  
 	- 我希望在 `Team` 中有重大操作時能即時收到通知，  
