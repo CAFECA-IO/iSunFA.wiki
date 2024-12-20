@@ -78,6 +78,7 @@
 	- 身為一個`User`
 	- 我希望能與其他 `User` 合作處理業務和管理 `ledger`，
 	- 所以我需要能夠建立 `Team` 邀請他人加入，或被邀請加入其他人建立的 `Team`，此外`Team`需要有獨立的`UUID`(不是database的id，要再多一個String的 index)
+        - 此外我需要可以檢視所有我參加的`Team`，並可以看到我在該`Team`中的`Team Authorization`以及Team訂閱Plan
 2. 邀請未註冊的 `User`
 	- 身為一個`User`
 	- 我希望在未註冊 ISunFa 帳戶的情況下也能被邀請加入 `Team`，
