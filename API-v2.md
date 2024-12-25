@@ -2682,7 +2682,7 @@ GET /image/1
     "code":  "200",
     "message": "Get a image successfully",
     "payload": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAYAAADgdz34AAABjElEQVRIS+2Vv0oDQRDG
-
+```
 # createKYC
 
 - description: create a kyc
@@ -9035,6 +9035,7 @@ POST /company/:companyId/trial_balance/export
 
 | field | description |
 | --- | --- |
+| no  | account number |
 | accountingTitle     | account name                 |
 | beginningCreditAmount| beginning credit amount                 |
 | beginningDebitAmount | beginning debit amount                 |
@@ -9297,7 +9298,6 @@ POST /company/:companyId/ledger/export
 
 | Field Name | Description |
 |-------------------|-------------------------|
-| accountId | Accounting subject ID |
 | no | Account number |
 | accountTitle | Name of the accounting subject |
 | voucherDate | Voucher date |
