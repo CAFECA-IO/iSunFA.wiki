@@ -7225,6 +7225,7 @@ To be continue
   "canBeEdit": true, // true or false
   "voucherNo": "240417-001",
   "voucherDate": 1000000,
+  "isReverseRelated": true, // If it's deleted voucher or reversed voucher, it will be true, otherwise it will be false
   "type": "payment", // or transfer or receiving
   "note": "This is a note",
   "createAt": 1000000,
@@ -7452,6 +7453,7 @@ To be continue
   "canBeEdit": true, // true or false
   "voucherNo": "240417-001",
   "voucherDate": 1000000,
+  "isReverseRelated": true, // If it's deleted voucher or reversed voucher, it will be true, otherwise it will be false
   "type": "payment", // or transfer or receiving
   "note": "This is a note",
   "createAt": 1000000,
