@@ -4726,7 +4726,7 @@ GET /company/1/accounting_setting/account
 | success | boolean                       | true or false                                 |
 | code    | string                        | response code                                 |
 | message | string                        | a message detailing the result of the request |
-| payload | { code: string, name: string }[] | response data                                 |
+| payload | { code: string, name: string, note: string }[] | response data                                 |
 
 ### Response Example
 
@@ -4741,19 +4741,23 @@ GET /company/1/accounting_setting/account
     "payload": [
         {
             "code": "1755",
-            "name": "Royalty assets"
+            "name": "Royalty assets",
+            "note": ""
         },
         {
             "code": "1780",
-            "name": "Intangible assets"
+            "name": "Intangible assets",
+            "note": "test216546"
         },
         {
             "code": "1920",
-            "name": "Deposit of Margin"
+            "name": "Deposit of Margin",
+            "note": ""
         },
         {
             "code": "1990",
-            "name": "Other non-current assets"
+            "name": "Other non-current assets",
+            "note": "rrrrr"
         }
     ]
 }
@@ -4795,6 +4799,7 @@ POST /company/:companyId/accounting_setting/account
 | ---- | ------ | ----------------- |
 | code | string | code of the account |
 | name | string | name of the account |
+| note | string | note of the account |
 
 ### Request Example
 
@@ -4803,8 +4808,9 @@ POST /company/1/accounting_setting/account
 
 const body = {
     "code": "1755",
-    "name": "Sub royalty assets"
-}
+    "name": "Sub royalty assets",
+    "note": "123"
+
 ```
 
 ## Response
@@ -4908,6 +4914,7 @@ GET /company/1/account/1
 | currentAssetType | string | type of current Asset, (e.g., Consolidated financial assets) |
 | code             | string | sub account Code                                             |
 | name             | string | sub account name                                             |
+| note             | string | note of the account                                        |
 
 ### Response Example
 
@@ -4925,7 +4932,8 @@ GET /company/1/account/1
         "assetType": "Non-Current Assets",
         "currentAssetType": "Consolidated financial assets",
         "code": "1755-01",
-        "name": "Sub royalty assets"
+        "name": "Sub royalty assets",
+        "note": "this is a note"
     }
 }
 ```
@@ -4967,6 +4975,7 @@ PUT /company/:companyId/account/:accountId
 | ---- | ------ | ----------------- |
 | code | string | code of the account |
 | name | string | name of the account |
+| note | string | note of the account |
 
 ### Request Example
 
@@ -4975,7 +4984,8 @@ PUT /company/1/account/1
 
 const body = {
     "code": "1755",
-    "name": "Sub royalty assets"
+    "name": "Sub royalty assets",
+    "note": ""
 }
 ```
 
