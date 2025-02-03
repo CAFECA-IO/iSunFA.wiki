@@ -7198,6 +7198,7 @@ Session data will be get from session, so not needed to be provided.
 | startDate   | integer(timestamp in second)                           | item include and after `startDate`, default is 0                                                                                       | no       |           |
 | endDate     | integer(timestamp in second)                           | item include and before `startDate`, default is infinity                                                                               | no       |           |
 | searchQuery | string                                                 | this field is to search name                                                                                                           | no       |           |
+| hideReversedRelated | boolean | hide reversed related vouchers | no | false |
 
 ## Resonse
 
@@ -7209,210 +7210,808 @@ To be continue
 
 ```json
 {
-    "powerby": "iSunFA v2.0.0+1",
-    "success": true,
-    "code":  "200",
-    "message": "Success",
-    "payload": {
-     "page": 1, // current page
-     "totalUnRead": 99,
-     "totalPages": 3,
-     "totalCount": 30,
-     "pageSize": 10,
-     "hasNextPage": true,
-     "hasPreviousPage": true,
-     "sort": [
+  "powerby": "iSunFA v0.9.0+8",
+  "success": true,
+  "code": "200ISF0001",
+  "message": "List successfully",
+  "payload": {
+    "page": 1,
+    "totalPages": 2,
+    "totalCount": 11,
+    "pageSize": 10,
+    "hasNextPage": true,
+    "hasPreviousPage": false,
+    "sort": [
       {
-       "sortBy": "createAt",
-       "sortOrder": "desc"
+        "sortBy": "Date",
+        "sortOrder": "desc"
       }
-     ],
-     "data": [
-{
-  "id": 1001,
-  "eventId": null,
-  "status": "uploaded", // "uploaded" or "upcoming"
-  "canBeEdit": true, // true or false
-  "voucherNo": "240417-001",
-  "voucherDate": 1000000,
-  "isReverseRelated": true, // If it's deleted voucher or reversed voucher, it will be true, otherwise it will be false
-  "type": "payment", // or transfer or receiving
-  "note": "This is a note",
-  "createAt": 1000000,
-  "updateAt": 1000000,
-  "deletedAt": null, // if have Number then it is deleted
-  "reverseAt": 1727317, // if have Number then it is reversed
-  "certificates": [
-    {
-      "id": 1,
-      "inputOrOutput": "input",
-      "certificateDate": 10000001,
-      "certificateNo": "AB-12345678",
-      "currencyAlias": "TWD",
-      "priceBeforeTax": 4000,
-      "taxRatio": 5,
-      "taxPrice": 200,
-      "totalPrice": 4200,
-      "counterPartyId": 1,
-      "invoiceType": "triplicate_uniform_invoice",
-      "deductible": true,
-      "connectToId": null,
-      "name": "invoice001.jpg",
-      "url": "/api/v2/certificate/1",
-      "type": "invoice",
-      "connectToType": "voucher",
-      "mimeTYpe": "image/jpeg",
-      "size": "3.0 MB",
-      "uploadProgress": 50,
-      "aiResultId": "douhvjax_-1",
-      "aiStatus": "success",
-      "createAt": 10000000,
-      "updateAt": 10000000
-    }
-  ],
-  "reverseVoucherIds": [
-    // 或是完整的voucher?
-    {
-      "id": 1111,
-      "voucherNo": "240817-001"
-    },
-    {
-      "id": 1112,
-      "voucherNo": "240817-002"
-    }
-  ],
-  "issuer": {
-    // IUser
-    "id": 1001,
-    "name": "Murky",
-    "fullName": "Tiny Murky",
-    "email": "fakeemail@cool.com",
-    "phone": "1234567890",
-    "imageId": "/api/v2/image/1001.jpg",
-    "agreementList": ["agreement1", "agreement2"],
-    "createdAt": 1000000,
-    "updatedAt": 1000000
-  },
-  "counterParty": {
-    // ICounterparty
-    "id": 1001,
-    "companyId": 1001,
-    "name": "Cool LLC",
-    "taxId": "12345678",
-    "type": "customer",
-    "note": "This is a note",
-    "createdAt": 1000000,
-    "updatedAt": 1000000
-  },
-  "payableInfo": {
-    // payableInfo 如果存在，那麼receivingInfo就會都是0
-    "total": 1000,
-    "alreadyHappened": 400,
-    "remain": 600
-  },
-  "receivingInfo": {
-    "total": 1000,
-    "alreadyHappened": 400,
-    "remain": 600
-  },
-  "recurringInfo": {
-    "type": "month", // or year or week or atOnce
-    "startDate": 1000000,
-    "endDate": 1000100,
-    "daysOfWeek": [0, 1, 2], // 這邊是示範，如果type是week, 這個array才有東西, 0 = Sunday, 1 = Monday, 2 = Tuesday, 3 = Wednesday, 4 = Thursday, 5 = Friday, 6 = Saturday
-    "daysOfMonth": [1, 15, 30], // 這邊是示範，如果type是month, 這個array才有東西
-    "daysOfYears": [
-      {
-        "month": 1,
-        "day": 1
+    ],
+    "data": {
+      "unRead": {
+        "uploadedVoucher": 0,
+        "upcomingEvents": 0,
+        "paymentVoucher": 0,
+        "receivingVoucher": 0
       },
-      {
-        "month": 12,
-        "day": 25
-      }
-    ] // 這邊是示範，如果type是year, 這個array才有東西
-  },
-  "assets": [
-    // IAssetItem
-    {
-      "id": 1,
-      "acquisitionDate": 1632511200,
-      "assetType": "123 Machinery",
-      "assetNumber": "A000010",
-      "assetName": "MackBook",
-      "purchasePrice": 100000,
-      "accumulatedDepreciation": 5000,
-      "residualValue": 5000,
-      "remainingTimestamp": 1761580800,
-      "assetStatus": "normal" //AssetStatus.NORMAL,
+      "vouchers": [
+        {
+          "id": 10002285,
+          "voucherDate": 1736956800,
+          "voucherNo": "20250115002",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5FRqN6fry5agLiWBekwtSXnBYo44IAbOINcQeuiY9A=s96-c",
+            "name": "Shirley Chang"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [
+              {
+                "id": 10006661,
+                "description": "",
+                "debit": false,
+                "amount": 1546000,
+                "account": {
+                  "id": 2206,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": false,
+                  "code": "1691",
+                  "name": "辦公設備成本",
+                  "note": null,
+                  "forUser": true,
+                  "level": 4,
+                  "parentCode": "1690",
+                  "rootCode": "1600",
+                  "parentId": 1736,
+                  "rootId": 1287,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              },
+              {
+                "id": 10006662,
+                "description": "",
+                "debit": true,
+                "amount": 1546000,
+                "account": {
+                  "id": 1601,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1101",
+                  "name": "庫存現金",
+                  "note": null,
+                  "forUser": true,
+                  "level": 3,
+                  "parentCode": "1100",
+                  "rootCode": "1100",
+                  "parentId": 1256,
+                  "rootId": 1256,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              }
+            ],
+            "sum": {
+              "debit": false,
+              "amount": 1546000
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10002284,
+          "voucherDate": 1735660800,
+          "voucherNo": "20241231002",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5FRqN6fry5agLiWBekwtSXnBYo44IAbOINcQeuiY9A=s96-c",
+            "name": "Shirley Chang"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [
+              {
+                "id": 10006659,
+                "description": "",
+                "debit": false,
+                "amount": 2222,
+                "account": {
+                  "id": 2135,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": false,
+                  "code": "1602",
+                  "name": "土地成本",
+                  "note": null,
+                  "forUser": true,
+                  "level": 4,
+                  "parentCode": "1601",
+                  "rootCode": "1600",
+                  "parentId": 1718,
+                  "rootId": 1287,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              },
+              {
+                "id": 10006660,
+                "description": "",
+                "debit": true,
+                "amount": 2222,
+                "account": {
+                  "id": 1601,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1101",
+                  "name": "庫存現金",
+                  "note": null,
+                  "forUser": true,
+                  "level": 3,
+                  "parentCode": "1100",
+                  "rootCode": "1100",
+                  "parentId": 1256,
+                  "rootId": 1256,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              }
+            ],
+            "sum": {
+              "debit": false,
+              "amount": 2222
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10001255,
+          "voucherDate": 1734019200,
+          "voucherNo": "20241213001",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5FRqN6fry5agLiWBekwtSXnBYo44IAbOINcQeuiY9A=s96-c",
+            "name": "Shirley Chang"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [
+              {
+                "id": 10003687,
+                "description": "",
+                "debit": false,
+                "amount": 200000,
+                "account": {
+                  "id": 1601,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1101",
+                  "name": "庫存現金",
+                  "note": null,
+                  "forUser": true,
+                  "level": 3,
+                  "parentCode": "1100",
+                  "rootCode": "1100",
+                  "parentId": 1256,
+                  "rootId": 1256,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              },
+              {
+                "id": 10003688,
+                "description": "",
+                "debit": true,
+                "amount": 200000,
+                "account": {
+                  "id": 2135,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": false,
+                  "code": "1602",
+                  "name": "土地成本",
+                  "note": null,
+                  "forUser": true,
+                  "level": 4,
+                  "parentCode": "1601",
+                  "rootCode": "1600",
+                  "parentId": 1718,
+                  "rootId": 1287,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              }
+            ],
+            "sum": {
+              "debit": false,
+              "amount": 200000
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10001263,
+          "voucherDate": 1734019200,
+          "voucherNo": "20241213002",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5FRqN6fry5agLiWBekwtSXnBYo44IAbOINcQeuiY9A=s96-c",
+            "name": "Shirley Chang"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [
+              {
+                "id": 10003709,
+                "description": "",
+                "debit": false,
+                "amount": 123,
+                "account": {
+                  "id": 1602,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1102",
+                  "name": "零用金／週轉金",
+                  "note": null,
+                  "forUser": true,
+                  "level": 3,
+                  "parentCode": "1100",
+                  "rootCode": "1100",
+                  "parentId": 1256,
+                  "rootId": 1256,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              },
+              {
+                "id": 10003710,
+                "description": "",
+                "debit": true,
+                "amount": 123,
+                "account": {
+                  "id": 2206,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": false,
+                  "code": "1691",
+                  "name": "辦公設備成本",
+                  "note": null,
+                  "forUser": true,
+                  "level": 4,
+                  "parentCode": "1690",
+                  "rootCode": "1600",
+                  "parentId": 1736,
+                  "rootId": 1287,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              }
+            ],
+            "sum": {
+              "debit": false,
+              "amount": 123
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10001259,
+          "voucherDate": 1733760000,
+          "voucherNo": "20241210001",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5FRqN6fry5agLiWBekwtSXnBYo44IAbOINcQeuiY9A=s96-c",
+            "name": "Shirley Chang"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [
+              {
+                "id": 10003698,
+                "description": "",
+                "debit": false,
+                "amount": 99999,
+                "account": {
+                  "id": 1601,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1101",
+                  "name": "庫存現金",
+                  "note": null,
+                  "forUser": true,
+                  "level": 3,
+                  "parentCode": "1100",
+                  "rootCode": "1100",
+                  "parentId": 1256,
+                  "rootId": 1256,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              },
+              {
+                "id": 10003699,
+                "description": "",
+                "debit": true,
+                "amount": 99999,
+                "account": {
+                  "id": 2206,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": false,
+                  "code": "1691",
+                  "name": "辦公設備成本",
+                  "note": null,
+                  "forUser": true,
+                  "level": 4,
+                  "parentCode": "1690",
+                  "rootCode": "1600",
+                  "parentId": 1736,
+                  "rootId": 1287,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              }
+            ],
+            "sum": {
+              "debit": false,
+              "amount": 99999
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10001422,
+          "voucherDate": 1733068800,
+          "voucherNo": "20241201001",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5FRqN6fry5agLiWBekwtSXnBYo44IAbOINcQeuiY9A=s96-c",
+            "name": "Shirley Chang"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [
+              {
+                "id": 10004173,
+                "description": "",
+                "debit": false,
+                "amount": 1537,
+                "account": {
+                  "id": 1603,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1103",
+                  "name": "銀行存款",
+                  "note": null,
+                  "forUser": true,
+                  "level": 3,
+                  "parentCode": "1100",
+                  "rootCode": "1100",
+                  "parentId": 1256,
+                  "rootId": 1256,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              },
+              {
+                "id": 10004174,
+                "description": "",
+                "debit": true,
+                "amount": 1537,
+                "account": {
+                  "id": 10001551,
+                  "companyId": 10000003,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1101-4",
+                  "name": "庫存現金-我也不知道",
+                  "note": "我也不知道備註",
+                  "forUser": true,
+                  "level": 4,
+                  "parentCode": "1101",
+                  "rootCode": "1100",
+                  "parentId": 1601,
+                  "rootId": 1256,
+                  "createdAt": 1734680224,
+                  "updatedAt": 1734680224,
+                  "deletedAt": null
+                }
+              }
+            ],
+            "sum": {
+              "debit": false,
+              "amount": 1537
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10000112,
+          "voucherDate": 1729785600,
+          "voucherNo": "20241025002",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "/elements/avatar_default.svg",
+            "name": "Updated Test_User_1"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [
+              {
+                "id": 10000374,
+                "description": "",
+                "debit": false,
+                "amount": 50,
+                "account": {
+                  "id": 1602,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1102",
+                  "name": "零用金／週轉金",
+                  "note": null,
+                  "forUser": true,
+                  "level": 3,
+                  "parentCode": "1100",
+                  "rootCode": "1100",
+                  "parentId": 1256,
+                  "rootId": 1256,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              },
+              {
+                "id": 10000375,
+                "description": "",
+                "debit": true,
+                "amount": 50,
+                "account": {
+                  "id": 1347,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "expense",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "6114",
+                  "name": "推銷費用 - 運費",
+                  "note": null,
+                  "forUser": true,
+                  "level": 2,
+                  "parentCode": "6100",
+                  "rootCode": "6114",
+                  "parentId": 1055,
+                  "rootId": 1347,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              }
+            ],
+            "sum": {
+              "debit": false,
+              "amount": 50
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10000108,
+          "voucherDate": 1729699200,
+          "voucherNo": "20241024002",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "/elements/avatar_default.svg",
+            "name": "Updated Test_User_1"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [],
+            "sum": {
+              "debit": false,
+              "amount": 0
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10000107,
+          "voucherDate": 1729699200,
+          "voucherNo": "20241024001",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "/elements/avatar_default.svg",
+            "name": "Updated Test_User_1"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [],
+            "sum": {
+              "debit": false,
+              "amount": 0
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        },
+        {
+          "id": 10000111,
+          "voucherDate": 1728489600,
+          "voucherNo": "20241025001",
+          "voucherType": "expense",
+          "note": "",
+          "counterParty": {
+            "companyId": "555",
+            "name": "N/A"
+          },
+          "issuer": {
+            "avatar": "/elements/avatar_default.svg",
+            "name": "Updated Test_User_1"
+          },
+          "unRead": false,
+          "lineItemsInfo": {
+            "lineItems": [
+              {
+                "id": 10000372,
+                "description": "",
+                "debit": false,
+                "amount": 300,
+                "account": {
+                  "id": 1601,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "asset",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "1101",
+                  "name": "庫存現金",
+                  "note": null,
+                  "forUser": true,
+                  "level": 3,
+                  "parentCode": "1100",
+                  "rootCode": "1100",
+                  "parentId": 1256,
+                  "rootId": 1256,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              },
+              {
+                "id": 10000373,
+                "description": "",
+                "debit": true,
+                "amount": 300,
+                "account": {
+                  "id": 1345,
+                  "companyId": 1002,
+                  "system": "IFRS",
+                  "type": "expense",
+                  "debit": true,
+                  "liquidity": true,
+                  "code": "6112",
+                  "name": "推銷費用 - 文具用品",
+                  "note": null,
+                  "forUser": true,
+                  "level": 2,
+                  "parentCode": "6100",
+                  "rootCode": "6112",
+                  "parentId": 1055,
+                  "rootId": 1345,
+                  "createdAt": 0,
+                  "updatedAt": 0,
+                  "deletedAt": null
+                }
+              }
+            ],
+            "sum": {
+              "debit": false,
+              "amount": 300
+            }
+          },
+          "payableInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "receivingInfo": {
+            "total": 0,
+            "alreadyHappened": 0,
+            "remain": 0
+          },
+          "reverseVouchers": [],
+          "isReverseRelated": false
+        }
+      ]
     }
-  ],
-  "lineItemsInfo": {
-    "sum": {
-      "debit": true,
-      "amount": 1000
-    },
-    "lineItems": [
-      {
-        "id": 1001,
-        "amount": 1000,
-        "description": "This is a description",
-        "debit": true,
-        "account": {
-          "id": 1001,
-          "companyId": 1001,
-          "system": "IFRS",
-          "type": "Asset",
-          "debit": true,
-          "liquidity": true,
-          "code": "1001",
-          "name": "Cash",
-          "forUser": true,
-          "parentCode": "1000",
-          "rootCode": "1000",
-          "createdAt": 1000000,
-          "updatedAt": 1000000,
-          "level": 1,
-          "deletedAt": null
-        },
-        "voucherId": 1001,
-        "createdAt": 1000000,
-        "updatedAt": 1000000,
-        "deletedAt": null
-      },
-      {
-        "id": 1002,
-        "amount": 1001,
-        "description": "This is a description",
-        "debit": false,
-        "account": {
-          "id": 1002,
-          "companyId": 1001,
-          "system": "IFRS",
-          "type": "Asset",
-          "debit": true,
-          "liquidity": true,
-          "code": "1002",
-          "name": "Accounts Receivable",
-          "forUser": true,
-          "parentCode": "1000",
-          "rootCode": "1000",
-          "createdAt": 1000000,
-          "updatedAt": 1000000,
-          "level": 1,
-          "deletedAt": null
-        },
-        "voucherId": 1001,
-        "createdAt": 1000000,
-        "updatedAt": 1000000,
-        "deletedAt": null
-      }
-    ]
   }
-}
-     ],
-
-    }
 }
 ```
 
