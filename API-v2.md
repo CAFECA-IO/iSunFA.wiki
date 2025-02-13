@@ -87,6 +87,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U011007](#getuseractionlog) - `GET /user/:userId/user_action_log` - `user normal setting`
 - [U011008](#createuseragreement) - `GET /user/:userId/agreement` - `login page`
 - [U011009](#putuserdeletion) - `PUT /user/:userId/deletion` - `normal setting page`
+- [U020001](#bindcard) - `POST /api/v2/user/:userId/card/bind` - `bind card`
+- [U020002](#getcard) - `GET /api/v2/user/:userId/card` - `get card`
+- [U020003](#makepayment) - `POST /api/v2/user/:userId/card/payment` - `make payment`
 - [V010001](#get-all-voucher) - `GET /company/voucher` - `Get all voucher`
 - [V010002](#get-one-voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
 - [V010003](#post-check-already-read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
@@ -9969,5 +9972,220 @@ Content-Disposition: attachment; filename=ledger_20240101123456.csv
     "code": "405",
     "message": "Method not allowed",
     "payload": null
+}
+```
+
+
+# bindcard
+
+- description: bind a card to a user
+
+## Request
+
+### Request url
+
+```typescript
+POST /api/v2/user/:userId/card/bind
+```
+
+### Parameters
+
+| name   | type   | description           | required | default |
+|--------|--------|-----------------------|----------|---------|
+| userId | string | specific user number  | true     | --      |
+
+### Request Body
+
+| name           | type   | description                 | required | default |
+|---------------|--------|-----------------------------|----------|---------|
+| type         | string | payment method type         | true     | --      |
+| number       | string | card number                 | true     | --      |
+| expirationDate | string | card expiration date       | true     | --      |
+| cvv          | string | card security code          | true     | --      |
+| default      | boolean | set as default payment method | false    | false   |
+
+### Request Example
+
+```typescript
+POST /api/v2/user/123/card/bind
+
+const body = {
+  "type": "VISA",
+  "number": "4111111111111111",
+  "expirationDate": "12/25",
+  "cvv": "123",
+  "default": true
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                  |
+|---------|--------|----------------------------------------------|
+| powerby | string  | the version of the API                     |
+| success | boolean | true or false                              |
+| code    | string  | response code                              |
+| message | string  | a message detailing the result of the request |
+| payload | IPaymentMethod | response data                         |
+
+### IPaymentMethod
+
+| name          | type   | description |
+|--------------|--------|-------------|
+| id           | number | card ID     |
+| type         | string | card type   |
+| number       | string | masked card number |
+| expirationDate | string | card expiration date |
+| cvv          | string | security code |
+| default      | boolean | is default card |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Bind card successfully",
+  "payload": {
+    "id": 1,
+    "type": "VISA",
+    "number": "**** **** **** 1234",
+    "expirationDate": "12/25",
+    "cvv": "123",
+    "default": true
+  }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": false,
+  "code": "400",
+  "message": "Invalid card details",
+  "payload": {}
+}
+```
+
+---
+
+# getcard
+
+- description: get the card details of a user
+
+## Request
+
+### Request url
+
+```typescript
+GET /api/v2/user/:userId/card
+```
+
+### Parameters
+
+| name   | type   | description           | required | default |
+|--------|--------|-----------------------|----------|---------|
+| userId | string | specific user number  | true     | --      |
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                  |
+|---------|--------|----------------------------------------------|
+| powerby | string  | the version of the API                     |
+| success | boolean | true or false                              |
+| code    | string  | response code                              |
+| message | string  | a message detailing the result of the request |
+| payload | IPaymentMethod | response data                         |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Get card successfully",
+  "payload": {
+    "id": 1,
+    "type": "MASTER",
+    "number": "**** **** **** 1234",
+    "expirationDate": "12/25",
+    "cvv": "123",
+    "default": true
+  }
+}
+```
+
+---
+
+# makepayment
+
+- description: make a payment using a bound card
+
+## Request
+
+### Request url
+
+```typescript
+POST /api/v2/user/:userId/card/payment
+```
+
+### Parameters
+
+| name   | type   | description           | required | default |
+|--------|--------|-----------------------|----------|---------|
+| userId | string | specific user number  | true     | --      |
+
+### Request Body
+
+| name   | type   | description           | required | default |
+|--------|--------|-----------------------|----------|---------|
+| amount | number | payment amount       | true     | --      |
+| currency | string | payment currency   | true     | --      |
+
+### Response
+
+### Response Parameters
+
+| name    | type    | description                                  |
+|---------|--------|----------------------------------------------|
+| powerby | string  | the version of the API                     |
+| success | boolean | true or false                              |
+| code    | string  | response code                              |
+| message | string  | a message detailing the result of the request |
+| payload | IPaymentReceipt | response data                         |
+
+### IPaymentReceipt
+
+| name        | type    | description             |
+|------------|--------|-------------------------|
+| id         | number | transaction ID          |
+| amount     | number | transaction amount      |
+| currency   | string | currency used           |
+| timestamp  | number | transaction timestamp   |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Payment successful",
+  "payload": {
+    "id": 100000,
+    "amount": 899,
+    "currency": "USD",
+    "timestamp": 1630406400000
+  }
 }
 ```
