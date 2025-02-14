@@ -8165,16 +8165,25 @@ To be continue
   "assets": [
     // IAssetItem
     {
-      "id": 1,
-      "acquisitionDate": 1632511200,
-      "assetType": "123 Machinery",
-      "assetNumber": "A000010",
-      "assetName": "MackBook",
-      "purchasePrice": 100000,
-      "accumulatedDepreciation": 5000,
-      "residualValue": 5000,
-      "remainingTimestamp": 1761580800,
-      "assetStatus": "normal" //AssetStatus.NORMAL,
+      "id": 10130086,
+      "currencyAlias": "TWD",
+      "acquisitionDate": 1735488000,
+      "assetType": "1802",
+      "assetNumber": "SW-000001-34c168df-fb18-48eb-b5c0-4c4c5ac1ff91-000001",
+      "assetName": "iCloud",
+      "purchasePrice": 30,
+      "accumulatedDepreciation": 0,
+      "residualValue": 1,
+      "remainingLife": 0,
+      "assetStatus": "normal", //AssetStatus.NORMAL
+      "createdAt": 1735542978,
+      "updatedAt": 1735542978,
+      "deletedAt": 1735543604,
+      "depreciationStart": 1735488000,
+      "depreciationMethod": "straight_line",
+      "usefulLife": 1,
+      "relatedVouchers": [],
+      "note": "1月份iCloud"
     }
   ],
   "lineItemsInfo": {
