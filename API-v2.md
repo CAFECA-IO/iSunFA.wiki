@@ -6205,94 +6205,69 @@ GET /company/10000/trial_balance?startDate=1728802871&endDate=1731524471&page=1&
 
 ```json
 {
-    "powerby": "iSunFA v0.8.5+73",
+    "powerby": "iSunFA v0.9.0+35",
     "success": true,
     "code": "200ISF0001",
     "message": "List successfully",
     "payload": {
-        "currencyAlias": "TWD",
-        "items": {
-            "data": [
-                {
-                    "id": 10000345,
-                    "no": "6112",
-                    "accountingTitle": "推銷費用 - 文具用品",
-                    "beginningCreditAmount": 0,
-                    "beginningDebitAmount": 300,
-                    "midtermCreditAmount": 0,
-                    "midtermDebitAmount": 0,
-                    "endingCreditAmount": 0,
-                    "endingDebitAmount": 300,
-                    "createAt": 0,
-                    "updateAt": 0,
-                    "subAccounts": []
-                },
-                {
-                    "id": 10000347,
-                    "no": "6114",
-                    "accountingTitle": "推銷費用 - 運費",
-                    "beginningCreditAmount": 0,
-                    "beginningDebitAmount": 0,
-                    "midtermCreditAmount": 0,
-                    "midtermDebitAmount": 50,
-                    "endingCreditAmount": 0,
-                    "endingDebitAmount": 50,
-                    "createAt": 0,
-                    "updateAt": 0,
-                    "subAccounts": []
-                },
-                {
-                    "id": 10000601,
-                    "no": "1101",
-                    "accountingTitle": "庫存現金",
-                    "beginningCreditAmount": 300,
-                    "beginningDebitAmount": 0,
-                    "midtermCreditAmount": 0,
-                    "midtermDebitAmount": 0,
-                    "endingCreditAmount": 300,
-                    "endingDebitAmount": 0,
-                    "createAt": 0,
-                    "updateAt": 0,
-                    "subAccounts": []
-                },
-                {
-                    "id": 10000602,
-                    "no": "1102",
-                    "accountingTitle": "零用金／週轉金",
-                    "beginningCreditAmount": 0,
-                    "beginningDebitAmount": 0,
-                    "midtermCreditAmount": 50,
-                    "midtermDebitAmount": 0,
-                    "endingCreditAmount": 50,
-                    "endingDebitAmount": 0,
-                    "createAt": 0,
-                    "updateAt": 0,
-                    "subAccounts": []
-                }
-            ],
-            "page": 1,
-            "totalPages": 1,
-            "totalCount": 4,
-            "pageSize": 10,
-            "hasNextPage": false,
-            "hasPreviousPage": false,
-            "sort": [
-                {
-                    "sortBy": "EndingDebitAmount",
-                    "sortOrder": "desc"
-                }
-            ]
-        },
-        "total": {
-            "beginningCreditAmount": 300,
-            "beginningDebitAmount": 300,
-            "midtermCreditAmount": 50,
-            "midtermDebitAmount": 50,
-            "endingCreditAmount": 350,
-            "endingDebitAmount": 350,
-            "createAt": 1731554218,
-            "updateAt": 1731554218
-        }
+        "data": [
+            {
+                "id": 1603,
+                "no": "1103",
+                "accountingTitle": "銀行存款",
+                "beginningCreditAmount": 0,
+                "beginningDebitAmount": 0,
+                "midtermCreditAmount": 544064,
+                "midtermDebitAmount": 1004040,
+                "endingCreditAmount": 544064,
+                "endingDebitAmount": 1004040,
+                "createAt": 0,
+                "updateAt": 0,
+                "subAccounts": [
+                    {
+                        "id": 16030,
+                        "no": "1103-0",
+                        "accountingTitle": "銀行存款-虛擬會計科目（原1103）",
+                        "beginningCreditAmount": 0,
+                        "beginningDebitAmount": 0,
+                        "midtermCreditAmount": 0,
+                        "midtermDebitAmount": 0,
+                        "endingCreditAmount": 0,
+                        "endingDebitAmount": 0,
+                        "createAt": 0,
+                        "updateAt": 0,
+                        "subAccounts": []
+                    },
+                    {
+                        "id": 10001571,
+                        "no": "1103-17",
+                        "accountingTitle": "銀行存款-富邦活存",
+                        "beginningCreditAmount": 0,
+                        "beginningDebitAmount": 0,
+                        "midtermCreditAmount": 544064,
+                        "midtermDebitAmount": 1004040,
+                        "endingCreditAmount": 544064,
+                        "endingDebitAmount": 1004040,
+                        "createAt": 0,
+                        "updateAt": 0,
+                        "subAccounts": []
+                    }
+                ]
+            }
+        ],
+        "page": 1,
+        "totalPages": 17,
+        "totalCount": 17,
+        "pageSize": 1,
+        "hasNextPage": true,
+        "hasPreviousPage": false,
+        "sort": [
+            {
+                "sortBy": "BeginningCreditAmount",
+                "sortOrder": "desc"
+            }
+        ],
+        "note": "{\"currencyAlias\":\"TWD\",\"total\":{\"beginningCreditAmount\":0,\"beginningDebitAmount\":0,\"midtermCreditAmount\":1331625,\"midtermDebitAmount\":1670776,\"endingCreditAmount\":1331625,\"endingDebitAmount\":1670776,\"createAt\":0,\"updateAt\":0}}"
     }
 }
 ```
@@ -6409,98 +6384,42 @@ GET /company/1/ledger?startDate=1706745600&endDate=1707350399&startAccountNo=114
 
 ```json
 {
-    "powerby": "iSunFA v0.8.5+144",
+    "powerby": "iSunFA v0.9.0+35",
     "success": true,
     "code": "200ISF0001",
     "message": "List successfully",
     "payload": {
-        "currencyAlias": "TWD",
-        "items": {
-            "data": [
-                {
-                    "id": 10000372,
-                    "accountId": 1601,
-                    "voucherId": 10000111,
-                    "voucherDate": 1728489600,
-                    "no": "1101",
-                    "accountingTitle": "庫存現金",
-                    "voucherNumber": "20241025001",
-                    "voucherType": "expense",
-                    "particulars": "",
-                    "debitAmount": 0,
-                    "creditAmount": 300,
-                    "balance": -300,
-                    "createdAt": 1729823017,
-                    "updatedAt": 1729823017
-                },
-                {
-                    "id": 10000374,
-                    "accountId": 1602,
-                    "voucherId": 10000112,
-                    "voucherDate": 1729785600,
-                    "no": "1102",
-                    "accountingTitle": "零用金／週轉金",
-                    "voucherNumber": "20241025002",
-                    "voucherType": "expense",
-                    "particulars": "",
-                    "debitAmount": 0,
-                    "creditAmount": 50,
-                    "balance": -350,
-                    "createdAt": 1729847360,
-                    "updatedAt": 1729847360
-                },
-                {
-                    "id": 10000373,
-                    "accountId": 1345,
-                    "voucherId": 10000111,
-                    "voucherDate": 1728489600,
-                    "no": "6112",
-                    "accountingTitle": "推銷費用 - 文具用品",
-                    "voucherNumber": "20241025001",
-                    "voucherType": "expense",
-                    "particulars": "",
-                    "debitAmount": 300,
-                    "creditAmount": 0,
-                    "balance": -50,
-                    "createdAt": 1729823017,
-                    "updatedAt": 1729823017
-                },
-                {
-                    "id": 10000375,
-                    "accountId": 1347,
-                    "voucherId": 10000112,
-                    "voucherDate": 1729785600,
-                    "no": "6114",
-                    "accountingTitle": "推銷費用 - 運費",
-                    "voucherNumber": "20241025002",
-                    "voucherType": "expense",
-                    "particulars": "",
-                    "debitAmount": 50,
-                    "creditAmount": 0,
-                    "balance": 0,
-                    "createdAt": 1729847360,
-                    "updatedAt": 1729847360
-                }
-            ],
-            "page": 1,
-            "totalPages": 1,
-            "totalCount": 4,
-            "pageSize": 10,
-            "hasNextPage": false,
-            "hasPreviousPage": false,
-            "sort": [
-                {
-                    "sortBy": "voucherDate",
-                    "sortOrder": "asc"
-                }
-            ]
-        },
-        "total": {
-            "totalDebitAmount": 350,
-            "totalCreditAmount": 350,
-            "createdAt": 0,
-            "updatedAt": 0
-        }
+        "data": [
+            {
+                "id": 10006000,
+                "accountId": 10001571,
+                "voucherId": 10002061,
+                "voucherDate": 1662566400,
+                "no": "1103-17",
+                "accountingTitle": "銀行存款-富邦活存",
+                "voucherNumber": "20220907002",
+                "voucherType": "expense",
+                "particulars": "8月份租扣、租金二代-敦化北路",
+                "debitAmount": 0,
+                "creditAmount": 9506,
+                "balance": -9506,
+                "createdAt": 1736393844,
+                "updatedAt": 1736393844
+            }
+        ],
+        "page": 1,
+        "totalPages": 60,
+        "totalCount": 60,
+        "pageSize": 1,
+        "hasNextPage": true,
+        "hasPreviousPage": false,
+        "sort": [
+            {
+                "sortBy": "voucherDate",
+                "sortOrder": "asc"
+            }
+        ],
+        "note": "{\"currencyAlias\":\"TWD\",\"total\":{\"totalDebitAmount\":2275075,\"totalCreditAmount\":2275075,\"createdAt\":0,\"updatedAt\":0}}"
     }
 }
 ```
