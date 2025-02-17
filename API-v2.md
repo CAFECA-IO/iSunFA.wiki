@@ -96,6 +96,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [V010004](#post-voucher) - `POST /company/voucher` - `Post Voucher`
 - [V010005](#put-voucher) - `PUT /company/voucher/[voucherId]` - `Put Voucher`
 - [V010006](#delete-voucher) - `DELETE /company/voucher/[voucherId]` - `Delete Voucher`
+- [V010007](#restore-deleted-voucher) - `POST /company/:companyId/voucher/:voucherId/restore` - `Restore Deleted Voucher`
 
 -------------------- 以下是待確認 api v1 --------------------
 
@@ -8421,6 +8422,59 @@ it will response id of voucher that is created in reverse
     "code":  "200",
     "message": "Success",
     "payload": 1003,
+}
+```
+
+# Restore Deleted Voucher
+
+- Description: this will restore the deleted voucher
+
+## Request
+
+### Request usrl
+
+```
+POST /company/:companyId/voucher/:voucherId/restore
+```
+
+### Session
+
+Session data will be get from session, so not needed to be provided.
+
+| name      | type   | description   |
+| --------- | ------ | ------------- |
+| companyId | number | id of company |
+| userId    | number | id of user    |
+
+### Parameter
+
+| name      | type   | description                            | required |
+| --------- | ------ | -------------------------------------- | -------- |
+| voucherId | number | The id of certain voucher to be delete | Yes      |
+
+## Response
+
+### Response Example
+
+- success response
+```json
+{
+    "powerby": "iSunFA v0.9.0+36",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": 10002062
+}
+```
+
+- failed response
+```json
+{
+    "powerby": "iSunFA v0.9.0+36",
+    "success": false,
+    "code": "404ISF0000",
+    "message": "Resource not found",
+    "payload": null
 }
 ```
 
