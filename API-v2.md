@@ -84,7 +84,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T020003](#gettodobyid) - `GET /todo/:todoId` - `Get a todo item by ID`
 - [T020004](#updatetodo) - `PUT /todo/:todoId` - `Update a todo item`
 - [T020005](#deletetodo) - `DELETE /todo/:todoId` - `Delete a todo item`
-- [T030001](#listteam) - `GET /api/v2/team` - `List all teams with subscription information`
+- [T030001](#listteam) - `GET /api/v2/team` - `List all teams`
 - [T030002](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID`
 - [T030003](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
