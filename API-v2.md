@@ -90,7 +90,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T030001](#listteam) - `GET /api/v2/team` - `List all teams`
 - [T030002](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID`
 - [T030003](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
-- [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
+- [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
 - [U011004](#getusersetting) - `GET /user/:userId/user_setting` - `user normal setting`
