@@ -28,6 +28,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040006](#getsuggestedassetnumber) - `GET /company/:companyId/asset/suggested_number` - `Get suggested asset number for reference`
 - [A040007](#createassetbulk) - `POST /company/:companyId/asset/bulk` - `Create multiple assets`
 
+- [A050001](#listaccountbookbyuserid) - `GET /user/:userId/account_book` - `List all account books and their team information` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
+
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
 - [C011001](#getcounterpartybyid) - `GET /company/:companyId/counterparty_setting/:counterpartyId` - `counterparty setting`
@@ -62,6 +64,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [P010002](#createpayment) - `POST /company/:companyId/payment`
 - [P020001](#listcompanypendingtask) - `GET /company/:companyId/pending_task` - `List all pending tasks`
 - [P030001](#listuserpendingtask) - `GET /user/:userId/pending_task` - `List all pending tasks`
+- [P040001](#listpaymentplan) - `GET /payment_plan` - `List all available subscription plans`  - [4913-280277](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-280277)
 - [R010001](#createuserrole) - `POST user/:userId/role` - `create role for user`
 - [R010002](#listuserrole) - `GET user/:userId/role` - `list role for user`
 - [R020001](#selectuserrole) - `PUT /user/:userId/selected_role` - `select role for user`
@@ -8533,6 +8536,8 @@ GET `/user/1`
 | phone         | string | user phone            |
 | imageId       | string | user image id         |
 | agreementList | string[] | list of agreement hash|
+| device       | string   | User device information    |
+| ip           | string   | User IP address            |
 | createdAt     | number | creation timestamp    |
 | updatedAt     | number | update timestamp      |
 
@@ -8555,6 +8560,8 @@ GET `/user/1`
           "phone": "12345678",
           "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
           "agreementList": ["agreement1", "agreement2"],
+          "device": "MacOS Chrome",
+          "ip": "127.0.0.1",
           "createdAt": 1723538422,
           "updatedAt": 1723538422
         },
@@ -10978,3 +10985,336 @@ GET /api/v2/team/TeamUID00001
 }
 ```
 
+# listPaymentPlan
+
+- Description: List all available subscription plans (including all supported language versions)
+
+## Request
+
+### Request URL
+
+```typescript
+GET /payment_plan
+```
+
+### Parameters
+
+No parameters required.
+
+### Request Example
+
+```typescript
+GET /payment_plan
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | LocalizedPaymentPlan[] | List of plans in different languages |
+
+### LocalizedPaymentPlan
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| locale      | string  | Language setting (en/zh-TW/zh-CN) |
+| plans       | PaymentPlan[] | List of plans for the language |
+
+### PaymentPlan
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| name        | string  | Plan name                  |
+| price       | number  | Plan price (NTD/month)     |
+| description | string  | Plan description           |
+| features    | Feature[] | List of plan features     |
+| remarks     | string  | Additional remarks         |
+| isActive    | boolean | Whether the plan is active |
+| createdAt   | number  | Creation timestamp (seconds) |
+| updatedAt   | number  | Update timestamp (seconds)  |
+| deletedAt   | number  | Deletion timestamp (seconds) |
+
+### Feature
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| name        | string  | Feature name               |
+| value       | string  | Feature value              |
+| description | string  | Feature description        |
+
+### Response Example
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+20",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": [
+        {
+            "locale": "en",
+            "plans": [
+                {
+                    "name": "Beginner",
+                    "price": 0,
+                    "description": "Free version with basic features",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "10GB",
+                            "description": "Storage space"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Limited",
+                            "description": "AI assistant features"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "1",
+                            "description": "Number of team members"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": true,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                },
+                {
+                    "name": "Professional",
+                    "price": 899,
+                    "description": "Professional version with advanced features",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "1TB",
+                            "description": "Storage space"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Unlimited",
+                            "description": "AI assistant features"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "10",
+                            "description": "Number of team members"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": false,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                },
+                {
+                    "name": "Enterprise",
+                    "price": 8990,
+                    "description": "Enterprise version with all features",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "Unlimited",
+                            "description": "Storage space"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Advanced functions",
+                            "description": "AI assistant features with advanced functions"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "Unlimited",
+                            "description": "Unlimited team members"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": false,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                }
+            ]
+        },
+        {
+            "locale": "zh-TW",
+            "plans": [
+                {
+                    "name": "入門版",
+                    "price": 0,
+                    "description": "基本功能免費版本",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "10GB",
+                            "description": "儲存空間"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Limited",
+                            "description": "AI 助手功能"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "1",
+                            "description": "團隊成員數"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": true,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                },
+                {
+                    "name": "專業版",
+                    "price": 899,
+                    "description": "進階功能專業版本",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "1TB",
+                            "description": "儲存空間"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Unlimited",
+                            "description": "AI 助手功能"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "10",
+                            "description": "團隊成員數"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": false,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                },
+                {
+                    "name": "企業版",
+                    "price": 8990,
+                    "description": "完整功能企業版本",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "Unlimited",
+                            "description": "儲存空間"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Advanced functions",
+                            "description": "AI 助手進階功能"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "Unlimited",
+                            "description": "無限團隊成員"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": false,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                }
+            ]
+        },
+        {
+            "locale": "zh-CN",
+            "plans": [
+                {
+                    "name": "入门版",
+                    "price": 0,
+                    "description": "基本功能免费版本",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "10GB",
+                            "description": "存储空间"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Limited",
+                            "description": "AI 助手功能"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "1",
+                            "description": "团队成员数"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": true,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                },
+                {
+                    "name": "专业版",
+                    "price": 899,
+                    "description": "进阶功能专业版本",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "1TB",
+                            "description": "存储空间"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Unlimited",
+                            "description": "AI 助手功能"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "10",
+                            "description": "团队成员数"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": false,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                },
+                {
+                    "name": "企业版",
+                    "price": 8990,
+                    "description": "完整功能企业版本",
+                    "features": [
+                        {
+                            "name": "storage",
+                            "value": "Unlimited",
+                            "description": "存储空间"
+                        },
+                        {
+                            "name": "ai_assistant",
+                            "value": "Advanced functions",
+                            "description": "AI 助手进阶功能"
+                        },
+                        {
+                            "name": "team_members",
+                            "value": "Unlimited",
+                            "description": "无限团队成员"
+                        }
+                    ],
+                    "remarks": "",
+                    "isActive": false,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "deletedAt": 0
+                }
+            ]
+        }
+    ]
+}
+```
