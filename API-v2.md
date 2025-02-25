@@ -356,7 +356,7 @@ GET /company/1000/counterparty_setting
 
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
-| data            | Counterparty[] | The journal data                      |
+| data            | Counterparty[]     | The counterparty data                 |
 | page            | number             | The page number                       |
 | totalPages      | number             | The total number of pages             |
 | totalCount      | number             | The total number of items             |
@@ -1423,7 +1423,7 @@ GET /user/1/action_log
 
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
-| data            | IUserActionLog[] | The journal data                      |
+| data            | IUserActionLog[]   | The user action data                      |
 | page            | number             | The page number                       |
 | totalPages      | number             | The total number of pages             |
 | totalCount      | number             | The total number of items             |
@@ -1845,7 +1845,7 @@ GET user/1000/company
 
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
-| data            | ICompany[] | The journal data                      |
+| data            | ICompany[]         | The company data                      |
 | page            | number             | The page number                       |
 | totalPages      | number             | The total number of pages             |
 | totalCount      | number             | The total number of items             |
@@ -5755,7 +5755,7 @@ GET news?simple=false&type=company&targetPage=1&pageSize=10&startDate=1630000001
 
 | name            | type               | description                           |
 | --------------- | ------------------ | ------------------------------------- |
-| data            | INews[] | The journal data                      |
+| data            | INews[]            | The news data                      |
 | page            | number             | The page number                       |
 | totalPages      | number             | The total number of pages             |
 | totalCount      | number             | The total number of items             |
@@ -10394,7 +10394,6 @@ GET /api/v2/subscription/1
 ```
 
 ## Response
-
 ### Response Parameters
 
 | Name    | Type    | Description       |
@@ -10403,7 +10402,20 @@ GET /api/v2/subscription/1
 | success | boolean | Success status    |
 | code    | string  | Response code     |
 | message | string  | Response message  |
-| payload | object  | Team data         |
+| payload | IPaginatedData<IUserOwnedTeam[]> | response data                                 |
+
+### IPaginatedData
+
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | IUserOwnedTeam[]   | The team with supscription data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
 ### IUserOwnedTeam
 
@@ -10483,17 +10495,20 @@ GET /api/v2/subscription/1/invoice?page=1&pageSize=10&plan=professional&status=t
 | success | boolean | Success status    |
 | code    | string  | Response code     |
 | message | string  | Response message  |
-| payload | object  | Invoice data      |
+| payload | IPaginatedData<ITeamInvoice[]> | response data                                 |
 
-### Payload
+### IPaginatedData
 
-| Name         | Type                           | Description                |
-| ------------ | ------------------------------ | -------------------------- |
-| data         | ITeamInvoice[]                | List of invoices          |
-| page         | number                         | Current page number       |
-| totalPages   | number                         | Total number of pages     |
-| totalItems   | number                         | Total number of invoices  |
-| pageSize     | number                         | Items per page            |
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | ITeamInvoice[]     | The team invoice data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
 ### ITeamInvoice
 
@@ -10731,3 +10746,235 @@ GET /api/v2/team/1/payment_method
   ]
 }
 ```
+
+# listTeam
+
+- Description: 根據 `userId` 獲取團隊列表，並支援 **分頁與排序**。
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/team
+```
+
+### Parameters
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `page` | `number` | ❌ | 當前分頁，預設 `1` |
+| `pageSize` | `number` | ❌ | 每頁顯示數量，預設 `10` |
+| `sortBy` | `string` | ❌ | 排序欄位，例如 `name` |
+| `sortOrder` | `string` | ❌ | 排序方式，`asc` 或 `desc`，預設 `asc` |
+
+### Request Example
+
+```http
+GET /api/v2/team?page={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sortOrder}
+```
+
+## Response
+
+### Response Parameters
+| 參數名稱   | 類型   | 描述 |
+|-----------|------|------------|
+| `powerby`  | `string` | API 版本 |
+| `success`  | `boolean` | API 是否成功 |
+| `code`  | `string` | 回應狀態碼 |
+| `message` | `string` | API 回應訊息 |
+| `payload` | `IPaginatedData<ITeam[]> ` | 回應數據 |              |
+
+### IPaginatedData
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | ITeam[]            | The team data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
+
+#### `payload` 內容
+| 參數名稱       | 類型         | 描述 |
+|--------------|------------|------------|
+| `data`      | `ITeam[]`  | 團隊陣列 |
+| `page`      | `number`   | 當前頁數 |
+| `totalPages` | `number`   | 總頁數 |
+| `totalCount` | `number`   | 總團隊數量 |
+| `pageSize`  | `number`   | 每頁顯示數量 |
+| `hasNextPage` | `boolean` | 是否有下一頁 |
+| `hasPreviousPage` | `boolean` | 是否有上一頁 |
+| `sort`      | `array`    | 排序條件陣列 |
+
+#### `ITeam` 物件格式
+| 參數名稱       | 類型          | 描述 |
+|--------------|-------------|------------|
+| `id`         | `string`    | 團隊唯一識別 ID |
+| `imageId`    | `string`    | 團隊圖片 ID |
+| `role`       | `string`    | 用戶在團隊內的角色 (`owner`, `admin`, `editor`, `viewer`) |
+| `name`       | `object`    | 團隊名稱 |
+| `name.value` | `string`    | 團隊名稱值 |
+| `name.editable` | `boolean` | 名稱是否可編輯 |
+| `about`      | `object`    | 團隊描述 |
+| `about.value` | `string`    | 團隊描述內容 |
+| `about.editable` | `boolean` | 描述是否可編輯 |
+| `profile`    | `object`    | 團隊資訊 |
+| `profile.value` | `string`    | 團隊網站或相關資訊 |
+| `profile.editable` | `boolean` | 是否可編輯 |
+| `planType`   | `object`    | 訂閱方案 |
+| `planType.value` | `string` | 訂閱方案 (`beginner`, `professional`, `enterprise`) |
+| `planType.editable` | `boolean` | 方案是否可更改 |
+| `totalMembers` | `number`  | 團隊成員總數 |
+| `totalAccountBooks` | `number` | 團隊擁有的帳本數量 |
+| `bankAccount` | `object` | 團隊銀行帳戶 |
+| `bankAccount.value` | `string` | 銀行帳戶號碼 |
+| `bankAccount.editable` | `boolean` | 銀行帳戶是否可編輯 |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "data": [
+      {
+        "id": "TeamUID00001",
+        "imageId": "/images/fake_team_img.svg",
+        "role": "owner",
+        "name": {
+          "value": "Team A",
+          "editable": true
+        },
+        "about": {
+          "value": "About Team A",
+          "editable": true
+        },
+        "profile": {
+          "value": "https://isunfa.com",
+          "editable": true
+        },
+        "planType": {
+          "value": "enterprise",
+          "editable": true
+        },
+        "totalMembers": 6,
+        "totalAccountBooks": 3,
+        "bankAccount": {
+          "value": "12345678",
+          "editable": true
+        }
+      }
+    ],
+    "page": 1,
+    "totalPages": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "sort": []
+  }
+}
+```
+
+# getTeamById
+
+- Description: 根據 `teamId` 獲取團隊資訊**。
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/team/[:teamId]
+```
+
+### Parameters
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `teamId` | `string` | ✅ | 團隊 id |
+
+### Request Example
+
+```http
+GET /api/v2/team/TeamUID00001
+```
+
+## Response
+
+### Response Parameters
+| 參數名稱   | 類型   | 描述 |
+|-----------|------|------------|
+| `powerby`  | `string` | API 版本 |
+| `success`  | `boolean` | API 是否成功 |
+| `code`  | `string` | 回應狀態碼 |
+| `message` | `string` | API 回應訊息 |
+| `payload` | `ITeam ` | 回應數據 |              |
+
+#### `ITeam` 物件格式
+| 參數名稱       | 類型          | 描述 |
+|--------------|-------------|------------|
+| `id`         | `string`    | 團隊唯一識別 ID |
+| `imageId`    | `string`    | 團隊圖片 ID |
+| `role`       | `string`    | 用戶在團隊內的角色 (`owner`, `admin`, `editor`, `viewer`) |
+| `name`       | `object`    | 團隊名稱 |
+| `name.value` | `string`    | 團隊名稱值 |
+| `name.editable` | `boolean` | 名稱是否可編輯 |
+| `about`      | `object`    | 團隊描述 |
+| `about.value` | `string`    | 團隊描述內容 |
+| `about.editable` | `boolean` | 描述是否可編輯 |
+| `profile`    | `object`    | 團隊資訊 |
+| `profile.value` | `string`    | 團隊網站或相關資訊 |
+| `profile.editable` | `boolean` | 是否可編輯 |
+| `planType`   | `object`    | 訂閱方案 |
+| `planType.value` | `string` | 訂閱方案 (`beginner`, `professional`, `enterprise`) |
+| `planType.editable` | `boolean` | 方案是否可更改 |
+| `totalMembers` | `number`  | 團隊成員總數 |
+| `totalAccountBooks` | `number` | 團隊擁有的帳本數量 |
+| `bankAccount` | `object` | 團隊銀行帳戶 |
+| `bankAccount.value` | `string` | 銀行帳戶號碼 |
+| `bankAccount.editable` | `boolean` | 銀行帳戶是否可編輯 |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "data": {
+        "id": "TeamUID00001",
+        "imageId": "/images/fake_team_img.svg",
+        "role": "owner",
+        "name": {
+          "value": "Team A",
+          "editable": true
+        },
+        "about": {
+          "value": "About Team A",
+          "editable": true
+        },
+        "profile": {
+          "value": "https://isunfa.com",
+          "editable": true
+        },
+        "planType": {
+          "value": "enterprise",
+          "editable": true
+        },
+        "totalMembers": 6,
+        "totalAccountBooks": 3,
+        "bankAccount": {
+          "value": "12345678",
+          "editable": true
+        }
+  }
+}
+```
+
