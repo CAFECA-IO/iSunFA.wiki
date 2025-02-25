@@ -11318,3 +11318,214 @@ GET /payment_plan
     ]
 }
 ```
+
+# listAccountBookByUserId
+
+- Description: List all account books and their team information based on user ID
+
+## Request
+
+### Request URL
+
+```typescript
+GET /user/:userId/account_book
+```
+
+### Parameters
+
+| Name   | Type   | Description | Required | Default |
+| ------ | ------ | ----------- | -------- | ------- |
+| userId | string | User ID     | Yes      | --      |
+
+### Query Parameters
+
+| Name     | Type   | Description | Required | Default |
+| -------- | ------ | ----------- | -------- | ------- |
+| page     | number | Page number | No       | 1       |
+| pageSize | number | Items per page | No    | 10      |
+
+### Request Example
+
+```typescript
+GET /user/10000003/account_book?page=1&pageSize=10
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IPaginatedData<IAccountBookForUserWithTeam> | Paginated list of account books |
+
+### IPaginatedData
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| data            | IAccountBookForUserWithTeam[]  | List of account books |
+| page            | number   | Current page number                   |
+| totalPages      | number   | Total number of pages                 |
+| totalCount      | number   | Total number of items                 |
+| pageSize        | number   | Items per page                        |
+| hasNextPage     | boolean  | Whether there is a next page          |
+| hasPreviousPage | boolean  | Whether there is a previous page      |
+
+### IAccountBookForUserWithTeam
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| company     | IAccountBook | Account book information |
+| team        | ITeam   | Team information          |
+| tag         | string  | Work tag                  |
+| order       | number  | Sort order                |
+| role        | IRole   | User role                 |
+
+### IAccountBook
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| id          | number  | Account book ID           |
+| imageId     | string  | Account book image ID     |
+| name        | string  | Account book name         |
+| taxId       | string  | Tax ID number             |
+| startDate   | number  | Start date (timestamp)    |
+| createdAt   | number  | Creation time (timestamp) |
+| updatedAt   | number  | Update time (timestamp)   |
+| isPrivate   | boolean | Whether it's private      |
+
+### ITeam
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| id          | number  | Team ID                   |
+| name        | string  | Team name                 |
+| description | string  | Team description          |
+| imageId     | string  | Team image ID             |
+| createdAt   | number  | Creation time (timestamp)   |
+| updatedAt   | number  | Update time (timestamp)    |
+
+### IRole
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| id          | number  | Role ID                   |
+| name        | string  | Role name                 |
+| permissions | string[] | List of permissions       |
+
+### Response Example
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "List successfully",
+    "payload": {
+        "data": [
+            {
+                "company": {
+                    "id": 10000001,
+                    "imageId": "https://example.com/images/burger-king.png",
+                    "name": "BURGER KING",
+                    "taxId": "12345678",
+                    "startDate": 1725372460,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "isPrivate": false
+                },
+                "team": {
+                    "id": 10000001,
+                    "name": "Joyce's Team A",
+                    "description": "Team A for BURGER KING",
+                    "imageId": "https://example.com/images/team-a.png",
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460
+                },
+                "tag": "FINANCIAL",
+                "order": 1,
+                "role": {
+                    "id": 1,
+                    "name": "ADMIN",
+                    "permissions": ["READ", "WRITE", "DELETE"]
+                }
+            },
+            {
+                "company": {
+                    "id": 10000002,
+                    "imageId": "https://example.com/images/burger-queen.png",
+                    "name": "BURGER QUEEN",
+                    "taxId": "87654321",
+                    "startDate": 1725372460,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "isPrivate": false
+                },
+                "team": {
+                    "id": 10000001,
+                    "name": "Joyce's Team A",
+                    "description": "Team A for BURGER QUEEN",
+                    "imageId": "https://example.com/images/team-a.png",
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460
+                },
+                "tag": "TAX",
+                "order": 2,
+                "role": {
+                    "id": 2,
+                    "name": "MEMBER",
+                    "permissions": ["READ", "WRITE"]
+                }
+            },
+            {
+                "company": {
+                    "id": 10000003,
+                    "imageId": "https://example.com/images/burger-knight.png",
+                    "name": "BURGER KNIGHT",
+                    "taxId": "13579246",
+                    "startDate": 1725372460,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "isPrivate": true
+                },
+                "team": {
+                    "id": 10000002,
+                    "name": "Joyce's Team B",
+                    "description": "Team B for BURGER KNIGHT",
+                    "imageId": "https://example.com/images/team-b.png",
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460
+                },
+                "tag": "ALL",
+                "order": 3,
+                "role": {
+                    "id": 1,
+                    "name": "ADMIN",
+                    "permissions": ["READ", "WRITE", "DELETE"]
+                }
+            }
+        ],
+        "page": 1,
+        "totalPages": 1,
+        "totalCount": 3,
+        "pageSize": 10,
+        "hasNextPage": false,
+        "hasPreviousPage": false
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
