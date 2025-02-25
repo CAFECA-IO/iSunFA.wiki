@@ -73,6 +73,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R041002](#deleteroombyid) - `DELETE /room/:roomId` - `delete room by id`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
 - [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
+- [S030001](#listsubscription) - `GET /api/v2/subscription` - `List all teams' subscription information`
+- [S030002](#updateteamsubscription) - `PUT /api/v2/subscription/:teamId/subscription` - `Update team subscription information`
+- [S030003](#getsubscriptionbyteamid) - `GET /api/v2/subscription/:teamId` - `Get team's subscription details by ID`
+- [S030004](#listsubscriptioninvoice) - `GET /api/v2/subscription/:teamId/invoice` - `List teams' subscription invoices`
+- [S030005](#getsubscriptioninvoicebyteamid) - `GET /api/v2/subscription/:teamId/invoice/:invoiceId` - `Get team invoice details by ID`
 - [T010001](#listtrialbalance) - `GET /company/:companyId/trial_balance` - `List all trial balance items`
 - [T020001](#listusertodo) - `GET /user/:userId/todo` - `List all todo items`
 - [T020002](#createusertodo) - `POST /user/:userId/todo` - `Create a todo item`
@@ -80,11 +85,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T020004](#updatetodo) - `PUT /todo/:todoId` - `Update a todo item`
 - [T020005](#deletetodo) - `DELETE /todo/:todoId` - `Delete a todo item`
 - [T030001](#listteam) - `GET /api/v2/team` - `List all teams with subscription information`
-- [T030002](#updateteamsubscription) - `PUT /api/v2/team/:teamId/subscription` - `Update team subscription information`
-- [T030003](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID`
-- [T030004](#listteaminvoice) - `GET /api/v2/team/:teamId/invoice` - `List team invoices`
-- [T030005](#getteaminvoicebyid) - `GET /api/v2/team/:teamId/invoice/:invoiceId` - `Get team invoice details by ID`
-- [T030006](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
+- [T030002](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID`
+- [T030003](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting`
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -10178,7 +10180,7 @@ POST /api/v2/user/:userId/card/payment
 }
 ```
 
-# listTeam
+# listSubscription
 
 - Description: List all teams with their subscription information
 
@@ -10187,7 +10189,7 @@ POST /api/v2/user/:userId/card/payment
 ### Request URL
 
 ```typescript
-GET /api/v2/team
+GET /api/v2/subscription
 ```
 
 ### Parameters
@@ -10204,7 +10206,7 @@ No path parameters required.
 ### Request Example
 
 ```typescript
-GET /api/v2/team?page=1&pageSize=10
+GET /api/v2/subscription?page=1&pageSize=10
 ```
 
 ## Response
@@ -10295,7 +10297,7 @@ GET /api/v2/team?page=1&pageSize=10
 ### Request URL
 
 ```typescript
-PUT /api/v2/team/:teamId/subscription
+PUT /api/v2/subscription/:teamId/subscription
 ```
 
 ### Parameters
@@ -10314,7 +10316,7 @@ PUT /api/v2/team/:teamId/subscription
 ### Request Example
 
 ```typescript
-PUT /api/v2/team/1/subscription
+PUT /api/v2/subscription/1/subscription
 Content-Type: application/json
 
 {
@@ -10367,16 +10369,16 @@ Content-Type: application/json
 }
 ```
 
-# getTeamById
+# getSubscriptionByTeamId
 
-- Description: Get team details by ID
+- Description: Get team's subscription details by ID
 
 ## Request
 
 ### Request URL
 
 ```typescript
-GET /api/v2/team/:teamId
+GET /api/v2/subscription/:teamId
 ```
 
 ### Parameters
@@ -10388,7 +10390,7 @@ GET /api/v2/team/:teamId
 ### Request Example
 
 ```typescript
-GET /api/v2/team/1
+GET /api/v2/subscription/1
 ```
 
 ## Response
@@ -10435,16 +10437,16 @@ GET /api/v2/team/1
 }
 ```
 
-# listTeamInvoice
+# listSubscriptionInvoice
 
-- Description: List team invoices with pagination and filtering options
+- Description: List teams' subscription invoices with pagination and filtering options
 
 ## Request
 
 ### Request URL
 
 ```typescript
-GET /api/v2/team/:teamId/invoice
+GET /api/v2/subscription/:teamId/invoice
 ```
 
 ### Parameters
@@ -10468,7 +10470,7 @@ GET /api/v2/team/:teamId/invoice
 ### Request Example
 
 ```typescript
-GET /api/v2/team/1/invoice?page=1&pageSize=10&plan=professional&status=true&startDate=1672531200&endDate=1704067200&searchQuery=John
+GET /api/v2/subscription/1/invoice?page=1&pageSize=10&plan=professional&status=true&startDate=1672531200&endDate=1704067200&searchQuery=John
 ```
 
 ## Response
@@ -10563,16 +10565,16 @@ GET /api/v2/team/1/invoice?page=1&pageSize=10&plan=professional&status=true&star
 }
 ```
 
-# getTeamInvoiceById
+# getSubscriptionInvoiceByTeamId
 
-- Description: Get team invoice details by ID
+- Description: Get team's subscription invoice details by ID
 
 ## Request
 
 ### Request URL
 
 ```typescript
-GET /api/v2/team/:teamId/invoice/:invoiceId
+GET /api/v2/subscription/:teamId/invoice/:invoiceId
 ```
 
 ### Parameters
@@ -10585,7 +10587,7 @@ GET /api/v2/team/:teamId/invoice/:invoiceId
 ### Request Example
 
 ```typescript
-GET /api/v2/team/1/invoice/100000
+GET /api/v2/subscription/1/invoice/100000
 ```
 
 ## Response
