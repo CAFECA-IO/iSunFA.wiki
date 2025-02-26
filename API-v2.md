@@ -87,11 +87,13 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T020003](#gettodobyid) - `GET /todo/:todoId` - `Get a todo item by ID`
 - [T020004](#updatetodo) - `PUT /todo/:todoId` - `Update a todo item`
 - [T020005](#deletetodo) - `DELETE /todo/:todoId` - `Delete a todo item`
-- [T030001](#listteam) - `GET /api/v2/team` - `List all teams` [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901)
-- [T030002](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID` [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
-- [T030003](#listteamaccountbook) - `GET /api/v2/team/:teamId/account_book` - `List team account books` [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543)
-- [T030004](#listteammember) - `GET /api/v2/team/:teamId/member` - `List team members` [4913-276544](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-276544) [1150-247080](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-247080) [1150-255773](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-255773)
-- [T030005](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
+- [T030001](#createteam) - `POST /api/v2/team` - `create team` [4913-279656](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-279656)
+- [T030002](#listteam) - `GET /api/v2/team` - `List all teams` [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901)
+- [T030003](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID` [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
+- [T030004](#listteamaccountbook) - `GET /api/v2/team/:teamId/account_book` - `List team account books` [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543)
+- [T030005](#listteammember) - `GET /api/v2/team/:teamId/member` - `List team members` [4913-276544](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-276544) [1150-247080](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-247080) [1150-255773](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-255773)
+- [T030006](#addmembertoteam) - `PUT /api/v2/team/:teamId/member` - `Add members to team` [4913-279873](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-279873) [4288-273123](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4288-273123) [4962-276359](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-276359)
+- [T030007](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -11861,6 +11863,101 @@ GET /api/v2/team/:teamId/member?page={page}&pageSize={pageSize}
     "hasNextPage": false,
     "hasPreviousPage": false,
     "sort": []
+  }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
+
+# addMemberToTeam
+
+- Description: - 輸入多個 Email，邀請成員加入指定團隊。 `isSystemUser` 表示該 Email 是否為系統內用戶。
+
+## Request
+
+### Request URL
+
+```typescript
+PUT /api/v2/team/:teamId/member
+```
+
+### Parameters
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `teamId` | `string` | ✅ | 團隊 id |
+
+### Request Body
+| 參數名稱   | 類型  | 必填 | 描述 |
+|-----------|------|------|------|
+| `members` | `IInviteMember[]` | ✅ | 要邀請的成員清單 |
+
+### IInviteMember
+| 參數名稱   | 類型  | 必填 | 描述 |
+|-----------|------|------|------|
+| `email`   | `string` | ✅ | 用戶 Email |
+| `isSystemUser` | `boolean` | ✅ | 是否為系統內用戶 |
+
+#### Request Body 範例
+```json
+{
+  "members": [
+    {
+      "email": "joycewu@gmail.com",
+      "isSystemUser": true
+    },
+    {
+      "email": "example@gmail.com",
+      "isSystemUser": false
+    }
+  ]
+}
+```
+
+### Request Example
+
+```typescript
+GET /api/v2/team/:teamId/member?page={page}&pageSize={pageSize}
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IInviteMemberResponse | 邀請結果  |
+
+### IInviteMemberResponse
+| 參數名稱   | 類型    | 描述 |
+|-----------|--------|------------|
+| `invitedCount`  | `number` | 成功邀請的用戶數 |
+| `failedEmails`  | `string[]` | 失敗的 Email 陣列（若有） |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Invites sent successfully",
+  "payload": {
+    "invitedCount": 2,
+    "failedEmails": []
   }
 }
 ```
