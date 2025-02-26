@@ -10758,6 +10758,124 @@ GET /api/v2/team/1/payment_method
 }
 ```
 
+# createTeam
+
+- Description:
+    - **建立一個新的團隊**，指定 **團隊名稱**、**方案**、**描述**、**圖片**、**銀行資訊**，並可選擇 **預先邀請成員**。
+    - **創建者將自動成為該團隊的 `OWNER`**。
+
+## **Request**
+
+### **Request URL**
+```http
+POST /api/v2/team
+```
+
+
+### **Request Body**
+
+| 參數名稱   | 類型      | 必填 | 描述 |
+|-----------|----------|------|--------------------------|
+| `name`    | `string` | ✅ | 團隊名稱 |
+| `members` | `string[]` | ❌ | 預先邀請的成員 Email 陣列（可選） |
+| `planType` | `string` | ✅ | 訂閱方案 (`beginner`, `professional`, `enterprise`) |
+| `about`   | `string` | ❌ | 團隊簡介（可選） |
+| `profile` | `string` | ❌ | 團隊圖片 URL（可選） |
+| `bankInfo` | `object` | ❌ | 團隊銀行帳戶資訊（可選） |
+| `bankInfo.code` | `number` | ❌ | 銀行代碼 |
+| `bankInfo.number` | `string` | ❌ | 銀行帳戶號碼 |
+
+```json
+{
+  "name": "Team A",
+  "members": ["joycewu@gmail.com", "example@gmail.com"],
+  "planType": "professional",
+}
+```
+
+## **📌 Response**
+
+### **📍 Response Parameters**
+| 參數名稱   | 類型    | 描述 |
+|-----------|--------|------------|
+| `powerby` | `string` | API 版本 |
+| `success` | `boolean` | API 是否成功 |
+| `code`    | `string` | 回應狀態碼 |
+| `message` | `string` | API 回應訊息 |
+| `payload` | `ITeam` | 創建成功的團隊資訊 |
+
+#### `ITeam` 物件格式
+| 參數名稱       | 類型          | 描述 |
+|--------------|-------------|------------|
+| `id`         | `string`    | 團隊唯一識別 ID |
+| `imageId`    | `string`    | 團隊圖片 ID |
+| `role`       | `string`    | 用戶在團隊內的角色 (`owner`, `admin`, `editor`, `viewer`) |
+| `name`       | `object`    | 團隊名稱 |
+| `name.value` | `string`    | 團隊名稱值 |
+| `name.editable` | `boolean` | 名稱是否可編輯 |
+| `about`      | `object`    | 團隊描述 |
+| `about.value` | `string`    | 團隊描述內容 |
+| `about.editable` | `boolean` | 描述是否可編輯 |
+| `profile`    | `object`    | 團隊資訊 |
+| `profile.value` | `string`    | 團隊網站或相關資訊 |
+| `profile.editable` | `boolean` | 是否可編輯 |
+| `planType`   | `object`    | 訂閱方案 |
+| `planType.value` | `string` | 訂閱方案 (`beginner`, `professional`, `enterprise`) |
+| `planType.editable` | `boolean` | 方案是否可更改 |
+| `totalMembers` | `number`  | 團隊成員總數 |
+| `totalAccountBooks` | `number` | 團隊擁有的帳本數量 |
+| `bankAccount` | `object` | 團隊銀行帳戶 |
+| `bankAccount.value` | `string` | 銀行帳戶號碼 |
+| `bankAccount.editable` | `boolean` | 銀行帳戶是否可編輯 |
+
+### **Response Example**
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Team created successfully",
+  "payload": {
+    "id": "TeamUID00001",
+    "imageId": "/images/fake_team_img.svg",
+    "role": "OWNER",
+    "name": {
+      "value": "Team A",
+      "editable": true
+    },
+    "about": {
+      "value": "This is a new team",
+      "editable": true
+    },
+    "profile": {
+      "value": "https://example.com/team-logo.png",
+      "editable": true
+    },
+    "planType": {
+      "value": "professional",
+      "editable": true
+    },
+    "totalMembers": 1,
+    "totalAccountBooks": 0,
+    "bankAccount": {
+      "value": "987654321",
+      "editable": true
+    }
+  }
+}
+```
+
+### **Failed Response Example**
+```json
+{
+  "powerby": "iSunFA v0.9.1+19",
+  "success": false,
+  "code": "400ISF0001",
+  "message": "Invalid team name",
+  "payload": null
+}
+```
+
 # listTeam
 
 - Description: 根據 `userId` 獲取團隊列表，並支援 **分頁與排序**。
@@ -11881,7 +11999,7 @@ GET /api/v2/team/:teamId/member?page={page}&pageSize={pageSize}
 
 # addMemberToTeam
 
-- Description: - 輸入多個 Email，邀請成員加入指定團隊。 `isSystemUser` 表示該 Email 是否為系統內用戶。
+- Description: - 輸入多個 Email，邀請成員加入指定團隊。
 
 ## Request
 
@@ -11899,28 +12017,12 @@ PUT /api/v2/team/:teamId/member
 ### Request Body
 | 參數名稱   | 類型  | 必填 | 描述 |
 |-----------|------|------|------|
-| `members` | `IInviteMember[]` | ✅ | 要邀請的成員清單 |
+| `emails` | `string[]` | ✅ | 要邀請的email清單 |
 
-### IInviteMember
-| 參數名稱   | 類型  | 必填 | 描述 |
-|-----------|------|------|------|
-| `email`   | `string` | ✅ | 用戶 Email |
-| `isSystemUser` | `boolean` | ✅ | 是否為系統內用戶 |
 
 #### Request Body 範例
 ```json
-{
-  "members": [
-    {
-      "email": "joycewu@gmail.com",
-      "isSystemUser": true
-    },
-    {
-      "email": "example@gmail.com",
-      "isSystemUser": false
-    }
-  ]
-}
+["joycewu@gmail.com", "example@gmail.com"]
 ```
 
 ### Request Example
