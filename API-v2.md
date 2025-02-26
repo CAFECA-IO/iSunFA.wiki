@@ -10769,12 +10769,14 @@ GET /api/v2/team
 ```
 
 ### Parameters
-| 參數名稱   | 類型   | 必填 | 描述 |
-|-----------|------|------|------------|
-| `page` | `number` | ❌ | 當前分頁，預設 `1` |
-| `pageSize` | `number` | ❌ | 每頁顯示數量，預設 `10` |
-| `sortBy` | `string` | ❌ | 排序欄位，例如 `name` |
-| `sortOrder` | `string` | ❌ | 排序方式，`asc` 或 `desc`，預設 `asc` |
+| 參數名稱   | 類型   | 必填 | 預設值 | 描述 |
+|------------|--------|------|--------|------|
+| `page`     | number | ❌    | `1`    | 當前頁數 |
+| `pageSize` | number | ❌    | `10`   | 每頁顯示的項目數 |
+| `startDate`| number | ❌    | `0`    | 起始日期（UNIX 時間戳，單位：秒） |
+| `endDate`  | number | ❌    | `當前日期` | 結束日期（UNIX 時間戳，單位：秒） |
+| `sortOption` | string | ❌  | `''`   | **排序選項**，格式為 `"field:order"`，多個排序條件使用 `-` 連接。例如：`name:asc-createdAt:desc`。 |
+| `searchQuery` | string | ❌ | `''`   | 搜尋關鍵字 |
 
 ### Request Example
 
@@ -11614,7 +11616,6 @@ GET /user/10000003/account_book?page=1&pageSize=10
 # listteamaccountbook
 
 - Description: 此 API 用於根據 `teamId` 查詢團隊所屬的帳本資訊，並支援 **分頁**。
-- [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543)
 
 ## Request
 
@@ -11630,13 +11631,14 @@ GET /api/v2/team/:teamId/account_book
 | `teamId` | `string` | ✅ | 團隊 id |
 
 ### Query Parameters
-
-| 參數名稱   | 類型   | 必填 | 描述 |
-|-----------|------|------|------------|
-| `page` | `number` | ❌ | 當前分頁，預設 `1` |
-| `pageSize` | `number` | ❌ | 每頁顯示數量，預設 `10` |
-| `sortBy` | `string` | ❌ | 排序欄位，例如 `name` |
-| `sortOrder` | `string` | ❌ | 排序方式，`asc` 或 `desc`，預設 `asc` |
+| 參數名稱   | 類型   | 必填 | 預設值 | 描述 |
+|------------|--------|------|--------|------|
+| `page`     | number | ❌    | `1`    | 當前頁數 |
+| `pageSize` | number | ❌    | `10`   | 每頁顯示的項目數 |
+| `startDate`| number | ❌    | `0`    | 起始日期（UNIX 時間戳，單位：秒） |
+| `endDate`  | number | ❌    | `當前日期` | 結束日期（UNIX 時間戳，單位：秒） |
+| `sortOption` | string | ❌  | `''`   | **排序選項**，格式為 `"field:order"`，多個排序條件使用 `-` 連接。例如：`name:asc-createdAt:desc`。 |
+| `searchQuery` | string | ❌ | `''`   | 搜尋關鍵字 |
 
 
 ### Request Example
@@ -11756,3 +11758,122 @@ GET /api/v2/team/:teamId/account_book?page={page}&pageSize={pageSize}
     "payload": null
 }
 ```
+
+# listteammember
+
+- Description: 此 API 用於根據 teamId 查詢團隊成員資訊，並支援 分頁。
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/team/:teamId/member
+```
+
+### Parameters
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `teamId` | `string` | ✅ | 團隊 id |
+
+### **📍 Query Parameters**
+| 參數名稱   | 類型   | 必填 | 預設值 | 描述 |
+|------------|--------|------|--------|------|
+| `page`     | number | ❌    | `1`    | 當前頁數 |
+| `pageSize` | number | ❌    | `10`   | 每頁顯示的項目數 |
+| `startDate`| number | ❌    | `0`    | 起始日期（UNIX 時間戳，單位：秒） |
+| `endDate`  | number | ❌    | `當前日期` | 結束日期（UNIX 時間戳，單位：秒） |
+| `sortOption` | string | ❌  | `''`   | **排序選項**，格式為 `"field:order"`，多個排序條件使用 `-` 連接。例如：`name:asc-createdAt:desc`。 |
+| `searchQuery` | string | ❌ | `''`   | 搜尋關鍵字 |
+
+### Request Example
+
+```typescript
+GET /api/v2/team/:teamId/member?page={page}&pageSize={pageSize}
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IPaginatedData<ITeamMember[]> | Paginated list of account books |
+
+### IPaginatedData
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| data            | ITeamMember[]  | List of account books |
+| page            | number   | Current page number                   |
+| totalPages      | number   | Total number of pages                 |
+| totalCount      | number   | Total number of items                 |
+| pageSize        | number   | Items per page                        |
+| hasNextPage     | boolean  | Whether there is a next page          |
+| hasPreviousPage | boolean  | Whether there is a previous page      |
+
+### **📌 `ITeamMember` 物件格式**
+| 參數名稱       | 類型           | 描述 |
+|----------|--------|--------------------|
+| `id`     | string | 成員唯一識別 ID    |
+| `name`   | string | 成員名稱           |
+| `imageId`| string | 成員頭像 ID        |
+| `email`  | string | 成員電子郵件       |
+| `role`   | string | 成員在團隊內的角色（`OWNER`、`ADMIN`、`EDITOR`、`VIEWER`） |
+| `editable` | boolean | 是否可編輯該成員資訊 |---
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "data": [
+      {
+        "id": "MemberUID00001",
+        "name": "User A",
+        "imageId": "/images/fake_avatar.png",
+        "email": "MemberUID00001@gmail.com",
+        "role": "OWNER",
+        "editable": false
+      },
+      {
+        "id": "MemberUID00002",
+        "name": "User B",
+        "imageId": "/images/fake_avatar.png",
+        "email": "MemberUID00002@gmail.com",
+        "role": "ADMIN",
+        "editable": true
+      }
+      // 其他成員資料...
+    ],
+    "page": 1,
+    "totalPages": 1,
+    "totalCount": 2,
+    "pageSize": 10,
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "sort": []
+  }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
+
