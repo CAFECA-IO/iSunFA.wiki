@@ -87,9 +87,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T020003](#gettodobyid) - `GET /todo/:todoId` - `Get a todo item by ID`
 - [T020004](#updatetodo) - `PUT /todo/:todoId` - `Update a todo item`
 - [T020005](#deletetodo) - `DELETE /todo/:todoId` - `Delete a todo item`
-- [T030001](#listteam) - `GET /api/v2/team` - `List all teams`
-- [T030002](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID`
-- [T030003](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
+- [T030001](#listteam) - `GET /api/v2/team` - `List all teams` [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901)
+- [T030002](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID` [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
+- [T030003](#listteamaccountbook) - `GET /api/v2/team/:teamId/account_book` - `List team account books` [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543)
+- [T030004](#listteammember) - `GET /api/v2/team/:teamId/member` - `List team members` [4913-276544](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-276544) [1150-247080](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-247080) [1150-255773](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-255773)
+- [T030005](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -10803,18 +10805,6 @@ GET /api/v2/team?page={page}&pageSize={pageSize}&sortBy={sortBy}&sortOrder={sort
 | hasPreviousPage | boolean            | Indicates if there is a previous page |
 | sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
 
-#### `payload` 內容
-| 參數名稱       | 類型         | 描述 |
-|--------------|------------|------------|
-| `data`      | `ITeam[]`  | 團隊陣列 |
-| `page`      | `number`   | 當前頁數 |
-| `totalPages` | `number`   | 總頁數 |
-| `totalCount` | `number`   | 總團隊數量 |
-| `pageSize`  | `number`   | 每頁顯示數量 |
-| `hasNextPage` | `boolean` | 是否有下一頁 |
-| `hasPreviousPage` | `boolean` | 是否有上一頁 |
-| `sort`      | `array`    | 排序條件陣列 |
-
 #### `ITeam` 物件格式
 | 參數名稱       | 類型          | 描述 |
 |--------------|-------------|------------|
@@ -11393,6 +11383,365 @@ GET /user/10000003/account_book?page=1&pageSize=10
         "hasNextPage": false,
         "hasPreviousPage": false
     }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
+
+
+# listAccountBookByUserId
+
+- Description: List all account books and their team information based on user ID
+
+## Request
+
+### Request URL
+
+```typescript
+GET /user/:userId/account_book
+```
+
+### Parameters
+
+| Name   | Type   | Description | Required | Default |
+| ------ | ------ | ----------- | -------- | ------- |
+| userId | string | User ID     | Yes      | --      |
+
+### Query Parameters
+
+| Name     | Type   | Description | Required | Default |
+| -------- | ------ | ----------- | -------- | ------- |
+| page     | number | Page number | No       | 1       |
+| pageSize | number | Items per page | No    | 10      |
+
+### Request Example
+
+```typescript
+GET /user/10000003/account_book?page=1&pageSize=10
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IPaginatedData<IAccountBookForUserWithTeam> | Paginated list of account books |
+
+### IPaginatedData
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| data            | IAccountBookForUserWithTeam[]  | List of account books |
+| page            | number   | Current page number                   |
+| totalPages      | number   | Total number of pages                 |
+| totalCount      | number   | Total number of items                 |
+| pageSize        | number   | Items per page                        |
+| hasNextPage     | boolean  | Whether there is a next page          |
+| hasPreviousPage | boolean  | Whether there is a previous page      |
+
+### IAccountBookForUserWithTeam
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| company     | IAccountBook | Account book information |
+| team        | ITeam   | Team information          |
+| tag         | string  | Work tag                  |
+| order       | number  | Sort order                |
+| role        | IRole   | User role                 |
+
+### IAccountBook
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| id          | number  | Account book ID           |
+| imageId     | string  | Account book image ID     |
+| name        | string  | Account book name         |
+| taxId       | string  | Tax ID number             |
+| startDate   | number  | Start date (timestamp)    |
+| createdAt   | number  | Creation time (timestamp) |
+| updatedAt   | number  | Update time (timestamp)   |
+| isPrivate   | boolean | Whether it's private      |
+
+### ITeam
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| id          | number  | Team ID                   |
+| name        | string  | Team name                 |
+| description | string  | Team description          |
+| imageId     | string  | Team image ID             |
+| createdAt   | number  | Creation time (timestamp)   |
+| updatedAt   | number  | Update time (timestamp)    |
+
+### IRole
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| id          | number  | Role ID                   |
+| name        | string  | Role name                 |
+| permissions | string[] | List of permissions       |
+
+### Response Example
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "List successfully",
+    "payload": {
+        "data": [
+            {
+                "company": {
+                    "id": 10000001,
+                    "imageId": "https://example.com/images/burger-king.png",
+                    "name": "BURGER KING",
+                    "taxId": "12345678",
+                    "startDate": 1725372460,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "isPrivate": false
+                },
+                "team": {
+                    "id": 10000001,
+                    "name": "Joyce's Team A",
+                    "description": "Team A for BURGER KING",
+                    "imageId": "https://example.com/images/team-a.png",
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460
+                },
+                "tag": "FINANCIAL",
+                "order": 1,
+                "role": {
+                    "id": 1,
+                    "name": "ADMIN",
+                    "permissions": ["READ", "WRITE", "DELETE"]
+                }
+            },
+            {
+                "company": {
+                    "id": 10000002,
+                    "imageId": "https://example.com/images/burger-queen.png",
+                    "name": "BURGER QUEEN",
+                    "taxId": "87654321",
+                    "startDate": 1725372460,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "isPrivate": false
+                },
+                "team": {
+                    "id": 10000001,
+                    "name": "Joyce's Team A",
+                    "description": "Team A for BURGER QUEEN",
+                    "imageId": "https://example.com/images/team-a.png",
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460
+                },
+                "tag": "TAX",
+                "order": 2,
+                "role": {
+                    "id": 2,
+                    "name": "MEMBER",
+                    "permissions": ["READ", "WRITE"]
+                }
+            },
+            {
+                "company": {
+                    "id": 10000003,
+                    "imageId": "https://example.com/images/burger-knight.png",
+                    "name": "BURGER KNIGHT",
+                    "taxId": "13579246",
+                    "startDate": 1725372460,
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460,
+                    "isPrivate": true
+                },
+                "team": {
+                    "id": 10000002,
+                    "name": "Joyce's Team B",
+                    "description": "Team B for BURGER KNIGHT",
+                    "imageId": "https://example.com/images/team-b.png",
+                    "createdAt": 1725372460,
+                    "updatedAt": 1725372460
+                },
+                "tag": "ALL",
+                "order": 3,
+                "role": {
+                    "id": 1,
+                    "name": "ADMIN",
+                    "permissions": ["READ", "WRITE", "DELETE"]
+                }
+            }
+        ],
+        "page": 1,
+        "totalPages": 1,
+        "totalCount": 3,
+        "pageSize": 10,
+        "hasNextPage": false,
+        "hasPreviousPage": false
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
+
+
+# listteamaccountbook
+
+- Description: 此 API 用於根據 `teamId` 查詢團隊所屬的帳本資訊，並支援 **分頁**。
+- [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543)
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/team/:teamId/account_book
+```
+
+### Parameters
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `teamId` | `string` | ✅ | 團隊 id |
+
+### Query Parameters
+
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `page` | `number` | ❌ | 當前分頁，預設 `1` |
+| `pageSize` | `number` | ❌ | 每頁顯示數量，預設 `10` |
+| `sortBy` | `string` | ❌ | 排序欄位，例如 `name` |
+| `sortOrder` | `string` | ❌ | 排序方式，`asc` 或 `desc`，預設 `asc` |
+
+
+### Request Example
+
+```typescript
+GET /api/v2/team/:teamId/account_book?page={page}&pageSize={pageSize}
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IPaginatedData<IAccountBookForUser[]> | Paginated list of account books |
+
+### IPaginatedData
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| data            | IAccountBookForUser[]  | List of account books |
+| page            | number   | Current page number                   |
+| totalPages      | number   | Total number of pages                 |
+| totalCount      | number   | Total number of items                 |
+| pageSize        | number   | Items per page                        |
+| hasNextPage     | boolean  | Whether there is a next page          |
+| hasPreviousPage | boolean  | Whether there is a previous page      |
+
+### **📌 `IAccountBookForUser` 物件格式**
+| 參數名稱       | 類型           | 描述 |
+|--------------|--------------|------------|
+| `company`    | `ICompany`   | 公司資訊 |
+| `tag`        | `string`     | 帳本類型標籤 (`accounting`, `auditing`, `consulting` 等) |
+| `order`      | `number`     | 帳本排序 |
+| `role`       | `IRole`      | 使用者在該帳本的角色 |
+
+---
+
+### **📌 `ICompany` 物件格式**
+| 參數名稱   | 類型   | 描述 |
+|-----------|------|------------|
+| `id`  | `number` | 公司 ID |
+| `imageId`  | `string` | 公司圖片 ID |
+| `name`  | `string` | 公司名稱 |
+| `taxId`  | `string` | 統一編號 |
+| `startDate`  | `number` | 開始日期 (UNIX timestamp) |
+| `createdAt`  | `number` | 創建時間 (UNIX timestamp) |
+| `updatedAt`  | `number` | 更新時間 (UNIX timestamp) |
+| `isPrivate`  | `boolean` | 是否為私有公司 (選填) |
+
+---
+
+### **📌 `IRole` 物件格式**
+| 參數名稱   | 類型   | 描述 |
+|-----------|------|------------|
+| `id`  | `number` | 角色 ID |
+| `name`  | `string` | 角色名稱 |
+| `permissions`  | `string[]` | 該角色的權限 (如 `["view_reports", "edit_transactions"]`) |
+| `createdAt`  | `number` | 角色創建時間 (UNIX timestamp) |
+| `updatedAt`  | `number` | 角色更新時間 (UNIX timestamp) |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "data": [
+      {
+        "company": {
+          "id": 1,
+          "imageId": "/images/company_1.svg",
+          "name": "Company A",
+          "taxId": "12345678",
+          "startDate": 1672531200,
+          "createdAt": 1672531200,
+          "updatedAt": 1672617600,
+          "isPrivate": false
+        },
+        "tag": "accounting",
+        "order": 1,
+        "role": {
+          "id": 1,
+          "name": "Accountant",
+          "permissions": ["view_reports", "edit_transactions"],
+          "createdAt": 1672531200,
+          "updatedAt": 1672617600
+        }
+      }
+    ],
+    "page": 1,
+    "totalPages": 1,
+    "totalCount": 1,
+    "pageSize": 10,
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "sort": []
+  }
 }
 ```
 
