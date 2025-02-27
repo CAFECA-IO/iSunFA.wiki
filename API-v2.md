@@ -98,7 +98,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T030008](#transferaccountbook) - `POST /api/v2/account_book/:accountBookId/transfer` - `transfer account book` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
 - [T030009](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods` [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&t=1yxOlAi8e94Ek8K3-0)
 - [T003010](#updateTeamByTeamId) - `PUT /team/:teamId` - `update team by team id`  [4962-289679](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289679&m=dev) [4962-289733](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289733&m=dev) [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
-
+- [T003011](#updateMemberByMemberId) - `PUT /team/:teamId/member/:memberId` - `updateMemberByMemberId` [Members List-Admin](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289679&m=dev) [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
+- [T003012](#deleteMemberByMemberId) - `DELETE /team/:teamId/member/:memberId` - `deleteMemberByMemberId` [Members List-Admin](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289733&m=dev) [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -12291,5 +12292,165 @@ const body = {
 }
 ```
 
+# updateMemberByMemberId
+
+- description: Update a team member's role by member ID
+
+## Request
+
+### Request url
+
+```typescript
+PUT /team/:teamId/member/:memberId
+```
+
+### Parameters
+
+| name     | type   | description        | required | default |
+| -------- | ------ | ------------------ | -------- | ------- |
+| teamId   | number | ID of the team     | true     | --      |
+| memberId | number | ID of the member   | true     | --      |
+
+### body
+
+| name     | type   | description                  | required | default |
+| -------- | ------ | ---------------------------- | -------- | ------- |
+| role     | string | New role for the member (owner, admin, editor, viewer) | true | -- |
+
+
+### Request Example
+
+```typescript
+PUT /team/1/member/123
+
+const body = {
+    "role": "editor"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                   |
+| ------- | ------- | --------------------------------------------- |
+| powerby | string  | the version of the API                        |
+| success | boolean | true or false                                 |
+| code    | string  | response code                                 |
+| message | string  | a message detailing the result of the request |
+| payload | IMember | response data                                 |
+
+#### IMember
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | ID of the member                       |
+| userId     | number  | ID of the user                         |
+| teamId     | number  | ID of the team                         |
+| role       | string  | Role of the member                     |
+| email      | string  | Email of the user                      |
+| name       | string  | Name of the user                       |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
+
+### Response Example
+
+- success
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+30",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": 123,
+        "userId": 456,
+        "teamId": 1,
+        "role": "editor",
+        "email": "joycewu@isuncloud.com",
+        "name": "Joyce Wu",
+        "createdAt": 1633036800,
+        "updatedAt": 1633036800
+    }
+}
+```
+
+- failed
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+30",
+    "success": false,
+    "code": "404ISF0000",
+    "message": "Resource not found",
+    "payload": null
+}
+```
+
+# deleteMemberByMemberId
+
+- description: Remove a member from a team by member ID
+
+## Request
+
+### Request url
+
+```typescript
+DELETE /team/:teamId/member/:memberId
+```
+
+### Parameters
+
+| name     | type   | description        | required | default |
+| -------- | ------ | ------------------ | -------- | ------- |
+| teamId   | number | ID of the team     | true     | --      |
+| memberId | number | ID of the member   | true     | --      |
+
+### Request Example
+
+```typescript
+DELETE /team/1/member/123
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                   |
+| ------- | ------- | --------------------------------------------- |
+| powerby | string  | the version of the API                        |
+| success | boolean | true or false                                 |
+| code    | string  | response code                                 |
+| message | string  | a message detailing the result of the request |
+| payload | object  | response data                                 |
+
+### Response Example
+
+- success
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+30",
+    "success": true,
+    "code": "200ISF0004",
+    "message": "Delete successfully",
+    "payload": {
+        "memberId": 123
+    }
+}
+```
+
+- failed
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+30",
+    "success": false,
+    "code": "404ISF0000",
+    "message": "Resource not found",
+    "payload": null
+}
+```
 
 
