@@ -95,7 +95,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T030005](#listteammember) - `GET /api/v2/team/:teamId/member` - `List team members` [4913-276544](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-276544) [1150-247080](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-247080) [1150-255773](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-255773)
 - [T030006](#addmembertoteam) - `PUT /api/v2/team/:teamId/member` - `Add members to team` [4913-279873](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-279873) [4288-273123](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4288-273123) [4962-276359](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-276359)
 - [T030007](#memberleaveteam) - `GET /api/v2/team/:teamId/leave` - `member leave team` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
-- [T030008](#transferaccountbook) - `GET /api/v2/team/:teamId/account_book/transfer` - `transfer account book` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
+- [T030008](#transferaccountbook) - `POST /api/v2/account_book/:accountBookId/transfer` - `transfer account book` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
 - [T030009](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods` [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&t=1yxOlAi8e94Ek8K3-0)
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
@@ -12003,7 +12003,7 @@ GET /api/v2/team/:teamId/leave
 | `userId`  | `string`   | 退出的使用者 ID |
 | `role`    | `TeamRole` | 用戶在團隊中的角色 (`OWNER`, `ADMIN`, `EDITOR`, `VIEWER`) |
 | `status`  | `LeaveTeamStatus` | 是否成功離開團隊 (`LEFT`, `FAILED`) |
-| `leaved_at` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
+| `leavedAt` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
 
 ### Response Example
 
@@ -12018,7 +12018,7 @@ GET /api/v2/team/:teamId/leave
     "userId": 123,
     "role": "VIEWER",
     "status": "LEFT",
-    "leaved_at": "1672617600",
+    "leavedAt": "1672617600",
   }
 }
 ```
@@ -12046,24 +12046,19 @@ GET /api/v2/team/:teamId/leave
 ### Request URL
 
 ```typescript
-POST /api/v2/team/:teamId/account_book/transfer
+POST /api/v2/account_book/:accountBookId/transfer
 ```
 
-### Parameters
+### **Path Parameters**
 | 參數名稱   | 類型   | 必填 | 描述 |
 |-----------|------|------|------------|
-| `teamId` | `string` | ✅ | 團隊 id |
+| `accountBookId` | `string` | ✅ | 帳本 id |
 
 ### Request Example
 
 ```typescript
-GET /api/v2/team/:teamId/account_book/transfer
+GET /api/v2/account_book/10001/transfer
 ```
-
-### **Path Parameters**
-| 參數名稱 | 類型   | 必填 | 描述 |
-|----------|------|------|------|
-| `teamId` | `string` | ✅ | 當前擁有帳本的團隊 ID |
 
 ### **Request Body**
 ```json
@@ -12092,10 +12087,11 @@ GET /api/v2/team/:teamId/account_book/transfer
 ###
 | 參數名稱         | 類型    | 描述 |
 |-----------------|--------|------------|
+| `accountBookId` | `string` | 帳本  ID |
 | `previousTeamId` | `string` | 原始團隊 ID |
 | `targetTeamId`  | `string` | 目標團隊 ID |
 | `status`        | `"TransferStatus" | 轉移結果 (`TRANSFERED`, `FAILED`) |
-| `transfered_at` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
+| `transferedAt` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
 
 ### Response Example
 
@@ -12109,7 +12105,7 @@ GET /api/v2/team/:teamId/account_book/transfer
     "previousTeamId": "TeamUID00001",
     "targetTeamId": "TeamUID00002",
     "status": "TRANSFERED"
-    "transfered_at": "1672617600",
+    "transferedAt": "1672617600",
   }
 }
 ```
