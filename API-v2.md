@@ -93,7 +93,9 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T030004](#listteamaccountbook) - `GET /api/v2/team/:teamId/account_book` - `List team account books` [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543)
 - [T030005](#listteammember) - `GET /api/v2/team/:teamId/member` - `List team members` [4913-276544](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-276544) [1150-247080](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-247080) [1150-255773](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-255773)
 - [T030006](#addmembertoteam) - `PUT /api/v2/team/:teamId/member` - `Add members to team` [4913-279873](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-279873) [4288-273123](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4288-273123) [4962-276359](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-276359)
-- [T030007](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
+- [T030007](#memberleaveteam) - `GET /api/v2/team/:teamId/leave` - `member leave team` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
+- [T030008](#transferaccountbook) - `GET /api/v2/team/:teamId/account_book_transfer` - `member leave team` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
+- [T030009](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods`
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -11956,3 +11958,169 @@ GET /api/v2/team/:teamId/member?page={page}&pageSize={pageSize}
 }
 ```
 
+# memberLeaveTeam
+
+- Description: 
+    - **只有 `ADMIN` 以上 (`OWNER` & `ADMIN`) 不能直接離開團隊**。
+    - **`EDITOR` & `VIEWER` 可直接離開團隊**。
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/team/:teamId/leave
+```
+
+### Parameters
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `teamId` | `string` | ✅ | 團隊 id |
+
+### Request Example
+
+```typescript
+GET /api/v2/team/:teamId/leave
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | ILeaveTeam| 離開團隊的狀態 |
+
+###
+| 參數名稱    | 類型       | 描述        |
+|-----------|------------|------------|
+| `teamId`  | `string`   | 目標團隊 ID  |
+| `userId`  | `string`   | 退出的使用者 ID |
+| `role`    | `TeamRole` | 用戶在團隊中的角色 (`OWNER`, `ADMIN`, `EDITOR`, `VIEWER`) |
+| `status`  | `LeaveTeamStatus` | 是否成功離開團隊 (`LEFT`, `FAILED`) |
+| `leaved_at` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "User has left the team",
+  "payload": {
+    "teamId": "TeamUID00001",
+    "userId": 123,
+    "role": "VIEWER",
+    "status": "LEFT",
+    "leaved_at": "1672617600",
+  }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
+
+# transferAccountBook
+
+- Description: 
+   - **將帳本轉移到另一個團隊**，所有相關數據（包含公司資料、財務紀錄）將會一起轉移。
+   - **需要提供目標團隊 `targetTeamId`**，確保該團隊 **有權限且能夠管理** 該帳本。
+
+## Request
+
+### Request URL
+
+```typescript
+POST /api/v2/team/:teamId/account_book/transfer
+```
+
+### Parameters
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `teamId` | `string` | ✅ | 團隊 id |
+
+### Request Example
+
+```typescript
+GET /api/v2/team/:teamId/account_book/transfer
+```
+
+### **Path Parameters**
+| 參數名稱 | 類型   | 必填 | 描述 |
+|----------|------|------|------|
+| `teamId` | `string` | ✅ | 當前擁有帳本的團隊 ID |
+
+### **Request Body**
+```json
+{
+  "targetTeamId": "TeamUID00002"
+}
+```
+
+| 參數名稱 | 類型   | 必填 | 描述 |
+|-----------|------|------|------------------|
+| `targetTeamId` | `string` | ✅ | 接收帳本的目標團隊 ID |
+
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | ITransferLedger| 帳本轉移狀態 |
+
+###
+| 參數名稱         | 類型    | 描述 |
+|-----------------|--------|------------|
+| `previousTeamId` | `string` | 原始團隊 ID |
+| `targetTeamId`  | `string` | 目標團隊 ID |
+| `status`        | `"TransferStatus" | 轉移結果 (`TRANSFERED`, `FAILED`) |
+| `transfered_at` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "User has left the team",
+  "payload": {
+    "previousTeamId": "TeamUID00001",
+    "targetTeamId": "TeamUID00002",
+    "status": "TRANSFERED"
+    "transfered_at": "1672617600",
+  }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
