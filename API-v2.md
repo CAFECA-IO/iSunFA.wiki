@@ -8583,7 +8583,7 @@ GET `/user/1`
   "success": false,
   "code": "404",
   "message": "Resource not found",
-  "payload": {} 
+  "payload": null
   }
   ```
 
