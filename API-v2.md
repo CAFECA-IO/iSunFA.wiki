@@ -29,6 +29,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A040007](#createassetbulk) - `POST /company/:companyId/asset/bulk` - `Create multiple assets`
 
 - [A050001](#listaccountbookbyuserid) - `GET /user/:userId/account_book` - `List all account books and their team information` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
+- [A005002](#connectAccountBookByBookId) - `GET /account_book/:accountBookId/connect` - `connectAccountBookByBookId` - [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&m=dev)
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
@@ -12124,3 +12125,68 @@ GET /api/v2/team/:teamId/account_book/transfer
     "payload": null
 }
 ```
+
+# connectAccountBookByBookId
+
+- description: Connect to a specific account book by its ID
+
+## Request
+
+### Request url
+
+```typescript
+GET /account_book/:accountBookId/connect
+```
+
+### Parameters
+
+| name          | type   | description                    | required | default |
+| ------------- | ------ | ------------------------------ | -------- | ------- |
+| accountBookId | number | ID of the account book         | true     | --      |
+
+### Request Example
+
+```typescript
+GET /account_book/1/connect
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                   |
+| ------- | ------- | --------------------------------------------- |
+| powerby | string  | the version of the API                        |
+| success | boolean | true or false                                 |
+| code    | string  | response code                                 |
+| message | string  | a message detailing the result of the request |
+| payload | object  | response data                                 |
+
+### Response Example
+
+- success
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+30",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "accountBookId": 12374566
+    }
+}
+```
+
+- failed
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+30",
+    "success": false,
+    "code": "404ISF0000",
+    "message": "Resource not found",
+    "payload": null
+}
+```
+
