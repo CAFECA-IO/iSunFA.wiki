@@ -97,6 +97,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T030007](#memberleaveteam) - `GET /api/v2/team/:teamId/leave` - `member leave team` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
 - [T030008](#transferaccountbook) - `POST /api/v2/account_book/:accountBookId/transfer` - `transfer account book` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
 - [T030009](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods` [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&t=1yxOlAi8e94Ek8K3-0)
+- [T003010](#updateTeamByTeamId) - `PUT /team/:teamId` - `update team b y team id` 
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -12185,4 +12186,109 @@ GET /account_book/1/connect
     "payload": null
 }
 ```
+
+# updateTeamByTeamId
+
+- description: Update team information by team ID
+
+## Request
+
+### Request url
+
+```typescript
+PUT /team/:teamId
+```
+
+### Parameters
+
+| name   | type   | description        | required | default |
+| ------ | ------ | ------------------ | -------- | ------- |
+| teamId | number | ID of the team     | true     | --      |
+
+### body
+
+| name        | type   | description                  | required | default |
+| ----------- | ------ | ---------------------------- | -------- | ------- |
+| name        | string | New name for the team        | false    | --      |
+| about       | string | New description for the team | false    | --      |
+| profile     | string | New profile for the team     | false    | --      |
+| bankInfo    | {code: string, account: string} | New bank account for the team | false    | --      |
+
+### Request Example
+
+```typescript
+PUT /team/1
+
+const body = {
+    "name": "Joyce's Team",
+    "about": "Enter a description for your team",
+    "profile": "https://www.isunfa.com/profile/123",
+    "bankInfo": {
+        "code": "001",
+        "account": "1234567890"
+    }
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                   |
+| ------- | ------- | --------------------------------------------- |
+| powerby | string  | the version of the API                        |
+| success | boolean | true or false                                 |
+| code    | string  | response code                                 |
+| message | string  | a message detailing the result of the request |
+| payload | payload   | response data                                 |
+
+#### payload
+
+| name    | type    | description                                   |
+| ------- | ------- | --------------------------------------------- |
+| id      | number  | ID of the team                                 |
+| name    | string  | Name of the team                               |
+| about   | string  | Description of the team                       |
+| profile | string  | Profile of the team                            |
+| bankInfo | {code: string, account: string} | Bank account of the team |
+
+
+### Response Example
+
+- success
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+30",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": 1,
+        "name": "Joyce's Team",
+        "about": "Enter a description for your team",
+        "profile": "https://www.isunfa.com/profile/123",
+        "bankInfo": {
+            "code": "001",
+            "account": "1234567890"
+        }
+    }
+}
+
+
+```
+
+- failed
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+30",
+  "success": false,
+  "code": "404ISF0000",
+  "message": "Resource not found",
+  "payload": null
+}
+```
+
+
 
