@@ -30,6 +30,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A050001](#listaccountbookbyuserid) - `GET /user/:userId/account_book` - `List all account books and their team information` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [A05002](#connectAccountBookByBookId) - `GET /account_book/:accountBookId/connect` - `connectAccountBookByBookId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&m=dev)
+- [A05003](#getAccountBookByBookId) - `GET /account_book/:accountBookId` - `getAccountBookByBookId` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
@@ -98,8 +99,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T030008](#transferaccountbook) - `POST /api/v2/account_book/:accountBookId/transfer` - `transfer account book` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
 - [T030009](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods` [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&t=1yxOlAi8e94Ek8K3-0)
 - [T03010](#updateTeamByTeamId) - `PUT /team/:teamId` - `update team by team id`  [4962-289679](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289679&m=dev) [4962-289733](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289733&m=dev) [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
-- [T03011](#updateMemberByMemberId) - `PUT /team/:teamId/member/:memberId` - `updateMemberByMemberId` [Members List-Admin](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289679&m=dev) [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
-- [T03012](#deleteMemberByMemberId) - `DELETE /team/:teamId/member/:memberId` - `deleteMemberByMemberId` [Members List-Admin](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289733&m=dev) [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
+- [T03011](#updateMemberByMemberId) - `PUT /team/:teamId/member/:memberId` - `updateMemberByMemberId` [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
+- [T03012](#deleteMemberByMemberId) - `DELETE /team/:teamId/member/:memberId` - `deleteMemberByMemberId` [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
+- [T03013](#uploadTeamPictureByTeamId) - `POST /file` - `updateTeamPictureByTeamId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev)
+- [T03014](#updateTeamPictureByTeamId) - `PUT /team/:teamId/icon` - `updateTeamIconByTeamId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev)
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -12452,5 +12455,327 @@ DELETE /team/1/member/123
     "payload": null
 }
 ```
+
+# getAccountBookByBookId
+
+- description: Get account book by book ID
+
+## Request
+
+### Request url
+
+```ts
+GET /account_book/:accountBookId
+```
+
+### Parameters
+
+| Parameter | Type | Description | Required | Default |
+|-----------|------|-------------|----------|---------|
+| accountBookId | string | The ID of the account book | Yes | -- |
+
+### Request Example
+
+```typescript
+GET /account_book/123456
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IAccountBookDetails | Account book detailed data |
+
+### IAccountBookDetails
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| id              | string   | Account book ID                       |
+| name            | string   | Account book name                     |
+| taxId           | string   | Account book tax ID                   |
+| taxSerialNumber | string   | Account book tax serial number       |
+| representativeName | string   | Account book representative name     |
+| country         | ICountry   | Account book country                 |
+| phoneNumber     | string   | Account book phone number            |
+| address         | string   | Account book address                 |
+| startDate       | number   | Account book start date, timestamp in seconds     |
+| createdAt       | number   | Creation timestamp, seconds           |
+| updatedAt       | number   | Last update timestamp, seconds        |
+
+### ICountry
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| id              | string   | Country ID                       |
+| code            | string   | Country code                     |
+| name            | string   | Country name                     |
+| localeKey       | string   | Country locale key                 |
+| currencyCode    | string   | Country currency code             |
+| phoneCode       | string   | Country phone code                 |
+| phoneExample    | string   | Country phone example             |
+
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+34",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload": {
+        "id": "1238",
+        "name": "Account Book Name",
+        "taxId": "1234567890",
+        "taxSerialNumber": "1234567890",
+        "representativeName": "Representative Name",
+        "country": {
+            "id": "123456",
+            "code": "tw",
+            "name": "Taiwan",
+            "localeKey": "tw",
+            "currencyCode": "TWD",
+            "phoneCode": "+886",
+            "phoneExample": "0912345678"
+        },
+        "phoneNumber": "0912345678",
+        "address": "No. 1, Section 5, Xinyi Road, Xinyi District, Taipei City 110, Taiwan",
+        "startDate": 1609459200,
+        "createdAt": 1609459200,
+        "updatedAt": 1609459200
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+34",
+  "success": false,
+  "code": "404ISF0000",
+  "message": "Resource not found",
+  "payload": null
+}
+```
+
+# uploadTeamPictureByTeamId
+
+- description: Upload a team picture file without encryption
+
+## Request
+
+### Request url
+
+```typescript
+POST /file
+```
+
+### Query
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| type     | string | type of the file (use "team")        | yes      | -       |
+| targetId | number | id of the team        | yes      | -       |
+
+### Body
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| formData | formData | form data of the file   | yes      | -       |
+
+#### formData
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| file     | file | file to upload          | yes      | -       |
+
+### Request Example
+
+```typescript
+POST /file?type=team&targetId=123
+
+const body = {
+    "formData": {
+        "file": file
+    }
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA version               |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | IFileBeta | response data or {}          |
+
+#### IFileBeta
+
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the file                    |
+| name              | string | name of the file                  |
+| size              | number | size of the file                  |
+| existed           | boolean| existed or not                    |
+| url               | string | url of the file                   |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+34",
+    "success": true,
+    "code": "201ISF0001",
+    "message": "Created successfully",
+    "payload": 
+    {
+        "id": 12345,
+        "name": "team_picture_12345.jpg",
+        "size": 123456,
+        "existed": true,
+        "url": "/image/12345"
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+34",
+    "success": false,
+    "code": "400ISF0000",
+    "message": "Bad request",
+    "payload": null
+}
+```
+
+# updateTeamPictureByTeamId
+
+- description: Update team icon with an uploaded file
+
+## Request
+
+### Request url
+
+```typescript
+PUT /team/:teamId/icon
+```
+
+### Parameters
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| teamId    | number | id of the team          | yes      | -       |
+
+### Body
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| fileId    | number | id of the uploaded file | yes      | -       |
+
+### Request Example
+
+```typescript
+PUT /team/123/icon
+
+const body = {
+    "fileId": 12345
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | iSunFA version               |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | ITeamWithImage | response data or {}          |
+
+#### ITeamWithImage
+
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the team                    |
+| name              | string | name of the team                  |
+| imageId           | number | id of the team image              |
+| imageFile         | IFile  | team image file details           |
+| createdAt         | number | creation timestamp, seconds       |
+| updatedAt         | number | last update timestamp, seconds    |
+
+#### IFile
+
+| name              | type   | description                       |
+| ----------------- | ------ | --------------------------------- |
+| id                | number | id of the file                    |
+| name              | string | name of the file                  |
+| size              | number | size of the file                  |
+| mimeType          | string | mime type of the file             |
+| url               | string | url of the file                   |
+| type              | string | type of the file                  |
+| createdAt         | number | creation timestamp, seconds       |
+| updatedAt         | number | last update timestamp, seconds    |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+34",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": 123,
+        "name": "Team Name",
+        "imageId": 12345,
+        "imageFile": {
+            "id": 12345,
+            "name": "team_picture_12345.jpg",
+            "size": 123456,
+            "mimeType": "image/jpeg",
+            "url": "https://storage.googleapis.com/isunfa-images/team/team_picture_12345.jpg",
+            "type": "team",
+            "createdAt": 1609459200,
+            "updatedAt": 1609459200
+        },
+        "createdAt": 1609459200,
+        "updatedAt": 1609459200
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+34",
+    "success": false,
+    "code": "404ISF0000",
+    "message": "Resource not found",
+    "payload": null
+}
+```
+
 
 
