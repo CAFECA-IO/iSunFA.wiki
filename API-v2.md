@@ -11342,11 +11342,26 @@ GET /user/:userId/account_book
 | -------- | ------ | ----------- | -------- | ------- |
 | page     | number | Page number | No       | 1       |
 | pageSize | number | Items per page | No    | 10      |
+| searchQuery | string | Search query | No | -- |
+| sortOption | string | Sort options `sortBy:sortOrder` multiple conditions separated by `-` | no | `CreatedAt:desc` |
+
+
+### Sort Fields
+
+Available fields for sorting:
+
+- `CreatedAt` - Created at
+- `UpdatedAt` - Updated at
+
+### Sort Order
+
+- `asc` - ascending
+- `desc` - descending
 
 ### Request Example
 
 ```typescript
-GET /user/10000003/account_book?page=1&pageSize=10
+GET /user/10000003/account_book?page=1&pageSize=10&searchQuery=burger&sortOption=CreatedAt:desc
 ```
 
 ## Response
