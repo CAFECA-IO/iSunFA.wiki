@@ -11200,15 +11200,17 @@ GET /payment_plan
 
 | Name        | Type    | Description                |
 | ----------- | ------- | -------------------------- |
-| name        | string  | Feature name of locale key        |
-| value       | string  | Feature value of locale key          |
+| id          | string  | Feature identifier         |
+| name        | string  | Feature name of locale key |
+| value       | string or string[] | Feature value of locale key |
 
 
 ### PaymentPlan
 
 | Name            | Type    | Description                |
 | --------------- | ------- | -------------------------- |
-| name            | string  | Plan name                  |
+| id              | string  | Plan identifier            |
+| planName        | string  | Plan display name          |
 | price           | number  | Plan price (NTD/month)     |
 | extraMemberPrice| number  | Additional member price (NTD/month/person) |
 | features        | Feature[] | List of plan features     |
@@ -11222,41 +11224,49 @@ GET /payment_plan
 
 ```json
 {
-  "powerby": "iSunFA v0.9.1+20",
+  "powerby": "iSunFA v0.9.1+50",
   "success": true,
   "code": "200ISF0002",
   "message": "Get successfully",
   "payload": [
     {
-      "name": "BEGINNER",
+      "id": "BEGINNER",
+      "planName": "Beginner",
       "price": 0,
       "extraMemberPrice": 0,
       "features": [
         {
+          "id": "cloud_storage",
           "name": "CLOUD_STORAGE",
           "value": "10GB"
         },
         {
+          "id": "ai_assistant",
           "name": "AI_ASSISTANT",
-          "value": "LIMITED"
+          "value": "LIMITED_CAPACITY"
         },
         {
+          "id": "report_generation",
           "name": "REPORT_GENERATION",
           "value": "UNLIMITED"
         },
         {
+          "id": "financial_statements",
           "name": "FINANCIAL_STATEMENTS",
           "value": "MANUAL_DOWNLOAD"
         },
         {
+          "id": "matchmaking_platform",
           "name": "MATCHMAKING_PLATFORM",
           "value": "TASK_ACCEPTANCE_ONLY"
         },
         {
+          "id": "team_members",
           "name": "TEAM_MEMBERS",
           "value": "LIMITED_TO_1_PERSON"
         },
         {
+          "id": "customer_support",
           "name": "CUSTOMER_SUPPORT",
           "value": "LIVE_CHAT_SUPPORT"
         }
@@ -11267,35 +11277,43 @@ GET /payment_plan
       "deletedAt": 0
     },
     {
-      "name": "PROFESSIONAL",
+      "id": "PROFESSIONAL",
+      "planName": "Professional",
       "price": 899,
       "extraMemberPrice": 0,
       "features": [
         {
+          "id": "cloud_storage",
           "name": "CLOUD_STORAGE",
           "value": "1TB"
         },
         {
+          "id": "ai_assistant",
           "name": "AI_ASSISTANT",
           "value": "UNLIMITED_CAPACITY"
         },
         {
+          "id": "matchmaking_platform",
           "name": "MATCHMAKING_PLATFORM",
           "value": "POST_TASK_REQUIREMENTS"
         },
         {
+          "id": "team_members",
           "name": "TEAM_MEMBERS",
           "value": "UP_TO_10_PEOPLE"
         },
         {
+          "id": "financial_statements",
           "name": "FINANCIAL_STATEMENTS",
           "value": "AUTO_UPDATED"
         },
         {
+          "id": "technical_support",
           "name": "TECHNICAL_SUPPORT",
           "value": "UP_TO_24_HOURS_IN_TOTAL_4_HOURS_PER_SESSION"
         },
         {
+          "id": "additional_perks",
           "name": "ADDITIONAL_PERKS",
           "value": "10_ASSET_TAGGING_STICKERS"
         }
@@ -11306,49 +11324,54 @@ GET /payment_plan
       "deletedAt": 0
     },
     {
-      "name": "ENTERPRISE",
+      "id": "ENTERPRISE",
+      "planName": "Enterprise",
       "price": 8990,
       "extraMemberPrice": 89,
       "features": [
         {
+          "id": "cloud_storage",
           "name": "CLOUD_STORAGE",
           "value": "UNLIMITED"
         },
         {
+          "id": "report_generation",
           "name": "REPORT_GENERATION",
           "value": "CUSTOMIZABLE_REPORTS"
         },
         {
+          "id": "matchmaking_platform",
           "name": "MATCHMAKING_PLATFORM",
           "value": "PRIORITY_VISIBILITY"
         },
         {
+          "id": "team_members",
           "name": "TEAM_MEMBERS",
           "value": "UNLIMITED"
         },
         {
+          "id": "financial_statements",
           "name": "FINANCIAL_STATEMENTS",
           "value": "AUTO_UPDATED"
         },
         {
+          "id": "api_integration",
           "name": "API_INTEGRATION",
           "value": "SYSTEM_SUPPORT"
         },
         {
+          "id": "technical_support",
           "name": "TECHNICAL_SUPPORT",
           "value": "UP_TO_48_HOURS_IN_TOTAL_4_HOURS_PER_SESSION"
         },
         {
+          "id": "additional_perks",
           "name": "ADDITIONAL_PERKS",
-          "value": "100_ASSET_TAGGING_STICKERS"
-        },
-        {
-          "name": "ADDITIONAL_PERKS",
-          "value": "ONLINE_AND_OFFLINE_INTEGRATION"
-        },
-        {
-          "name": "ADDITIONAL_PERKS",
-          "value": "HARDWARE_SUPPORT"
+          "value": [
+          "100_ASSET_TAGGING_STICKERS",
+          "ONLINE_AND_OFFLINE_INTEGRATION",
+          "HARDWARE_SUPPORT"
+        ]
         }
       ],
       "isActive": false,
