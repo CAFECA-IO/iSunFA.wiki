@@ -12535,7 +12535,7 @@ DELETE /team/1/member/123
 ### Request url
 
 ```ts
-GET /account_book_info/:accountBookId
+GET /account_book/:accountBookId/info
 ```
 
 ### Parameters
@@ -12547,7 +12547,7 @@ GET /account_book_info/:accountBookId
 ### Request Example
 
 ```typescript
-GET /account_book_info/123456
+GET /account_book/123/info
 ```
 
 ## Response
