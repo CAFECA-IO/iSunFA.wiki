@@ -77,7 +77,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [R041001](#getroombyid) - `GET /room/:roomId` - `get room by id`
 - [R041002](#deleteroombyid) - `DELETE /room/:roomId` - `delete room by id`
 - [S010001](#signout) - `POST /sign-out` [不需驗證登入]
-- [S020001](#getstatusinfo) - `GET /session` - `ISFMK00001` [不需驗證登入]
+- [S020001](#getstatusinfo) - `GET /status_info` - `ISFMK00001` [不需驗證登入]
 - [S030001](#listsubscription) - `GET /api/v2/subscription` - `List all teams' subscription information`
 - [S030002](#updateteamsubscription) - `PUT /api/v2/subscription/:teamId/subscription` - `Update team subscription information`
 - [S030003](#getsubscriptionbyteamid) - `GET /api/v2/subscription/:teamId` - `Get team's subscription details by ID`
@@ -6003,7 +6003,7 @@ POST `/sign-out`
 
 # getStatusInfo
 
-- description: This API provides the functionality to get the session information.
+- Description: This API provides the functionality to retrieve session information.
 
 ## Request
 
@@ -6023,107 +6023,162 @@ GET `/status_info`
 
 ### Response Parameters
 
-| name    | type           | description                  |
-| ------- | -------------- | ---------------------------- |
-| powerby | string         | iSunFA v0.1.2+50             |
-| success | boolean        | true or false                |
-| code    | string         | response code                |
-| message | string         | description of response data |
-| payload | User & Company & Role| response data or {}          |
+| name    | type    | description                                     |
+| ------- | ------- | ----------------------------------------------- |
+| powerby | string  | iSunFA v0.9.1+47                                |
+| success | boolean | true or false                                   |
+| code    | string  | response code                                   |
+| message | string  | description of response data                    |
+| payload | Object  | Detailed session information payload            |
 
-#### Company
+#### Payload
 
-| name      | type    | description                     |
-| --------- | ------- | ------------------------------- |
-| id        | number  | id of company                   |
-| name      | string  | name of company                 |
-| code      | string  | code of company                 |
-| regional  | string  | regional of company             |
-| kycStatus | boolean | kyc status of company           |
-| imageId   | string  | image id of company             |
-| startDate | number  | start date of the company       |
-| createdAt | number  | create timestamp of the company |
-| updatedAt | number  | update timestamp of the company |
+The payload contains the following objects: User, Role, Company, and Team.
 
-#### User
+##### User
 
-| name          | type   | description           |
-| ------------- | ------ | --------------------- |
-| id            | number | unique number of user |
-| name          | string | user name             |
-| fullName      | string | user full name        |
-| email         | string | user email            |
-| phone         | string | user phone            |
-| imageId       | string | user image id         |
-| agreementList | string[] | list of agreement hash|
-| createdAt     | number | creation timestamp    |
-| updatedAt     | number | update timestamp      |
+| name          | type     | description                                      |
+| ------------- | -------- | ------------------------------------------------ |
+| id            | number   | Unique user identifier                           |
+| name          | string   | User's name                                      |
+| email         | string   | User's email address                             |
+| imageId       | string   | URL of the user's image                          |
+| agreementList | string[] | List of agreement hashes                         |
+| createdAt     | number   | Timestamp when the user was created              |
+| updatedAt     | number   | Timestamp when the user was last updated         |
+| deletedAt     | number   | Deletion flag (0 indicates not deleted)          |
+| device        | string   | User's device information (User Agent string)    |
+| ip            | string   | IP addresses of the user                         |
 
-#### role
+##### Role
 
-| name      | type   | description                                              |
-| --------- | ------ | -------------------------------------------------------- |
-| id        | number | role's id                                                 |
-| name      | string | role's name                                               |
-| permissionList | string | role's permission list                                       |
-| createdAt | number | create time                                              |
-| updatedAt | number | update time                                              |
+| name        | type     | description                                        |
+| ----------- | -------- | -------------------------------------------------- |
+| id          | number   | Role identifier                                   |
+| type        | string   | Type of the role (e.g., "User")                   |
+| name        | string   | Role name                                        |
+| permissions | string[] | List of permissions assigned to the role         |
+| createdAt   | number   | Timestamp when the role was created              |
+| updatedAt   | number   | Timestamp when the role was last updated         |
+
+##### Company
+
+| name      | type    | description                                      |
+| --------- | ------- | ------------------------------------------------ |
+| id        | number  | Company identifier                               |
+| name      | string  | Company name                                     |
+| taxId     | string  | Company tax identification number                |
+| isPrivate | boolean | Indicates if the company is private              |
+| startDate | number  | Timestamp for the company's start date           |
+| createdAt | number  | Timestamp when the company was created           |
+| updatedAt | number  | Timestamp when the company was last updated      |
+| imageId   | string  | URL of the company image                         |
+
+##### Team
+
+| name              | type   | description                                                  |
+| ----------------- | ------ | ------------------------------------------------------------ |
+| id                | number | Team identifier                                              |
+| imageId           | string | URL of the team's image                                        |
+| role              | string | Role within the team (e.g., "OWNER")                           |
+| name              | object | Object containing the team name with value and editability     |
+| about             | object | Object containing the team description with value and editability|
+| profile           | object | Object containing the team profile with value and editability  |
+| planType          | object | Object detailing the team subscription plan with value and editability |
+| totalMembers      | number | Total number of team members                                  |
+| totalAccountBooks | number | Total number of account books under the team                    |
+| bankAccount       | object | Object containing bank account information with value and editability |
 
 ### Response Example
 
-- 成功的回傳
+Successful response:
 
 ```json
 {
-    "powerby": "iSunFA v0.8.0+5",
+    "powerby": "iSunFA v0.9.1+47",
     "success": true,
     "code": "200ISF0002",
     "message": "Get successfully",
     "payload": {
         "user": {
-            "id": 10000003,
-            "name": "kk",
-            "fullName": null,
-            "email": null,
-            "phone": null,
-            "imageId": "552c2dbf-997c-4b13-957e-ea03c45d2ec1.svg",
-            "agreementList": ["agreement1", "agreement2"],
-            "createdAt": 1723538422,
-            "updatedAt": 1723538422
-        },
-        "company": {
-            "id": 10000002,
-            "name": "kk",
-            "code": "123",
-            "regional": "Taiwan",
-            "kycStatus": false,
-            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/e8a48a55-2d97-4dc3-89fb-0fd3947cc971.svg",
-            "startDate": 1723538434,
-            "createdAt": 1723538434,
-            "updatedAt": 1723538434,
-            "deletedAt": null
+            "id": 10000000,
+            "name": "USERNAME",
+            "email": "USERNAME@mermer.cc",
+            "imageId": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5F-c",
+            "agreementList": [
+                "dd5670d2ac91405dc01d4655a1cd22cef8f2602bdafb94aef2ccc93a2c20c69a",
+                "05b58e30c03a54fd1b060a8112ac0edee9c759b05f428ea50c982bb8c57443f2"
+            ],
+            "createdAt": 1725372460,
+            "updatedAt": 1725372460,
+            "deletedAt": 0,
+            "device": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+            "ip": "211.22.109.190, 162.158.108.155"
         },
         "role": {
-            "id": 10000001,
-            "name": "admin",
-            "permissionList": ["permission1", "permission2"],
-            "createdAt": 1723538422,
-            "updatedAt": 1723538422
+            "id": 1008,
+            "type": "User",
+            "name": "Educational Trial Version",
+            "permissions": [],
+            "createdAt": 1,
+            "updatedAt": 1
+        },
+        "company": {
+            "id": 10001284,
+            "name": "asdf",
+            "taxId": "652545689681135165",
+            "isPrivate": false,
+            "startDate": 1741328928,
+            "createdAt": 1741328928,
+            "updatedAt": 1741328928,
+            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/2863d5a3-6220-488b-8ee9-d75c41a35758.svg"
+        },
+        "team": {
+            "id": 6,
+            "imageId": "/images/fake_team_img.svg",
+            "role": "OWNER",
+            "name": {
+                "value": "Shirley Chang's Team",
+                "editable": true
+            },
+            "about": {
+                "value": "",
+                "editable": true
+            },
+            "profile": {
+                "value": "",
+                "editable": true
+            },
+            "planType": {
+                "value": "BEGINNER",
+                "editable": false
+            },
+            "totalMembers": 1,
+            "totalAccountBooks": 17,
+            "bankAccount": {
+                "value": "-",
+                "editable": true
+            }
         }
     }
 }
 ```
 
-- 失敗的回傳
+Failure response:
 
 ```json
-    {
-      "powerby": "iSunFA v0.1.2+50",
-      "success": false,
-      "code": "404",
-      "message": "Resource not found",
-      "payload": {} 
+{
+    "powerby": "iSunFA v0.9.1+47",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": {
+        "user": null,
+        "company": null,
+        "role": null,
+        "team": null
     }
+}
 ```
 
 # listTrialBalance
