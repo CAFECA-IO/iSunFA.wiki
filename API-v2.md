@@ -31,6 +31,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A050001](#listaccountbookbyuserid) - `GET /user/:userId/account_book` - `List all account books and their team information` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [A05002](#connectAccountBookByBookId) - `GET /account_book/:accountBookId/connect` - `connectAccountBookByBookId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&m=dev)
 - [A05003](#getAccountBookInfoByBookId) - `GET /account_book_info/:accountBookId` - `getAccountBookInfoByBookId` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
+- [A05004](#updateAccountBook) - `PUT /account_book/:accountBookId` - `updateAccountBook` [5020-283607](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5020-283607&m=dev)
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
@@ -12867,6 +12868,137 @@ const body = {
     "code": "404ISF0000",
     "message": "Resource not found",
     "payload": null
+}
+```
+
+# updateAccountBook
+
+- description: Update account book by book ID
+
+## Request
+
+### Request url
+
+```typescript
+PUT /account_book/:accountBookId
+```
+
+### Parameters
+
+| Parameter | Type | Description | Required | Default |
+|-----------|------|-------------|----------|---------|
+| accountBookId | string | The ID of the account book | Yes | -- |
+
+### Body
+
+| Name | Type | Description | Required | Default |
+|------|------|-------------|----------|---------|
+| action | string | enum: `ACCOUNT_BOOK_UPDATE_ACTION` | Yes | -- |
+| isPrivate | boolean | Account book visibility (false for public, true for private) | No | -- |
+| tag | string | Work tag | No | -- |
+
+### Request Example
+
+```typescript
+PUT /account_book/10001285
+
+const body = {
+    "action": "updateVisibility",
+    "isPrivate": false
+}
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IResponse | Updated account book data |
+
+### IResponse
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| teamId          | number   | Team ID                               |
+| company         | IAccountBook | Company (account book) information    |
+| tag             | string   | Work tag                              |
+| order           | number   | Order of the account book             |
+| role            | IRole    | User role information                 |
+
+### IAccountBook
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| id              | number   | Account book ID                       |
+| name            | string   | Account book name                     |
+| taxId           | string   | Account book tax ID                   |
+| isPrivate       | boolean  | Account book visibility status        |
+| startDate       | number   | Start date timestamp, seconds         |
+| createdAt       | number   | Creation timestamp, seconds           |
+| updatedAt       | number   | Last update timestamp, seconds        |
+| imageId         | string   | Image URL of the account book         |
+
+### IRole
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| id              | number   | Role ID                               |
+| type            | string   | Role type                             |
+| name            | string   | Role name                             |
+| permissions     | array    | Role permissions                      |
+| createdAt       | number   | Creation timestamp, seconds           |
+| updatedAt       | number   | Last update timestamp, seconds        |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+60",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "teamId": 6,
+        "company": {
+            "id": 10001285,
+            "name": "asdf",
+            "taxId": "6545968113165",
+            "isPrivate": false,
+            "startDate": 1741667417,
+            "createdAt": 1741667417,
+            "updatedAt": 1741669535,
+            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/ab664d51-b7a9-44f3-920f-43133561bfc9.svg"
+        },
+        "tag": "financial",
+        "order": 1,
+        "role": {
+            "id": 1003,
+            "type": "Company",
+            "name": "Owner",
+            "permissions": [],
+            "createdAt": 1,
+            "updatedAt": 1
+        }
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+60",
+  "success": false,
+  "code": "404ISF0000",
+  "message": "Resource not found",
+  "payload": null
 }
 ```
 
