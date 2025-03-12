@@ -12157,20 +12157,21 @@ POST /api/v2/account_book/:accountBookId/transfer
 ### Request Example
 
 ```typescript
-GET /api/v2/account_book/10001/transfer
+POST /api/v2/account_book/10001/transfer
 ```
 
 ### **Request Body**
 ```json
 {
-  "targetTeamId": "TeamUID00002"
+  "fromTeamId": "TeamUID00001",
+  "toTeamId": "TeamUID00002",
 }
 ```
 
 | 參數名稱 | 類型   | 必填 | 描述 |
 |-----------|------|------|------------------|
-| `targetTeamId` | `string` | ✅ | 接收帳本的目標團隊 ID |
-
+| `fromTeamId` | `string` | ✅ | 轉移帳本的原團隊 ID |
+| `toTeamId` | `string` | ✅ | 接收帳本的目標團隊 ID |
 
 ## Response
 
