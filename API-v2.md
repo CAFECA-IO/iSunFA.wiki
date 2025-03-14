@@ -12141,8 +12141,8 @@ GET /api/v2/team/:teamId/leave
 # requestTransferAccountBook
 
 - Description: 
-   - **將帳本轉移到另一個團隊**，所有相關數據（包含公司資料、財務紀錄）將會一起轉移。
-   - **需要提供目標團隊 `targetTeamId`**，確保該團隊 **有權限且能夠管理** 該帳本。
+   - **申請將帳本轉移到另一個團隊**，所有相關數據（包含公司資料、財務紀錄）將會一起轉移。
+   - **需要提供目標團隊 `fromTeamId`、`toTeamId`**，確保該團隊 **有權限且能夠管理** 該帳本。
 
 ## Request
 
@@ -12155,7 +12155,7 @@ POST /api/v2/account_book/:accountBookId/transfer
 ### **Path Parameters**
 | 參數名稱   | 類型   | 必填 | 描述 |
 |-----------|------|------|------------|
-| `accountBookId` | `string` | ✅ | 帳本 id |
+| `accountBookId` | `number` | ✅ | 帳本 id |
 
 ### Request Example
 
@@ -12166,15 +12166,15 @@ POST /api/v2/account_book/10001/transfer
 ### **Request Body**
 ```json
 {
-  "fromTeamId": "TeamUID00001",
-  "toTeamId": "TeamUID00002",
+  "fromTeamId": 100001,
+  "toTeamId": 100002,
 }
 ```
 
 | 參數名稱 | 類型   | 必填 | 描述 |
 |-----------|------|------|------------------|
-| `fromTeamId` | `string` | ✅ | 轉移帳本的原團隊 ID |
-| `toTeamId` | `string` | ✅ | 接收帳本的目標團隊 ID |
+| `fromTeamId` | `number` | ✅ | 轉移帳本的原團隊 ID |
+| `toTeamId` | `number` | ✅ | 接收帳本的目標團隊 ID |
 
 ## Response
 
@@ -12191,10 +12191,10 @@ POST /api/v2/account_book/10001/transfer
 ###
 | 參數名稱         | 類型    | 描述 |
 |-----------------|--------|------------|
-| `accountBookId` | `string` | 帳本  ID |
-| `previousTeamId` | `string` | 原始團隊 ID |
-| `targetTeamId`  | `string` | 目標團隊 ID |
-| `status`        | `"TransferStatus" | 轉移結果 (`TRANSFERED`, `FAILED`) |
+| `accountBookId` | `number` | 帳本  ID |
+| `fromTeamId` | `number` | 原始團隊 ID |
+| `toTeamId`  | `number` | 目標團隊 ID |
+| `status`        | `"TransferStatus" | 轉移結果 (`PENDING`, `COMPLETED`, `CANCELED`, `DECLINED`, `FAILED`) |
 | `transferedAt` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
 
 ### Response Example
@@ -12206,10 +12206,9 @@ POST /api/v2/account_book/10001/transfer
   "code": "200ISF0000",
   "message": "User has left the team",
   "payload": {
-    "previousTeamId": "TeamUID00001",
-    "targetTeamId": "TeamUID00002",
-    "status": "TRANSFERED"
-    "transferedAt": "1672617600",
+    "fromTeamId": 100001,
+    "toTeamId": 100002,
+    "status": "PENDING"
   }
 }
 ```
@@ -12227,9 +12226,223 @@ POST /api/v2/account_book/10001/transfer
 ```
 
 # cancelTransferAccountBook
+
+- Description: 
+   - **取消申請將帳本轉移到另一個團隊**。
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/account_book/:accountBookId/cancel
+```
+
+### **Path Parameters**
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `accountBookId` | `number` | ✅ | 帳本 id |
+
+### Request Example
+
+```typescript
+GET /api/v2/account_book/10001/cancel
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | ITransferLedger| 帳本轉移狀態 |
+
+###
+| 參數名稱         | 類型    | 描述 |
+|-----------------|--------|------------|
+| `accountBookId` | `number` | 帳本  ID |
+| `fromTeamId` | `number` | 原始團隊 ID |
+| `toTeamId`  | `number` | 目標團隊 ID |
+| `status`        | `"TransferStatus" | 轉移結果 (`PENDING`, `COMPLETED`, `CANCELED`, `DECLINED`, `FAILED`) |
+| `transferedAt` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "User has left the team",
+  "payload": {
+    "fromTeamId": 100001,
+    "toTeamId": 100002,
+    "status": "CANCELED"
+  }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
 # acceptTransferAccountBook
+
+- Description: 
+   - **接受其他團隊轉移過來的帳本**。
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/account_book/:accountBookId/accept
+```
+
+### **Path Parameters**
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `accountBookId` | `number` | ✅ | 帳本 id |
+
+### Request Example
+
+```typescript
+GET /api/v2/account_book/10001/accept
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | ITransferLedger| 帳本轉移狀態 |
+
+###
+| 參數名稱         | 類型    | 描述 |
+|-----------------|--------|------------|
+| `accountBookId` | `number` | 帳本  ID |
+| `fromTeamId` | `number` | 原始團隊 ID |
+| `toTeamId`  | `number` | 目標團隊 ID |
+| `status`        | `"TransferStatus" | 轉移結果 (`PENDING`, `COMPLETED`, `CANCELED`, `DECLINED`, `FAILED`) |
+| `transferedAt` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "User has left the team",
+  "payload": {
+    "fromTeamId": 100001,
+    "toTeamId": 100002,
+    "status": "COMPLETED"
+    "transferedAt": 1672617600,
+  }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
 # declineTransferAccountBook
 
+
+- Description: 
+   - **拒絕其他團隊轉移過來的帳本**。
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/account_book/:accountBookId/decline
+```
+
+### **Path Parameters**
+| 參數名稱   | 類型   | 必填 | 描述 |
+|-----------|------|------|------------|
+| `accountBookId` | `number` | ✅ | 帳本 id |
+
+### Request Example
+
+```typescript
+GET /api/v2/account_book/10001/decline
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | ITransferLedger| 帳本轉移狀態 |
+
+###
+| 參數名稱         | 類型    | 描述 |
+|-----------------|--------|------------|
+| `accountBookId` | `number` | 帳本  ID |
+| `fromTeamId` | `number` | 原始團隊 ID |
+| `toTeamId`  | `number` | 目標團隊 ID |
+| `status`        | `"TransferStatus" | 轉移結果 (`PENDING`, `COMPLETED`, `CANCELED`, `DECLINED`, `FAILED`) |
+| `transferedAt` | `number` | 起始日期（UNIX 時間戳，單位：秒）|
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+20",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "User has left the team",
+  "payload": {
+    "fromTeamId": 100001,
+    "toTeamId": 100002,
+    "status": "DECLINED"
+  }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
+}
+```
 # connectAccountBookByBookId
 
 - description: Connect to a specific account book by its ID
