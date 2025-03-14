@@ -12315,7 +12315,7 @@ The payload adheres to the IAccountBook interface which contains the following f
     "payload": null
 }
 ```
-```
+
 
 # updateTeamByTeamId
 
