@@ -30,7 +30,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 - [A050001](#listaccountbookbyuserid) - `GET /user/:userId/account_book` - `List all account books and their team information` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [A05002](#connectAccountBookByBookId) - `GET /account_book/:accountBookId/connect` - `connectAccountBookByBookId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&m=dev)
-- [A05003](#getAccountBookInfoByBookId) - `GET /account_book_info/:accountBookId` - `getAccountBookInfoByBookId` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
+- [A05003](#getAccountBookInfoByBookId) - `GET /account_book/:accountBookId/info` - `getAccountBookInfoByBookId` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
 - [A05004](#updateAccountBook) - `PUT /account_book/:accountBookId` - `updateAccountBook` [5020-283607](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5020-283607&m=dev)
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
@@ -12251,40 +12251,63 @@ GET /account_book/1/connect
 
 ### Response Parameters
 
-| name    | type    | description                                   |
-| ------- | ------- | --------------------------------------------- |
-| powerby | string  | the version of the API                        |
-| success | boolean | true or false                                 |
-| code    | string  | response code                                 |
-| message | string  | a message detailing the result of the request |
-| payload | object  | response data                                 |
+| name    | type    | description                                      |
+| ------- | ------- | ------------------------------------------------ |
+| powerby | string  | Version of the API                               |
+| success | boolean | Indicates whether the request was successful     |
+| code    | string  | Response code                                    |
+| message | string  | Detailed message of the request result           |
+| payload | object  | IAccountBook object                              |
+
+### IAccountBook Interface
+
+The payload adheres to the IAccountBook interface which contains the following fields:
+
+| name      | type    | description                                        |
+| --------- | ------- | -------------------------------------------------- |
+| id        | number  | Unique identifier of the account book              |
+| imageId   | string  | URL of the account book image                      |
+| name      | string  | Name of the account book                           |
+| taxId     | string  | Tax identification number                          |
+| startDate | number  | Start date as a Unix timestamp                     |
+| createdAt | number  | Creation timestamp                                 |
+| updatedAt | number  | Update timestamp                                   |
+| isPrivate | boolean | Indicates if the account book is private           |
 
 ### Response Example
 
-- success
+- **Success**
 
 ```json
 {
-    "powerby": "iSunFA v0.9.1+30",
+    "powerby": "iSunFA v0.9.1+71",
     "success": true,
     "code": "200ISF0002",
     "message": "Get successfully",
     "payload": {
-        "accountBookId": 12374566
+        "id": 10000004,
+        "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/c3af5a74-ac6e-4fae-85fc-bacc632b3022.svg",
+        "name": "second company",
+        "taxId": "4864648",
+        "startDate": 1725372616,
+        "createdAt": 1725372616,
+        "updatedAt": 1725372616,
+        "isPrivate": true
     }
 }
 ```
 
-- failed
+- **Failed**
 
 ```json
 {
-    "powerby": "iSunFA v0.9.1+30",
+    "powerby": "iSunFA v0.9.1+71",
     "success": false,
     "code": "404ISF0000",
     "message": "Resource not found",
     "payload": null
 }
+```
 ```
 
 # updateTeamByTeamId
