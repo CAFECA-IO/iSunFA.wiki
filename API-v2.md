@@ -97,8 +97,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T030005](#listteammember) - `GET /api/v2/team/:teamId/member` - `List team members` [4913-276544](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-276544) [1150-247080](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-247080) [1150-255773](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1150-255773)
 - [T030006](#addmembertoteam) - `PUT /api/v2/team/:teamId/member` - `Add members to team` [4913-279873](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-279873) [4288-273123](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4288-273123) [4962-276359](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-276359)
 - [T030007](#memberleaveteam) - `GET /api/v2/team/:teamId/leave` - `member leave team` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
-- [T030008](#transferaccountbook) - `POST /api/v2/account_book/:accountBookId/transfer` - `transfer account book` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
-- [T030009](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods` [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&t=1yxOlAi8e94Ek8K3-0)
+- [T030008](#requesttransferaccountbook) - `POST /api/v2/account_book/:accountBookId/transfer` - `request transfer account book` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
+- [T030009](#canceltransferaaccountbook) - `GET /api/v2/account_book/:accountBookId/cancel` - `cancel transfer account book` [1-21092](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1-21092&t=f7pAVXsdVY0qz4Bf-1)
+- [T030010](#accepttransferaaccountbook) - `GET /api/v2/account_book/:accountBookId/accept` - `accept transfer account book`
+- [T030011](#declinetransferaccountbook) - `GET /api/v2/account_book/:accountBookId/decline` - `decline transfer account book`
+- [T030012](#listteampaymentmethod) - `GET /api/v2/team/:teamId/payment_method` - `List team payment methods` [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&t=1yxOlAi8e94Ek8K3-0)
 - [T03010](#updateTeamByTeamId) - `PUT /team/:teamId` - `update team by team id`  [4962-289679](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289679&m=dev) [4962-289733](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289733&m=dev) [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
 - [T03011](#updateMemberByMemberId) - `PUT /team/:teamId/member/:memberId` - `updateMemberByMemberId` [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
 - [T03012](#deleteMemberByMemberId) - `DELETE /team/:teamId/member/:memberId` - `deleteMemberByMemberId` [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
@@ -12135,7 +12138,7 @@ GET /api/v2/team/:teamId/leave
 }
 ```
 
-# transferAccountBook
+# requestTransferAccountBook
 
 - Description: 
    - **將帳本轉移到另一個團隊**，所有相關數據（包含公司資料、財務紀錄）將會一起轉移。
@@ -12222,6 +12225,10 @@ POST /api/v2/account_book/10001/transfer
     "payload": null
 }
 ```
+
+# cancelTransferAccountBook
+# acceptTransferAccountBook
+# declineTransferAccountBook
 
 # connectAccountBookByBookId
 
