@@ -12,7 +12,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A020002](#updateaccountingsetting) - `PUT /company/:companyId/accounting_setting` - `accounting setting`
 - [A030001](#listaccount) - `GET /company/:companyId/account` - `accounting setting`
 - [A030002](#createsubaccountingaccount) - `POST /company/:companyId/account` - `accounting setting`
-- [A030001](#getsubaccountingaccount) - `GET /company/:companyId/account/:accountId` - `accounting setting`
+- [A031001](#getsubaccountingaccount) - `GET /company/:companyId/account/:accountId` - `accounting setting`
 - [A031002](#updatesubaccountingaccount) - `PUT /company/:companyId/account/:accountId` - `accounting setting`
 - [A031003](#deletesubaccountingaccount) - `DELETE /company/:companyId/account/:accountId` - `accounting setting`
 - [A022001](#getopeningbalance) - `GET /company/:companyId/accounting_setting/opening_balance` - `accounting setting`
