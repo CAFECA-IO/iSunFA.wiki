@@ -6029,7 +6029,7 @@ GET `/status_info`
 
 | name    | type    | description                                     |
 | ------- | ------- | ----------------------------------------------- |
-| powerby | string  | iSunFA v0.9.1+47                                |
+| powerby | string  | iSunFA v0.9.1+91                                |
 | success | boolean | true or false                                   |
 | code    | string  | response code                                   |
 | message | string  | description of response data                    |
@@ -6037,7 +6037,7 @@ GET `/status_info`
 
 #### Payload
 
-The payload contains the following objects: User, Role, Company, and Team.
+The payload contains the following objects: User, Role, Company, Team, and Teams array.
 
 ##### User
 
@@ -6051,8 +6051,6 @@ The payload contains the following objects: User, Role, Company, and Team.
 | createdAt     | number   | Timestamp when the user was created              |
 | updatedAt     | number   | Timestamp when the user was last updated         |
 | deletedAt     | number   | Deletion flag (0 indicates not deleted)          |
-| device        | string   | User's device information (User Agent string)    |
-| ip            | string   | IP addresses of the user                         |
 
 ##### Role
 
@@ -6072,7 +6070,6 @@ The payload contains the following objects: User, Role, Company, and Team.
 | id        | number  | Company identifier                               |
 | name      | string  | Company name                                     |
 | taxId     | string  | Company tax identification number                |
-| isPrivate | boolean | Indicates if the company is private              |
 | startDate | number  | Timestamp for the company's start date           |
 | createdAt | number  | Timestamp when the company was created           |
 | updatedAt | number  | Timestamp when the company was last updated      |
@@ -6083,15 +6080,19 @@ The payload contains the following objects: User, Role, Company, and Team.
 | name              | type   | description                                                  |
 | ----------------- | ------ | ------------------------------------------------------------ |
 | id                | number | Team identifier                                              |
-| imageId           | string | URL of the team's image                                        |
-| role              | string | Role within the team (e.g., "OWNER")                           |
-| name              | object | Object containing the team name with value and editability     |
+| imageId           | string | URL of the team's image                                      |
+| role              | string | Role within the team (e.g., "OWNER", "EDITOR")               |
+| name              | object | Object containing the team name with value and editability   |
 | about             | object | Object containing the team description with value and editability|
 | profile           | object | Object containing the team profile with value and editability  |
 | planType          | object | Object detailing the team subscription plan with value and editability |
 | totalMembers      | number | Total number of team members                                  |
-| totalAccountBooks | number | Total number of account books under the team                    |
+| totalAccountBooks | number | Total number of account books under the team                  |
 | bankAccount       | object | Object containing bank account information with value and editability |
+
+##### Teams
+
+Array of team objects that the user belongs to. Each team object has the same structure as the Team object described above.
 
 ### Response Example
 
@@ -6099,50 +6100,47 @@ Successful response:
 
 ```json
 {
-    "powerby": "iSunFA v0.9.1+47",
+    "powerby": "iSunFA v0.9.1+91",
     "success": true,
     "code": "200ISF0002",
     "message": "Get successfully",
     "payload": {
         "user": {
-            "id": 10000000,
-            "name": "USERNAME",
-            "email": "USERNAME@mermer.cc",
-            "imageId": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5F-c",
+            "id": 10000003,
+            "name": "user",
+            "email": "user@email.com",
+            "imageId": "https://lh3.googleusercontent.com/a/45654654=s96-c",
             "agreementList": [
                 "dd5670d2ac91405dc01d4655a1cd22cef8f2602bdafb94aef2ccc93a2c20c69a",
                 "05b58e30c03a54fd1b060a8112ac0edee9c759b05f428ea50c982bb8c57443f2"
             ],
             "createdAt": 1725372460,
             "updatedAt": 1725372460,
-            "deletedAt": 0,
-            "device": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            "ip": "211.22.109.190, 162.158.108.155"
+            "deletedAt": 0
         },
         "role": {
-            "id": 1008,
+            "id": 1006,
             "type": "User",
-            "name": "Educational Trial Version",
+            "name": "Bookkeeper",
             "permissions": [],
             "createdAt": 1,
             "updatedAt": 1
         },
         "company": {
-            "id": 10001284,
-            "name": "asdf",
-            "taxId": "652545689681135165",
-            "isPrivate": false,
-            "startDate": 1741328928,
-            "createdAt": 1741328928,
-            "updatedAt": 1741328928,
-            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/2863d5a3-6220-488b-8ee9-d75c41a35758.svg"
+            "id": 10000831,
+            "name": "煥然一新",
+            "taxId": "51305001405600",
+            "startDate": 1733130972,
+            "createdAt": 1733130972,
+            "updatedAt": 1733130972,
+            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/35ee5da5-60fa-442c-9a42-9513c1a78576.svg"
         },
         "team": {
-            "id": 6,
+            "id": 5,
             "imageId": "/images/fake_team_img.svg",
-            "role": "OWNER",
+            "role": "EDITOR",
             "name": {
-                "value": "Shirley Chang's Team",
+                "value": "Luphia Chang's Team",
                 "editable": true
             },
             "about": {
@@ -6157,13 +6155,69 @@ Successful response:
                 "value": "BEGINNER",
                 "editable": false
             },
-            "totalMembers": 1,
-            "totalAccountBooks": 17,
+            "totalMembers": 3,
+            "totalAccountBooks": 7,
             "bankAccount": {
                 "value": "-",
                 "editable": true
             }
-        }
+        },
+        "teams": [
+            {
+                "id": 5,
+                "imageId": "/images/fake_team_img.svg",
+                "role": "EDITOR",
+                "name": {
+                    "value": "Luphia Chang's Team",
+                    "editable": true
+                },
+                "about": {
+                    "value": "",
+                    "editable": true
+                },
+                "profile": {
+                    "value": "",
+                    "editable": true
+                },
+                "planType": {
+                    "value": "BEGINNER",
+                    "editable": false
+                },
+                "totalMembers": 3,
+                "totalAccountBooks": 7,
+                "bankAccount": {
+                    "value": "-",
+                    "editable": true
+                }
+            },
+            {
+                "id": 6,
+                "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/fe785992-07c3-4cda-ae47-92bd69476147.png",
+                "role": "OWNER",
+                "name": {
+                    "value": "Shirley Chang's Team",
+                    "editable": true
+                },
+                "about": {
+                    "value": "",
+                    "editable": true
+                },
+                "profile": {
+                    "value": "",
+                    "editable": true
+                },
+                "planType": {
+                    "value": "BEGINNER",
+                    "editable": false
+                },
+                "totalMembers": 3,
+                "totalAccountBooks": 14,
+                "bankAccount": {
+                    "value": "-",
+                    "editable": true
+                }
+            }
+        ]
     }
 }
 ```
@@ -6172,7 +6226,7 @@ Failure response:
 
 ```json
 {
-    "powerby": "iSunFA v0.9.1+47",
+    "powerby": "iSunFA v0.9.1+91",
     "success": false,
     "code": "405ISF0000",
     "message": "Method not allowed",
@@ -6180,7 +6234,8 @@ Failure response:
         "user": null,
         "company": null,
         "role": null,
-        "team": null
+        "team": null,
+        "teams": null
     }
 }
 ```
