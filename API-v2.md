@@ -6014,13 +6014,13 @@ POST `/sign-out`
 ### Request URL
 
 ```typescript
-GET `/status_info`
+GET /status_info
 ```
 
 ### Request Example
 
 ```typescript
-GET `/status_info`
+GET /status_info
 ```
 
 ## Response
