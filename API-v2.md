@@ -6090,6 +6090,17 @@ The payload contains the following objects: User, Role, Company, Team, and Teams
 | totalAccountBooks | number | Total number of account books under the team                  |
 | bankAccount       | object | Object containing bank account information with value and editability |
 
+##### IAccountBookForUserWithTeam
+
+| name      | type    | description                                      |
+| --------- | ------- | ------------------------------------------------ |
+| company | Company | Contains detailed company information (see below) |
+| tag | string | Tag indicating additional company status (e.g., "all") |
+| order | number | Ordering number |
+| role | Object | Role associated with the company (see Role object structure) |
+| team | Team | Team information associated with the company (see Team structure)|
+| isTransferring | boolean | Indicates whether the company's team is currently transferring |
+
 ##### Teams
 
 Array of team objects that the user belongs to. Each team object has the same structure as the Team object described above.
@@ -6100,145 +6111,213 @@ Successful response:
 
 ```json
 {
-    "powerby": "iSunFA v0.9.1+91",
-    "success": true,
-    "code": "200ISF0002",
-    "message": "Get successfully",
-    "payload": {
-        "user": {
-            "id": 10000003,
-            "name": "user",
-            "email": "user@email.com",
-            "imageId": "https://lh3.googleusercontent.com/a/45654654=s96-c",
-            "agreementList": [
-                "dd5670d2ac91405dc01d4655a1cd22cef8f2602bdafb94aef2ccc93a2c20c69a",
-                "05b58e30c03a54fd1b060a8112ac0edee9c759b05f428ea50c982bb8c57443f2"
-            ],
-            "createdAt": 1725372460,
-            "updatedAt": 1725372460,
-            "deletedAt": 0
+  "powerby": "iSunFA v0.9.1+95",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": {
+    "user": {
+      "id": 10000003,
+      "name": "Shirley Chang",
+      "email": "shirley.chang@mermer.cc",
+      "imageId": "https://lh3.googleusercontent.com/a/ACg8ocKgfe1o5FRqN6fry5agLiWBekwtSXnBYo44IAbOINcQeuiY9A=s96-c",
+      "agreementList": [
+        "dd5670d2ac91405dc01d4655a1cd22cef8f2602bdafb94aef2ccc93a2c20c69a",
+        "05b58e30c03a54fd1b060a8112ac0edee9c759b05f428ea50c982bb8c57443f2"
+      ],
+      "createdAt": 1725372460,
+      "updatedAt": 1725372460,
+      "deletedAt": 0
+    },
+    "role": {
+      "id": 1006,
+      "type": "User",
+      "name": "Bookkeeper",
+      "permissions": [],
+      "createdAt": 1,
+      "updatedAt": 1
+    },
+    "company": {
+      "company": {
+        "id": 10000831,
+        "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/35ee5da5-60fa-442c-9a42-9513c1a78576.svg",
+        "name": "煥然一新",
+        "taxId": "51305001405600",
+        "startDate": 1733130972,
+        "createdAt": 1733130972,
+        "updatedAt": 1733130972
+      },
+      "tag": "all",
+      "order": 0,
+      "role": {
+        "id": 0,
+        "name": "EDITOR",
+        "permissions": [],
+        "createdAt": 0,
+        "updatedAt": 0
+      },
+      "team": {
+        "id": 5,
+        "imageId": "/images/fake_team_img.svg",
+        "role": "EDITOR",
+        "name": {
+          "value": "Luphia Chang's Team",
+          "editable": true
         },
-        "role": {
-            "id": 1006,
-            "type": "User",
-            "name": "Bookkeeper",
-            "permissions": [],
-            "createdAt": 1,
-            "updatedAt": 1
+        "about": {
+          "value": "",
+          "editable": true
         },
-        "company": {
-            "id": 10000831,
-            "name": "煥然一新",
-            "taxId": "51305001405600",
-            "startDate": 1733130972,
-            "createdAt": 1733130972,
-            "updatedAt": 1733130972,
-            "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/35ee5da5-60fa-442c-9a42-9513c1a78576.svg"
+        "profile": {
+          "value": "",
+          "editable": true
         },
-        "team": {
-            "id": 5,
-            "imageId": "/images/fake_team_img.svg",
-            "role": "EDITOR",
-            "name": {
-                "value": "Luphia Chang's Team",
-                "editable": true
-            },
-            "about": {
-                "value": "",
-                "editable": true
-            },
-            "profile": {
-                "value": "",
-                "editable": true
-            },
-            "planType": {
-                "value": "BEGINNER",
-                "editable": false
-            },
-            "totalMembers": 3,
-            "totalAccountBooks": 7,
-            "bankAccount": {
-                "value": "-",
-                "editable": true
-            }
+        "planType": {
+          "value": "BEGINNER",
+          "editable": false
         },
-        "teams": [
-            {
-                "id": 5,
-                "imageId": "/images/fake_team_img.svg",
-                "role": "EDITOR",
-                "name": {
-                    "value": "Luphia Chang's Team",
-                    "editable": true
-                },
-                "about": {
-                    "value": "",
-                    "editable": true
-                },
-                "profile": {
-                    "value": "",
-                    "editable": true
-                },
-                "planType": {
-                    "value": "BEGINNER",
-                    "editable": false
-                },
-                "totalMembers": 3,
-                "totalAccountBooks": 7,
-                "bankAccount": {
-                    "value": "-",
-                    "editable": true
-                }
-            },
-            {
-                "id": 6,
-                "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/fe785992-07c3-4cda-ae47-92bd69476147.png",
-                "role": "OWNER",
-                "name": {
-                    "value": "Shirley Chang's Team",
-                    "editable": true
-                },
-                "about": {
-                    "value": "",
-                    "editable": true
-                },
-                "profile": {
-                    "value": "",
-                    "editable": true
-                },
-                "planType": {
-                    "value": "BEGINNER",
-                    "editable": false
-                },
-                "totalMembers": 3,
-                "totalAccountBooks": 14,
-                "bankAccount": {
-                    "value": "-",
-                    "editable": true
-                }
-            }
-        ]
-    }
+        "totalMembers": 3,
+        "totalAccountBooks": 5,
+        "bankAccount": {
+          "value": "-",
+          "editable": true
+        }
+      },
+      "isTransferring": false
+    },
+    "teams": [
+      {
+        "id": 5,
+        "imageId": "/images/fake_team_img.svg",
+        "role": "EDITOR",
+        "name": {
+          "value": "Luphia Chang's Team",
+          "editable": true
+        },
+        "about": {
+          "value": "",
+          "editable": true
+        },
+        "profile": {
+          "value": "",
+          "editable": true
+        },
+        "planType": {
+          "value": "BEGINNER",
+          "editable": false
+        },
+        "totalMembers": 3,
+        "totalAccountBooks": 7,
+        "bankAccount": {
+          "value": "-",
+          "editable": true
+        }
+      },
+      {
+        "id": 6,
+        "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/403d88b6-0f50-4fa0-ae0a-72861e007e56.png",
+        "role": "OWNER",
+        "name": {
+          "value": "Shirley Chang's Team",
+          "editable": true
+        },
+        "about": {
+          "value": "",
+          "editable": true
+        },
+        "profile": {
+          "value": "",
+          "editable": true
+        },
+        "planType": {
+          "value": "BEGINNER",
+          "editable": false
+        },
+        "totalMembers": 3,
+        "totalAccountBooks": 14,
+        "bankAccount": {
+          "value": "-",
+          "editable": true
+        }
+      },
+      {
+        "id": 75,
+        "imageId": "/images/fake_team_img.svg",
+        "role": "OWNER",
+        "name": {
+          "value": "test4",
+          "editable": true
+        },
+        "about": {
+          "value": "",
+          "editable": true
+        },
+        "profile": {
+          "value": "",
+          "editable": true
+        },
+        "planType": {
+          "value": "BEGINNER",
+          "editable": false
+        },
+        "totalMembers": 1,
+        "totalAccountBooks": 0,
+        "bankAccount": {
+          "value": "-",
+          "editable": true
+        }
+      },
+      {
+        "id": 76,
+        "imageId": "/images/fake_team_img.svg",
+        "role": "OWNER",
+        "name": {
+          "value": "test5",
+          "editable": true
+        },
+        "about": {
+          "value": "",
+          "editable": true
+        },
+        "profile": {
+          "value": "",
+          "editable": true
+        },
+        "planType": {
+          "value": "BEGINNER",
+          "editable": false
+        },
+        "totalMembers": 1,
+        "totalAccountBooks": 0,
+        "bankAccount": {
+          "value": "-",
+          "editable": true
+        }
+      }
+    ]
+  }
 }
 ```
+
 
 Failure response:
 
 ```json
 {
-    "powerby": "iSunFA v0.9.1+91",
-    "success": false,
-    "code": "405ISF0000",
-    "message": "Method not allowed",
-    "payload": {
-        "user": null,
-        "company": null,
-        "role": null,
-        "team": null,
-        "teams": null
-    }
+  "powerby": "iSunFA v0.9.1+95",
+  "success": false,
+  "code": "405ISF0000",
+  "message": "Method not allowed",
+  "payload": {
+    "user": null,
+    "role": null,
+    "company": null,
+    "teams": null
+  }
 }
 ```
+
+
 
 # listTrialBalance
 
