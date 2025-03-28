@@ -107,6 +107,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T03012](#deleteMemberByMemberId) - `DELETE /team/:teamId/member/:memberId` - `deleteMemberByMemberId` [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
 - [T03013](#uploadTeamPictureByTeamId) - `POST /file` - `updateTeamPictureByTeamId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev)
 - [T03014](#updateTeamPictureByTeamId) - `PUT /team/:teamId/icon` - `updateTeamIconByTeamId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev)
+- [T04015](#createAccountBook) - `POST /account_book` - `create account book`
+
 - [U011001](#getuser) - `GET /user/:userId` - `user normal setting` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [U011002](#updateuser) - `PUT /user/:userId` - `user normal setting`
 - [U011003](#deleteuser) - `DELETE /user/:userId` - `user normal setting`
@@ -13380,5 +13382,125 @@ const body = {
 }
 ```
 
+# createAccountBook
+
+- description: create a account book
+
+## Request
+
+### Request url
+
+```typescript
+POST /account_book
+```
+
+### body
+
+| name  | type   | description           |
+| ----- | ------ | --------------------- |
+| name  | string | name of the company   |
+| taxId | string | tax Id of the company |
+| tag   | string | tag of the company    |
+| teamId | number | team id of the company |
+
+### Request Example
+
+```typescript
+POST /account_book
+
+const body = {
+        "teamId": 1,    
+        "name": "iSunFA",
+        "taxId": "1234",
+        "tag": "all",
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                   |
+| ------- | -------------- | --------------------------------------------- |
+| powerby | string         | the version of the API                        |
+| success | boolean        | true or false                                 |
+| code    | string         | response code                                 |
+| message | string         | a message detailing the result of the request |
+| payload | ICompanyAndRole       | response data                                 |
+
+### ICompanyAndRole
+
+| name              | type                    | description                                   |
+|-------------------|-------------------------|-----------------------------------------------|
+| company           | ICompany                | Company information                           |
+| role              | IRole                   | Role information                              |
+| tag               | string                  | Tag or label associated with the company      |
+
+#### ICompany
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
+
+#### IRole
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| name       | string  | Name of the role                       |
+| permission | string  | Permission of the role                 |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": true,
+    "code": "201ISF0000",
+    "message": "Created successfully",
+    "payload": 
+    {
+        "company": {
+            "id": 1,
+            "imageId": "abc123",
+            "name": "iSunFA",
+            "taxId": "1234",
+            "startDate": 1633036800,
+            "createdAt": 1633036800,
+            "updatedAt": 1633036800
+        },
+        "role": {
+            "id": 1,
+            "name": "Owner",
+            "permission": "",
+            "createdAt": 1633036800,
+            "updatedAt": 1633036800
+        },
+        "tag": "all",
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v2.0.0+1",
+    "success": false,
+    "code":  "405",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
 
 
