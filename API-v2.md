@@ -10962,6 +10962,133 @@ GET /api/v2/team/1/payment_method
 }
 ```
 
+# chargePaymentMethod
+
+- Description: 根據 teamId 修改訂閱方案，並回傳 Invoice 和 Subscription 詳細
+
+## **Request**
+
+### **Request URL**
+
+```typescript
+POST /api/v2/user/:userId/payment_method/:paymentMethodId/charge
+```
+
+### Parameters
+
+| Name            | Type   | Description       | Required | Default |
+| --------------- | ------ | ----------------- | -------- | ------- |
+| userId          | string | User ID           | Yes      | --      |
+| paymentMethodId | string | Payment Method Id | Yes      | --      |
+
+### Request Example
+
+```typescript
+POST /api/v2/user/10000002/payment_method/10000012/charge
+```
+
+### **Request Body**
+
+| Name         | Type      | Description                                         | Required |
+| ------------ | --------- | --------------------------------------------------- | -------- |
+| teamPlanType | TPlanType | Plan Type: `BEGINNER`, `PROFESSIONAL`, `ENTERPRISE` | Yes      |
+| teamId       | string    | Team Id                                             | Yes      |
+
+```json
+{
+  "teamPlanType": "ENTERPRISE",
+  "teamId": "10000008"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description         |
+| ------- | ------- | ------------------- |
+| powerby | string  | API version         |
+| success | boolean | Success status      |
+| code    | string  | Response code       |
+| message | string  | Response message    |
+| payload | object  | Payment method data |
+
+### ITeamInvoice
+
+| Name                     | Type   | Description            |
+| ------------------------ | ------ | ---------------------- |
+| id                       | number | Team Invoice ID        |
+| teamOrderId              | number | Order Id               |
+| teamPaymentTransactionId | number | Payment Transaction Id |
+| invoiceCode              | string | Invoice Code           |
+| price                    | number | Price Amount           |
+| tax                      | number | Tax Amount             |
+| total                    | number | Total Amount           |
+| currency                 | string | Currency Unit          |
+| payerId                  | string | Payer ID               |
+| payerName                | string | Payer Name             |
+| payerEmail               | string | Payer Email            |
+| payerAddress             | string | Payer Address          |
+| payerPhone               | string | Payer Phone            |
+| status                   | string | Invoice Status         |
+| issuedAt                 | number | Issued Date            |
+| createdAt                | number | Created Date           |
+| updatedAt                | number | Updated Date           |
+
+### ITeamSubscription
+
+| Name        | Type      | Description                                         |
+| ----------- | --------- | --------------------------------------------------- |
+| id          | number    | Team Subscription ID                                |
+| teamId      | number    | Team Id                                             |
+| planType    | TPlanType | Plan Type: `BEGINNER`, `PROFESSIONAL`, `ENTERPRISE` |
+| startDate   | number    | Subscription Start Date                             |
+| expiredDate | number    | Subscription Expiration Date                        |
+| createdAt   | number    | Subscription Creation Date                          |
+| updatedAt   | number    | Subscription Update Date                            |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+122",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "teamInvoice": {
+      "id": 1,
+      "teamOrderId": 1001,
+      "teamPaymentTransactionId": 1001,
+      "invoiceCode": "INV-20250328-001",
+      "price": 1000,
+      "tax": 50,
+      "total": 1050,
+      "currency": "TWD",
+      "payerId": "PAYER-001",
+      "payerName": "John Doe",
+      "payerEmail": "JohnDoe@gmail.com",
+      "payerAddress": "123 Main St, Taipei",
+      "payerPhone": "+0 (000) 123-4567",
+      "status": "PAID",
+      "issuedAt": 1742345466,
+      "createdAt": 1742345466,
+      "updatedAt": 1742345466
+    },
+    "teamSubscription": {
+      "id": 1,
+      "teamId": 1001,
+      "planType": "PROFESSIONAL",
+      "startDate": 1742345466,
+      "endDate": 1742345466,
+      "status": "ACTIVE",
+      "createdAt": 1742345466,
+      "updatedAt": 1742345466
+    }
+  }
+}
+```
+
 # createTeam
 
 - Description:
