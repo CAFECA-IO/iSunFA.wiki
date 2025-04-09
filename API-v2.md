@@ -48,6 +48,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [C041002](#updatecompany) - `PUT /company/:companyId` - `user normal setting`, `company list`
 - [C041003](#deletecompany) - `DELETE /company/:companyId` - `user normal setting`, `company list`
 - [C042001](#selectusercompany) - `PUT /user/:user/selected_company` - `ISFMK00004`
+- [C043001](#putcompanyicon) - `PUT /company/:companyId/icon` - `update company icon`
 - [E010001](#exportasset) - `POST /company/:companyId/asset/export` - `export asset list`
 - [E020001](#exporttrialbalance) - `POST /company/:companyId/trial_balance/export` - `export trial balance list`
 - [E030001](#exportledger) - `POST /company/:companyId/ledger/export` - `export ledger list`
@@ -13631,4 +13632,103 @@ const body = {
 }
 ```
 
+# putCompanyIcon
+
+- description: Update the icon of a company by company ID
+
+## Request
+
+### Request url
+
+```typescript
+PUT /company/:companyId/icon
+```
+
+### Parameters
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| companyId | number | ID of the company       | true     | --      |
+
+### body
+
+| name      | type   | description             | required | default |
+| --------- | ------ | ----------------------- | -------- | ------- |
+| fileId    | number | ID of the image file    | true     | --      |
+
+### Request Example
+
+```typescript
+PUT /company/1/icon
+
+const body = {
+    "fileId": 123
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                  |
+| ------- | ------- | ---------------------------- |
+| powerby | string  | API version                  |
+| success | boolean | true or false                |
+| code    | string  | response code                |
+| message | string  | description of response data |
+| payload | Company | response data or {}          |
+
+### Company
+
+| name       | type    | description                            |
+|------------|---------|----------------------------------------|
+| id         | number  | Primary Key                            |
+| teamId     | number  | ID of the team                         |
+| userId     | number  | ID of the user                         |
+| imageId    | string  | ID of the associated image             |
+| name       | string  | Name of the company                    |
+| taxId      | string  | Tax identification number              |
+| tag        | string  | Tag or label associated with company   |
+| startDate  | number  | Start date of the company (timestamp)  |
+| createdAt  | number  | Timestamp when created                 |
+| updatedAt  | number  | Timestamp when updated                 |
+| isPrivate  | boolean | Whether the company is private         |
+
+### Response Example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+124",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": 10000003,
+        "teamId": 6,
+        "userId": 10000003,
+        "imageId": "10000009",
+        "name": "first company",
+        "taxId": "468546",
+        "tag": "ALL",
+        "startDate": 1725372497,
+        "createdAt": 1725372497,
+        "updatedAt": 1744195734,
+        "isPrivate": false
+    }
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+124",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": {}
+}
+```
 
