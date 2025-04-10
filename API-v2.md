@@ -32,6 +32,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A05002](#connectAccountBookByBookId) - `GET /account_book/:accountBookId/connect` - `connectAccountBookByBookId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&m=dev)
 - [A05003](#getAccountBookInfoByBookId) - `GET /account_book/:accountBookId/info` - `getAccountBookInfoByBookId` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
 - [A05004](#updateAccountBook) - `PUT /account_book/:accountBookId` - `updateAccountBook` [5020-283607](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5020-283607&m=dev)
+- [A05005](#updateAccountBookInfo) - `PUT /account_book/:accountBookId/info` - `getAccountBookInfoByBookId` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
+
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
@@ -13732,3 +13734,120 @@ const body = {
 }
 ```
 
+
+# updateAccountBookInfo
+
+- description: Update account book information by book ID
+
+## Request
+
+### Request url
+
+```ts
+PUT /account_book/:accountBookId/info
+```
+
+### Parameters
+
+| Parameter | Type | Description | Required | Default |
+|-----------|------|-------------|----------|---------|
+| accountBookId | string | The ID of the account book | Yes | -- |
+
+### Request Body
+
+| Name            | Type     | Description                           | Required |
+| --------------- | -------- | ------------------------------------- | -------- |
+| name            | string   | Account book name                     | No       |
+| taxId           | string   | Account book tax ID                   | No       |
+| taxSerialNumber | string   | Account book tax serial number        | No       |
+| representativeName | string | Account book representative name     | No       |
+| country         | string   | Country code                          | No       |
+| phoneNumber     | string   | Account book phone number             | No       |
+| address         | string   | Account book address                  | No       |
+| startDate       | number   | Account book start date, timestamp in seconds | No |
+
+### Request Example
+
+```typescript
+PUT /account_book/123/info
+Content-Type: application/json
+
+{
+  "name": "Updated Account Book Name",
+  "taxId": "9876543210",
+  "taxSerialNumber": "9876543210",
+  "representativeName": "New Representative Name",
+  "country": "en",
+  "phoneNumber": "123456987654321",
+  "address": "No. 2, Section 5, Xinyi Road, Xinyi District, Taipei City 110, Taiwan",
+  "startDate": 1620000000
+}
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IAccountBookDetails | Updated account book detailed data |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+131",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": "10000003",
+        "name": "Updated Account Book Name",
+        "taxId": "9876543210",
+        "taxSerialNumber": "9876543210",
+        "representativeName": "New Representative Name",
+        "country": {
+            "id": "10000002",
+            "code": "en",
+            "name": "United States",
+            "localeKey": "en",
+            "currencyCode": "USD",
+            "phoneCode": "+1",
+            "phoneExample": "2125551234"
+        },
+        "phoneNumber": "123456987654321",
+        "address": "No. 2, Section 5, Xinyi Road, Xinyi District, Taipei City 110, Taiwan",
+        "startDate": 1620000000,
+        "createdAt": 1725372497,
+        "updatedAt": 1744279829
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+131",
+  "success": false,
+  "code": "404ISF0000",
+  "message": "Resource not found",
+  "payload": null
+}
+```
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+131",
+  "success": false,
+  "code": "400ISF0001",
+  "message": "Invalid request parameters",
+  "payload": null
+}
+```
