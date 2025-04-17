@@ -31,6 +31,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A05003](#getAccountBookInfoByBookId) - `GET /account_book/:accountBookId/info` - `getAccountBookInfoByBookId` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
 - [A05004](#updateAccountBook) - `PUT /account_book/:accountBookId` - `updateAccountBook` [5020-283607](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5020-283607&m=dev)
 - [A05005](#updateAccountBookInfo) - `PUT /account_book/:accountBookId/info` - `updateAccountBookInfo` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
+- [A05006](#deleteaccountbook) - `DELETE /account_book/:accountBookId` - `Delete an account book by ID`
 
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
@@ -13621,5 +13622,95 @@ Content-Type: application/json
   "code": "400ISF0001",
   "message": "Invalid request parameters",
   "payload": null
+}
+```
+
+# deleteAccountBook
+
+- Description: Delete an account book by ID
+
+## Request
+
+### Request URL
+
+```typescript
+DELETE /account_book/:accountBookId
+```
+
+### Parameters
+
+| name           | type   | description                  | required | default |
+| -------------- | ------ | ---------------------------- | -------- | ------- |
+| accountBookId  | number | ID of the account book       | true     | --      |
+
+### Request Example
+
+```typescript
+DELETE /account_book/10000003
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type             | description                                   |
+| ------- | ---------------- | --------------------------------------------- |
+| powerby | string           | the version of the API                        |
+| success | boolean          | true or false                                 |
+| code    | string           | response code                                 |
+| message | string           | a message detailing the result of the request |
+| payload | IAccountBook     | deleted account book information              |
+
+### IAccountBook
+
+| name       | type    | description                                |
+|------------|---------|------------------------------------------- |
+| id         | number  | Account book ID                            |
+| teamId     | number  | Team ID                                    |
+| userId     | number  | User ID                                    |
+| imageId    | string  | URL of the account book image              |
+| name       | string  | Name of the account book                   |
+| taxId      | string  | Tax identification number                  |
+| tag        | string  | Tag or label associated with account book  |
+| startDate  | number  | Start date of the account book (timestamp) |
+| createdAt  | number  | Timestamp when created                     |
+| updatedAt  | number  | Timestamp when updated                     |
+| isPrivate  | boolean | Whether the account book is private        |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+    "powerby": "iSunFA v0.9.2+14",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "id": 10000003,
+        "teamId": 6,
+        "userId": 10000003,
+        "imageId": "https://storage.googleapis.com/mermer-offical-km/ISunFa/e721a0db-1bf9-4f8d-9ddc-c5b.svg",
+        "name": "first company",
+        "taxId": "468546",
+        "tag": "ALL",
+        "startDate": 1725372497,
+        "createdAt": 1725372497,
+        "updatedAt": 1744879466,
+        "isPrivate": false
+    }
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.2+14",
+    "success": false,
+    "code": "404ISF0000",
+    "message": "Resource not found",
+    "payload": null
 }
 ```
