@@ -32,7 +32,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A05004](#updateAccountBook) - `PUT /account_book/:accountBookId` - `updateAccountBook` [5020-283607](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5020-283607&m=dev)
 - [A05005](#updateAccountBookInfo) - `PUT /account_book/:accountBookId/info` - `updateAccountBookInfo` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
 - [A05006](#deleteaccountbook) - `DELETE /account_book/:accountBookId` - `Delete an account book by ID`
-
+- [A05007](#disconnectAccountBook) - `GET /account_book/:accountBookId/disconnect` - `disconnectAccountBook
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
@@ -13711,6 +13711,70 @@ DELETE /account_book/10000003
     "success": false,
     "code": "404ISF0000",
     "message": "Resource not found",
+    "payload": null
+}
+```
+
+# disconnectAccountBook
+
+- description: Disconnect from a specific account book
+
+## Request
+
+### Request url
+
+```typescript
+GET /account_book/:accountBookId/disconnect
+```
+
+### Parameters
+
+| name          | type   | description                    | required | default |
+| ------------- | ------ | ------------------------------ | -------- | ------- |
+| accountBookId | number | ID of the account book         | true     | --      |
+
+### Request Example
+
+```typescript
+GET /account_book/1/disconnect
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                      |
+| ------- | ------- | ------------------------------------------------ |
+| powerby | string  | Version of the API                               |
+| success | boolean | Indicates whether the request was successful     |
+| code    | string  | Response code                                    |
+| message | string  | Detailed message of the request result           |
+| payload | object  | Response data                                    |
+
+### Response Example
+
+- **Success**
+
+```json
+{
+    "powerby": "iSunFA v0.9.2+18",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "success": true
+    }
+}
+```
+
+- **Failed**
+
+```json
+{
+    "powerby": "iSunFA v0.9.2+18",
+    "success": false,
+    "code": "500ISF0000",
+    "message": "Internal service error",
     "payload": null
 }
 ```
