@@ -13799,6 +13799,7 @@ GET /user/:userId/account_book/info
 | page      | number | Page number for pagination                | false    | 1       |
 | pageSize  | number | Number of items per page                  | false    | 10      |
 | sortOption| string | Sort option in format "field:direction" (e.g. CreatedAt:desc) | false | CreatedAt:desc |
+| searchQuery| string | Search query for filtering account books | false | -- |
 
 ### Parameters
 
@@ -13809,7 +13810,7 @@ GET /user/:userId/account_book/info
 ### Request Example
 
 ```typescript
-GET /user/10000003/account_book/info?page=1&pageSize=1999&sortOption=CreatedAt:desc
+GET /user/10000003/account_book/info?page=1&pageSize=5&sortOption=CreatedAt:desc&searchQuery=isuncloud
 ```
 
 ## Response
@@ -13887,9 +13888,9 @@ The account book info object contains the following fields:
     "payload": {
         "data": [
             {
-                "id": "10001257",
-                "name": "0214-1352",
-                "taxId": "21635464",
+                "id": "10000986",
+                "name": "iSunCloud",
+                "taxId": "20981234",
                 "taxSerialNumber": "",
                 "representativeName": "",
                 "country": {
@@ -13903,14 +13904,14 @@ The account book info object contains the following fields:
                 },
                 "phoneNumber": "",
                 "address": "",
-                "startDate": 1739512381,
-                "createdAt": 1739512381,
-                "updatedAt": 1744274614
+                "startDate": 1733990921,
+                "createdAt": 1733990921,
+                "updatedAt": 1733990921
             },
             {
-                "id": "10001253",
-                "name": "541541",
-                "taxId": "6541",
+                "id": "10000002",
+                "name": "iSunCloud",
+                "taxId": "52414797",
                 "taxSerialNumber": "",
                 "representativeName": "",
                 "country": {
@@ -13924,16 +13925,16 @@ The account book info object contains the following fields:
                 },
                 "phoneNumber": "",
                 "address": "",
-                "startDate": 1739252028,
-                "createdAt": 1739252028,
-                "updatedAt": 1739252028
+                "startDate": 1725359826,
+                "createdAt": 1725359826,
+                "updatedAt": 1725359826
             }
         ],
         "page": 1,
-        "pageSize": 10,
-        "totalCount": 19,
-        "totalPages": 2,
-        "hasNextPage": true,
+        "totalPages": 1,
+        "totalCount": 2,
+        "pageSize": 5,
+        "hasNextPage": false,
         "hasPreviousPage": false,
         "sort": [
             {
