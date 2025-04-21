@@ -33,7 +33,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A05005](#updateAccountBookInfo) - `PUT /account_book/:accountBookId/info` - `updateAccountBookInfo` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
 - [A05006](#deleteaccountbook) - `DELETE /account_book/:accountBookId` - `Delete an account book by ID`
 - [A05007](#disconnectAccountBook) - `GET /account_book/:accountBookId/disconnect` - `disconnectAccountBook`
-- [A05008](#listAccountBookInfoByUserID) - `GET /user/:userId/account_book/info` - `listAccountBookInfoByUserID`
+- [A05008](#listAccountBookInfoByUserID) - `GET /user/:userId/account_book/info` - `listAccountBookInfoByUserID` [478-228551](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup--Beta-?node-id=478-228551&m=dev)
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
@@ -13792,25 +13792,24 @@ GET /account_book/1/disconnect
 GET /user/:userId/account_book/info
 ```
 
-### Request Example
-
-```typescript
-GET /user/123/account_book/info
-```
-
 ### Query Parameters
 
 | name      | type   | description                               | required | default |
 | --------- | ------ | ----------------------------------------- | -------- | ------- |
 | page      | number | Page number for pagination                | false    | 1       |
 | pageSize  | number | Number of items per page                  | false    | 10      |
-| sortBy    | string | Field to sort by                          | false    | CreatedAt |
-| sortOrder | string | Sort direction (asc or desc)              | false    | desc    |
+| sortOption| string | Sort option in format "field:direction" (e.g. CreatedAt:desc) | false | CreatedAt:desc |
+
+### Parameters
+
+| name   | type   | description          | required | default |
+| ------ | ------ | -------------------- | -------- | ------- |
+| userId | string | ID of the user       | true     | --      |
 
 ### Request Example
 
 ```typescript
-GET /account_book/list?page=1&pageSize=10&sortBy=CreatedAt&sortOrder=desc
+GET /user/10000003/account_book/info?page=1&pageSize=1999&sortOption=CreatedAt:desc
 ```
 
 ## Response
