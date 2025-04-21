@@ -32,7 +32,8 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A05004](#updateAccountBook) - `PUT /account_book/:accountBookId` - `updateAccountBook` [5020-283607](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5020-283607&m=dev)
 - [A05005](#updateAccountBookInfo) - `PUT /account_book/:accountBookId/info` - `updateAccountBookInfo` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
 - [A05006](#deleteaccountbook) - `DELETE /account_book/:accountBookId` - `Delete an account book by ID`
-- [A05007](#disconnectAccountBook) - `GET /account_book/:accountBookId/disconnect` - `disconnectAccountBook
+- [A05007](#disconnectAccountBook) - `GET /account_book/:accountBookId/disconnect` - `disconnectAccountBook`
+- [A05008](#listAccountBookInfoByUserID) - `GET /user/:userId/account_book/info` - `listAccountBookInfoByUserID`
 
 - [C010001](#listcounterparty) - `GET /company/:companyId/counterparty` - `counterparty setting`
 - [C010002](#createcounterparty) - `POST /company/:companyId/counterparty` - `counterparty setting`
@@ -13775,6 +13776,184 @@ GET /account_book/1/disconnect
     "success": false,
     "code": "500ISF0000",
     "message": "Internal service error",
+    "payload": null
+}
+```
+
+# listAccountBookInfoByUserID
+
+- description: Get a list of account books for the current user
+
+## Request
+
+### Request url
+
+```typescript
+GET /user/:userId/account_book/info
+```
+
+### Request Example
+
+```typescript
+GET /user/123/account_book/info
+```
+
+### Query Parameters
+
+| name      | type   | description                               | required | default |
+| --------- | ------ | ----------------------------------------- | -------- | ------- |
+| page      | number | Page number for pagination                | false    | 1       |
+| pageSize  | number | Number of items per page                  | false    | 10      |
+| sortBy    | string | Field to sort by                          | false    | CreatedAt |
+| sortOrder | string | Sort direction (asc or desc)              | false    | desc    |
+
+### Request Example
+
+```typescript
+GET /account_book/list?page=1&pageSize=10&sortBy=CreatedAt&sortOrder=desc
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                   | description                                      |
+| ------- | ---------------------- | ------------------------------------------------ |
+| powerby | string                 | Version of the API                               |
+| success | boolean                | Indicates whether the request was successful     |
+| code    | string                 | Response code                                    |
+| message | string                 | Detailed message of the request result           |
+| payload | IAccountBookListResponse | Response data containing account books list     |
+
+### IAccountBookListResponse Interface
+
+| name           | type                 | description                                    |
+| -------------- | -------------------- | ---------------------------------------------- |
+| data           | IAccountBookInfo[] | Array of account book details                  |
+| page           | number               | Current page number                            |
+| pageSize       | number               | Number of items per page                       |
+| totalCount     | number               | Total number of account books                  |
+| totalPages     | number               | Total number of pages                          |
+| hasNextPage    | boolean              | Whether there is a next page                   |
+| hasPreviousPage| boolean              | Whether there is a previous page               |
+| sort           | ISortOption[]        | Array of sort options applied                  |
+
+### IAccountBookInfo Interface
+
+The account book info object contains the following fields:
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| id              | string   | Account book ID                       |
+| name            | string   | Account book name                     |
+| taxId           | string   | Account book tax ID                   |
+| taxSerialNumber | string   | Account book tax serial number       |
+| representativeName | string   | Account book representative name     |
+| country         | ICountry | Account book country                 |
+| phoneNumber     | string   | Account book phone number            |
+| address         | string   | Account book address                 |
+| startDate       | number   | Account book start date, timestamp in seconds     |
+| createdAt       | number   | Creation timestamp, seconds           |
+| updatedAt       | number   | Last update timestamp, seconds        |
+
+### ICountry Interface
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| id              | string   | Country ID                       |
+| code            | string   | Country code                     |
+| name            | string   | Country name                     |
+| localeKey       | string   | Country locale key                 |
+| currencyCode    | string   | Country currency code             |
+| phoneCode       | string   | Country phone code                 |
+| phoneExample    | string   | Country phone example             |
+
+### ISortOption Interface
+
+| Name            | Type     | Description                           |
+| --------------- | -------- | ------------------------------------- |
+| sortBy          | string   | Field to sort by                      |
+| sortOrder       | string   | Sort direction (asc or desc)          |
+
+### Response Example
+
+- **Success**
+
+```json
+{
+    "powerby": "iSunFA v0.9.2+25",
+    "success": true,
+    "code": "200ISF0000",
+    "message": "Success",
+    "payload": {
+        "data": [
+            {
+                "id": "10001257",
+                "name": "0214-1352",
+                "taxId": "21635464",
+                "taxSerialNumber": "",
+                "representativeName": "",
+                "country": {
+                    "id": "10000000",
+                    "code": "tw",
+                    "name": "Taiwan",
+                    "localeKey": "tw",
+                    "currencyCode": "TWD",
+                    "phoneCode": "+886",
+                    "phoneExample": "0912345678"
+                },
+                "phoneNumber": "",
+                "address": "",
+                "startDate": 1739512381,
+                "createdAt": 1739512381,
+                "updatedAt": 1744274614
+            },
+            {
+                "id": "10001253",
+                "name": "541541",
+                "taxId": "6541",
+                "taxSerialNumber": "",
+                "representativeName": "",
+                "country": {
+                    "id": "10000000",
+                    "code": "tw",
+                    "name": "Taiwan",
+                    "localeKey": "tw",
+                    "currencyCode": "TWD",
+                    "phoneCode": "+886",
+                    "phoneExample": "0912345678"
+                },
+                "phoneNumber": "",
+                "address": "",
+                "startDate": 1739252028,
+                "createdAt": 1739252028,
+                "updatedAt": 1739252028
+            }
+        ],
+        "page": 1,
+        "pageSize": 10,
+        "totalCount": 19,
+        "totalPages": 2,
+        "hasNextPage": true,
+        "hasPreviousPage": false,
+        "sort": [
+            {
+                "sortBy": "CreatedAt",
+                "sortOrder": "desc"
+            }
+        ]
+    }
+}
+```
+
+- **Failed**
+
+```json
+{
+    "powerby": "iSunFA v0.9.2+25",
+    "success": false,
+    "code": "401ISF0000",
+    "message": "Unauthorized",
     "payload": null
 }
 ```
