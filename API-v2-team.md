@@ -6,6 +6,11 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 ### BaseUrl: `/api/v2`
 
+- [S030001](#listsubscription) - `GET /api/v2/subscription` - `List all teams' subscription information`
+- [S030002](#updateteamsubscription) - `PUT /api/v2/subscription/:teamId/subscription` - `Update team subscription information`
+- [S030003](#getsubscriptionbyteamid) - `GET /api/v2/subscription/:teamId` - `Get team's subscription details by ID`
+- [S030004](#listsubscriptioninvoice) - `GET /api/v2/subscription/:teamId/invoice` - `List teams' subscription invoices`
+- [S030005](#getsubscriptioninvoicebyteamid) - `GET /api/v2/subscription/:teamId/invoice/:invoiceId` - `Get team invoice details by ID`
 - [T020001](#listteam) - `GET /api/v2/team` - `List all teams with subscription information`
 - [T020002](#updateteamsubscription) - `PUT /api/v2/team/:teamId/subscription` - `Update team subscription information`
 - [T020003](#getteambyid) - `GET /api/v2/team/:teamId` - `Get team details by ID`
@@ -1002,5 +1007,505 @@ DELETE /team/1/member/123
     "code": "404ISF0000",
     "message": "Resource not found",
     "payload": null
+}
+```
+
+
+# listSubscription
+
+- Description: List all teams with their subscription information
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/subscription
+```
+
+### Parameters
+
+No path parameters required.
+
+### Query Parameters
+
+| Name      | Type   | Description                           | Required | Default |
+| --------- | ------ | ------------------------------------- | -------- | ------- |
+| page      | number | Page number                           | No       | 1       |
+| pageSize  | number | Items per page                        | No       | 10      |
+
+### Request Example
+
+```typescript
+GET /api/v2/subscription?page=1&pageSize=10
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | object  | Team data         |
+
+### Payload
+
+| Name         | Type                           | Description                |
+| ------------ | ------------------------------ | -------------------------- |
+| data         | IUserOwnedTeam[]              | List of teams             |
+| page         | number                         | Current page number       |
+| totalPages   | number                         | Total number of pages     |
+| totalCount   | number                         | Total number of teams     |
+| pageSize     | number                         | Items per page            |
+| hasNextPage  | boolean                        | Whether there is a next page |
+| hasPreviousPage | boolean                     | Whether there is a previous page |
+| sort         | {sortBy: string, sortOrder: string}[] | Sort method       |
+
+### IUserOwnedTeam
+
+| Name                 | Type     | Description                        |
+| ------------------- | -------- | ---------------------------------- |
+| id                  | number   | Team ID                            |
+| name                | string   | Team name                          |
+| plan                | string   | Subscription plan type             |
+| enableAutoRenewal   | boolean  | Auto-renewal status               |
+| nextRenewalTimestamp| number   | Next renewal date timestamp       |
+| expiredTimestamp    | number   | Expiration date timestamp         |
+| paymentStatus       | string   | Payment status                    |
+
+### Response Example
+
+- Successful response
+
+```json
+{
+  "powerby": "iSunFA v0.8.5+299",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "data": [
+      {
+        "id": 1,
+        "name": "Personal",
+        "plan": "beginner",
+        "enableAutoRenewal": false,
+        "nextRenewalTimestamp": 0,
+        "expiredTimestamp": 0,
+        "paymentStatus": "free"
+      },
+      {
+        "id": 2,
+        "name": "Team A",
+        "plan": "professional",
+        "enableAutoRenewal": true,
+        "nextRenewalTimestamp": 1736501802970,
+        "expiredTimestamp": 0,
+        "paymentStatus": "unpaid"
+      }
+    ],
+    "page": 1,
+    "totalPages": 1,
+    "totalCount": 2,
+    "pageSize": 10,
+    "hasNextPage": false,
+    "hasPreviousPage": false,
+    "sort": []
+  }
+}
+```
+
+# updateTeamSubscription
+
+- Description: Update team subscription information
+
+## Request
+
+### Request URL
+
+```typescript
+PUT /api/v2/subscription/:teamId/subscription
+```
+
+### Parameters
+
+| Name      | Type   | Description | Required | Default |
+| --------- | ------ | ----------- | -------- | ------- |
+| teamId    | string | Team ID     | Yes      | --      |
+
+### Request Body
+
+| Name      | Type    | Description                           | Required | Default |
+| --------- | ------- | ------------------------------------- | -------- | ------- |
+| plan      | string  | Subscription plan type                | No       | --      |
+| autoRenew | boolean | Auto-renewal status                   | No       | --      |
+
+### Request Example
+
+```typescript
+PUT /api/v2/subscription/1/subscription
+Content-Type: application/json
+
+{
+  "plan": "enterprise",
+  "autoRenew": true
+}
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | object  | Updated team data |
+
+### IUserOwnedTeam
+
+| Name                 | Type     | Description                        |
+| ------------------- | -------- | ---------------------------------- |
+| id                  | number   | Team ID                            |
+| name                | string   | Team name                          |
+| plan                | string   | Subscription plan type             |
+| enableAutoRenewal   | boolean  | Auto-renewal status               |
+| nextRenewalTimestamp| number   | Next renewal date timestamp       |
+| expiredTimestamp    | number   | Expiration date timestamp         |
+| paymentStatus       | string   | Payment status                    |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.8.5+299",
+  "success": true,
+  "code": "200ISF0003",
+  "message": "Success",
+  "payload": {
+    "id": 1,
+    "name": "Personal",
+    "plan": "enterprise",
+    "enableAutoRenewal": true,
+    "nextRenewalTimestamp": 1705142400,
+    "expiredTimestamp": 0,
+    "paymentStatus": "paid"
+  }
+}
+```
+
+# getSubscriptionByTeamId
+
+- Description: Get team's subscription details by ID
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/subscription/:teamId
+```
+
+### Parameters
+
+| Name      | Type   | Description | Required | Default |
+| --------- | ------ | ----------- | -------- | ------- |
+| teamId    | string | Team ID     | Yes      | --      |
+
+### Request Example
+
+```typescript
+GET /api/v2/subscription/1
+```
+
+## Response
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IPaginatedData<IUserOwnedTeam[]> | response data                                 |
+
+### IPaginatedData
+
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | IUserOwnedTeam[]   | The team with supscription data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
+
+### IUserOwnedTeam
+
+| Name                 | Type     | Description                        |
+| ------------------- | -------- | ---------------------------------- |
+| id                  | number   | Team ID                            |
+| name                | string   | Team name                          |
+| plan                | string   | Subscription plan type             |
+| enableAutoRenewal   | boolean  | Auto-renewal status               |
+| nextRenewalTimestamp| number   | Next renewal date timestamp       |
+| expiredTimestamp    | number   | Expiration date timestamp         |
+| paymentStatus       | string   | Payment status                    |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.8.5+299",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "id": 1,
+    "name": "Personal",
+    "plan": "pro",
+    "enableAutoRenewal": true,
+    "nextRenewalTimestamp": 1705142400,
+    "expiredTimestamp": 0,
+    "paymentStatus": "paid"
+  }
+}
+```
+
+# listSubscriptionInvoice
+
+- Description: List teams' subscription invoices with pagination and filtering options
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/subscription/:teamId/invoice
+```
+
+### Parameters
+
+| Name      | Type   | Description | Required | Default |
+| --------- | ------ | ----------- | -------- | ------- |
+| teamId    | string | Team ID     | Yes      | --      |
+
+### Query Parameters
+
+| Name         | Type    | Description                           | Required | Default |
+| ------------ | ------- | ------------------------------------- | -------- | ------- |
+| page         | number  | Page number                           | No       | 1       |
+| pageSize     | number  | Items per page                        | No       | 10      |
+| plan         | string  | Filter by subscription plan           | No       | --      |
+| status       | boolean | Filter by payment status              | No       | --      |
+| startDate    | number  | Start date timestamp                  | No       | --      |
+| endDate      | number  | End date timestamp                    | No       | --      |
+| searchQuery  | string  | Search keyword                        | No       | --      |
+
+### Request Example
+
+```typescript
+GET /api/v2/subscription/1/invoice?page=1&pageSize=10&plan=professional&status=true&startDate=1672531200&endDate=1704067200&searchQuery=John
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | IPaginatedData<ITeamInvoice[]> | response data                                 |
+
+### IPaginatedData
+
+| name            | type               | description                           |
+| --------------- | ------------------ | ------------------------------------- |
+| data            | ITeamInvoice[]     | The team invoice data                      |
+| page            | number             | The page number                       |
+| totalPages      | number             | The total number of pages             |
+| totalCount      | number             | The total number of items             |
+| pageSize        | number             | The number of items per page          |
+| hasNextPage     | boolean            | Indicates if there is a next page     |
+| hasPreviousPage | boolean            | Indicates if there is a previous page |
+| sort       | {sortBy: string, sortOrder: string}[]       | The order and field to sort by                  |
+
+### ITeamInvoice
+
+| Name               | Type     | Description                        |
+| ----------------- | -------- | ---------------------------------- |
+| id                | number   | Invoice ID                         |
+| teamId            | number   | Team ID                            |
+| status            | boolean  | Payment status                     |
+| issuedTimestamp   | number   | Issue date timestamp              |
+| dueTimestamp      | number   | Due date timestamp                |
+| planId            | string   | Subscription plan ID              |
+| planStartTimestamp| number   | Plan start date timestamp         |
+| planEndTimestamp  | number   | Plan end date timestamp           |
+| planQuantity      | number   | Plan quantity                     |
+| planUnitPrice     | number   | Plan unit price                   |
+| planAmount        | number   | Plan total amount                 |
+| payer             | object   | Payer information                 |
+| payee             | object   | Payee information                 |
+| subtotal          | number   | Subtotal amount                   |
+| tax               | number   | Tax amount                        |
+| total             | number   | Total amount                      |
+| amountDue         | number   | Amount due                        |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.8.5+299",
+  "success": true,
+  "code": "200ISF0004",
+  "message": "Success",
+  "payload": {
+    "page": 1,
+    "pageSize": 10,
+    "totalPages": 5,
+    "totalItems": 50,
+    "data": [
+      {
+        "id": 100000,
+        "teamId": 1,
+        "status": false,
+        "issuedTimestamp": 1630406400000,
+        "dueTimestamp": 1630406400000,
+        "planId": "professional",
+        "planStartTimestamp": 1630406400000,
+        "planEndTimestamp": 1633008000000,
+        "planQuantity": 1,
+        "planUnitPrice": 1000,
+        "planAmount": 1000,
+        "payer": {
+          "name": "John Doe",
+          "address": "1234 Main St",
+          "phone": "123-456-7890",
+          "taxId": "123456789"
+        },
+        "payee": {
+          "name": "Jane Doe",
+          "address": "5678 Elm St",
+          "phone": "098-765-4321",
+          "taxId": "987654321"
+        },
+        "subtotal": 900,
+        "tax": 100,
+        "total": 1000,
+        "amountDue": 1000
+      }
+    ]
+  }
+}
+```
+
+# getSubscriptionInvoiceByTeamId
+
+- Description: Get team's subscription invoice details by ID
+
+## Request
+
+### Request URL
+
+```typescript
+GET /api/v2/subscription/:teamId/invoice/:invoiceId
+```
+
+### Parameters
+
+| Name      | Type   | Description | Required | Default |
+| --------- | ------ | ----------- | -------- | ------- |
+| teamId    | string | Team ID     | Yes      | --      |
+| invoiceId | string | Invoice ID  | Yes      | --      |
+
+### Request Example
+
+```typescript
+GET /api/v2/subscription/1/invoice/100000
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | object  | Invoice data      |
+
+### ITeamInvoice
+
+| Name               | Type     | Description                        |
+| ----------------- | -------- | ---------------------------------- |
+| id                | number   | Invoice ID                         |
+| teamId            | number   | Team ID                            |
+| status            | boolean  | Payment status                     |
+| issuedTimestamp   | number   | Issue date timestamp              |
+| dueTimestamp      | number   | Due date timestamp                |
+| planId            | string   | Subscription plan ID              |
+| planStartTimestamp| number   | Plan start date timestamp         |
+| planEndTimestamp  | number   | Plan end date timestamp           |
+| planQuantity      | number   | Plan quantity                     |
+| planUnitPrice     | number   | Plan unit price                   |
+| planAmount        | number   | Plan total amount                 |
+| payer             | object   | Payer information                 |
+| payee             | object   | Payee information                 |
+| subtotal          | number   | Subtotal amount                   |
+| tax               | number   | Tax amount                        |
+| total             | number   | Total amount                      |
+| amountDue         | number   | Amount due                        |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.8.5+299",
+  "success": true,
+  "code": "200ISF0005",
+  "message": "Success",
+  "payload": {
+    "id": 100000,
+    "teamId": 1,
+    "status": false,
+    "issuedTimestamp": 1630406400000,
+    "dueTimestamp": 1630406400000,
+    "planId": "professional",
+    "planStartTimestamp": 1630406400000,
+    "planEndTimestamp": 1633008000000,
+    "planQuantity": 1,
+    "planUnitPrice": 1000,
+    "planAmount": 1000,
+    "payer": {
+      "name": "John Doe",
+      "address": "1234 Main St",
+      "phone": "123-456-7890",
+      "taxId": "123456789"
+    },
+    "payee": {
+      "name": "Jane Doe",
+      "address": "5678 Elm St",
+      "phone": "098-765-4321",
+      "taxId": "987654321"
+    },
+    "subtotal": 900,
+    "tax": 100,
+    "total": 1000,
+    "amountDue": 1000
+  }
 }
 ```
