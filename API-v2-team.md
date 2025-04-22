@@ -22,6 +22,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [T030007](#memberleaveteam) - `GET /api/v2/team/:teamId/leave` - `member leave team` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
 - [T03011](#updateMemberByMemberId) - `PUT /team/:teamId/member/:memberId` - `updateMemberByMemberId` [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
 - [T03012](#deleteMemberByMemberId) - `DELETE /team/:teamId/member/:memberId` - `deleteMemberByMemberId` [4962-289779](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289779&m=dev) [4962-289931](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289931&m=dev)
+- [P010001](#getpaymentbyorderid) - `GET /company/:companyId/payment?orderId=`
+- [P010002](#createpayment) - `POST /company/:companyId/payment`
+- [P040001](#listpaymentplan) - `GET /payment_plan` - `List all available subscription plans`  - [4913-280277](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-280277)
+- [U020003](#makepayment) - `POST /api/v2/user/:userId/card/payment` - `make payment`
 
 # listTeam
 
@@ -1507,5 +1511,573 @@ GET /api/v2/subscription/1/invoice/100000
     "total": 1000,
     "amountDue": 1000
   }
+}
+```
+
+
+# getPaymentByOrderId
+
+- description:
+  - get payment by order id
+
+## Request
+
+### Request url
+
+```
+GET /company/:companyId/payment?orderId=
+```
+
+#### Param
+
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+#### Query
+
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| orderId | string | specific id of the order          | yes      | -        |
+
+### Request Example
+
+```
+GET /company/1/payment?orderId=ORDER00001
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | string | redirectUrl                           |
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Get successfully",
+    "payload":  "https://${merchantId}.testing.oen.tw/checkout/subscription/create/${id}"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": ""
+}
+```
+
+# createPayment
+
+- description:
+  - create payment
+
+## Request
+
+### Request url
+
+```
+POST /company/:companyId/payment
+```
+
+#### Param
+
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| companyId | string | specific id of the company          | yes      | -        |
+
+#### Body
+
+| name      | type   | description                         | required | default  |
+| --------- | ------ | ----------------------------------- | -------- | -------- |
+| token | string | specific id of the token          | yes      | -        |
+| customId | string | json stringify, with orderIdNum, subPlan, subPeriod         | yes      | -        |
+
+### Request Example
+
+```
+POST /company/1/payment
+{
+    "token": "2etM3aQSCMWv7OGYQ6gDWtcOJaR",
+    "customId": "{"orderId":1,"subPlan":"Trail","subPeriod":30}"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type                      | description                           |
+| ------- | ------------------------- | ------------------------------------- |
+| powerby | string                    | iSunFA v0.1.2+50                      |
+| success | boolean                   | true or false                         |
+| code    | string                    | response code                         |
+| message | string                    | description the status of the request |
+| payload | string | payment record status                           |
+
+### Response example
+
+- 成功的回傳
+
+```json
+{
+    "powerby": "iSunFA v0.1.4+55",
+    "success": true,
+    "code": "200ISF0002",
+    "message": "Create successfully",
+    "payload":  "success"
+}
+```
+
+- 失敗的回傳
+
+```json
+{
+        "powerby": "iSunFA v0.1.2+50",
+        "success": false,
+        "code":  "400",
+        "message": "bad request",
+        "payload": ""
+}
+```
+
+# makepayment
+
+- description: make a payment using a bound card
+
+## Request
+
+### Request url
+
+```typescript
+POST /api/v2/user/:userId/card/payment
+```
+
+### Parameters
+
+| name   | type   | description           | required | default |
+|--------|--------|-----------------------|----------|---------|
+| userId | string | specific user number  | true     | --      |
+
+### Request Body
+
+| name   | type   | description           | required | default |
+|--------|--------|-----------------------|----------|---------|
+| amount | number | payment amount       | true     | --      |
+| currency | string | payment currency   | true     | --      |
+
+### Response
+
+### Response Parameters
+
+| name    | type    | description                                  |
+|---------|--------|----------------------------------------------|
+| powerby | string  | the version of the API                     |
+| success | boolean | true or false                              |
+| code    | string  | response code                              |
+| message | string  | a message detailing the result of the request |
+| payload | IPaymentReceipt | response data                         |
+
+### IPaymentReceipt
+
+| name        | type    | description             |
+|------------|--------|-------------------------|
+| id         | number | transaction ID          |
+| amount     | number | transaction amount      |
+| currency   | string | currency used           |
+| timestamp  | number | transaction timestamp   |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.1.2+50",
+  "success": true,
+  "code": "200",
+  "message": "Payment successful",
+  "payload": {
+    "id": 100000,
+    "amount": 899,
+    "currency": "USD",
+    "timestamp": 1630406400000
+  }
+}
+```
+
+# chargePaymentMethod
+
+- Description: 根據 teamId 修改訂閱方案，並回傳 Invoice 和 Subscription 詳細
+
+## **Request**
+
+### **Request URL**
+
+```typescript
+POST /api/v2/user/:userId/payment_method/:paymentMethodId/charge
+```
+
+### Parameters
+
+| Name            | Type   | Description       | Required | Default |
+| --------------- | ------ | ----------------- | -------- | ------- |
+| userId          | string | User ID           | Yes      | --      |
+| paymentMethodId | string | Payment Method Id | Yes      | --      |
+
+### Request Example
+
+```typescript
+POST /api/v2/user/10000002/payment_method/10000012/charge
+```
+
+### **Request Body**
+
+| Name         | Type      | Description                                         | Required |
+| ------------ | --------- | --------------------------------------------------- | -------- |
+| teamPlanType | TPlanType | Plan Type: `BEGINNER`, `PROFESSIONAL`, `ENTERPRISE` | Yes      |
+| teamId       | string    | Team Id                                             | Yes      |
+
+```json
+{
+  "teamPlanType": "ENTERPRISE",
+  "teamId": "10000008"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description         |
+| ------- | ------- | ------------------- |
+| powerby | string  | API version         |
+| success | boolean | Success status      |
+| code    | string  | Response code       |
+| message | string  | Response message    |
+| payload | object  | Payment method data |
+
+### ITeamInvoice
+
+| Name                     | Type   | Description            |
+| ------------------------ | ------ | ---------------------- |
+| id                       | number | Team Invoice ID        |
+| teamOrderId              | number | Order Id               |
+| teamPaymentTransactionId | number | Payment Transaction Id |
+| invoiceCode              | string | Invoice Code           |
+| price                    | number | Price Amount           |
+| tax                      | number | Tax Amount             |
+| total                    | number | Total Amount           |
+| currency                 | string | Currency Unit          |
+| payerId                  | string | Payer ID               |
+| payerName                | string | Payer Name             |
+| payerEmail               | string | Payer Email            |
+| payerAddress             | string | Payer Address          |
+| payerPhone               | string | Payer Phone            |
+| status                   | string | Invoice Status         |
+| issuedAt                 | number | Issued Date            |
+| createdAt                | number | Created Date           |
+| updatedAt                | number | Updated Date           |
+
+### ITeamSubscription
+
+| Name        | Type      | Description                                         |
+| ----------- | --------- | --------------------------------------------------- |
+| id          | number    | Team Subscription ID                                |
+| teamId      | number    | Team Id                                             |
+| planType    | TPlanType | Plan Type: `BEGINNER`, `PROFESSIONAL`, `ENTERPRISE` |
+| startDate   | number    | Subscription Start Date                             |
+| expiredDate | number    | Subscription Expiration Date                        |
+| createdAt   | number    | Subscription Creation Date                          |
+| updatedAt   | number    | Subscription Update Date                            |
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+122",
+  "success": true,
+  "code": "200ISF0000",
+  "message": "Success",
+  "payload": {
+    "teamInvoice": {
+      "id": 1,
+      "teamOrderId": 1001,
+      "teamPaymentTransactionId": 1001,
+      "invoiceCode": "INV-20250328-001",
+      "price": 1000,
+      "tax": 50,
+      "total": 1050,
+      "currency": "TWD",
+      "payerId": "PAYER-001",
+      "payerName": "John Doe",
+      "payerEmail": "JohnDoe@gmail.com",
+      "payerAddress": "123 Main St, Taipei",
+      "payerPhone": "+0 (000) 123-4567",
+      "status": "PAID",
+      "issuedAt": 1742345466,
+      "createdAt": 1742345466,
+      "updatedAt": 1742345466
+    },
+    "teamSubscription": {
+      "id": 1,
+      "teamId": 1001,
+      "planType": "PROFESSIONAL",
+      "startDate": 1742345466,
+      "endDate": 1742345466,
+      "status": "ACTIVE",
+      "createdAt": 1742345466,
+      "updatedAt": 1742345466
+    }
+  }
+}
+```
+
+# listPaymentPlan
+
+- Description: List all available subscription plans (including all supported language versions)
+
+## Request
+
+### Request URL
+
+```typescript
+GET /payment_plan
+```
+
+### Parameters
+
+No parameters required.
+
+### Request Example
+
+```typescript
+GET /payment_plan
+```
+
+## Response
+
+### Response Parameters
+
+| Name    | Type    | Description       |
+| ------- | ------- | ----------------- |
+| powerby | string  | API version       |
+| success | boolean | Success status    |
+| code    | string  | Response code     |
+| message | string  | Response message  |
+| payload | PaymentPlan[] | List of plans|
+
+
+### Feature
+
+| Name        | Type    | Description                |
+| ----------- | ------- | -------------------------- |
+| id          | string  | Feature identifier         |
+| name        | string  | Feature name of locale key |
+| value       | string or string[] | Feature value of locale key |
+
+
+### PaymentPlan
+
+| Name            | Type    | Description                |
+| --------------- | ------- | -------------------------- |
+| id              | string  | Plan identifier            |
+| planName        | string  | Plan display name          |
+| price           | number  | Plan price (NTD/month)     |
+| extraMemberPrice| number  | Additional member price (NTD/month/person) |
+| features        | Feature[] | List of plan features     |
+| isActive        | boolean | Whether the plan is active |
+| createdAt       | number  | Creation timestamp (seconds) |
+| updatedAt       | number  | Update timestamp (seconds)  |
+| deletedAt       | number  | Deletion timestamp (seconds) |
+
+
+### Response Example
+
+```json
+{
+  "powerby": "iSunFA v0.9.1+50",
+  "success": true,
+  "code": "200ISF0002",
+  "message": "Get successfully",
+  "payload": [
+    {
+      "id": "BEGINNER",
+      "planName": "Beginner",
+      "price": 0,
+      "extraMemberPrice": 0,
+      "features": [
+        {
+          "id": "cloud_storage",
+          "name": "CLOUD_STORAGE",
+          "value": "10GB"
+        },
+        {
+          "id": "ai_assistant",
+          "name": "AI_ASSISTANT",
+          "value": "LIMITED_CAPACITY"
+        },
+        {
+          "id": "report_generation",
+          "name": "REPORT_GENERATION",
+          "value": "UNLIMITED"
+        },
+        {
+          "id": "financial_statements",
+          "name": "FINANCIAL_STATEMENTS",
+          "value": "MANUAL_DOWNLOAD"
+        },
+        {
+          "id": "matchmaking_platform",
+          "name": "MATCHMAKING_PLATFORM",
+          "value": "TASK_ACCEPTANCE_ONLY"
+        },
+        {
+          "id": "team_members",
+          "name": "TEAM_MEMBERS",
+          "value": "LIMITED_TO_1_PERSON"
+        },
+        {
+          "id": "customer_support",
+          "name": "CUSTOMER_SUPPORT",
+          "value": "LIVE_CHAT_SUPPORT"
+        }
+      ],
+      "isActive": true,
+      "createdAt": 1725372460,
+      "updatedAt": 1725372460,
+      "deletedAt": 0
+    },
+    {
+      "id": "PROFESSIONAL",
+      "planName": "Professional",
+      "price": 899,
+      "extraMemberPrice": 0,
+      "features": [
+        {
+          "id": "cloud_storage",
+          "name": "CLOUD_STORAGE",
+          "value": "1TB"
+        },
+        {
+          "id": "ai_assistant",
+          "name": "AI_ASSISTANT",
+          "value": "UNLIMITED_CAPACITY"
+        },
+        {
+          "id": "matchmaking_platform",
+          "name": "MATCHMAKING_PLATFORM",
+          "value": "POST_TASK_REQUIREMENTS"
+        },
+        {
+          "id": "team_members",
+          "name": "TEAM_MEMBERS",
+          "value": "UP_TO_10_PEOPLE"
+        },
+        {
+          "id": "financial_statements",
+          "name": "FINANCIAL_STATEMENTS",
+          "value": "AUTO_UPDATED"
+        },
+        {
+          "id": "technical_support",
+          "name": "TECHNICAL_SUPPORT",
+          "value": "UP_TO_24_HOURS_IN_TOTAL_4_HOURS_PER_SESSION"
+        },
+        {
+          "id": "additional_perks",
+          "name": "ADDITIONAL_PERKS",
+          "value": "10_ASSET_TAGGING_STICKERS"
+        }
+      ],
+      "isActive": false,
+      "createdAt": 1725372460,
+      "updatedAt": 1725372460,
+      "deletedAt": 0
+    },
+    {
+      "id": "ENTERPRISE",
+      "planName": "Enterprise",
+      "price": 8990,
+      "extraMemberPrice": 89,
+      "features": [
+        {
+          "id": "cloud_storage",
+          "name": "CLOUD_STORAGE",
+          "value": "UNLIMITED"
+        },
+        {
+          "id": "report_generation",
+          "name": "REPORT_GENERATION",
+          "value": "CUSTOMIZABLE_REPORTS"
+        },
+        {
+          "id": "matchmaking_platform",
+          "name": "MATCHMAKING_PLATFORM",
+          "value": "PRIORITY_VISIBILITY"
+        },
+        {
+          "id": "team_members",
+          "name": "TEAM_MEMBERS",
+          "value": "UNLIMITED"
+        },
+        {
+          "id": "financial_statements",
+          "name": "FINANCIAL_STATEMENTS",
+          "value": "AUTO_UPDATED"
+        },
+        {
+          "id": "api_integration",
+          "name": "API_INTEGRATION",
+          "value": "SYSTEM_SUPPORT"
+        },
+        {
+          "id": "technical_support",
+          "name": "TECHNICAL_SUPPORT",
+          "value": "UP_TO_48_HOURS_IN_TOTAL_4_HOURS_PER_SESSION"
+        },
+        {
+          "id": "additional_perks",
+          "name": "ADDITIONAL_PERKS",
+          "value": [
+          "100_ASSET_TAGGING_STICKERS",
+          "ONLINE_AND_OFFLINE_INTEGRATION",
+          "HARDWARE_SUPPORT"
+        ]
+        }
+      ],
+      "isActive": false,
+      "createdAt": 1725372460,
+      "updatedAt": 1725372460,
+      "deletedAt": 0
+    }
+  ]
+}
+```
+
+- Failed response
+
+```json
+{
+    "powerby": "iSunFA v0.9.1+19",
+    "success": false,
+    "code": "405ISF0000",
+    "message": "Method not allowed",
+    "payload": null
 }
 ```
