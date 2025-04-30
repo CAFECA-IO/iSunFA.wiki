@@ -14,6 +14,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [A05006](#deleteaccountbook) - `DELETE /account_book/:accountBookId` - `Delete an account book by ID`
 - [A05007](#disconnectAccountBook) - `GET /account_book/:accountBookId/disconnect` - `disconnectAccountBook`
 - [A05008](#listAccountBookInfoByUserID) - `GET /user/:userId/account_book/info` - `listAccountBookInfoByUserID` [478-228551](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup--Beta-?node-id=478-228551&m=dev)
+- [A05009](#updateAccountBookIcon) - `PUT /account_book/:accountBookId/icon` - `Update account book icon`
 - [T030004](#listteamaccountbook) - `GET /api/v2/team/:teamId/account_book` - `List team account books` [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543)
 - [T030008](#requesttransferaccountbook) - `POST /api/v2/account_book/:accountBookId/transfer` - `request transfer account book` [4913-274684](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-274684&t=1yxOlAi8e94Ek8K3-0)
 - [T030009](#canceltransferaaccountbook) - `GET /api/v2/account_book/:accountBookId/cancel` - `cancel transfer account book` [1-21092](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1-21092&t=f7pAVXsdVY0qz4Bf-1)
@@ -1681,6 +1682,107 @@ The account book info object contains the following fields:
     "success": false,
     "code": "401ISF0000",
     "message": "Unauthorized",
+    "payload": null
+}
+```
+
+# updateAccountBookIcon
+
+- description: Update the icon of an account book
+
+## Request
+
+### Request url
+
+```typescript
+PUT /account_book/:accountBookId/icon
+```
+
+### Parameters
+
+| name          | type   | description                    | required | default |
+| ------------- | ------ | ------------------------------ | -------- | ------- |
+| accountBookId | number | ID of the account book         | true     | --      |
+
+### Body
+
+| name    | type   | description                                |
+| ------- | ------ | ------------------------------------------ |
+| fileId  | number | ID of the file to set as the account book icon |
+
+### Request Example
+
+```typescript
+PUT /account_book/10000003/icon
+
+const body = {
+    "fileId": 10008175
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type           | description                                      |
+| ------- | -------------- | ------------------------------------------------ |
+| powerby | string         | Version of the API                               |
+| success | boolean        | Indicates whether the request was successful     |
+| code    | string         | Response code                                    |
+| message | string         | Detailed message of the request result           |
+| payload | IAccountBook   | Updated account book data                        |
+
+### IAccountBook Interface
+
+| name      | type    | description                                    |
+| --------- | ------- | ---------------------------------------------- |
+| id        | number  | Unique identifier of the account book          |
+| teamId    | number  | ID of the team that owns the account book      |
+| userId    | number  | ID of the user that owns the account book      |
+| imageId   | string  | ID of the account book icon                    |
+| name      | string  | Name of the account book                       |
+| taxId     | string  | Tax identification number                      |
+| tag       | string  | Tag category of the account book               |
+| startDate | number  | Start date as a Unix timestamp                 |
+| createdAt | number  | Creation timestamp                             |
+| updatedAt | number  | Update timestamp                               |
+| isPrivate | boolean | Indicates if the account book is private       |
+
+
+### Response Example
+
+- **Success**
+
+```json
+{
+    "powerby": "iSunFA v0.10.0",
+    "success": true,
+    "code": "200ISF0003",
+    "message": "Update successfully",
+    "payload": {
+        "id": 10000003,
+        "teamId": 6,
+        "userId": 10000003,
+        "imageId": "10008175",
+        "name": "first company",
+        "taxId": "468546",
+        "tag": "FINANCIAL",
+        "startDate": 1725372497,
+        "createdAt": 1725372497,
+        "updatedAt": 1745992963,
+        "isPrivate": false
+    }
+}
+```
+
+- **Failed**
+
+```json
+{
+    "powerby": "iSunFA v0.10.0",
+    "success": false,
+    "code": "404ISF0000",
+    "message": "Resource not found",
     "payload": null
 }
 ```
