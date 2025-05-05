@@ -6,7 +6,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 
 ### BaseUrl: `/api/v2`
 
-- [A050001](#listaccountbookbyuserid) - `GET /user/:userId/account_book` - `List all account books and their team information` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
+- [A050001](#listaccountbookbyuserid) - `GET /user/:userId/account_book` - `List all account books and their team information` - [1068-242687](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1068-242687) [1124-194901](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=1124-194901) [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543) [4913-277390](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277390) [4962-289006](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-289006) [4962-290059](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4962-290059)
 - [A05002](#connectAccountBookByBookId) - `GET /account_book/:accountBookId/connect` - `connectAccountBookByBookId` [4913-277971](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-277971&m=dev) [4913-278543](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=4913-278543&m=dev)
 - [A05003](#getAccountBookInfoByBookId) - `GET /account_book/:accountBookId/info` - `getAccountBookInfoByBookId` [532-257386](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=532-257386&m=dev)
 - [A05004](#updateAccountBook) - `PUT /account_book/:accountBookId` - `updateAccountBook` [5020-283607](https://www.figma.com/design/qSOAuNX7hxVQaKD51ghONu/iSunFA-Mockup-(Beta)?node-id=5020-283607&m=dev)
@@ -1315,13 +1315,13 @@ Content-Type: application/json
         "taxSerialNumber": "9876543210",
         "representativeName": "New Representative Name",
         "country": {
-            "id": "10000002",
-            "code": "en",
-            "name": "United States",
-            "localeKey": "en",
-            "currencyCode": "USD",
-            "phoneCode": "+1",
-            "phoneExample": "2125551234"
+            "id": "10000001",
+            "code": "cn",
+            "name": "China",
+            "localeKey": "cn",
+            "currencyCode": "CNY",
+            "phoneCode": "+86",
+            "phoneExample": "13912345678"
         },
         "phoneNumber": "123456987654321",
         "address": "No. 2, Section 5, Xinyi Road, Xinyi District, Taipei City 110, Taiwan",
@@ -1510,7 +1510,7 @@ GET /account_book/1/disconnect
 
 # listAccountBookInfoByUserID
 
-- description: Get a list of account books for the current user
+- description: Get a list of account books with detailed information for the current user
 
 ## Request
 
@@ -1538,7 +1538,7 @@ GET /user/:userId/account_book/info
 ### Request Example
 
 ```typescript
-GET /user/10000003/account_book/info?page=1&pageSize=5&sortOption=CreatedAt:desc&searchQuery=isuncloud
+GET /user/10000003/account_book/info?page=1&pageSize=5&sortOption=CreatedAt:desc&searchQuery=
 ```
 
 ## Response
@@ -1551,57 +1551,86 @@ GET /user/10000003/account_book/info?page=1&pageSize=5&sortOption=CreatedAt:desc
 | success | boolean                | Indicates whether the request was successful     |
 | code    | string                 | Response code                                    |
 | message | string                 | Detailed message of the request result           |
-| payload | IAccountBookListResponse | Response data containing account books list     |
+| payload | IPaginatedData<IAccountBookInfoWithTeam[]> | Response data containing account books list     |
 
-### IAccountBookListResponse Interface
+### IPaginatedData<IAccountBookInfoWithTeam[]> Interface
 
 | name           | type                 | description                                    |
 | -------------- | -------------------- | ---------------------------------------------- |
-| data           | IAccountBookInfo[] | Array of account book details                  |
+| data           | IAccountBookInfoWithTeam[] | Array of account book details                  |
 | page           | number               | Current page number                            |
 | pageSize       | number               | Number of items per page                       |
 | totalCount     | number               | Total number of account books                  |
 | totalPages     | number               | Total number of pages                          |
 | hasNextPage    | boolean              | Whether there is a next page                   |
-| hasPreviousPage| boolean              | Whether there is a previous page               |
+| hasPreviousPage| boolean              | Whether there is a previous page                |
 | sort           | ISortOption[]        | Array of sort options applied                  |
 
-### IAccountBookInfo Interface
+### IAccountBookInfoWithTeam Interface
 
-The account book info object contains the following fields:
+| Name             | Type      | Description                           |
+| ---------------- | --------- | ------------------------------------- |
+| id               | string    | Account book ID                       |
+| teamId           | number    | Team ID                               |
+| userId           | number    | User ID                               |
+| imageId          | string    | Account book image ID                 |
+| name             | string    | Account book name                     |
+| taxId            | string    | Account book tax ID                   |
+| tag              | string    | Account book tag                      |
+| startDate        | number    | Account book start date (timestamp)   |
+| createdAt        | number    | Creation timestamp                    |
+| updatedAt        | number    | Last update timestamp                 |
+| team             | ITeam     | Team information                      |
+| isTransferring   | boolean   | Whether transfer is in progress       |
+| taxSerialNumber  | string    | Account book tax serial number        |
+| representativeName | string  | Account book representative name      |
+| country          | ICountry  | Account book country                  |
+| phoneNumber      | string    | Account book phone number             |
+| address          | string    | Account book address                  |
 
-| Name            | Type     | Description                           |
-| --------------- | -------- | ------------------------------------- |
-| id              | string   | Account book ID                       |
-| name            | string   | Account book name                     |
-| taxId           | string   | Account book tax ID                   |
-| taxSerialNumber | string   | Account book tax serial number       |
-| representativeName | string   | Account book representative name     |
-| country         | ICountry | Account book country                 |
-| phoneNumber     | string   | Account book phone number            |
-| address         | string   | Account book address                 |
-| startDate       | number   | Account book start date, timestamp in seconds     |
-| createdAt       | number   | Creation timestamp, seconds           |
-| updatedAt       | number   | Last update timestamp, seconds        |
+### ITeam Interface
+
+| Name             | Type            | Description                |
+| ---------------- | --------------- | -------------------------- |
+| id               | number          | Team ID                    |
+| imageId          | string          | Team image ID              |
+| role             | string          | User's role in team        |
+| name             | IEditable<string> | Team name                |
+| about            | IEditable<string> | Team description         |
+| profile          | IEditable<string> | Team profile URL         |
+| planType         | IEditable<string> | Subscription plan type   |
+| totalMembers     | number          | Total number of members    |
+| totalAccountBooks| number          | Total number of account books |
+| bankAccount      | IEditable<string> | Bank account information |
+| expiredAt        | number          | Subscription expiry timestamp |
+| inGracePeriod    | boolean         | Whether in grace period    |
+| gracePeriodEndAt | number          | Grace period end timestamp |
+
+### IEditable<T> Interface
+
+| Name     | Type    | Description                |
+| -------- | ------- | -------------------------- |
+| value    | T       | Field value                |
+| editable | boolean | Whether field is editable  |
 
 ### ICountry Interface
 
-| Name            | Type     | Description                           |
-| --------------- | -------- | ------------------------------------- |
-| id              | string   | Country ID                       |
-| code            | string   | Country code                     |
-| name            | string   | Country name                     |
-| localeKey       | string   | Country locale key                 |
-| currencyCode    | string   | Country currency code             |
-| phoneCode       | string   | Country phone code                 |
-| phoneExample    | string   | Country phone example             |
+| Name            | Type     | Description                |
+| --------------- | -------- | -------------------------- |
+| id              | string   | Country ID                 |
+| code            | string   | Country code               |
+| name            | string   | Country name               |
+| localeKey       | string   | Country locale key         |
+| currencyCode    | string   | Country currency code      |
+| phoneCode       | string   | Country phone code         |
+| phoneExample    | string   | Country phone example      |
 
 ### ISortOption Interface
 
-| Name            | Type     | Description                           |
-| --------------- | -------- | ------------------------------------- |
-| sortBy          | string   | Field to sort by                      |
-| sortOrder       | string   | Sort direction (asc or desc)          |
+| Name            | Type     | Description                |
+| --------------- | -------- | -------------------------- |
+| sortBy          | string   | Field to sort by           |
+| sortOrder       | string   | Sort direction (asc or desc) |
 
 ### Response Example
 
@@ -1609,37 +1638,110 @@ The account book info object contains the following fields:
 
 ```json
 {
-    "powerby": "iSunFA v0.9.2+25",
+    "powerby": "iSunFA v0.10.0+16",
     "success": true,
     "code": "200ISF0000",
     "message": "Success",
     "payload": {
         "data": [
             {
-                "id": "10000986",
-                "name": "iSunCloud",
-                "taxId": "20981234",
-                "taxSerialNumber": "",
-                "representativeName": "",
-                "country": {
-                    "id": "10000000",
-                    "code": "tw",
-                    "name": "Taiwan",
-                    "localeKey": "tw",
-                    "currencyCode": "TWD",
-                    "phoneCode": "+886",
-                    "phoneExample": "0912345678"
+                "id": "10001301",
+                "teamId": 83,
+                "userId": 10000003,
+                "imageId": "10008192",
+                "name": "１546546pdated Account Book Name",
+                "taxId": "9876543210",
+                "tag": "ALL",
+                "startDate": 1620000000,
+                "createdAt": 1746434549,
+                "updatedAt": 1746434549,
+                "team": {
+                    "id": 83,
+                    "imageId": "",
+                    "role": "VIEWER",
+                    "name": {
+                        "value": "Shirley second owner team",
+                        "editable": false
+                    },
+                    "about": {
+                        "value": "",
+                        "editable": false
+                    },
+                    "profile": {
+                        "value": "",
+                        "editable": false
+                    },
+                    "planType": {
+                        "value": "BEGINNER",
+                        "editable": false
+                    },
+                    "totalMembers": 0,
+                    "totalAccountBooks": 0,
+                    "bankAccount": {
+                        "value": "",
+                        "editable": false
+                    },
+                    "expiredAt": 0,
+                    "inGracePeriod": false,
+                    "gracePeriodEndAt": 0
                 },
-                "phoneNumber": "",
-                "address": "",
-                "startDate": 1733990921,
-                "createdAt": 1733990921,
-                "updatedAt": 1733990921
+                "isTransferring": false,
+                "taxSerialNumber": "9876543210",
+                "representativeName": "New Representative Name",
+                "country": {
+                    "id": "10000001",
+                    "code": "cn",
+                    "name": "China",
+                    "localeKey": "cn",
+                    "currencyCode": "CNY",
+                    "phoneCode": "+86",
+                    "phoneExample": "13912345678"
+                },
+                "phoneNumber": "123456987654321",
+                "address": "No. 2, Section 5, Xinyi Road, Xinyi District, Taipei City 110, Taiwan"
             },
             {
-                "id": "10000002",
-                "name": "iSunCloud",
-                "taxId": "52414797",
+                "id": "10000484",
+                "teamId": 5,
+                "userId": 10000002,
+                "imageId": "10002885",
+                "name": "侯侯做代誌",
+                "taxId": "0987654321",
+                "tag": "ALL",
+                "startDate": 1729675781,
+                "createdAt": 1729675781,
+                "updatedAt": 1729675781,
+                "team": {
+                    "id": 5,
+                    "imageId": "",
+                    "role": "VIEWER",
+                    "name": {
+                        "value": "MerMer",
+                        "editable": false
+                    },
+                    "about": {
+                        "value": "",
+                        "editable": false
+                    },
+                    "profile": {
+                        "value": "",
+                        "editable": false
+                    },
+                    "planType": {
+                        "value": "BEGINNER",
+                        "editable": false
+                    },
+                    "totalMembers": 0,
+                    "totalAccountBooks": 0,
+                    "bankAccount": {
+                        "value": "",
+                        "editable": false
+                    },
+                    "expiredAt": 0,
+                    "inGracePeriod": false,
+                    "gracePeriodEndAt": 0
+                },
+                "isTransferring": false,
                 "taxSerialNumber": "",
                 "representativeName": "",
                 "country": {
@@ -1652,16 +1754,13 @@ The account book info object contains the following fields:
                     "phoneExample": "0912345678"
                 },
                 "phoneNumber": "",
-                "address": "",
-                "startDate": 1725359826,
-                "createdAt": 1725359826,
-                "updatedAt": 1725359826
+                "address": ""
             }
         ],
         "page": 1,
         "totalPages": 1,
         "totalCount": 2,
-        "pageSize": 5,
+        "pageSize": 2,
         "hasNextPage": false,
         "hasPreviousPage": false,
         "sort": [
@@ -1746,7 +1845,7 @@ const body = {
 | startDate | number  | Start date as a Unix timestamp                 |
 | createdAt | number  | Creation timestamp                             |
 | updatedAt | number  | Update timestamp                               |
-| isPrivate | boolean | Indicates if the account book is private       |
+| isPrivate | boolean | Indicates if the account book is private         |
 
 
 ### Response Example
