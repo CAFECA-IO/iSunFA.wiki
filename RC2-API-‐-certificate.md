@@ -52,6 +52,24 @@
 
 ---
 
+## 📚 CertificateType Enum 對照表
+
+| Enum 值（`CertificateType`） | 類型方向   | 中文說明          |
+| ------------------------- | ------ | ------------- |
+| `INPUT_21`                | Input  | 進項：統一發票（三聯式）  |
+| `INPUT_22`                | Input  | 進項：統一發票（電子發票） |
+| `INPUT_23`                | Input  | 進項：收據         |
+| `INPUT_24`                | Input  | 進項：海關完稅憑證     |
+| `INPUT_25`                | Input  | 進項：費用憑證（共享金額） |
+| `INPUT_26`                | Input  | 進項：費用憑證（非共享）  |
+| `INPUT_27`                | Input  | 進項：扣繳憑單       |
+| `INPUT_28`                | Input  | 進項：信用卡簽單      |
+| `INPUT_29`                | Input  | 進項：其他憑證       |
+| `OUTPUT_31`               | Output | 銷項：統一發票（三聯式）  |
+| `OUTPUT_32`               | Output | 銷項：統一發票（電子發票） |
+| `OUTPUT_35`               | Output | 銷項：收據         |
+| `OUTPUT_36`               | Output | 銷項：其他憑證       |
+
 ## 🔍 List Certificate RC2 (Input)
 
 ### Request
