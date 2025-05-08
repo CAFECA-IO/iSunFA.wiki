@@ -47,7 +47,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E020001](#exporttrialbalance) - `POST /company/:companyId/trial_balance/export` - `export trial balance list`
 - [E030001](#exportledger) - `POST /company/:companyId/ledger/export` - `export ledger list`
 - [E041001](#one-time-login) - `GET /api/v2/email/:email/one_time_login` - `GET Login with One Time Hash`
-- [E041002](#get-one-time-password) - `GET /api/v2/email/:email/one_time_password` - `GET One Time Password in Email`
+- [E041002](#get-one-time-password) - `GET /api/v2/email/:email/one_time_password` - `GET One Time Password with Email`
 - [E042002](#post-one-time-password) - `POST /api/v2/email/:email/one_time_password` - `POST One Time Password to Login`
 - [E044002](#delete-one-time-password) - `DELETE /api/v2/email/:email/one_time_password` - `DELETE One Time Password`
 - [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
@@ -9840,15 +9840,74 @@ GET /api/v2/email/luphia.chang@mermer.com.tw/one_time_password
 
 ## Response
 
+### Response Parameters
+
+| name    | type    | description                                  |
+|---------|--------|----------------------------------------------|
+| powerby | string  | the version of the API                     |
+| success | boolean | true or false                              |
+| code    | string  | response code                              |
+| message | string  | a message detailing the result of the request |
+| payload | IOneTimePasswordResult \| {} | response data            |
 
 ### Response Example
 - 成功的回傳
 ```
-
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": {
+      "coolDown": 180,
+      "coolDownAt": 1746727800
+    }
+ }
+}
 ```
 - 失敗的回傳
 ```
-
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "429ISF0000",
+    "message": "Invalid input data",
+    "payload": {}
+ }
+}
+```
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "429ISF0000",
+    "message": "Email login registration cooldown",
+    "payload": {
+      "coolDown": 180,
+      "coolDownAt": 1756727800
+    }
+ }
+}
+```
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "500ISF0002",
+    "message": "Database create failed",
+    "payload": {}
+ }
+}
+```
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "500ISF0000",
+    "message": "Internal service error",
+    "payload": {}
+ }
+}
 ```
 
 # bindcard
