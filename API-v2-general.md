@@ -9848,7 +9848,7 @@ GET /api/v2/email/luphia.chang@mermer.com.tw/one_time_password
 | success | boolean | true or false                              |
 | code    | string  | response code                              |
 | message | string  | a message detailing the result of the request |
-| payload | IOneTimePasswordResult \| {} | response data            |
+| payload | IOneTimePasswordResult \| ICoolDown \| {} | response data            |
 
 ### Response Example
 - 成功的回傳
@@ -9859,8 +9859,9 @@ GET /api/v2/email/luphia.chang@mermer.com.tw/one_time_password
     "code":  "200",
     "message": "Success",
     "payload": {
+      "expiredAt: 1746706335,
       "coolDown": 180,
-      "coolDownAt": 1746727800
+      "coolDownAt": 1746706515
     }
  }
 }
@@ -9895,6 +9896,181 @@ GET /api/v2/email/luphia.chang@mermer.com.tw/one_time_password
     "success": false,
     "code":  "500ISF0002",
     "message": "Database create failed",
+    "payload": {}
+ }
+}
+```
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "500ISF0000",
+    "message": "Internal service error",
+    "payload": {}
+ }
+}
+```
+
+# POST One Time Password to Login
+
+- description: POST One Time Password to Login
+
+## Request
+
+### Request url
+
+```typescript
+POST /api/v2/email/:email/one_time_password
+```
+
+### body
+| name    | type    | description       |
+|---------|---------|-------------------|
+| code    | string  | one time password |
+
+### Request Example
+
+```typescript
+POST /api/v2/email/luphia.chang@mermer.com.tw/one_time_password
+
+const body = {
+    "code": "366859"
+}
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                   |
+|---------|---------|-----------------------------------------------|
+| powerby | string  | the version of the API                        |
+| success | boolean | true or false                                 |
+| code    | string  | response code                                 |
+| message | string  | a message detailing the result of the request |
+| payload | IUser \| ICoolDown   | response data                                 |
+
+### Response Example
+- 成功的回傳
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": {
+      id: 10000002,
+      name: "Luphia Chang",
+      email: "luphia.chang@mermer.cc",
+      imageId: "10000006",
+      agreementList: []
+      createdAt: 1725359150,
+      updatedAt: 1725359150,
+    }
+ }
+}
+```
+- 失敗的回傳
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "429ISF0000",
+    "message": "Invalid input data",
+    "payload": {}
+ }
+}
+```
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "429ISF0001",
+    "message": "Email login too many attempts",
+    "payload": {
+      "attempts": 6
+      "maxAttempts": 5,
+      "coolDown": 180,
+      "coolDownAt": 1756727800
+    }
+ }
+}
+```
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "422ISF0016",
+    "message": "Invalid one time password",
+    "payload": {
+      "attempts": 2
+      "maxAttempts": 5,
+      "coolDown": 180,
+      "coolDownAt": 1756727800
+    }
+ }
+}
+```
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "500ISF0000",
+    "message": "Internal service error",
+    "payload": {}
+ }
+}
+```
+
+# Delete One Time Password
+
+- description: Delete One Time Password
+
+## Request
+
+### Request url
+
+```typescript
+DELETE /api/v2/email/:email/one_time_password
+```
+
+### Request Example
+
+```typescript
+DELETE /api/v2/email/luphia.chang@mermer.com.tw/one_time_password
+```
+
+## Response
+
+### Response Parameters
+
+| name    | type    | description                                   |
+|---------|---------|-----------------------------------------------|
+| powerby | string  | the version of the API                        |
+| success | boolean | true or false                                 |
+| code    | string  | response code                                 |
+| message | string  | a message detailing the result of the request |
+| payload | {}      | response data                                 |
+
+### Response Example
+- 成功的回傳
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": true,
+    "code":  "200",
+    "message": "Success",
+    "payload": {}
+ }
+}
+```
+- 失敗的回傳
+```
+{
+    "powerby": "iSunFA v0.10.0+30",
+    "success": false,
+    "code":  "429ISF0000",
+    "message": "Invalid input data",
     "payload": {}
  }
 }
