@@ -46,6 +46,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E010001](#exportasset) - `POST /company/:companyId/asset/export` - `export asset list`
 - [E020001](#exporttrialbalance) - `POST /company/:companyId/trial_balance/export` - `export trial balance list`
 - [E030001](#exportledger) - `POST /company/:companyId/ledger/export` - `export ledger list`
+- [E041001](#one-time-login) - `GET /api/v2/email/:email/one_time_login` - `GET Login with One Time Hash`
+- [E041002](#get-one-time-password) - `GET /api/v2/email/:email/one_time_password` - `GET One Time Password in Email`
+- [E042002](#post-one-time-password) - `POST /api/v2/email/:email/one_time_password` - `POST One Time Password to Login`
+- [E044002](#delete-one-time-password) - `DELETE /api/v2/email/:email/one_time_password` - `DELETE One Time Password`
 - [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - [F011001](#getfilebyid) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - [F011002](#deletefilebyid) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
@@ -95,10 +99,6 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U020001](#bindcard) - `POST /api/v2/user/:userId/card/bind` - `bind card`
 - [U020002](#getcard) - `GET /api/v2/user/:userId/card` - `get card`
 - [U020003](#makepayment) - `POST /api/v2/user/:userId/card/payment` - `make payment`
-- [U030001](#one-time-login) - `GET /api/v2/email/:email/one_time_login` - `GET Login with One Time Hash`
-- [U030002](#get-one-time-password) - `GET /api/v2/email/:email/one_time_password` - `GET One Time Password in Email`
-- [U030003](#post-one-time-password) - `POST /api/v2/email/:email/one_time_password` - `POST One Time Password to Login`
-- [U030004](#delete-one-time-password) - `DELETE /api/v2/email/:email/one_time_password` - `DELETE One Time Password`
 - [V010001](#get-all-voucher) - `GET /company/voucher` - `Get all voucher`
 - [V010002](#get-one-voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
 - [V010003](#post-check-already-read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
@@ -9787,6 +9787,68 @@ Content-Disposition: attachment; filename=ledger_20240101123456.csv
     "message": "Method not allowed",
     "payload": null
 }
+```
+
+# One Time Login
+
+- description: one time login link
+
+## Request
+
+### Request url
+
+```typescript
+GET /api/v2/email/:email/one_time_login/:hash
+```
+
+### Request Example
+
+```typescript
+GET /api/v2/email/luphia.chang@mermer.com.tw/one_time_login/11d94b902dd30c94122c7bbc855b1622
+```
+
+## Response
+302 Redirect
+
+### Response Example
+- 成功的回傳
+```
+302 /users/select_role
+```
+- 失敗的回傳
+```
+302 /users/login
+```
+
+# GET One Time Password with Email
+
+- description: GET One Time Password with Email
+
+## Request
+
+### Request url
+
+```typescript
+GET /api/v2/email/:email/one_time_password
+```
+
+### Request Example
+
+```typescript
+GET /api/v2/email/luphia.chang@mermer.com.tw/one_time_password
+```
+
+## Response
+
+
+### Response Example
+- 成功的回傳
+```
+
+```
+- 失敗的回傳
+```
+
 ```
 
 # bindcard
