@@ -95,6 +95,10 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [U020001](#bindcard) - `POST /api/v2/user/:userId/card/bind` - `bind card`
 - [U020002](#getcard) - `GET /api/v2/user/:userId/card` - `get card`
 - [U020003](#makepayment) - `POST /api/v2/user/:userId/card/payment` - `make payment`
+- [U030001](#one-time-login) - `GET /api/v2/email/:email/one_time_login` - `GET Login with One Time Hash`
+- [U030002](#get-one-time-password) - `GET /api/v2/email/:email/one_time_password` - `GET One Time Password in Email`
+- [U030003](#post-one-time-password) - `POST /api/v2/email/:email/one_time_password` - `POST One Time Password to Login`
+- [U030004](#delete-one-time-password) - `DELETE /api/v2/email/:email/one_time_password` - `DELETE One Time Password`
 - [V010001](#get-all-voucher) - `GET /company/voucher` - `Get all voucher`
 - [V010002](#get-one-voucher) - `GET /company/voucher/[voucherId]` - `GET One Voucher`
 - [V010003](#post-check-already-read-voucher) - `POST /company/voucher/readed` - `POST check already Read voucher`
