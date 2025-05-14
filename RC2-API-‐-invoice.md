@@ -1,6 +1,6 @@
-# 📄 Certificate RC2 API 文件
+# 📄 Invoice RC2 API 文件
 
-## 📋 Certificate RC2 條件欄位對照表
+## 📋 Invoice RC2 條件欄位對照表
 
 ---
 
@@ -23,7 +23,7 @@
 
 ### 📥 Input 類型條件必填欄位
 
-| 憑證類型 (`CertificateType`) | 額外必填欄位                                         |
+| 憑證類型 (`InvoiceType`) | 額外必填欄位                                         |
 | ------------------------ | ---------------------------------------------- |
 | `INPUT_21`               | `deductionType`, `salesName`                   |
 | `INPUT_22`               | `deductionType`, `salesName`                   |
@@ -35,13 +35,13 @@
 | `INPUT_28`               | `deductionType`                                |
 | `INPUT_29`               | `deductionType`                                |
 
-> 🔸 註：`salesIdNumber` 並非 `isCertificateRC2Complete` 的條件，但實務上可能需填。
+> 🔸 註：`salesIdNumber` 並非 `isInvoiceRC2Complete` 的條件，但實務上可能需填。
 
 ---
 
 ### 📤 Output 類型條件必填欄位
 
-| 憑證類型 (`CertificateType`) | 額外必填欄位      |
+| 憑證類型 (`InvoiceType`) | 額外必填欄位      |
 | ------------------------ | ----------- |
 | `OUTPUT_31`              | `buyerName` |
 | `OUTPUT_32`              | `buyerName` |
@@ -52,9 +52,9 @@
 
 ---
 
-## 📚 CertificateType Enum 對照表
+## 📚 InvoiceType Enum 對照表
 
-| Enum 值（`CertificateType`） | 類型方向   | 中文說明          |
+| Enum 值（`InvoiceType`） | 類型方向   | 中文說明          |
 | ------------------------- | ------ | ------------- |
 | `INPUT_21`                | Input  | 進項：統一發票（三聯式）  |
 | `INPUT_22`                | Input  | 進項：統一發票（電子發票） |
@@ -70,11 +70,11 @@
 | `OUTPUT_35`               | Output | 銷項：收據         |
 | `OUTPUT_36`               | Output | 銷項：其他憑證       |
 
-## 🔍 List Certificate RC2 (Input)
+## 🔍 List Invoice RC2 (Input)
 
 ### Request
 
-**GET** `api/rc2/account_book/:accountBookId/certificate/input`
+**GET** `api/rc2/account_book/:accountBookId/invoice/input`
 
 | 參數名稱            | 類型      | 說明              | 是否必填 | 範例                                         |
 | --------------- | ------- | --------------- | ---- | ------------------------------------------ |
@@ -133,15 +133,15 @@
 
 ---
 
-## 📄 Get Certificate RC2 (Input)
+## 📄 Get Invoice RC2 (Input)
 
 ### Request
 
-**GET** `api/rc2/account_book/:accountBookId/certificate/:certificateId/input`
+**GET** `api/rc2/account_book/:accountBookId/invoice/:invoiceId/input`
 
 | 參數名稱            | 類型     | 說明            | 是否必填 | 範例   |
 | --------------- | ------ | ------------- | ---- | ---- |
-| `certificateId` | number | 憑證 ID（URL 參數） | ✅    | 1001 |
+| `invoiceId` | number | 憑證 ID（URL 參數） | ✅    | 1001 |
 | `accountBookId` | number | 所屬帳簿 ID       | ✅    | 123  |
 
 ### Response
@@ -172,18 +172,18 @@
 
 ---
 
-## ➕ Create Certificate RC2 (Input)
+## ➕ Create Invoice RC2 (Input)
 
 ### Request
 
-**POST** `api/rc2/account_book/:accountBookId/certificate/input`
+**POST** `api/rc2/account_book/:accountBookId/invoice/input`
 
 > 💡 初次建立僅需提供下列基本欄位，其餘欄位可後續補充：
 >
 > * `accountBookId`（Query）
 > * `fileId`
-> * `uploaderId`
 > * `direction`（固定為 "INPUT"）
+> * `isGenerated`
 > * `currencyCode`（若為非預設幣別時）
 
 如需完整資料建檔，以下為完整欄位定義：
@@ -196,7 +196,7 @@
 | `direction`                     | 'INPUT'                    | ✅    | 固定值                   |                 |    |                 |
 | `aiResultId`                    | string                     | ❌    |                       |                 |    |                 |
 | `aiStatus`                      | string                     | ❌    |                       |                 |    |                 |
-| `type`                          | CertificateType enum       | ✅    |                       |                 |    |                 |
+| `type`                          | InvoiceType enum       | ✅    |                       |                 |    |                 |
 | `issuedDate`                    | number                     | ✅    | timestamp 格式          |                 |    |                 |
 | `no`                            | string                     | ✅    | 發票號碼                  |                 |    |                 |
 | `currencyCode`                  | CurrencyCode enum          | ✅    |                       |                 |    |                 |
@@ -206,9 +206,9 @@
 | `taxAmount`                     | number                     | ✅    |                       |                 |    |                 |
 | `totalAmount`                   | number                     | ✅    |                       |                 |    |                 |
 | `isGenerated`                   | boolean                    | ✅    |                       |                 |    |                 |
-| `totalOfSummarizedCertificates` | number \| null             | ❌    |                       |                 |    |                 |
+| `totalOfSummarizedInvoices` | number \| null             | ❌    |                       |                 |    |                 |
 | `carrierSerialNumber`           | string \| null             | ❌    |                       |                 |    |                 |
-| `otherCertificateNo`            | string \| null             | ❌    |                       |                 |    |                 |
+| `otherInvoiceNo`            | string \| null             | ❌    |                       |                 |    |                 |
 | `deductionType`                 | DeductionType enum \| null | ⚠️   | 僅部分類型需填               |                 |    |                 |
 | `salesName`                     | string \| null             | ⚠️   | 僅部分類型需填               |                 |    |                 |
 | `salesIdNumber`                 | string \| null             | ❌    | 非必要但實務常填              |                 |    |                 |
@@ -217,17 +217,17 @@
 
 ### Response
 
-與 `getCertificateRC2Input` 回傳內容相同
+與 `getInvoiceRC2Input` 回傳內容相同
 
 ---
 
-## 🔧 Update Certificate RC2 (Input)
+## 🔧 Update Invoice RC2 (Input)
 
 ### Request
 
-**PUT** `api/rc2/account_book/:accountBookId/certificate/:certificateId/input`
+**PUT** `api/rc2/account_book/:accountBookId/invoice/:invoiceId/input`
 
-Body 為部分欄位即可（`Partial<CertificateRC2Input>`）
+Body 為部分欄位即可（`Partial<InvoiceRC2Input>`）
 
 ### Response
 
@@ -235,11 +235,11 @@ Body 為部分欄位即可（`Partial<CertificateRC2Input>`）
 
 ---
 
-## ❌ Delete Certificate RC2 (Input)
+## ❌ Delete Invoice RC2 (Input)
 
 ### Request
 
-**DELETE** `api/rc2/account_book/:accountBookId/certificate/:certificateId/input`
+**DELETE** `api/rc2/account_book/:accountBookId/invoice/:invoiceId/input`
 
 ### Response
 
@@ -251,11 +251,11 @@ Body 為部分欄位即可（`Partial<CertificateRC2Input>`）
 
 
 
-## 🔍 List Certificate RC2 (Output)
+## 🔍 List Invoice RC2 (Output)
 
 ### Request
 
-**GET** `api/rc2/account_book/:accountBookId/certificate/output`
+**GET** `api/rc2/account_book/:accountBookId/invoice/output`
 
 | 參數名稱            | 類型     | 是否必填 | 說明                    |
 | --------------- | ------ | ---- | --------------------- |
@@ -309,29 +309,29 @@ Body 為部分欄位即可（`Partial<CertificateRC2Input>`）
 
 ---
 
-## 📄 Get Certificate RC2 (Output)
+## 📄 Get Invoice RC2 (Output)
 
 ### Request
 
-**GET** `/api/rc2/account_book/:accountBookId/certificate/:certificateId/output`
+**GET** `/api/rc2/account_book/:accountBookId/invoice/:invoiceId/output`
 
 ### Response
 
-與 List Certificate RC2 (Output) 的資料結構相同。
+與 List Invoice RC2 (Output) 的資料結構相同。
 
 
-## ➕ Create Certificate RC2 (Output)
+## ➕ Create Invoice RC2 (Output)
 
 ### Request
 
-**POST** `/api/rc2/account_book/:accountBookId/certificate/:certificateId/output`
+**POST** `/api/rc2/account_book/:accountBookId/invoice/:invoiceId/output`
 
 > 💡 初次建立僅需提供下列基本欄位，其餘欄位可後續補充：
 >
 > * `accountBookId`（Query）
 > * `fileId`
-> * `uploaderId`
 > * `direction`（固定為 "OUTPUT"）
+> * `isGenerated`
 > * `currencyCode`（若為非預設幣別時）
 
 如需完整資料建檔，以下為完整欄位定義：
@@ -344,7 +344,7 @@ Body 為部分欄位即可（`Partial<CertificateRC2Input>`）
 | `direction`                     | 'OUTPUT'             | ✅    | 固定值                   |
 | `aiResultId`                    | string               | ✅    |                       |
 | `aiStatus`                      | string               | ✅    |                       |
-| `type`                          | CertificateType enum | ✅    |                       |
+| `type`                          | InvoiceType enum | ✅    |                       |
 | `issuedDate`                    | number               | ✅    | timestamp 格式          |
 | `no`                            | string               | ✅    | 發票號碼                  |
 | `currencyCode`                  | CurrencyCode enum    | ✅    |                       |
@@ -354,9 +354,9 @@ Body 為部分欄位即可（`Partial<CertificateRC2Input>`）
 | `taxAmount`                     | number               | ✅    |                       |
 | `totalAmount`                   | number               | ✅    |                       |
 | `isGenerated`                   | boolean              | ✅    |                       |
-| `totalOfSummarizedCertificates` | number \| null       | ❌    |                       |
+| `totalOfSummarizedInvoices` | number \| null       | ❌    |                       |
 | `carrierSerialNumber`           | string \| null       | ❌    |                       |
-| `otherCertificateNo`            | string \| null       | ❌    |                       |
+| `otherInvoiceNo`            | string \| null       | ❌    |                       |
 | `buyerName`                     | string \| null       | ⚠️   | 僅部分類型需填               |
 | `buyerIdNumber`                 | string \| null       | ❌    |                       |
 | `isReturnOrAllowance`           | boolean \| null      | ❌    |                       |
@@ -369,29 +369,29 @@ Body 為部分欄位即可（`Partial<CertificateRC2Input>`）
 
 ### Response
 
-與 Get Certificate RC2 (Output) 相同。
+與 Get Invoice RC2 (Output) 相同。
 
 ---
 
-## 🔧 Update Certificate RC2 (Output)
+## 🔧 Update Invoice RC2 (Output)
 
 ### Request
 
-**PUT** `/api/rc2/account_book/:accountBookId/certificate/:certificateId/output`
+**PUT** `/api/rc2/account_book/:accountBookId/invoice/:invoiceId/output`
 
 Body 可只填入部分欄位（Partial Schema）。
 
 ### Response
 
-與 Get Certificate RC2 (Output) 相同。
+與 Get Invoice RC2 (Output) 相同。
 
 ---
 
-## ❌ Delete Certificate RC2 (Output)
+## ❌ Delete Invoice RC2 (Output)
 
 ### Request
 
-**DELETE** `/api/rc2/account_book/:accountBookId/certificate/:certificateId/output`
+**DELETE** `/api/rc2/account_book/:accountBookId/invoice/:invoiceId/output`
 
 ### Response
 
