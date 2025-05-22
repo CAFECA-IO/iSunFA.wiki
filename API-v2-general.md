@@ -50,7 +50,7 @@ The initial letter 'A' indicates that the API is located in a folder whose name 
 - [E041002](#get-one-time-password) - `GET /api/v2/email/:email/one_time_password` - `GET One Time Password with Email`
 - [E042002](#post-one-time-password) - `POST /api/v2/email/:email/one_time_password` - `POST One Time Password to Login`
 - [E044002](#delete-one-time-password) - `DELETE /api/v2/email/:email/one_time_password` - `DELETE One Time Password`
-- [F010001](#createfile) - `POST /company/:companyId/file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
+- [F010001](#createfile) - `POST /file` - `ISFMK00004`, `ISFMK00058`, `ISFMK00061右邊`
 - [F011001](#getfilebyid) - `GET /company/:companyId/file/:fileId` - `ISFMK00058`
 - [F011002](#deletefilebyid) - `DELETE /company/:companyId/file/:fileId` - `ISFMK00058`
 - [I010001](#getimagebyid) - `GET /company/:companyId/image/:imageId` - `ISFMK00058`
@@ -2378,8 +2378,8 @@ POST /file
 
 | name      | type   | description             | required | default |
 | --------- | ------ | ----------------------- | -------- | ------- |
-| type     | string | type of the file        | yes      | -       |
-| targetId | number | id of the target        | yes      | -       |
+| type     | string | type of the file        | no      | -       |
+| targetId | number | id of the target        | no      | -       |
 
 ### Body
 
@@ -2437,17 +2437,16 @@ const body = {
 
 ```json
 {
-    "powerby": "iSunFA v0.1.2+50",
+    "powerby": "iSunFA v0.10.3+10",
     "success": true,
-    "code":  "201",
+    "code": "201ISF0000",
     "message": "Created successfully",
-    "payload": 
-    {
-        "id": 1,
-        "name": "file1",
-        "size": 123456,
-        "existed": true,
-        "url": "https://www.isunfa.com/file/1"
+    "payload": {
+        "id": 10008350,
+        "name": "2ec957ddbb4c57f490a223a05.png",
+        "size": 7605,
+        "url": "/image/10008350",
+        "existed": true
     }
 }
 ```
@@ -2456,11 +2455,11 @@ const body = {
 
 ```json
 {
-    "powerby": "iSunFA v0.1.2+50",
+    "powerby": "iSunFA v0.10.3+10",
     "success": false,
-    "code":  "400",
-    "message": "bad request",
-    "payload": {}
+    "code": "401ISF0000",
+    "message": "Unauthorized access",
+    "payload": null
 }
 ```
 
