@@ -1,4 +1,404 @@
-# 📄 Invoice RC2 API 文件
+
+# 📘 API 文件總覽
+
+| 區塊                   | 版本  | 說明              |
+| -------------------- | --- | --------------- |
+| Notification 通知      | rc2 | 通知列表、已讀、單筆查詢    |
+| Account Book 移轉      | v2  | 請求／取消／接受／拒絕帳本移轉 |
+| Team Invitation 團隊邀請 | v2  | 接受／拒絕邀請         |
+| Invoice 憑證          | rc2  | 憑證列表、新增、更新、刪除         |
+
+---
+
+## 📂 rc2 - Notification API
+
+### 🔍 取得通知列表
+
+**GET** `/api/rc2/user/:userId/notification`
+
+| 參數名稱   | 類型     | 是否必填 | 說明     |
+| ------ | ------ | ---- | ------ |
+| userId | number | ✅    | 使用者 ID |
+
+#### #### Response
+
+| 欄位名稱      | 類型                | 說明                 |
+| --------- | ----------------- | ------------------ |
+| id        | number            | 通知 ID              |
+| userId    | number            | 所屬使用者 ID           |
+| teamId    | number \| null    | 所屬團隊 ID（若有）        |
+| type      | NotificationType  | 通知主分類（如帳本、邀請）      |
+| event     | NotificationEvent | 通知事件類型（如 TRANSFER） |
+| title     | string            | 通知標題               |
+| message   | string            | 通知主訊息內容            |
+| content   | object            | 通知內容資料（key-value）  |
+| actionUrl | string \| null    | 點擊通知導向的連結 URL      |
+| imageUrl  | string \| null    | 圖示 URL             |
+| read      | boolean           | 是否已讀               |
+| priority  | number            | 優先排序數字             |
+| createdAt | number            | 建立時間（timestamp）    |
+| updatedAt | number            | 更新時間（timestamp）    |
+| deletedAt | number \| null    | 刪除時間（timestamp）    |
+
+##### 範例回傳值
+
+```json
+[
+  {
+    "id": 1001,
+    "userId": 88,
+    "teamId": 1,
+    "type": "ACCOUNT_BOOK",
+    "event": "TRANSFER",
+    "title": "帳本轉移請求",
+    "message": "XXX 團隊已請求將帳本移轉給你",
+    "content": {
+      "fromTeam": "XXX 團隊",
+      "toTeam": "你的團隊"
+    },
+    "actionUrl": "https://example.com/account-book-transfer",
+    "imageUrl": null,
+    "read": false,
+    "priority": 1,
+    "createdAt": 1718000000,
+    "updatedAt": 1718000000,
+    "deletedAt": null
+  }
+]
+```
+
+---
+
+### 取得通知詳細資料
+
+**GET** `/api/rc2/user/:userId/notification/:notificationId`
+
+| 參數名稱           | 類型     | 是否必填 | 說明     |
+| -------------- | ------ | ---- | ------ |
+| userId         | number | ✅    | 使用者 ID |
+| notificationId | number | ✅    | 通知 ID  |
+
+#### Response
+
+| 欄位名稱      | 類型                | 說明                 |
+| --------- | ----------------- | ------------------ |
+| id        | number            | 通知 ID              |
+| userId    | number            | 所屬使用者 ID           |
+| teamId    | number \| null    | 所屬團隊 ID（若有）        |
+| type      | NotificationType  | 通知主分類（如帳本、邀請）      |
+| event     | NotificationEvent | 通知事件類型（如 TRANSFER） |
+| title     | string            | 通知標題               |
+| message   | string            | 通知主訊息內容            |
+| content   | object            | 通知內容資料（key-value）  |
+| actionUrl | string \| null    | 點擊通知導向的連結 URL      |
+| imageUrl  | string \| null    | 圖示 URL             |
+| read      | boolean           | 是否已讀               |
+| priority  | number            | 優先排序數字             |
+| createdAt | number            | 建立時間（timestamp）    |
+| updatedAt | number            | 更新時間（timestamp）    |
+| deletedAt | number \| null    | 刪除時間（timestamp）    |
+
+##### 範例回傳值
+
+```json
+{
+  "id": 1002,
+  "userId": 88,
+  "teamId": 2,
+  "type": "INVITATION",
+  "event": "INVITED",
+  "title": "你已被邀請加入團隊",
+  "message": "XXX 團隊邀請你加入",
+  "content": {
+    "teamName": "XXX 團隊"
+  },
+  "actionUrl": "https://example.com/team-invitation",
+  "imageUrl": null,
+  "read": true,
+  "priority": 2,
+  "createdAt": 1718200000,
+  "updatedAt": 1718200000,
+  "deletedAt": null
+}
+```
+
+---
+
+### 標記通知為已讀
+
+**GET** `/api/rc2/user/:userId/notification/:notificationId/read`
+
+| 參數名稱           | 類型     | 是否必填 | 說明     |
+| -------------- | ------ | ---- | ------ |
+| userId         | number | ✅    | 使用者 ID |
+| notificationId | number | ✅    | 通知 ID  |
+
+#### Response
+
+| 欄位名稱  | 類型     | 說明     |
+| ----- | ------ | ------ |
+| count | number | 成功更新筆數 |
+
+##### 範例回傳值
+
+```json
+{
+  "count": 1
+}
+```
+
+---
+
+## 📂 v2 - Account Book API
+
+### 請求帳本移轉
+
+**POST** `/api/v2/account_book/:accountBookId/transfer`
+
+| 參數名稱          | 類型     | 是否必填 | 說明    |
+| ------------- | ------ | ---- | ----- |
+| accountBookId | number | ✅    | 帳本 ID |
+
+**Body**
+
+```json
+{
+  "fromTeamId": 1,
+  "toTeamId": 2
+}
+```
+
+#### Response
+
+| 欄位名稱          | 類型             | 說明                |
+| ------------- | -------------- | ----------------- |
+| accountBookId | number         | 帳本 ID             |
+| fromTeamId    | number         | 來源團隊 ID           |
+| toTeamId      | number         | 目標團隊 ID           |
+| status        | TransferStatus | 轉移狀態              |
+| transferredAt | number \| null | 完成轉移時間（timestamp） |
+
+##### 範例回傳值
+
+```json
+{
+  "accountBookId": 10,
+  "fromTeamId": 1,
+  "toTeamId": 2,
+  "status": "PENDING",
+  "transferredAt": null
+}
+```
+
+---
+
+### 取消帳本移轉請求
+
+**POST** `/api/v2/account_book/:accountBookId/cancel`
+
+| 參數名稱          | 類型     | 是否必填 | 說明    |
+| ------------- | ------ | ---- | ----- |
+| accountBookId | number | ✅    | 帳本 ID |
+
+Body 為 `null`
+
+#### Response
+
+| 欄位名稱          | 類型             | 說明                |
+| ------------- | -------------- | ----------------- |
+| accountBookId | number         | 帳本 ID             |
+| fromTeamId    | number         | 來源團隊 ID           |
+| toTeamId      | number         | 目標團隊 ID           |
+| status        | TransferStatus | 轉移狀態              |
+| transferredAt | number \| null | 完成轉移時間（timestamp） |
+
+##### 範例回傳值
+
+```json
+{
+  "accountBookId": 10,
+  "fromTeamId": 1,
+  "toTeamId": 2,
+  "status": "CANCELED",
+  "transferredAt": null
+}
+```
+
+---
+
+### 接受帳本移轉請求
+
+**POST** `/api/v2/account_book/:accountBookId/accept`
+
+| 參數名稱          | 類型     | 是否必填 | 說明    |
+| ------------- | ------ | ---- | ----- |
+| accountBookId | number | ✅    | 帳本 ID |
+
+Body 為 `null`
+
+#### Response
+
+| 欄位名稱          | 類型             | 說明                |
+| ------------- | -------------- | ----------------- |
+| accountBookId | number         | 帳本 ID             |
+| fromTeamId    | number         | 來源團隊 ID           |
+| toTeamId      | number         | 目標團隊 ID           |
+| status        | TransferStatus | 轉移狀態              |
+| transferredAt | number \| null | 完成轉移時間（timestamp） |
+
+##### 範例回傳值
+
+```json
+{
+  "accountBookId": 10,
+  "fromTeamId": 1,
+  "toTeamId": 2,
+  "status": "COMPLETED",
+  "transferredAt": 1718800000
+}
+```
+
+---
+
+### 拒絕帳本移轉請求
+
+**POST** `/api/v2/account_book/:accountBookId/decline`
+
+| 參數名稱          | 類型     | 是否必填 | 說明    |
+| ------------- | ------ | ---- | ----- |
+| accountBookId | number | ✅    | 帳本 ID |
+
+Body 為 `null`
+
+#### Response
+
+| 欄位名稱          | 類型             | 說明                |
+| ------------- | -------------- | ----------------- |
+| accountBookId | number         | 帳本 ID             |
+| fromTeamId    | number         | 來源團隊 ID           |
+| toTeamId      | number         | 目標團隊 ID           |
+| status        | TransferStatus | 轉移狀態              |
+| transferredAt | number \| null | 完成轉移時間（timestamp） |
+
+##### 範例回傳值
+
+```json
+{
+  "accountBookId": 10,
+  "fromTeamId": 1,
+  "toTeamId": 2,
+  "status": "DECLINED",
+  "transferredAt": null
+}
+```
+
+---
+
+## 📂 v2 - Team Invitation API
+
+### ✅ 接受團隊邀請
+
+**POST** `/api/v2/team/:teamId/invitation/accept`
+
+Body 為 `null`
+
+#### Response
+
+```json
+{
+  "teamId": 1,
+  "userId": 99,
+  "role": "MEMBER",
+  "status": "IN_TEAM"
+}
+```
+
+---
+
+### 🚫 拒絕團隊邀請
+
+**POST** `/api/v2/team/:teamId/invitation/decline`
+
+Body 為 `null`
+
+#### Response
+
+```json
+{
+  "teamId": 1,
+  "userId": 99,
+  "role": "MEMBER",
+  "status": "NOT_IN_TEAM"
+}
+```
+
+---
+
+## 📚 Enum 對照表
+
+### 🧾 NotificationType
+
+| Enum 值        | 說明       |
+| ------------- | -------- |
+| GENERAL       | 一般通知     |
+| INVITATION    | 團隊邀請通知   |
+| ACCOUNT\_BOOK | 帳本相關通知   |
+| INVOICE       | 發票相關通知   |
+| CERTIFICATE   | 憑證相關通知   |
+| PAYMENT       | 付款相關通知   |
+| SUBSCRIPTION  | 訂閱通知     |
+| TEAM\_MEMBER  | 團隊成員異動通知 |
+
+### 📌 NotificationEvent
+
+| Enum 值    | 說明   |
+| --------- | ---- |
+| TRANSFER  | 帳本移轉 |
+| UPDATED   | 已更新  |
+| EXPIRED   | 已過期  |
+| REVIEWED  | 審核完畢 |
+| REJECTED  | 已拒絕  |
+| APPROVED  | 已核准  |
+| RENEWED   | 已續訂  |
+| CANCELLED | 已取消  |
+| COMPLETED | 已完成  |
+| DELETED   | 已刪除  |
+| INVITED   | 已邀請  |
+
+### 🧑‍🤝‍🧑 TeamRole
+
+| Enum 值 | 說明  |
+| ------ | --- |
+| OWNER  | 擁有者 |
+| ADMIN  | 管理者 |
+| EDITOR | 可編輯 |
+| VIEWER | 僅檢視 |
+
+### 🔁 LeaveStatus
+
+| Enum 值        | 說明    |
+| ------------- | ----- |
+| IN\_TEAM      | 在團隊中  |
+| NOT\_IN\_TEAM | 不在團隊中 |
+
+### 🔄 TransferStatus
+
+| Enum 值    | 說明  |
+| --------- | --- |
+| PENDING   | 請求中 |
+| COMPLETED | 完成  |
+| CANCELED  | 已取消 |
+| DECLINED  | 被拒絕 |
+| FAILED    | 失敗  |
+
+### 📦 PlanType
+
+| Enum 值       | 說明  |
+| ------------ | --- |
+| TRIAL        | 試用版 |
+| BEGINNER     | 初階版 |
+| PROFESSIONAL | 專業版 |
+| ENTERPRISE   | 企業版 |
 
 ## 📋 Invoice RC2 條件欄位對照表
 
